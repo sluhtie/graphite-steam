@@ -201,9 +201,12 @@
 	if (location.hostname !== 'store.steampowered.com') return;
 	const front = location.pathname === '/';
 	const de = (document.documentElement.lang || '').startsWith('de');
-	const T = de
+/* @include locale.js */
+	const translations = /* @locales store */ {};
+	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
+	const T = translate(de
 		? { cart: 'In den Warenkorb', inCart: 'Im Warenkorb', adding: 'Wird hinzugefügt …', owned: 'In der Bibliothek', free: 'Kostenlos spielen', view: 'Ansehen', wish: 'Zur Wunschliste hinzufügen', unwish: 'Von der Wunschliste entfernen', prev: 'Vorheriges', next: 'Nächstes', cats: 'Stöbern nach Kategorie', action: 'Action', adventure: 'Abenteuer', rpg: 'Rollenspiel', sim: 'Simulation', strategy: 'Strategie', sports: 'Sport & Rennspiele', free2p: 'Kostenlos spielbar', specials: 'Angebote', rec: 'Empfohlen', recSub: 'passend zu deinen Spielen', top: 'Topseller' }
-		: { cart: 'Add to cart', inCart: 'In cart', adding: 'Adding …', owned: 'In library', free: 'Play for free', view: 'View', wish: 'Add to wishlist', unwish: 'Remove from wishlist', prev: 'Previous', next: 'Next', cats: 'Browse by category', action: 'Action', adventure: 'Adventure', rpg: 'Role-playing', sim: 'Simulation', strategy: 'Strategy', sports: 'Sports & racing', free2p: 'Free to play', specials: 'Specials', rec: 'Recommended', recSub: 'based on what you play', top: 'Top seller' };
+		: { cart: 'Add to cart', inCart: 'In cart', adding: 'Adding …', owned: 'In library', free: 'Play for free', view: 'View', wish: 'Add to wishlist', unwish: 'Remove from wishlist', prev: 'Previous', next: 'Next', cats: 'Browse by category', action: 'Action', adventure: 'Adventure', rpg: 'Role-playing', sim: 'Simulation', strategy: 'Strategy', sports: 'Sports & racing', free2p: 'Free to play', specials: 'Specials', rec: 'Recommended', recSub: 'based on what you play', top: 'Top seller' }, translations[language]?.store);
 	const ART = 'https://shared.steamstatic.com/store_item_assets/steam/apps/';
 	const ICON = {
 		heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
@@ -640,6 +643,10 @@
 	const steamLang = (() => {
 		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 	})();
+/* @include locale.js */
+	const translations = /* @locales navigation settings home library libraryFormats */ {};
+	const language = steamLang === 'latam' ? 'spanish' : steamLang;
+
 	const STR = {
 		english: {
 			home: 'Home', library: 'Library', store: 'Store', community: 'Community', downloads: 'Downloads', settings: 'Settings',
@@ -676,7 +683,7 @@
 			continuePlaying: 'Weiterspielen', lastPlayed: 'Zuletzt gespielt', total: 'insgesamt', play: 'Spielen', gamePage: 'Spielseite',
 		},
 	};
-	const T = Object.assign({}, STR.english, STR[steamLang] || {});
+	const T = Object.assign({}, STR.english, STR[language] || {}, translations[language]?.navigation || {});
 
 	/* --- Icons (24px grid, stroke) ----------------------------------------------- */
 	const svg = (d, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;

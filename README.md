@@ -126,6 +126,10 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 
 Options other than colors take effect after reloading the UI (the Graphite page offers a button) or restarting Steam. A new **Navigation** layout needs a Steam restart. Options that don't apply with your other choices (for example the header with Graphite 2.0, or Hide What's New with a start page of its own) are greyed out on the Graphite page and say what they need.
 
+### Localization
+
+Graphite follows Steam's language automatically. Spanish and Latin American Spanish use the translations in `src/locales/spanish.json`; missing entries retain the original text. The existing English and German dictionaries remain in place. To contribute translations, use the existing dictionary keys in a JSON catalog under `src/locales/` and run the existing build, which embeds the requested sections in the generated scripts. No runtime downloads are needed.
+
 ## Install
 
 1. Install [Millennium](https://steambrew.app).

@@ -15,9 +15,12 @@
 (() => {
 	if (location.hostname !== 'store.steampowered.com' || !location.pathname.startsWith('/points')) return;
 	const de = (document.documentElement.lang || '').startsWith('de');
-	const T = de
+/* @include locale.js */
+	const translations = /* @locales points */ {};
+	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
+	const T = translate(de
 		? { kicker: 'Steam-Punkteshop', title: 'Mach Steam zu deinem.', lead: 'Avatare, Hintergründe, Sticker, Chateffekte und mehr, bezahlt mit Punkten aus deinen Käufen.', points: 'Punkte', how: 'So funktionieren Punkte', history: 'Punkteverlauf', shop: 'Zum Punkteshop' }
-		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' };
+		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' }, translations[language]?.points);
 	const css = `
 		html:not(.gr-ps-off) [data-gr-ps="banner"], html:not(.gr-ps-off) [data-gr-ps="nav"] { display: none !important; }
 		html.gr-ps-off .gr-ps-hero, html.gr-ps-off .gr-ps-cats { display: none !important; }

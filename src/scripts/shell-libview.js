@@ -16,7 +16,7 @@
 	 */
 	const LIB_STYLES = ['Split', 'Grid', 'Rows', 'Steam'];
 	let libStyle = null; // until Millennium says which one is set
-	const LS = steamLang === 'german' ? {
+	const LS = translate(steamLang === 'german' ? {
 		search: 'Bibliothek durchsuchen', all: 'Alle', installed: 'Installiert', notInstalled: 'Nicht installiert', never: 'Noch nie gespielt',
 		games: n => n + (n === 1 ? ' Spiel' : ' Spiele'), sort: 'Sortieren', sRecent: 'Zuletzt gespielt', sName: 'Name', sPlaytime: 'Spielzeit', sSize: 'Größe',
 		install: 'Installieren', store: 'Shop-Seite', playtime: 'Spielzeit', twoWeeks: 'Letzte zwei Wochen', status: 'Auf diesem PC',
@@ -38,7 +38,13 @@
 		about: 'About', developer: 'Developer', publisher: 'Publisher', series: 'Series', reviews: 'Reviews', deck: 'Steam Deck', metacritic: 'Metacritic',
 		deckCat: ['Unknown', 'Unsupported', 'Playable', 'Verified'],
 		reviewCat: ['', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive'],
-	};
+	}, translations[language]?.library);
+	const libraryFormats = translations[language]?.libraryFormats;
+	if (libraryFormats) {
+		const originalGames = LS.games, originalOfPlayers = LS.ofPlayers;
+		LS.games = n => (n === 1 ? libraryFormats.game : libraryFormats.games)?.replace('{count}', n) ?? originalGames(n);
+		LS.ofPlayers = p => libraryFormats.ofPlayers?.replace('{count}', p) ?? originalOfPlayers(p);
+	}
 	const SORTS = [['recent', LS.sRecent], ['name', LS.sName], ['playtime', LS.sPlaytime], ['size', LS.sSize]];
 	const libState = Object.assign({ filter: 'all', sort: 'recent' }, pref('lib', {}));
 	const saveLib = () => savePref('lib', { filter: libState.filter, sort: libState.sort });
