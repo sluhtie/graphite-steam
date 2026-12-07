@@ -797,7 +797,7 @@
 			hook(card, 'gr-hub-hover');
 			star.classList.add('gr-hub-star');
 			// on the wishlist: Valve swaps the label text
-			star.classList.toggle('gr-on', !/hinzuf|add to/i.test(txt.textContent));
+			star.classList.toggle('gr-on', !/hinzuf|add to|añadir/i.test(txt.textContent));
 			const name = [...card.querySelectorAll('a > div')].find((d) => !d.children.length && parseFloat(getComputedStyle(d).fontSize) >= 18);
 			if (name) name.classList.add('gr-hub-hname');
 		}

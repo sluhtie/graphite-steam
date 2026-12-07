@@ -14,7 +14,7 @@
 	 */
 	const HOME_STYLES = ['Cockpit', 'Spotlight', 'Bento', 'Library'];
 	let homeStyle = null; // until Millennium says which one is set
-	const HS = steamLang === 'german' ? {
+	const HS = translate(steamLang === 'german' ? {
 		morning: 'Guten Morgen', day: 'Guten Tag', evening: 'Guten Abend', recent: 'Kürzlich gespielt', friendsOn: 'Freunde online',
 		noFriends: 'Gerade ist niemand online.', downloading: 'Wird heruntergeladen', noDl: 'Keine Downloads', dlDone: 'Kürzlich aktualisiert',
 		twoWeeks: 'Letzte zwei Wochen', mostPlayed: 'Am meisten gespielt', library: 'Deine Bibliothek', games: 'Spiele', installed: 'installiert',
@@ -24,7 +24,7 @@
 		noFriends: 'Nobody is online right now.', downloading: 'Downloading', noDl: 'Nothing downloading', dlDone: 'Recently updated',
 		twoWeeks: 'Last two weeks', mostPlayed: 'Most played', library: 'Your library', games: 'games', installed: 'installed',
 		collections: 'Collections', allGames: 'All games', allTime: 'Most played, all time', openDl: 'Open downloads', inGameN: 'in game', onlineN: 'online', none: 'Nothing played yet.',
-	};
+	}, translations[language]?.home);
 
 	// Art, in the order Steam's own library uses it: the user's custom art, the
 	// local asset cache, then the CDN (newer games keep their art under hashed

@@ -15,9 +15,14 @@
 (() => {
 	if (location.hostname !== 'store.steampowered.com' || !location.pathname.startsWith('/points')) return;
 	const de = (document.documentElement.lang || '').startsWith('de');
-	const T = de
+/* @include locale.js */
+	const translations = /* @locales points */ {};
+	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
+	const T = translate(de
 		? { kicker: 'Steam-Punkteshop', title: 'Mach Steam zu deinem.', lead: 'Avatare, Hintergründe, Sticker, Chateffekte und mehr, bezahlt mit Punkten aus deinen Käufen.', points: 'Punkte', how: 'So funktionieren Punkte', history: 'Punkteverlauf', shop: 'Zum Punkteshop' }
-		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' };
+		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' }, translations[language]?.points);
+	// Steam's label next to the balance (menu column and item dialog)
+	const BALANCE = /^(ihre punkte|ihr guthaben|your points|your balance|tus puntos|tu saldo)$/i;
 	const css = `
 		html:not(.gr-ps-off) [data-gr-ps="banner"], html:not(.gr-ps-off) [data-gr-ps="nav"] { display: none !important; }
 		html.gr-ps-off .gr-ps-hero, html.gr-ps-off .gr-ps-cats { display: none !important; }
@@ -180,7 +185,7 @@
 		subtitle = '';
 		if (how) old = climb(how, 400);
 		else {
-			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the )?(punkteshop|points shop)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
+			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the |la )?(punkteshop|points shop|tienda de puntos)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
 			if (t) {
 				old = climb(t, 260);
 				const next = [...old.querySelectorAll('div, span, h1, h2, h3')].find((e) => !e.children.length && e !== t && e.textContent.trim());
@@ -235,7 +240,7 @@
 
 	function nav() {
 		// the balance label in the menu column (wording differs per language / build)
-		const label = leafText(document, /^(Ihre Punkte|Ihr Guthaben|Your Points|Your Balance)$/i);
+		const label = leafText(document, BALANCE);
 		if (!label) return;
 		let box = label.closest('.Panel') || label.parentElement;
 		const text = box.textContent.trim();
@@ -346,7 +351,7 @@
 	// the dialog that opens on an item: Steam's modal frame, hashed parts inside
 	function modal() {
 		for (const box of document.querySelectorAll('.ModalPosition_Content')) {
-			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && /^(ihre punkte|ihr guthaben|your points|your balance)$/i.test(e.textContent.trim()));
+			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && BALANCE.test(e.textContent.trim()));
 			if (!lab) continue;
 			box.classList.add('gr-ps-modal');
 			const card = [...box.querySelectorAll('.Panel')].find((e) => getComputedStyle(e).backgroundImage !== 'none' && e.getBoundingClientRect().width > 400);
@@ -365,7 +370,7 @@
 				if (game) mark(game, 'mgame');
 			}
 			// the rest hangs off the button row: [buy] [cancel] at the bottom of the body
-			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel)$/i.test(b.textContent.trim()));
+			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel|cancelar)$/i.test(b.textContent.trim()));
 			if (!cancel) continue;
 			mark(cancel, 'mcancel');
 			const row = cancel.parentElement;

@@ -8,8 +8,8 @@
 	 * (Included into shell.js: uses W, el, esc, svg, steamLang from there.)
 	 */
 	const themePage = (() => {
-		const de = steamLang !== 'english';
-		const G = de ? {
+		const de = steamLang === 'german';
+		const G = translate(de ? {
 			title: 'Graphite', lead: 'Passe Graphite an, wie du magst. Farben wirken sofort, alles andere nach einem Neuladen der Oberfläche.',
 			accent: 'Akzentfarbe', accentHint: 'Für Auswahl, Links, Fortschritt und die wichtigsten Buttons.', custom: 'Eigene Farbe',
 			colors: 'Alle Farben', colorsHint: 'Flächen, Text und Linien einzeln einstellen.', reset: 'Standard', resetAll: 'Alle Farben zurücksetzen',
@@ -41,7 +41,7 @@
 			splash: 'Startup screen', splashHint: 'The Graphite logo while the main window loads.',
 			pending: 'Changes take effect after reloading the UI.', reload: 'Reload now', restartPending: 'The new layout takes effect after restarting Steam.', restart: 'Restart Steam', failed: 'Could not be saved.', close: 'Close', loading: 'Loading …',
 			values: {}, colorNames: {}, colorHints: {},
-		};
+		}, translations[language]?.settings);
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
 			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],

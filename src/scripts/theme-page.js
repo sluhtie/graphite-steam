@@ -25,6 +25,10 @@
 	const steamLang = (() => {
 		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 	})();
+/* @include locale.js */
+	const translations = /* @locales settings */ {};
+	const language = steamLang === 'latam' ? 'spanish' : steamLang;
+
 	const qs = (sel, root = document) => root.querySelector(sel);
 	const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 	const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

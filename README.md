@@ -126,6 +126,10 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 
 Options other than colors take effect after reloading the UI (the Graphite page offers a button) or restarting Steam. A new **Navigation** layout needs a Steam restart. Options that don't apply with your other choices (for example the header with Graphite 2.0, or Hide What's New with a start page of its own) are greyed out on the Graphite page and say what they need.
 
+### Language
+
+Graphite follows Steam's language. Its own texts (navigation, start pages, library views, the Graphite page, the store hero and the Points Shop) are in English, German and Spanish (Spain and Latin America); other languages get English. The Spanish translation is by [Bruno Gómez](https://github.com/BrunoGGM) and lives in `src/locales/spanish.json`; the build writes it into the scripts.
+
 ## Install
 
 1. Install [Millennium](https://steambrew.app).
@@ -179,6 +183,7 @@ Graphite has no server of its own and sends no data anywhere. Besides the Inter 
 | Command | Purpose |
 | --- | --- |
 | `npm run build` | Resolve tokens and write `build/` |
+| `npm test` | Build, then check the translation fallbacks and that the generated scripts parse |
 | `npm run live` | Inject the built theme into a running Steam started with `-dev` (DevTools on port 8080), without restarting Steam. `--set "Option=Value"` previews an option, `--colors` also injects `colors.css` |
 | `node tools/lookup.mjs <Key or hash>` | Show which Steam module defines a class, plus unique anchors |
 | `node tools/render-docs.mjs ...` | Render the README images from `docs/src` (see [docs/src/README.md](docs/src/README.md)) |
@@ -194,6 +199,7 @@ src/             Source CSS with $(Token) class references
   toasts.css     Desktop notifications
   partials/      Shared pieces pulled in with @import
   options/       Stylesheets toggled by theme options (shell.css = 2.0 layout, webkit.css = store/community)
+  locales/       Translations (spanish.json), written into the scripts by the build
   scripts/       shell.js (2.0 layout, incl. shell-home.js, shell-theme.js, points.js, nav.js), clean.js (nav.js + theme-page.js),
                  theme-page.js (Graphite page for Clean / Classic), web-recolor.js (React web pages, incl. marketing.js)
 build/           Generated output loaded by Millennium (do not edit)

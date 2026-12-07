@@ -202,9 +202,24 @@
 	if (location.hostname !== 'store.steampowered.com') return;
 	const front = location.pathname === '/';
 	const de = (document.documentElement.lang || '').startsWith('de');
-	const T = de
+	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
+	const translate = (original, strings) => {
+		if (strings == null || typeof original === 'function') return original;
+		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
+		const result = Array.isArray(original) ? original.slice() : { ...original };
+		for (const [key, value] of Object.entries(strings)) {
+			if (value != null) result[key] = translate(original[key], value);
+		}
+		return result;
+	};
+
+	const translations = {"spanish":{"store":{"cart":"Añadir al carrito","inCart":"En el carrito","adding":"Añadiendo…","owned":"En la biblioteca","free":"Jugar gratis","view":"Ver","wish":"Añadir a la lista de deseados","unwish":"Quitar de la lista de deseados","prev":"Anterior","next":"Siguiente","cats":"Explorar por categoría","action":"Acción","adventure":"Aventura","rpg":"Rol","sim":"Simulación","strategy":"Estrategia","sports":"Deportes y carreras","free2p":"Gratis para jugar","specials":"Ofertas","rec":"Recomendado","recSub":"según lo que juegas","top":"Más vendido"}}};
+	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
+	const T = translate(de
 		? { cart: 'In den Warenkorb', inCart: 'Im Warenkorb', adding: 'Wird hinzugefügt …', owned: 'In der Bibliothek', free: 'Kostenlos spielen', view: 'Ansehen', wish: 'Zur Wunschliste hinzufügen', unwish: 'Von der Wunschliste entfernen', prev: 'Vorheriges', next: 'Nächstes', cats: 'Stöbern nach Kategorie', action: 'Action', adventure: 'Abenteuer', rpg: 'Rollenspiel', sim: 'Simulation', strategy: 'Strategie', sports: 'Sport & Rennspiele', free2p: 'Kostenlos spielbar', specials: 'Angebote', rec: 'Empfohlen', recSub: 'passend zu deinen Spielen', top: 'Topseller' }
-		: { cart: 'Add to cart', inCart: 'In cart', adding: 'Adding …', owned: 'In library', free: 'Play for free', view: 'View', wish: 'Add to wishlist', unwish: 'Remove from wishlist', prev: 'Previous', next: 'Next', cats: 'Browse by category', action: 'Action', adventure: 'Adventure', rpg: 'Role-playing', sim: 'Simulation', strategy: 'Strategy', sports: 'Sports & racing', free2p: 'Free to play', specials: 'Specials', rec: 'Recommended', recSub: 'based on what you play', top: 'Top seller' };
+		: { cart: 'Add to cart', inCart: 'In cart', adding: 'Adding …', owned: 'In library', free: 'Play for free', view: 'View', wish: 'Add to wishlist', unwish: 'Remove from wishlist', prev: 'Previous', next: 'Next', cats: 'Browse by category', action: 'Action', adventure: 'Adventure', rpg: 'Role-playing', sim: 'Simulation', strategy: 'Strategy', sports: 'Sports & racing', free2p: 'Free to play', specials: 'Specials', rec: 'Recommended', recSub: 'based on what you play', top: 'Top seller' }, translations[language]?.store);
 	const ART = 'https://shared.steamstatic.com/store_item_assets/steam/apps/';
 	const ICON = {
 		heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
@@ -572,9 +587,26 @@
 (() => {
 	if (location.hostname !== 'store.steampowered.com' || !location.pathname.startsWith('/points')) return;
 	const de = (document.documentElement.lang || '').startsWith('de');
-	const T = de
+	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
+	const translate = (original, strings) => {
+		if (strings == null || typeof original === 'function') return original;
+		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
+		const result = Array.isArray(original) ? original.slice() : { ...original };
+		for (const [key, value] of Object.entries(strings)) {
+			if (value != null) result[key] = translate(original[key], value);
+		}
+		return result;
+	};
+
+	const translations = {"spanish":{"points":{"kicker":"Tienda de puntos de Steam","title":"Personaliza Steam a tu gusto.","lead":"Avatares, fondos, stickers, efectos de chat y más, con los puntos de tus compras.","points":"puntos","how":"Cómo funcionan los puntos","history":"Historial de puntos","shop":"Volver a la tienda"}}};
+	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
+	const T = translate(de
 		? { kicker: 'Steam-Punkteshop', title: 'Mach Steam zu deinem.', lead: 'Avatare, Hintergründe, Sticker, Chateffekte und mehr, bezahlt mit Punkten aus deinen Käufen.', points: 'Punkte', how: 'So funktionieren Punkte', history: 'Punkteverlauf', shop: 'Zum Punkteshop' }
-		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' };
+		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' }, translations[language]?.points);
+	// Steam's label next to the balance (menu column and item dialog)
+	const BALANCE = /^(ihre punkte|ihr guthaben|your points|your balance|tus puntos|tu saldo)$/i;
 	const css = `
 		html:not(.gr-ps-off) [data-gr-ps="banner"], html:not(.gr-ps-off) [data-gr-ps="nav"] { display: none !important; }
 		html.gr-ps-off .gr-ps-hero, html.gr-ps-off .gr-ps-cats { display: none !important; }
@@ -737,7 +769,7 @@
 		subtitle = '';
 		if (how) old = climb(how, 400);
 		else {
-			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the )?(punkteshop|points shop)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
+			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the |la )?(punkteshop|points shop|tienda de puntos)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
 			if (t) {
 				old = climb(t, 260);
 				const next = [...old.querySelectorAll('div, span, h1, h2, h3')].find((e) => !e.children.length && e !== t && e.textContent.trim());
@@ -792,7 +824,7 @@
 
 	function nav() {
 		// the balance label in the menu column (wording differs per language / build)
-		const label = leafText(document, /^(Ihre Punkte|Ihr Guthaben|Your Points|Your Balance)$/i);
+		const label = leafText(document, BALANCE);
 		if (!label) return;
 		let box = label.closest('.Panel') || label.parentElement;
 		const text = box.textContent.trim();
@@ -903,7 +935,7 @@
 	// the dialog that opens on an item: Steam's modal frame, hashed parts inside
 	function modal() {
 		for (const box of document.querySelectorAll('.ModalPosition_Content')) {
-			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && /^(ihre punkte|ihr guthaben|your points|your balance)$/i.test(e.textContent.trim()));
+			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && BALANCE.test(e.textContent.trim()));
 			if (!lab) continue;
 			box.classList.add('gr-ps-modal');
 			const card = [...box.querySelectorAll('.Panel')].find((e) => getComputedStyle(e).backgroundImage !== 'none' && e.getBoundingClientRect().width > 400);
@@ -922,7 +954,7 @@
 				if (game) mark(game, 'mgame');
 			}
 			// the rest hangs off the button row: [buy] [cancel] at the bottom of the body
-			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel)$/i.test(b.textContent.trim()));
+			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel|cancelar)$/i.test(b.textContent.trim()));
 			if (!cancel) continue;
 			mark(cancel, 'mcancel');
 			const row = cancel.parentElement;
@@ -1399,6 +1431,22 @@
 	const steamLang = (() => {
 		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 	})();
+	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
+	const translate = (original, strings) => {
+		if (strings == null || typeof original === 'function') return original;
+		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
+		const result = Array.isArray(original) ? original.slice() : { ...original };
+		for (const [key, value] of Object.entries(strings)) {
+			if (value != null) result[key] = translate(original[key], value);
+		}
+		return result;
+	};
+
+	const translations = {"spanish":{"navigation":{"home":"Inicio","library":"Biblioteca","store":"Tienda","community":"Comunidad","downloads":"Descargas","settings":"Configuración","search":"Busca en tu biblioteca y en la tienda","searchStore":"Buscar en la tienda:","library_head":"Biblioteca","none":"No hay juegos en tu biblioteca","collections":"Colecciones","notInstalled":"No instalado","storeHead":"Tienda","free":"Gratis","h":"h","min":"min","discover":"Descubrir","wishlist":"Lista de deseados","points":"Tienda de puntos","cart":"Carrito","backCart":"Volver al carrito","browse":"Explorar","newTrending":"Novedades y tendencias","topSellers":"Más vendidos","specials":"Ofertas","categories":"Categorías","catAction":"Acción","catAdventure":"Aventura","catIndie":"Indie","catRpg":"Rol","catSim":"Simulación","catStrategy":"Estrategia","activity":"Actividad","profile":"Perfil","friends":"Amigos","groups":"Grupos","explore":"Explorar","discussions":"Discusiones","workshop":"Workshop","market":"Mercado","inventory":"Inventario","badges":"Insignias","console":"Consola","inGame":"En juego","online":"En línea","away":"Ausente","offline":"Desconectado","invisible":"Invisible","dnd":"No molestar","dndHint":"Sin notificaciones ni sonidos de chat","setStatus":"Cambiar estado","searchFriends":"Buscar amigos","groupChats":"Chats grupales","addFriend":"Añadir amigo","collapse":"Contraer","expand":"Mostrar amigos","chatWith":"Chatear con","sideHide":"Ocultar navegación lateral","sideShow":"Mostrar navegación lateral","back":"Volver a amigos","popout":"Abrir en ventana de chat","send":"Enviar","messageTo":"Mensaje para","typing":"está escribiendo…","today":"Hoy","yesterday":"Ayer","olderMessages":"Cargar mensajes anteriores","noMessages":"Aún no hay mensajes","gameInvite":"Invitación al juego","failed":"No enviado","sticker":"Sticker","more":"Más","news":"Noticias","charts":"Listas","steamDeck":"Steam Deck","content":"Contenido","broadcasts":"Retransmisiones","support":"Soporte de Steam","continuePlaying":"Seguir jugando","lastPlayed":"Última vez jugado","total":"en total","play":"Jugar","gamePage":"Página del juego"},"settings":{"lead":"Personaliza Graphite a tu gusto. Los colores se aplican al instante; lo demás, al recargar la interfaz.","accent":"Color de acento","accentHint":"Selección, enlaces, progreso y botones principales.","custom":"Color personalizado","colors":"Todos los colores","colorsHint":"Ajusta las superficies, el texto y las líneas por separado.","reset":"Predeterminado","resetAll":"Restablecer todos los colores","look":"Apariencia","font":"Tipografía","fontHint":"Inter se carga desde Google Fonts; Sistema usa Segoe UI.","corners":"Esquinas","cornersHint":"Tarjetas, botones y área de contenido.","scrollbars":"Ocultar barras de desplazamiento","scrollbarsHint":"En todas partes, incluida la tienda y la comunidad. Puedes seguir desplazándote con la rueda, el panel táctil y el teclado.","layout":"Diseño","nav":"Navegación","navHint":"Graphite 2.0 reorganiza la ventana principal.","header":"Encabezado","headerHint":"Menú y pestañas en una sola fila.","web":"Tienda y comunidad con estilo Graphite","webHint":"Tienda, comunidad y ayuda con el mismo diseño.","url":"Ocultar barra de direcciones","urlHint":"La dirección que aparece sobre la tienda y la comunidad.","news":"Ocultar novedades","newsHint":"La sección de novedades de la página de inicio de la biblioteca.","shelf":"Ocultar «Añadir estantería»","shelfHint":"El botón debajo de las estanterías de la biblioteca.","home":"Página de inicio","homeHint":"Qué muestra Inicio en la barra. Cambia al instante.","library":"Vista de biblioteca","libraryHint":"Qué muestra Biblioteca en la barra. Cambia al instante.","needs20":"Solo con Navegación: Graphite 2.0.","headerIn20":"Graphite 2.0 tiene su propia barra de título; esta opción no tiene efecto.","needsLibrary":"Solo con Página de inicio: Biblioteca. Tu inicio reemplaza el inicio de la biblioteca de Steam.","splash":"Pantalla de arranque","splashHint":"El logotipo de Graphite mientras se carga la ventana principal.","pending":"Los cambios se aplican al recargar la interfaz.","reload":"Recargar ahora","restartPending":"El nuevo diseño se aplica al reiniciar Steam.","restart":"Reiniciar Steam","failed":"No se pudo guardar.","close":"Cerrar","loading":"Cargando…","values":{"System":"Sistema","Rounded":"Redondeadas","Sharp":"Rectas","Single row":"Una fila","Classic":"Clásico","Clean":"Minimalista","Library":"Biblioteca","Grid":"Cuadrícula","Rows":"Filas","Split":"Dividida","Cockpit":"Panel","Spotlight":"Destacado"},"colorNames":{"--gr-accent":"Acento","--gr-bg":"Fondo","--gr-border":"Líneas","--gr-play":"Botón Jugar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Superficie","--gr-surface-2":"Superficie 2","--gr-surface-3":"Superficie 3","--gr-text":"Texto","--gr-text-2":"Texto secundario","--gr-text-3":"Texto atenuado"},"colorHints":{"--gr-accent":"Selección, enlaces y botones principales","--gr-bg":"Ventanas, barra de título y lista de juegos","--gr-border":"Separadores y bordes","--gr-play":"Fondo del botón Jugar/Instalar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Área de contenido y diálogos","--gr-surface-2":"Tarjetas, menús y campos","--gr-surface-3":"Botones y resaltado al pasar el cursor","--gr-text":"Encabezados y texto importante","--gr-text-2":"Texto normal","--gr-text-3":"Etiquetas e indicaciones"}},"home":{"morning":"Buenos días","day":"Buenas tardes","evening":"Buenas noches","recent":"Jugados recientemente","friendsOn":"Amigos en línea","noFriends":"Nadie está en línea ahora.","downloading":"Descargando","noDl":"No hay descargas","dlDone":"Actualizados recientemente","twoWeeks":"Últimas dos semanas","mostPlayed":"Más jugados","library":"Tu biblioteca","games":"juegos","installed":"instalados","collections":"Colecciones","allGames":"Todos los juegos","allTime":"Más jugados en total","openDl":"Abrir descargas","inGameN":"en juego","onlineN":"en línea","none":"Aún no has jugado nada."},"library":{"search":"Busca en tu biblioteca","all":"Todos","installed":"Instalados","notInstalled":"No instalado","never":"Nunca jugado","sort":"Ordenar","sRecent":"Jugados recientemente","sName":"Nombre","sPlaytime":"Tiempo de juego","sSize":"Tamaño en disco","install":"Instalar","store":"Página de la tienda","playtime":"Tiempo de juego","twoWeeks":"Últimas dos semanas","status":"En esta PC","friendsNow":"Amigos jugando ahora","nobody":"Nadie está jugando ahora.","collections":"Colecciones","noColl":"No está en ninguna colección.","recent":"Jugados recientemente","allGames":"Todos los juegos","seeAll":"Ver todos","nothing":"No se encontraron resultados.","prev":"Atrás","next":"Más","achievements":"Logros","noAch":"No hay logros.","latest":"Último desbloqueado","nextUp":"Siguiente","allDone":"Todos desbloqueados.","lastPlayedOn":"Última vez jugado","since":"En tu biblioteca desde","dlc":"DLC","updated":"Actualizado","cloud":"Steam Cloud","cloudOn":"Activado","cloudOff":"Desactivado","cloudNone":"No compatible","about":"Acerca del juego","developer":"Desarrollador","publisher":"Editor","series":"Serie","reviews":"Reseñas","deck":"Steam Deck","metacritic":"Metacritic","deckCat":["Desconocido","No compatible","Jugable","Verificado"],"reviewCat":["","Extremadamente negativas","Muy negativas","Negativas","Mayormente negativas","Variadas","Mayormente positivas","Positivas","Muy positivas","Extremadamente positivas"]},"libraryFormats":{"game":"{count} juego","games":"{count} juegos","ofPlayers":"{count} % de los jugadores lo tienen"}}};
+	const language = steamLang === 'latam' ? 'spanish' : steamLang;
+
 	const STR = {
 		english: {
 			home: 'Home', library: 'Library', store: 'Store', community: 'Community', downloads: 'Downloads', settings: 'Settings',
@@ -1435,7 +1483,7 @@
 			continuePlaying: 'Weiterspielen', lastPlayed: 'Zuletzt gespielt', total: 'insgesamt', play: 'Spielen', gamePage: 'Spielseite',
 		},
 	};
-	const T = Object.assign({}, STR.english, STR[steamLang] || {});
+	const T = Object.assign({}, STR.english, STR[language] || {}, translations[language]?.navigation || {});
 
 	/* --- Icons (24px grid, stroke) ----------------------------------------------- */
 	const svg = (d, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -1522,8 +1570,8 @@
 	 * (Included into shell.js: uses W, el, esc, svg, steamLang from there.)
 	 */
 	const themePage = (() => {
-		const de = steamLang !== 'english';
-		const G = de ? {
+		const de = steamLang === 'german';
+		const G = translate(de ? {
 			title: 'Graphite', lead: 'Passe Graphite an, wie du magst. Farben wirken sofort, alles andere nach einem Neuladen der Oberfläche.',
 			accent: 'Akzentfarbe', accentHint: 'Für Auswahl, Links, Fortschritt und die wichtigsten Buttons.', custom: 'Eigene Farbe',
 			colors: 'Alle Farben', colorsHint: 'Flächen, Text und Linien einzeln einstellen.', reset: 'Standard', resetAll: 'Alle Farben zurücksetzen',
@@ -1555,7 +1603,7 @@
 			splash: 'Startup screen', splashHint: 'The Graphite logo while the main window loads.',
 			pending: 'Changes take effect after reloading the UI.', reload: 'Reload now', restartPending: 'The new layout takes effect after restarting Steam.', restart: 'Restart Steam', failed: 'Could not be saved.', close: 'Close', loading: 'Loading …',
 			values: {}, colorNames: {}, colorHints: {},
-		};
+		}, translations[language]?.settings);
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
 			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],
@@ -2551,7 +2599,7 @@
 	 */
 	const HOME_STYLES = ['Cockpit', 'Spotlight', 'Bento', 'Library'];
 	let homeStyle = null; // until Millennium says which one is set
-	const HS = steamLang === 'german' ? {
+	const HS = translate(steamLang === 'german' ? {
 		morning: 'Guten Morgen', day: 'Guten Tag', evening: 'Guten Abend', recent: 'Kürzlich gespielt', friendsOn: 'Freunde online',
 		noFriends: 'Gerade ist niemand online.', downloading: 'Wird heruntergeladen', noDl: 'Keine Downloads', dlDone: 'Kürzlich aktualisiert',
 		twoWeeks: 'Letzte zwei Wochen', mostPlayed: 'Am meisten gespielt', library: 'Deine Bibliothek', games: 'Spiele', installed: 'installiert',
@@ -2561,7 +2609,7 @@
 		noFriends: 'Nobody is online right now.', downloading: 'Downloading', noDl: 'Nothing downloading', dlDone: 'Recently updated',
 		twoWeeks: 'Last two weeks', mostPlayed: 'Most played', library: 'Your library', games: 'games', installed: 'installed',
 		collections: 'Collections', allGames: 'All games', allTime: 'Most played, all time', openDl: 'Open downloads', inGameN: 'in game', onlineN: 'online', none: 'Nothing played yet.',
-	};
+	}, translations[language]?.home);
 
 	// Art, in the order Steam's own library uses it: the user's custom art, the
 	// local asset cache, then the CDN (newer games keep their art under hashed
@@ -2808,7 +2856,7 @@
 	 */
 	const LIB_STYLES = ['Split', 'Grid', 'Rows', 'Steam'];
 	let libStyle = null; // until Millennium says which one is set
-	const LS = steamLang === 'german' ? {
+	const LS = translate(steamLang === 'german' ? {
 		search: 'Bibliothek durchsuchen', all: 'Alle', installed: 'Installiert', notInstalled: 'Nicht installiert', never: 'Noch nie gespielt',
 		games: n => n + (n === 1 ? ' Spiel' : ' Spiele'), sort: 'Sortieren', sRecent: 'Zuletzt gespielt', sName: 'Name', sPlaytime: 'Spielzeit', sSize: 'Größe',
 		install: 'Installieren', store: 'Shop-Seite', playtime: 'Spielzeit', twoWeeks: 'Letzte zwei Wochen', status: 'Auf diesem PC',
@@ -2830,7 +2878,13 @@
 		about: 'About', developer: 'Developer', publisher: 'Publisher', series: 'Series', reviews: 'Reviews', deck: 'Steam Deck', metacritic: 'Metacritic',
 		deckCat: ['Unknown', 'Unsupported', 'Playable', 'Verified'],
 		reviewCat: ['', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive'],
-	};
+	}, translations[language]?.library);
+	const libraryFormats = translations[language]?.libraryFormats;
+	if (libraryFormats) {
+		const originalGames = LS.games, originalOfPlayers = LS.ofPlayers;
+		LS.games = n => (n === 1 ? libraryFormats.game : libraryFormats.games)?.replace('{count}', n) ?? originalGames(n);
+		LS.ofPlayers = p => libraryFormats.ofPlayers?.replace('{count}', p) ?? originalOfPlayers(p);
+	}
 	const SORTS = [['recent', LS.sRecent], ['name', LS.sName], ['playtime', LS.sPlaytime], ['size', LS.sSize]];
 	const libState = Object.assign({ filter: 'all', sort: 'recent' }, pref('lib', {}));
 	const saveLib = () => savePref('lib', { filter: libState.filter, sort: libState.sort });
@@ -2883,7 +2937,7 @@
 		const u = ['B', 'KB', 'MB', 'GB', 'TB'];
 		let i = 0;
 		while (n >= 1024 && i < 4) { n /= 1024; i++; }
-		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', steamLang === 'german' ? ',' : '.') + ' ' + u[i];
+		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', language === 'german' || language === 'spanish' ? ',' : '.') + ' ' + u[i];
 	};
 	const friendsIn = id => {
 		try {
