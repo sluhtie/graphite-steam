@@ -97,7 +97,7 @@
 		const u = ['B', 'KB', 'MB', 'GB', 'TB'];
 		let i = 0;
 		while (n >= 1024 && i < 4) { n /= 1024; i++; }
-		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', steamLang === 'german' ? ',' : '.') + ' ' + u[i];
+		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', language === 'german' || language === 'spanish' ? ',' : '.') + ' ' + u[i];
 	};
 	const friendsIn = id => {
 		try {

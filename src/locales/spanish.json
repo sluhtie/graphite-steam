@@ -124,6 +124,7 @@
     "splashHint": "El logotipo de Graphite mientras se carga la ventana principal.",
     "pending": "Los cambios se aplican al recargar la interfaz.",
     "reload": "Recargar ahora",
+    "restartPending": "El nuevo diseño se aplica al reiniciar Steam.",
     "restart": "Reiniciar Steam",
     "failed": "No se pudo guardar.",
     "close": "Cerrar",

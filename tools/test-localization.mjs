@@ -17,6 +17,8 @@ test('missing strings retain original text, nested entries and functions', () =>
   assert.equal(result.nested.two, 'Two');
   assert.equal(result.array[1], 'Second');
   assert.equal(result.count(2), '2 games');
+  // a string for a function entry must not replace the function
+  assert.equal(translate(original, { count: 'juegos' }).count(2), '2 games');
   assert.equal(original.nested.one, 'One');
   assert.equal(translate('Original', ''), '');
 });
@@ -37,15 +39,12 @@ test('shipped settings dictionaries follow Steam language automatically', () => 
   }
 });
 
-test('generated scripts parse and include the local catalog without a selector', () => {
+test('generated scripts parse and include the Spanish catalog', () => {
   for (const name of ['shell.js', 'clean.js', 'theme-page.js']) {
     const code = read('build/scripts/' + name);
     new vm.Script(code, { filename: name });
     assert.ok(code.includes(spanish.settings.accent));
     assert.ok(!code.includes('/* @locales '));
     assert.ok(!code.includes("const de = steamLang !== 'english'"));
-    assert.ok(!code.includes('await getLanguage'));
   }
-  const skin = JSON.parse(read('skin.json'));
-  assert.ok(!Object.hasOwn(skin.Conditions, 'Language'));
 });

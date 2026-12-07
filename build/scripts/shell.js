@@ -203,8 +203,10 @@
 	const front = location.pathname === '/';
 	const de = (document.documentElement.lang || '').startsWith('de');
 	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
 	const translate = (original, strings) => {
-		if (strings == null) return original;
+		if (strings == null || typeof original === 'function') return original;
 		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
 		const result = Array.isArray(original) ? original.slice() : { ...original };
 		for (const [key, value] of Object.entries(strings)) {
@@ -212,6 +214,7 @@
 		}
 		return result;
 	};
+
 	const translations = {"spanish":{"store":{"cart":"Añadir al carrito","inCart":"En el carrito","adding":"Añadiendo…","owned":"En la biblioteca","free":"Jugar gratis","view":"Ver","wish":"Añadir a la lista de deseados","unwish":"Quitar de la lista de deseados","prev":"Anterior","next":"Siguiente","cats":"Explorar por categoría","action":"Acción","adventure":"Aventura","rpg":"Rol","sim":"Simulación","strategy":"Estrategia","sports":"Deportes y carreras","free2p":"Gratis para jugar","specials":"Ofertas","rec":"Recomendado","recSub":"según lo que juegas","top":"Más vendido"}}};
 	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
 	const T = translate(de
@@ -585,8 +588,10 @@
 	if (location.hostname !== 'store.steampowered.com' || !location.pathname.startsWith('/points')) return;
 	const de = (document.documentElement.lang || '').startsWith('de');
 	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
 	const translate = (original, strings) => {
-		if (strings == null) return original;
+		if (strings == null || typeof original === 'function') return original;
 		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
 		const result = Array.isArray(original) ? original.slice() : { ...original };
 		for (const [key, value] of Object.entries(strings)) {
@@ -594,11 +599,14 @@
 		}
 		return result;
 	};
+
 	const translations = {"spanish":{"points":{"kicker":"Tienda de puntos de Steam","title":"Personaliza Steam a tu gusto.","lead":"Avatares, fondos, stickers, efectos de chat y más, con los puntos de tus compras.","points":"puntos","how":"Cómo funcionan los puntos","history":"Historial de puntos","shop":"Volver a la tienda"}}};
 	const language = (document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'spanish' : '';
 	const T = translate(de
 		? { kicker: 'Steam-Punkteshop', title: 'Mach Steam zu deinem.', lead: 'Avatare, Hintergründe, Sticker, Chateffekte und mehr, bezahlt mit Punkten aus deinen Käufen.', points: 'Punkte', how: 'So funktionieren Punkte', history: 'Punkteverlauf', shop: 'Zum Punkteshop' }
 		: { kicker: 'Steam Points Shop', title: 'Make Steam yours.', lead: 'Avatars, backgrounds, stickers, chat effects and more, paid with points from your purchases.', points: 'points', how: 'How points work', history: 'Points history', shop: 'Back to the shop' }, translations[language]?.points);
+	// Steam's label next to the balance (menu column and item dialog)
+	const BALANCE = /^(ihre punkte|ihr guthaben|your points|your balance|tus puntos|tu saldo)$/i;
 	const css = `
 		html:not(.gr-ps-off) [data-gr-ps="banner"], html:not(.gr-ps-off) [data-gr-ps="nav"] { display: none !important; }
 		html.gr-ps-off .gr-ps-hero, html.gr-ps-off .gr-ps-cats { display: none !important; }
@@ -761,7 +769,7 @@
 		subtitle = '';
 		if (how) old = climb(how, 400);
 		else {
-			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the )?(punkteshop|points shop)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
+			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the |la )?(punkteshop|points shop|tienda de puntos)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
 			if (t) {
 				old = climb(t, 260);
 				const next = [...old.querySelectorAll('div, span, h1, h2, h3')].find((e) => !e.children.length && e !== t && e.textContent.trim());
@@ -816,7 +824,7 @@
 
 	function nav() {
 		// the balance label in the menu column (wording differs per language / build)
-		const label = leafText(document, /^(Ihre Punkte|Ihr Guthaben|Your Points|Your Balance)$/i);
+		const label = leafText(document, BALANCE);
 		if (!label) return;
 		let box = label.closest('.Panel') || label.parentElement;
 		const text = box.textContent.trim();
@@ -927,7 +935,7 @@
 	// the dialog that opens on an item: Steam's modal frame, hashed parts inside
 	function modal() {
 		for (const box of document.querySelectorAll('.ModalPosition_Content')) {
-			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && /^(ihre punkte|ihr guthaben|your points|your balance)$/i.test(e.textContent.trim()));
+			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && BALANCE.test(e.textContent.trim()));
 			if (!lab) continue;
 			box.classList.add('gr-ps-modal');
 			const card = [...box.querySelectorAll('.Panel')].find((e) => getComputedStyle(e).backgroundImage !== 'none' && e.getBoundingClientRect().width > 400);
@@ -946,7 +954,7 @@
 				if (game) mark(game, 'mgame');
 			}
 			// the rest hangs off the button row: [buy] [cancel] at the bottom of the body
-			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel)$/i.test(b.textContent.trim()));
+			const cancel = [...box.querySelectorAll('button')].find((b) => /^(abbrechen|cancel|cancelar)$/i.test(b.textContent.trim()));
 			if (!cancel) continue;
 			mark(cancel, 'mcancel');
 			const row = cancel.parentElement;
@@ -1424,8 +1432,10 @@
 		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 	})();
 	// Keep existing language detection and original strings as the fallback.
+	// Entries that are functions (counts like LS.games) stay as they are: a
+	// catalog translates those through its own section (libraryFormats).
 	const translate = (original, strings) => {
-		if (strings == null) return original;
+		if (strings == null || typeof original === 'function') return original;
 		if (typeof original !== 'object' || original === null || typeof strings !== 'object') return strings;
 		const result = Array.isArray(original) ? original.slice() : { ...original };
 		for (const [key, value] of Object.entries(strings)) {
@@ -1433,7 +1443,8 @@
 		}
 		return result;
 	};
-	const translations = {"spanish":{"navigation":{"home":"Inicio","library":"Biblioteca","store":"Tienda","community":"Comunidad","downloads":"Descargas","settings":"Configuración","search":"Busca en tu biblioteca y en la tienda","searchStore":"Buscar en la tienda:","library_head":"Biblioteca","none":"No hay juegos en tu biblioteca","collections":"Colecciones","notInstalled":"No instalado","storeHead":"Tienda","free":"Gratis","h":"h","min":"min","discover":"Descubrir","wishlist":"Lista de deseados","points":"Tienda de puntos","cart":"Carrito","backCart":"Volver al carrito","browse":"Explorar","newTrending":"Novedades y tendencias","topSellers":"Más vendidos","specials":"Ofertas","categories":"Categorías","catAction":"Acción","catAdventure":"Aventura","catIndie":"Indie","catRpg":"Rol","catSim":"Simulación","catStrategy":"Estrategia","activity":"Actividad","profile":"Perfil","friends":"Amigos","groups":"Grupos","explore":"Explorar","discussions":"Discusiones","workshop":"Workshop","market":"Mercado","inventory":"Inventario","badges":"Insignias","console":"Consola","inGame":"En juego","online":"En línea","away":"Ausente","offline":"Desconectado","invisible":"Invisible","dnd":"No molestar","dndHint":"Sin notificaciones ni sonidos de chat","setStatus":"Cambiar estado","searchFriends":"Buscar amigos","groupChats":"Chats grupales","addFriend":"Añadir amigo","collapse":"Contraer","expand":"Mostrar amigos","chatWith":"Chatear con","sideHide":"Ocultar navegación lateral","sideShow":"Mostrar navegación lateral","back":"Volver a amigos","popout":"Abrir en ventana de chat","send":"Enviar","messageTo":"Mensaje para","typing":"está escribiendo…","today":"Hoy","yesterday":"Ayer","olderMessages":"Cargar mensajes anteriores","noMessages":"Aún no hay mensajes","gameInvite":"Invitación al juego","failed":"No enviado","sticker":"Sticker","more":"Más","news":"Noticias","charts":"Listas","steamDeck":"Steam Deck","content":"Contenido","broadcasts":"Retransmisiones","support":"Soporte de Steam","continuePlaying":"Seguir jugando","lastPlayed":"Última vez jugado","total":"en total","play":"Jugar","gamePage":"Página del juego"},"settings":{"lead":"Personaliza Graphite a tu gusto. Los colores se aplican al instante; lo demás, al recargar la interfaz.","accent":"Color de acento","accentHint":"Selección, enlaces, progreso y botones principales.","custom":"Color personalizado","colors":"Todos los colores","colorsHint":"Ajusta las superficies, el texto y las líneas por separado.","reset":"Predeterminado","resetAll":"Restablecer todos los colores","look":"Apariencia","font":"Tipografía","fontHint":"Inter se carga desde Google Fonts; Sistema usa Segoe UI.","corners":"Esquinas","cornersHint":"Tarjetas, botones y área de contenido.","scrollbars":"Ocultar barras de desplazamiento","scrollbarsHint":"En todas partes, incluida la tienda y la comunidad. Puedes seguir desplazándote con la rueda, el panel táctil y el teclado.","layout":"Diseño","nav":"Navegación","navHint":"Graphite 2.0 reorganiza la ventana principal.","header":"Encabezado","headerHint":"Menú y pestañas en una sola fila.","web":"Tienda y comunidad con estilo Graphite","webHint":"Tienda, comunidad y ayuda con el mismo diseño.","url":"Ocultar barra de direcciones","urlHint":"La dirección que aparece sobre la tienda y la comunidad.","news":"Ocultar novedades","newsHint":"La sección de novedades de la página de inicio de la biblioteca.","shelf":"Ocultar «Añadir estantería»","shelfHint":"El botón debajo de las estanterías de la biblioteca.","home":"Página de inicio","homeHint":"Qué muestra Inicio en la barra. Cambia al instante.","library":"Vista de biblioteca","libraryHint":"Qué muestra Biblioteca en la barra. Cambia al instante.","needs20":"Solo con Navegación: Graphite 2.0.","headerIn20":"Graphite 2.0 tiene su propia barra de título; esta opción no tiene efecto.","needsLibrary":"Solo con Página de inicio: Biblioteca. Tu inicio reemplaza el inicio de la biblioteca de Steam.","splash":"Pantalla de arranque","splashHint":"El logotipo de Graphite mientras se carga la ventana principal.","pending":"Los cambios se aplican al recargar la interfaz.","reload":"Recargar ahora","restart":"Reiniciar Steam","failed":"No se pudo guardar.","close":"Cerrar","loading":"Cargando…","values":{"System":"Sistema","Rounded":"Redondeadas","Sharp":"Rectas","Single row":"Una fila","Classic":"Clásico","Clean":"Minimalista","Library":"Biblioteca","Grid":"Cuadrícula","Rows":"Filas","Split":"Dividida","Cockpit":"Panel","Spotlight":"Destacado"},"colorNames":{"--gr-accent":"Acento","--gr-bg":"Fondo","--gr-border":"Líneas","--gr-play":"Botón Jugar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Superficie","--gr-surface-2":"Superficie 2","--gr-surface-3":"Superficie 3","--gr-text":"Texto","--gr-text-2":"Texto secundario","--gr-text-3":"Texto atenuado"},"colorHints":{"--gr-accent":"Selección, enlaces y botones principales","--gr-bg":"Ventanas, barra de título y lista de juegos","--gr-border":"Separadores y bordes","--gr-play":"Fondo del botón Jugar/Instalar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Área de contenido y diálogos","--gr-surface-2":"Tarjetas, menús y campos","--gr-surface-3":"Botones y resaltado al pasar el cursor","--gr-text":"Encabezados y texto importante","--gr-text-2":"Texto normal","--gr-text-3":"Etiquetas e indicaciones"}},"home":{"morning":"Buenos días","day":"Buenas tardes","evening":"Buenas noches","recent":"Jugados recientemente","friendsOn":"Amigos en línea","noFriends":"Nadie está en línea ahora.","downloading":"Descargando","noDl":"No hay descargas","dlDone":"Actualizados recientemente","twoWeeks":"Últimas dos semanas","mostPlayed":"Más jugados","library":"Tu biblioteca","games":"juegos","installed":"instalados","collections":"Colecciones","allGames":"Todos los juegos","allTime":"Más jugados en total","openDl":"Abrir descargas","inGameN":"en juego","onlineN":"en línea","none":"Aún no has jugado nada."},"library":{"search":"Busca en tu biblioteca","all":"Todos","installed":"Instalados","notInstalled":"No instalado","never":"Nunca jugado","sort":"Ordenar","sRecent":"Jugados recientemente","sName":"Nombre","sPlaytime":"Tiempo de juego","sSize":"Tamaño en disco","install":"Instalar","store":"Página de la tienda","playtime":"Tiempo de juego","twoWeeks":"Últimas dos semanas","status":"En esta PC","friendsNow":"Amigos jugando ahora","nobody":"Nadie está jugando ahora.","collections":"Colecciones","noColl":"No está en ninguna colección.","recent":"Jugados recientemente","allGames":"Todos los juegos","seeAll":"Ver todos","nothing":"No se encontraron resultados.","prev":"Atrás","next":"Más","achievements":"Logros","noAch":"No hay logros.","latest":"Último desbloqueado","nextUp":"Siguiente","allDone":"Todos desbloqueados.","lastPlayedOn":"Última vez jugado","since":"En tu biblioteca desde","dlc":"DLC","updated":"Actualizado","cloud":"Steam Cloud","cloudOn":"Activado","cloudOff":"Desactivado","cloudNone":"No compatible","about":"Acerca del juego","developer":"Desarrollador","publisher":"Editor","series":"Serie","reviews":"Reseñas","deck":"Steam Deck","metacritic":"Metacritic","deckCat":["Desconocido","No compatible","Jugable","Verificado"],"reviewCat":["","Extremadamente negativas","Muy negativas","Negativas","Mayormente negativas","Variadas","Mayormente positivas","Positivas","Muy positivas","Extremadamente positivas"]},"libraryFormats":{"game":"{count} juego","games":"{count} juegos","ofPlayers":"{count} % de los jugadores lo tienen"}}};
+
+	const translations = {"spanish":{"navigation":{"home":"Inicio","library":"Biblioteca","store":"Tienda","community":"Comunidad","downloads":"Descargas","settings":"Configuración","search":"Busca en tu biblioteca y en la tienda","searchStore":"Buscar en la tienda:","library_head":"Biblioteca","none":"No hay juegos en tu biblioteca","collections":"Colecciones","notInstalled":"No instalado","storeHead":"Tienda","free":"Gratis","h":"h","min":"min","discover":"Descubrir","wishlist":"Lista de deseados","points":"Tienda de puntos","cart":"Carrito","backCart":"Volver al carrito","browse":"Explorar","newTrending":"Novedades y tendencias","topSellers":"Más vendidos","specials":"Ofertas","categories":"Categorías","catAction":"Acción","catAdventure":"Aventura","catIndie":"Indie","catRpg":"Rol","catSim":"Simulación","catStrategy":"Estrategia","activity":"Actividad","profile":"Perfil","friends":"Amigos","groups":"Grupos","explore":"Explorar","discussions":"Discusiones","workshop":"Workshop","market":"Mercado","inventory":"Inventario","badges":"Insignias","console":"Consola","inGame":"En juego","online":"En línea","away":"Ausente","offline":"Desconectado","invisible":"Invisible","dnd":"No molestar","dndHint":"Sin notificaciones ni sonidos de chat","setStatus":"Cambiar estado","searchFriends":"Buscar amigos","groupChats":"Chats grupales","addFriend":"Añadir amigo","collapse":"Contraer","expand":"Mostrar amigos","chatWith":"Chatear con","sideHide":"Ocultar navegación lateral","sideShow":"Mostrar navegación lateral","back":"Volver a amigos","popout":"Abrir en ventana de chat","send":"Enviar","messageTo":"Mensaje para","typing":"está escribiendo…","today":"Hoy","yesterday":"Ayer","olderMessages":"Cargar mensajes anteriores","noMessages":"Aún no hay mensajes","gameInvite":"Invitación al juego","failed":"No enviado","sticker":"Sticker","more":"Más","news":"Noticias","charts":"Listas","steamDeck":"Steam Deck","content":"Contenido","broadcasts":"Retransmisiones","support":"Soporte de Steam","continuePlaying":"Seguir jugando","lastPlayed":"Última vez jugado","total":"en total","play":"Jugar","gamePage":"Página del juego"},"settings":{"lead":"Personaliza Graphite a tu gusto. Los colores se aplican al instante; lo demás, al recargar la interfaz.","accent":"Color de acento","accentHint":"Selección, enlaces, progreso y botones principales.","custom":"Color personalizado","colors":"Todos los colores","colorsHint":"Ajusta las superficies, el texto y las líneas por separado.","reset":"Predeterminado","resetAll":"Restablecer todos los colores","look":"Apariencia","font":"Tipografía","fontHint":"Inter se carga desde Google Fonts; Sistema usa Segoe UI.","corners":"Esquinas","cornersHint":"Tarjetas, botones y área de contenido.","scrollbars":"Ocultar barras de desplazamiento","scrollbarsHint":"En todas partes, incluida la tienda y la comunidad. Puedes seguir desplazándote con la rueda, el panel táctil y el teclado.","layout":"Diseño","nav":"Navegación","navHint":"Graphite 2.0 reorganiza la ventana principal.","header":"Encabezado","headerHint":"Menú y pestañas en una sola fila.","web":"Tienda y comunidad con estilo Graphite","webHint":"Tienda, comunidad y ayuda con el mismo diseño.","url":"Ocultar barra de direcciones","urlHint":"La dirección que aparece sobre la tienda y la comunidad.","news":"Ocultar novedades","newsHint":"La sección de novedades de la página de inicio de la biblioteca.","shelf":"Ocultar «Añadir estantería»","shelfHint":"El botón debajo de las estanterías de la biblioteca.","home":"Página de inicio","homeHint":"Qué muestra Inicio en la barra. Cambia al instante.","library":"Vista de biblioteca","libraryHint":"Qué muestra Biblioteca en la barra. Cambia al instante.","needs20":"Solo con Navegación: Graphite 2.0.","headerIn20":"Graphite 2.0 tiene su propia barra de título; esta opción no tiene efecto.","needsLibrary":"Solo con Página de inicio: Biblioteca. Tu inicio reemplaza el inicio de la biblioteca de Steam.","splash":"Pantalla de arranque","splashHint":"El logotipo de Graphite mientras se carga la ventana principal.","pending":"Los cambios se aplican al recargar la interfaz.","reload":"Recargar ahora","restartPending":"El nuevo diseño se aplica al reiniciar Steam.","restart":"Reiniciar Steam","failed":"No se pudo guardar.","close":"Cerrar","loading":"Cargando…","values":{"System":"Sistema","Rounded":"Redondeadas","Sharp":"Rectas","Single row":"Una fila","Classic":"Clásico","Clean":"Minimalista","Library":"Biblioteca","Grid":"Cuadrícula","Rows":"Filas","Split":"Dividida","Cockpit":"Panel","Spotlight":"Destacado"},"colorNames":{"--gr-accent":"Acento","--gr-bg":"Fondo","--gr-border":"Líneas","--gr-play":"Botón Jugar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Superficie","--gr-surface-2":"Superficie 2","--gr-surface-3":"Superficie 3","--gr-text":"Texto","--gr-text-2":"Texto secundario","--gr-text-3":"Texto atenuado"},"colorHints":{"--gr-accent":"Selección, enlaces y botones principales","--gr-bg":"Ventanas, barra de título y lista de juegos","--gr-border":"Separadores y bordes","--gr-play":"Fondo del botón Jugar/Instalar","--gr-play-text":"Texto del botón Jugar","--gr-surface":"Área de contenido y diálogos","--gr-surface-2":"Tarjetas, menús y campos","--gr-surface-3":"Botones y resaltado al pasar el cursor","--gr-text":"Encabezados y texto importante","--gr-text-2":"Texto normal","--gr-text-3":"Etiquetas e indicaciones"}},"home":{"morning":"Buenos días","day":"Buenas tardes","evening":"Buenas noches","recent":"Jugados recientemente","friendsOn":"Amigos en línea","noFriends":"Nadie está en línea ahora.","downloading":"Descargando","noDl":"No hay descargas","dlDone":"Actualizados recientemente","twoWeeks":"Últimas dos semanas","mostPlayed":"Más jugados","library":"Tu biblioteca","games":"juegos","installed":"instalados","collections":"Colecciones","allGames":"Todos los juegos","allTime":"Más jugados en total","openDl":"Abrir descargas","inGameN":"en juego","onlineN":"en línea","none":"Aún no has jugado nada."},"library":{"search":"Busca en tu biblioteca","all":"Todos","installed":"Instalados","notInstalled":"No instalado","never":"Nunca jugado","sort":"Ordenar","sRecent":"Jugados recientemente","sName":"Nombre","sPlaytime":"Tiempo de juego","sSize":"Tamaño en disco","install":"Instalar","store":"Página de la tienda","playtime":"Tiempo de juego","twoWeeks":"Últimas dos semanas","status":"En esta PC","friendsNow":"Amigos jugando ahora","nobody":"Nadie está jugando ahora.","collections":"Colecciones","noColl":"No está en ninguna colección.","recent":"Jugados recientemente","allGames":"Todos los juegos","seeAll":"Ver todos","nothing":"No se encontraron resultados.","prev":"Atrás","next":"Más","achievements":"Logros","noAch":"No hay logros.","latest":"Último desbloqueado","nextUp":"Siguiente","allDone":"Todos desbloqueados.","lastPlayedOn":"Última vez jugado","since":"En tu biblioteca desde","dlc":"DLC","updated":"Actualizado","cloud":"Steam Cloud","cloudOn":"Activado","cloudOff":"Desactivado","cloudNone":"No compatible","about":"Acerca del juego","developer":"Desarrollador","publisher":"Editor","series":"Serie","reviews":"Reseñas","deck":"Steam Deck","metacritic":"Metacritic","deckCat":["Desconocido","No compatible","Jugable","Verificado"],"reviewCat":["","Extremadamente negativas","Muy negativas","Negativas","Mayormente negativas","Variadas","Mayormente positivas","Positivas","Muy positivas","Extremadamente positivas"]},"libraryFormats":{"game":"{count} juego","games":"{count} juegos","ofPlayers":"{count} % de los jugadores lo tienen"}}};
 	const language = steamLang === 'latam' ? 'spanish' : steamLang;
 
 	const STR = {
@@ -2926,7 +2937,7 @@
 		const u = ['B', 'KB', 'MB', 'GB', 'TB'];
 		let i = 0;
 		while (n >= 1024 && i < 4) { n /= 1024; i++; }
-		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', steamLang === 'german' ? ',' : '.') + ' ' + u[i];
+		return n.toFixed(n >= 100 || i < 2 ? 0 : 1).replace('.', language === 'german' || language === 'spanish' ? ',' : '.') + ' ' + u[i];
 	};
 	const friendsIn = id => {
 		try {

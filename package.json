@@ -8,7 +8,8 @@
 		"build": "node tools/build.mjs",
 		"build:strict": "node tools/build.mjs --strict",
 		"live": "node tools/build.mjs && node tools/live.mjs",
-		"live:remove": "node tools/live.mjs --remove"
+		"live:remove": "node tools/live.mjs --remove",
+		"test": "node tools/build.mjs && node --test tools/test-localization.mjs"
 	},
 	"engines": {
 		"node": ">=18"
