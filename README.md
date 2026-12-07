@@ -31,6 +31,7 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 - **Search and Top Sellers**: aligned date, rating and price columns, a readable "In library" tag, filter sections with chevrons and a real exclude control.
 - **Specials** and **Charts** (overview, top sellers, most played, Steam Deck, weekly, monthly, best of the year) redesigned.
 - **Game details in the library**: the activity feed is open, with one card per entry.
+- **2.2.1**: Spanish (Spain and Latin America) by [Bruno Gómez](https://github.com/BrunoGGM); right-click a game in the Split, Grid and Rows views or on the start page for Steam's own game menu; the notification bell and its "View All" page in Graphite style.
 
 ## What's new in 2.1
 
