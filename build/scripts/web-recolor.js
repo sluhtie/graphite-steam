@@ -664,6 +664,40 @@
 		}
 	}
 
+	// community notifications (".../notifications", the bell's "View All"):
+	// header, entry cards and the filter column next to them
+	function hookNotifications() {
+		if (location.hostname !== 'steamcommunity.com' || !/^\/(id|profiles)\/[^/]+\/notifications\/?$/.test(location.pathname)) return;
+		const app = document.getElementById('react_root');
+		const btn = app && app.querySelector('button.DialogButton');
+		if (!btn) return;
+		// the filter column: the button's ancestor that sits next to the list
+		let side = btn;
+		while (side.parentElement && side.parentElement !== app && !(side.previousElementSibling && side.parentElement.children.length === 2)) side = side.parentElement;
+		const body = side.parentElement;
+		if (!body || body === app) return;
+		addCls(document.documentElement, 'gr-notifs');
+		hook(side, 'gr-nt-side');
+		addCls(body.previousElementSibling, 'gr-nt-head');
+		for (const el of side.querySelectorAll('div')) {
+			if (!el.children.length && el.textContent.trim() && getComputedStyle(el).textTransform === 'uppercase') addCls(el, 'gr-nt-label');
+		}
+		for (const a of body.children[0].querySelectorAll('a[href]')) {
+			const img = a.querySelector('img');
+			if (!img) continue;
+			// the card: the first box that holds both the logo and the texts
+			let card = img.parentElement;
+			while (card && card !== a && ![...card.children].some(c => c.tagName !== 'IMG' && !c.querySelector('img'))) card = card.parentElement;
+			if (!card || card === a || card.classList.contains('gr-nt-card')) continue;
+			hook(card, 'gr-nt-card');
+			const text = [...card.children].find(c => !c.querySelector('img') && c.children.length >= 2);
+			if (!text) continue;
+			addCls(text.children[0], 'gr-nt-meta');
+			addCls(text.children[1], 'gr-nt-name');
+			if (text.children[2]) addCls(text.children[2], 'gr-nt-sub');
+		}
+	}
+
 	// news hub (store.steampowered.com/news): sidebar, date sections, cards
 	function hookNewsHub() {
 		if (!document.body || !document.body.classList.contains('events_hub')) return;
@@ -862,7 +896,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookNotifications(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;

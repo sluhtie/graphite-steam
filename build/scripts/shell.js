@@ -1937,6 +1937,50 @@
 		} catch (e) { storeQuery = null; }
 		return storeQuery;
 	};
+
+	// Steam's own game context menu (Play, Favorites, Add to, Manage,
+	// Properties ...), the one its library opens on right-click. Found once in
+	// Steam's module registry by its code, since module ids and export names
+	// change with client builds: the menu component is the export that renders
+	// the class registering for app data, next to the menu options
+	// (LibraryContextMenu); ShowContextMenu creates the instance at the mouse.
+	let gameMenuApi;
+	const getGameMenu = () => {
+		if (gameMenuApi !== undefined) return gameMenuApi;
+		gameMenuApi = null;
+		try {
+			let req;
+			W.webpackChunksteamui.push([[Symbol('graphite')], {}, r => { req = r; }]);
+			const ids = Object.keys(req.m);
+			const src = k => String(req.m[k]);
+			const re = s => s.replace(/\$/g, '\\$');
+			const menuId = ids.find(k => { const s = src(k); return s.includes('RegisterForAppData(this.props.overview.appid)') && s.includes('LibraryContextMenu') && s.includes('bFitToWindow'); });
+			const showId = ids.find(k => { const s = src(k); return s.includes('GetContextMenuManagerFromWindow') && s.includes('CreateContextMenuInstance') && s.includes('bRootContextMenu'); });
+			if (!menuId || !showId) return null;
+			const s = src(menuId);
+			const cls = s.match(/(?:let|const|var) ([\w$]+)=class extends [\w$.]+\{m_hAppDetails=null;/);
+			const wrap = cls && s.match(new RegExp('function ([\\w$]+)\\([\\w$]+\\)\\{[^{}]*return\\(0,[\\w$]+\\.jsxs?\\)\\(' + re(cls[1]) + ','));
+			const key = wrap && s.match(new RegExp('([\\w$]+):\\(\\)=>' + re(wrap[1]) + '[,}]'));
+			const menuMod = req(menuId);
+			const Menu = key && menuMod[key[1]];
+			const options = Object.values(menuMod).find(v => typeof v === 'function' && /bFitToWindow/.test(String(v)) && /LibraryContextMenu/.test(String(v)));
+			const show = Object.values(req(showId)).find(v => typeof v === 'function' && /CreateContextMenuInstance/.test(String(v)) && /preventDefault/.test(String(v)));
+			const React = W.SP_REACT;
+			if (Menu && options && show && React) gameMenuApi = { Menu, options, show, React };
+		} catch (e) { gameMenuApi = null; }
+		return gameMenuApi;
+	};
+	// right-click on a game of ours: Steam's menu for it (false: not available).
+	// launchSource 600 is what Steam's own library grid passes.
+	const gameMenu = (e, appid) => {
+		const api = getGameMenu();
+		const overview = api && appid && W.appStore.GetAppOverviewByAppID(appid);
+		if (!overview) return false;
+		try {
+			api.show(api.React.createElement(api.Menu, { overview, client: 'mostavailable', launchSource: 600, bInGamepadUI: false, ownerWindow: window }), e, api.options());
+			return true;
+		} catch (err) { return false; }
+	};
 	const country = (() => { try { return new URL(W.location.href).searchParams.get('COUNTRY') || ''; } catch (e) { return ''; } })();
 	let storeItems = [];
 	let storeFor = '';
@@ -2780,6 +2824,11 @@
 		else if (t.dataset.act === 'dock') setDock('open');
 		else if (t.dataset.act === 'go' && t.dataset.path !== route()) go(t.dataset.path);
 	});
+	// right-click on a game: Steam's own game menu, as in its library
+	home.addEventListener('contextmenu', e => {
+		const t = e.target.closest('[data-id][data-act]');
+		if (t && home.contains(t) && /^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+	});
 	home.addEventListener('error', onArtError, true);
 	cleanup.push(() => home.remove());
 
@@ -3160,6 +3209,12 @@
 			const strip = t.closest('.gr-lib-shelf').querySelector('.gr-lib-strip');
 			strip.scrollBy({ left: Number(t.dataset.dir) * strip.clientWidth * 0.85, behavior: 'smooth' });
 		}
+	});
+	// right-click on a game (row, cover, tile, play button): Steam's own game menu
+	lib.addEventListener('contextmenu', e => {
+		const t = e.target.closest('[data-id][data-act]');
+		if (!t || !lib.contains(t) || !/^(select|app|play|store)$/.test(t.dataset.act)) return;
+		if (gameMenu(e, Number(t.dataset.id))) closeMenu();
 	});
 	lib.addEventListener('dblclick', e => {
 		const row = e.target.closest('.gr-lib-row');

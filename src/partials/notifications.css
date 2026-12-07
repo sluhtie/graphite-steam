@@ -92,9 +92,26 @@
 	font-family: var(--gr-font) !important;
 	font-size: 12px !important;
 }
-.$(StandardTemplateContainer@StandardTemplate) .$(Timestamp@StandardTemplateContainer) {
+.$(StandardTemplateContainer@StandardTemplate) .$(Timestamp@StandardTemplateContainer),
+.$(StandardTemplateContainer@StandardTemplate) .$(TimestampDesktop) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+}
+/* unread entries: a quiet accent tint instead of Valve's blue-grey card */
+.$(StandardTemplateDesktop@StandardTemplateContainer).$(Unread@StandardTemplateContainer),
+.$(AllNotificationsTemplate@StandardTemplateContainer).$(Unread@StandardTemplateContainer) {
+	border: 0 !important;
+	background: color-mix(in srgb, var(--gr-accent) 10%, var(--gr-surface-3)) !important;
+}
+.$(StandardTemplateDesktop@StandardTemplateContainer).$(Unread@StandardTemplateContainer):hover,
+.$(AllNotificationsTemplate@StandardTemplateContainer).$(Unread@StandardTemplateContainer):hover {
+	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-3)) !important;
+}
+/* the price or name Valve highlights in white inside the sub line */
+.$(StandardTemplateContainer@StandardTemplate) .$(StandardNotificationSubText@StandardTemplateContainer) span {
+	color: var(--gr-text) !important;
+	font-weight: 600;
 }
 .$(StandardTemplateContainer@StandardTemplate) .$(Count@StandardTemplateContainer) {
 	background: var(--gr-accent) !important;

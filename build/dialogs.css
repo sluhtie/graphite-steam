@@ -881,9 +881,26 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	font-family: var(--gr-font) !important;
 	font-size: 12px !important;
 }
-:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._26rvbcKFCQjLKx-pD7BhvY,._7XKFnSNjW_tHfyxaezoD3,.w1Bf_xO8scHETzsfr2HtM,._3q7nNrnxIUlXvIZkxi5mom) {
+:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._26rvbcKFCQjLKx-pD7BhvY,._7XKFnSNjW_tHfyxaezoD3,.w1Bf_xO8scHETzsfr2HtM,._3q7nNrnxIUlXvIZkxi5mom),
+:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._1N5mcKPHLaAfi4MA2HzjuQ {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+}
+/* unread entries: a quiet accent tint instead of Valve's blue-grey card */
+:is(._1GcAugE5c4nbBUwrA4_xwS,._3B8wRA4H7e_oSksYNqpSPv,._2uW9K6fqc6jZX1XBjnLjw,.jD4XY_gqDiLlX0jZqK1MA):is(._1YAQHDHv4hsPaauccvAFtn,._1B1XTNsfuwOaDPAkkr8M42,._2kLHZTRgRl0POZfXPcfxks,._1X5wHQgKhsyFOBfnka56DP),
+:is(._1xvIUtLkTrdEk2Ob1MqFcQ,.QFW0BtI4l77AFmv1xLAkx,.d9RJTj9G8qU-U9-he2cQx,._3Ak7cNRtzpDWtFgnn6n0-J):is(._1YAQHDHv4hsPaauccvAFtn,._1B1XTNsfuwOaDPAkkr8M42,._2kLHZTRgRl0POZfXPcfxks,._1X5wHQgKhsyFOBfnka56DP) {
+	border: 0 !important;
+	background: color-mix(in srgb, var(--gr-accent) 10%, var(--gr-surface-3)) !important;
+}
+:is(._1GcAugE5c4nbBUwrA4_xwS,._3B8wRA4H7e_oSksYNqpSPv,._2uW9K6fqc6jZX1XBjnLjw,.jD4XY_gqDiLlX0jZqK1MA):is(._1YAQHDHv4hsPaauccvAFtn,._1B1XTNsfuwOaDPAkkr8M42,._2kLHZTRgRl0POZfXPcfxks,._1X5wHQgKhsyFOBfnka56DP):hover,
+:is(._1xvIUtLkTrdEk2Ob1MqFcQ,.QFW0BtI4l77AFmv1xLAkx,.d9RJTj9G8qU-U9-he2cQx,._3Ak7cNRtzpDWtFgnn6n0-J):is(._1YAQHDHv4hsPaauccvAFtn,._1B1XTNsfuwOaDPAkkr8M42,._2kLHZTRgRl0POZfXPcfxks,._1X5wHQgKhsyFOBfnka56DP):hover {
+	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-3)) !important;
+}
+/* the price or name Valve highlights in white inside the sub line */
+:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._2yUEtF_eCucoxdu85zlOCp,._3hEeummFKRey8l5VXxZwxz,._2T5BxMT87QHfYWXDHFzpT1,.EVwRp-YAbTHPb2cfgH-Mu) span {
+	color: var(--gr-text) !important;
+	font-weight: 600;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._2zZKXEnYcEZsL5OGHzkKv2,.CRYjulQaQOjokS7b_8cOH,.sdjVIgKSOKqyi7O2VDy70,.Mw9um1iqqk5o-lFCRUwbG) {
 	background: var(--gr-accent) !important;

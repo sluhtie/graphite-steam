@@ -195,6 +195,11 @@
 		else if (t.dataset.act === 'dock') setDock('open');
 		else if (t.dataset.act === 'go' && t.dataset.path !== route()) go(t.dataset.path);
 	});
+	// right-click on a game: Steam's own game menu, as in its library
+	home.addEventListener('contextmenu', e => {
+		const t = e.target.closest('[data-id][data-act]');
+		if (t && home.contains(t) && /^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+	});
 	home.addEventListener('error', onArtError, true);
 	cleanup.push(() => home.remove());
 

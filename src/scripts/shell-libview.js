@@ -321,6 +321,12 @@
 			strip.scrollBy({ left: Number(t.dataset.dir) * strip.clientWidth * 0.85, behavior: 'smooth' });
 		}
 	});
+	// right-click on a game (row, cover, tile, play button): Steam's own game menu
+	lib.addEventListener('contextmenu', e => {
+		const t = e.target.closest('[data-id][data-act]');
+		if (!t || !lib.contains(t) || !/^(select|app|play|store)$/.test(t.dataset.act)) return;
+		if (gameMenu(e, Number(t.dataset.id))) closeMenu();
+	});
 	lib.addEventListener('dblclick', e => {
 		const row = e.target.closest('.gr-lib-row');
 		if (row) go('/library/app/' + row.dataset.id);
