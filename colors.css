@@ -21,4 +21,6 @@
 	--gr-text-2: #a1a1ab;
 	/* @name Muted text @description Hints, counters and disabled text */
 	--gr-text-3: #6b6b75;
+	/* @name Scrim @description Dimming overlay behind modals */
+	--gr-scrim: rgba(0, 0, 0, 0.6);
 }
