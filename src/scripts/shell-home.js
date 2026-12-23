@@ -1,11 +1,11 @@
 	/* --- Home: start pages ------------------------------------------------------------------
 	 * Option "Start page": instead of Steam's library home, a page of its own over
 	 * the whole content area (the game list too):
-	 * - Cockpit: greeting, the last played game, friends online, downloads and a
-	 *   row of recently played games;
+	 * - Cockpit: greeting, the last played game, friends online, downloads, a row
+	 *   of recently played games and one of the last added ones;
 	 * - Spotlight: the last played game full-bleed, recent games along the bottom;
 	 * - Bento: tiles of different sizes (game, friends, downloads, playtime,
-	 *   collections, recent games);
+	 *   collections, recent and last added games);
 	 * - Library: Steam's library home with the "continue playing" card.
 	 * All data is Steam's own (app list, friends, downloads, collections); art from
 	 * the local asset cache, then the CDN. Changing the option on the Graphite page
@@ -61,8 +61,9 @@
 	const recentGames = n => {
 		try { return games().filter(a => a.rt_last_time_played).sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, n); } catch (e) { return []; }
 	};
-	const lastAddedGames = n => {
-		try { return games().filter(a => a.rt_purchased_time > 0).sort((a, b) => b.rt_purchased_time - a.rt_purchased_time).slice(0, n); } catch (e) { return []; }
+	// the newest games in the library, without those the page already shows
+	const lastAddedGames = (n, shown) => {
+		try { return games().filter(a => a.rt_purchased_time > 0 && !shown.includes(a)).sort((a, b) => b.rt_purchased_time - a.rt_purchased_time).slice(0, n); } catch (e) { return []; }
 	};
 	const friendsNow = () => {
 		try {
@@ -153,7 +154,7 @@
 	const BUILD = {
 		Cockpit: () => {
 			const r = recentGames(9);
-			const added = lastAddedGames(8);
+			const added = lastAddedGames(8, r);
 			return `<div class="gr-hm-in">${greeting()}<div class="gr-hm-top">${hero(r[0])}<div class="gr-hm-side">${friendsCard(5)}${dlCard()}</div></div>`
 				+ (r.length > 1 ? `<section class="gr-hm-row"><h2>${esc(HS.recent)}</h2><div class="gr-hm-caps">${r.slice(1).map(a => capsule(a, a.rt_last_time_played)).join('')}</div></section>` : '')
 				+ (added.length ? `<section class="gr-hm-row"><h2>${esc(HS.lastAdded)}</h2><div class="gr-hm-caps">${added.map(a => capsule(a, a.rt_purchased_time)).join('')}</div></section>` : '') + '</div>';
@@ -172,7 +173,7 @@
 		},
 		Bento: () => {
 			const r = recentGames(7);
-			const added = lastAddedGames(8);
+			const added = lastAddedGames(8, r);
 			return `<div class="gr-hm-in">${greeting()}<div class="gr-hm-bento">${hero(r[0])}${friendsCard(7, ' gr-b-friends')}${dlCard(' gr-b-dl')}${statsCard(' gr-b-stats')}`
 				+ `<section class="gr-hm-card gr-b-recent"><h2>${esc(HS.recent)}</h2><div class="gr-hm-strip">${r.slice(1).map(tile).join('')}</div></section>${collCard(' gr-b-colls')}`
 				+ (added.length ? `<section class="gr-hm-card gr-b-added"><h2>${esc(HS.lastAdded)}</h2><div class="gr-hm-strip">${added.map(tile).join('')}</div></section>` : '')
@@ -202,8 +203,9 @@
 
 	let homeKey = '';
 	const homeData = () => {
-		const r = recentGames(9).map(a => [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed].join(':')).join(',');
-		const added = lastAddedGames(8).map(a => [a.appid, a.rt_purchased_time].join(':')).join(',');
+		const recent = recentGames(9);
+		const r = recent.map(a => [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed].join(':')).join(',');
+		const added = lastAddedGames(8, recent).map(a => [a.appid, a.rt_purchased_time].join(':')).join(',');
 		const f = friendsNow().map(v => [v.id, v.st, v.status, v.avatar].join(':')).join(',');
 		const d = dlNow();
 		let c = '';
