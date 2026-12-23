@@ -11,7 +11,7 @@
 		const G = texts(catalogs, language, 'settings');
 		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
 		const CONDS = {
-			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle']],
+			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle'], ['Game icons for friends', G.gameIcons, G.gameIconsHint, 'toggle']],
 			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Title bar', G.titlebar, G.titlebarHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Open at launch', G.launch, G.launchHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
@@ -19,6 +19,7 @@
 		// say what they need, and come back as soon as the other choice does.
 		const steamHome = v => v.Navigation !== 'Graphite 2.0' || v['Start page'] === 'Library';
 		const REQUIRES = {
+			'Game icons for friends': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Title bar': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Start page': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Library view': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
@@ -79,7 +80,7 @@
 				if (r && r.success === false) throw new Error('failed');
 				// shell.js applies what it can right away
 				window.dispatchEvent(new CustomEvent('graphite-condition', { detail: { name, value } }));
-				if (name === 'Start page' || name === 'Library view' || name === 'Title bar') return;
+				if (['Start page', 'Library view', 'Title bar', 'Game icons for friends'].includes(name)) return;
 				// A new layout also changes the scripts of the store and community
 				// pages, which only a Steam restart reloads; the rest needs a UI reload.
 				if (name === 'Navigation') restart = true;

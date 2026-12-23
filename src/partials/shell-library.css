@@ -232,9 +232,11 @@
 }
 .gr-continue-actions {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 }
 .gr-continue-actions button {
+	white-space: nowrap;
 	height: 40px;
 	padding: 0 16px;
 	border-radius: var(--gr-radius);

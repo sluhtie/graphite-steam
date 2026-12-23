@@ -108,6 +108,22 @@
 				}
 			}
 		},
+		"Game icons for friends": {
+			"description": "Graphite 2.0: friends who are playing show the game's icon on their avatar instead of the green dot.",
+			"tab": "Appearance",
+			"default": "no",
+			"values": {
+				"no": {},
+				"yes": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "build/options/friend-game-icons.css"
+					}
+				}
+			}
+		},
 		"Library view": {
 			"description": "Graphite 2.0: what Library shows. Split: a searchable list and a large preview of the selected game. Grid: every cover at a glance. Rows: one row per collection. Steam: Steam's own library view. Game pages then take the full width.",
 			"tab": "Layout",

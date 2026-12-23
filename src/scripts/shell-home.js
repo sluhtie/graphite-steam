@@ -206,7 +206,7 @@
 		const recent = recentGames(9);
 		const r = recent.map(a => [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed].join(':')).join(',');
 		const added = lastAddedGames(8, recent).map(a => [a.appid, a.rt_purchased_time].join(':')).join(',');
-		const f = friendsNow().map(v => [v.id, v.st, v.status, v.avatar].join(':')).join(',');
+		const f = friendsNow().map(v => [v.id, v.st, v.status, v.icon, v.avatar].join(':')).join(',');
 		const d = dlNow();
 		let c = '';
 		if (homeStyle === 'Bento') c = JSON.stringify([collections(), playStats().two, playStats().ever.map(a => a.appid + ':' + a.minutes_playtime_forever), dlDone()]);

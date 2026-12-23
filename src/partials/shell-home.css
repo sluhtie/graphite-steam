@@ -8,6 +8,7 @@
 	right: calc(var(--gr-shell-dock) + 8px);
 	bottom: 8px;
 	z-index: 50;
+	container-type: inline-size;
 	overflow: auto;
 	border: 1px solid var(--gr-border);
 	border-radius: 16px;
@@ -106,6 +107,7 @@
 	border: 1px solid var(--gr-border);
 	border-radius: 14px;
 	background: var(--gr-surface-2);
+	--gr-av-ring: var(--gr-surface-2);
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -542,8 +544,8 @@
 	grid-row: 4;
 }
 
-/* narrower windows */
-@media (max-width: 1280px) {
+/* little room: a narrow window or a wide friends dock */
+@container (max-width: 900px) {
 	.gr-hm-top {
 		grid-template-columns: minmax(0, 1fr);
 	}

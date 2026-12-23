@@ -177,16 +177,23 @@
 	color: var(--gr-accent) !important;
 }
 
-/* Split: list + preview */
+/* Split: list + preview; the list's edge can be dragged (--gr-w-split, shell.css
+   "Panel widths") */
 .gr-lib-split {
 	display: grid;
-	grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+	grid-template-columns: clamp(240px, var(--gr-w-split, 360px), 50%) minmax(0, 1fr);
 }
 .gr-lib-side {
+	position: relative;
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	min-height: 0;
 	border-right: 1px solid var(--gr-border);
+}
+.gr-resize-split {
+	right: -5px;
+	z-index: 1;
 }
 .gr-lib-list {
 	flex: 1;
@@ -251,6 +258,7 @@
 }
 .gr-lib-preview {
 	min-width: 0;
+	container-type: inline-size;
 	overflow: auto;
 	padding: 20px 24px 24px;
 	display: flex;
@@ -602,9 +610,21 @@
 /* narrower windows */
 @media (max-width: 1280px) {
 	.gr-lib-split {
-		grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+		grid-template-columns: clamp(240px, var(--gr-w-split, 300px), 50%) minmax(0, 1fr);
 	}
+}
+/* little room for the preview: a narrow window, a wide list or friends dock */
+@container (max-width: 720px) {
 	.gr-lib-cards {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@container (max-width: 440px) {
+	.gr-lib-cards,
+	.gr-lib-facts2 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.gr-lib-about {
+		grid-column: auto;
 	}
 }

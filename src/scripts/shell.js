@@ -47,7 +47,9 @@
 		/* with the address bar shown (option "Hide URL bar: no") it sits on top of the
 		   page inside the frame, so only the page's bottom corners are the frame's */
 		html.gr-urlbar::after { border-radius: 0 0 15px 15px; }
-		/* the store's top bar (React, hashed classes: found by its search form) and the legacy header */
+		/* the store's top bar (React, hashed classes: found by its mount point, or by its
+		   search form, which it only has on wide pages) and the legacy header */
+		[data-featuretarget="store-menu-v7"],
 		.responsive_page_content > div:has(form[role="search"]),
 		#store_header, .store_header_btn_gray, #global_header { display: none !important; }
 		/* the room Steam keeps for that bar */
@@ -123,13 +125,14 @@
 	else document.addEventListener('DOMContentLoaded', thumb, { once: true });
 
 	// Newer React store pages (wishlist, ...) build the bar differently. Find it
-	// from its search form: climb while the parent is still bar-sized (and not
-	// an out-of-flow wrapper of height 0), then hide that element.
+	// from its search form or, on narrow pages without one, the menu with the
+	// cart: climb while the parent is still bar-sized (and not an out-of-flow
+	// wrapper of height 0), then hide that element.
 	const hideBar = () => {
 		if (off) return;
-		const form = document.querySelector('form[role="search"]');
-		if (!form || form.closest('[data-gr-bar]')) return;
-		let bar = form;
+		const inner = document.querySelector('form[role="search"]') || document.querySelector('[role="navigation"]:has(a[href*="/cart/"])');
+		if (!inner || inner.closest('[data-gr-bar]')) return;
+		let bar = inner;
 		let h = bar.getBoundingClientRect().height;
 		while (bar.parentElement && bar.parentElement !== document.body) {
 			const p = bar.parentElement;
@@ -138,7 +141,7 @@
 			bar = p;
 			h = ph;
 		}
-		if (bar === form || h < 30) return;
+		if (bar === inner || h < 30) return;
 		bar.dataset.grBar = '';
 		bar.style.setProperty('display', 'none', 'important');
 	};
@@ -1048,24 +1051,26 @@
 		else if (e.key === 'Enter') { if (results.length) pick(active); else searchStore(); e.preventDefault(); }
 		else if (e.key === 'Escape') { input.value = ''; pop.hidden = true; overlay('search', false); input.blur(); } // blur: leaveSearch
 	});
-	// Option "Title bar": only a stylesheet, so the Graphite page switches it at
-	// once. Also checked when this window starts: coming back from Big Picture,
-	// Millennium still has the value from when Steam was started.
-	const setTitleBar = value => {
+	// Options that are only a stylesheet (option: [value, file]), so the Graphite
+	// page switches them at once. Also checked when this window starts: coming back
+	// from Big Picture, Millennium still has the values from when Steam was started.
+	const SHEETS = { 'Title bar': ['Compact', 'titlebar-compact.css'], 'Game icons for friends': ['yes', 'friend-game-icons.css'] };
+	const setSheet = (name, value) => {
 		const shell = qs('link[href$="/build/options/shell.css"]');
-		if (!shell) return;
-		const href = shell.href.replace(/shell\.css$/, 'titlebar-compact.css');
+		if (!shell || !SHEETS[name]) return;
+		const [on, file] = SHEETS[name];
+		const href = shell.href.replace(/shell\.css$/, file);
 		const link = qs(`link[href="${href}"]`);
-		if (value !== 'Compact') { if (link) link.remove(); } else if (!link) shell.after(Object.assign(el('link'), { rel: 'stylesheet', href }));
+		if (value !== on) { if (link) link.remove(); } else if (!link) shell.after(Object.assign(el('link'), { rel: 'stylesheet', href }));
 	};
-	const onTitleBar = e => { if (e.detail && e.detail.name === 'Title bar') setTitleBar(e.detail.value); };
-	window.addEventListener('graphite-condition', onTitleBar);
-	cleanup.push(() => window.removeEventListener('graphite-condition', onTitleBar));
+	const onSheet = e => { if (e.detail) setSheet(e.detail.name, e.detail.value); };
+	window.addEventListener('graphite-condition', onSheet);
+	cleanup.push(() => window.removeEventListener('graphite-condition', onSheet));
 	(async () => {
 		try {
 			const r = await W.Millennium.callServerMethod('core', 'Core_GetBackendConfig', []);
 			const themes = (typeof r === 'string' ? JSON.parse(r) : r).themes;
-			setTitleBar(themes.conditions[themes.activeTheme]['Title bar']);
+			for (const name of Object.keys(SHEETS)) setSheet(name, themes.conditions[themes.activeTheme][name]);
 		} catch (e) { /* as injected */ }
 	})();
 	// The search box also moves the window: hold it and drag, a plain click still
@@ -1276,6 +1281,70 @@
 		renderSide(sec);
 	});
 
+	const pref = (k, d) => { try { const v = localStorage.getItem('graphite-shell-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+	const savePref = (k, v) => { try { localStorage.setItem('graphite-shell-' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
+
+	/* --- Panel widths ----------------------------------------------------------------------- */
+	// The edge of the library's list and of the friends dock is a handle: drag it to
+	// change the width, double-click it for the default one (focused, the arrow
+	// keys work too). The width is a variable on <html> (--gr-w-dock ...), which the
+	// styles keep within limits, and it is remembered.
+	const resizeHandle = (name, panel, onLeft) => {
+		const root = document.documentElement;
+		const bar = el('div', 'gr-resize gr-resize-' + name);
+		bar.title = T.resize;
+		bar.tabIndex = 0;
+		bar.setAttribute('role', 'separator');
+		bar.setAttribute('aria-orientation', 'vertical');
+		bar.setAttribute('aria-label', T.resize);
+		const width = () => Math.round(parseFloat(getComputedStyle(panel()).width));
+		const show = w => { if (w) root.style.setProperty('--gr-w-' + name, w + 'px'); else root.style.removeProperty('--gr-w-' + name); };
+		// what is left of it within the limits is remembered (0: the default width)
+		const keep = w => {
+			show(w);
+			if (w) show(w = width());
+			savePref('w-' + name, w);
+			bar.setAttribute('aria-valuenow', width());
+		};
+		let drag = null;
+		let frame = 0;
+		const end = () => {
+			if (!drag) return;
+			const { w } = drag;
+			drag = null;
+			bar.classList.remove('gr-on');
+			if (w) keep(w);
+		};
+		bar.addEventListener('pointerdown', e => {
+			if (e.button !== 0) return;
+			drag = { x: e.clientX, from: width(), w: 0 };
+			bar.setPointerCapture(e.pointerId);
+			bar.classList.add('gr-on');
+		});
+		bar.addEventListener('pointermove', e => {
+			if (!(e.buttons & 1)) { end(); return; } // let go over another window
+			if (!drag || (!drag.w && e.clientX === drag.x)) return;
+			drag.w = Math.max(1, drag.from + (onLeft ? drag.x - e.clientX : e.clientX - drag.x));
+			if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (drag) show(drag.w); });
+		});
+		bar.addEventListener('lostpointercapture', end);
+		bar.addEventListener('dblclick', () => keep(0));
+		// no focus and no selected text, and Steam's own handle underneath stays out of it
+		bar.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
+		bar.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+		bar.addEventListener('focus', () => bar.setAttribute('aria-valuenow', width()));
+		bar.addEventListener('keydown', e => {
+			if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+			e.preventDefault();
+			keep(width() + ((e.key === 'ArrowLeft') === !!onLeft ? 16 : -16));
+		});
+		show(pref('w-' + name, 0));
+		cleanup.push(() => { bar.remove(); show(0); });
+		return bar;
+	};
+	// Steam's own game list ("Library view: Steam"); it goes into Steam's divider
+	const listBar = resizeHandle('list', () => qs('.$(LeftListSizableContainer@LibraryWindowDivider)'));
+
 	/* --- Friends dock: Steam's friends, in the main window -------------------------------- */
 	// Data comes from Steam's own friends app (g_FriendsUIApp in the shared
 	// context): names, status, game, unread counts. A click opens the chat
@@ -1284,8 +1353,6 @@
 	const friendStore = () => FA() && FA().m_FriendStore;
 	const chatStore = () => FA() && FA().m_ChatStore;
 	const avatar = hash => 'https://avatars.steamstatic.com/' + (hash && !/^0+$/.test(hash) ? hash : 'fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb') + '_medium.jpg';
-	const pref = (k, d) => { try { const v = localStorage.getItem('graphite-shell-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
-	const savePref = (k, v) => { try { localStorage.setItem('graphite-shell-' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
 	let dockMode = pref('dock', 'open'); // open | mini
 	let closedSections = pref('dock-closed', { offline: true });
 	let friendQuery = '';
@@ -1303,6 +1370,9 @@
 	const dockStrip = qs('.gr-dock-strip', dock);
 	const dockGroups = qs('.gr-dock-groups small', dock);
 	qs('.gr-dock-search input', dock).addEventListener('input', e => { friendQuery = e.target.value.trim().toLowerCase(); lastDock = ''; renderDock(); });
+	const dockBar = resizeHandle('dock', () => dock, true);
+	// a game icon that doesn't load leaves the status dot under it
+	dock.addEventListener('error', e => { if (e.target.className === 'gr-av-game') e.target.remove(); }, true);
 	const setDock = mode => { dockMode = mode; savePref('dock', mode); lastDock = ''; renderDock(); };
 	const stateOf = f => {
 		const p = f.persona || {};
@@ -1318,18 +1388,21 @@
 		try { unread = chatStore().GetFriendChat(f.accountid).unread_message_count || 0; } catch (e) { /* ignore */ }
 		let status = '';
 		try { status = st === 'ingame' ? f.current_game_name || T.inGame : f.localized_online_status || ''; } catch (e) { /* ignore */ }
+		// Steam has a stand-in picture for games without an icon: none, then
 		let icon = '';
-		try { icon = st === 'ingame' ? f.current_game_icon_url || '' : ''; } catch (e) { /* ignore */ }
+		try { icon = st === 'ingame' && /\/images\/apps\//.test(f.current_game_icon_url) ? f.current_game_icon_url : ''; } catch (e) { /* ignore */ }
 		return { id: f.accountid, name: f.display_name || (f.persona && f.persona.m_strPlayerName) || '', st, status, icon, unread, avatar: avatar(f.persona && f.persona.m_strAvatarHash) };
 	};
 	const friendById = id => { try { return friendStore().GetFriend(id); } catch (e) { return null; } };
-	const avatarHtml = (v, size) => `<span class="gr-av gr-st-${v.st}" style="--s:${size}px"><img src="${esc(v.avatar)}" alt="" loading="lazy"><i></i></span>`;
+	// with the status dot; the option "Game icons for friends" shows the game's icon over it
+	const avatarHtml = (v, size) => `<span class="gr-av gr-st-${v.st}" style="--s:${size}px"><img src="${esc(v.avatar)}" alt="" loading="lazy"><i></i>${v.icon ? `<img class="gr-av-game" src="${esc(v.icon)}" alt="" loading="lazy">` : ''}</span>`;
 	function renderDock() {
 		const open = dockMode !== 'mini';
 		document.documentElement.classList.toggle('gr-dock-is-open', open);
 		document.documentElement.classList.toggle('gr-dock-is-mini', !open);
 		// narrow windows: the open dock floats over the page instead of pushing it
-		document.documentElement.classList.toggle('gr-dock-overlay', open && window.innerWidth < 1280);
+		// (not over store and community pages, Steam draws those on top of this window)
+		document.documentElement.classList.toggle('gr-dock-overlay', open && window.innerWidth < 1280 && !document.documentElement.classList.contains('gr-shell-web'));
 		const fs = friendStore();
 		if (!fs) return;
 		let friends = [];
@@ -1483,6 +1556,12 @@
 		return s.replace(/\n/g, '<br>');
 	};
 	const autosize = () => { chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px'; };
+	// another width wraps the messages anew: stay at the newest one
+	let atEnd = true;
+	chatLog.addEventListener('scroll', () => { atEnd = chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 80; });
+	const logSize = new ResizeObserver(() => { if (atEnd) chatLog.scrollTop = chatLog.scrollHeight; });
+	logSize.observe(chatLog);
+	cleanup.push(() => logSize.disconnect());
 	function renderChat(force) {
 		if (!chatId) return;
 		const f = friendById(chatId);
@@ -1493,7 +1572,7 @@
 		const typing = !!c.is_friend_typing;
 		let more = false;
 		try { more = typeof c.IsMoreHistoryAvailable === 'function' ? c.IsMoreHistoryAvailable() : !!c.m_bMoreAvailable; } catch (e) { /* ignore */ }
-		const key = [chatId, v.st, v.status, v.name, typing, more, msgs.map(m => m.unOrdinal + '.' + m.rtTimestamp + (m.BIsLocalEcho && m.BIsLocalEcho() ? 'e' : '') + (m.eErrorSending ? 'x' : '')).join(',')].join('|');
+		const key = [chatId, v.st, v.status, v.icon, v.name, typing, more, msgs.map(m => m.unOrdinal + '.' + m.rtTimestamp + (m.BIsLocalEcho && m.BIsLocalEcho() ? 'e' : '') + (m.eErrorSending ? 'x' : '')).join(',')].join('|');
 		if (!force && key === lastChatKey) return;
 		lastChatKey = key;
 		chatWho.innerHTML = `${avatarHtml(v, 34)}<span class="gr-dock-who"><b>${esc(v.name)}</b><small class="gr-tx-${v.st}">${esc(v.status)}</small></span>`;
@@ -1521,7 +1600,7 @@
 		chatTyping.textContent = typing ? v.name + ' ' + T.typing : '';
 		chatInput.placeholder = T.messageTo + ' ' + v.name;
 		chatInput.setAttribute('aria-label', chatInput.placeholder);
-		if (stick) chatLog.scrollTop = chatLog.scrollHeight;
+		if (stick) { chatLog.scrollTop = chatLog.scrollHeight; atEnd = true; }
 		const lastMsg = msgs[msgs.length - 1];
 		if (lastMsg && c.unread_message_count && document.hasFocus()) { try { c.AckChatMsg(lastMsg.rtTimestamp); } catch (e) { /* ignore */ } }
 	}
@@ -1673,7 +1752,9 @@
 		if (homeRow) updateLibHead();
 		if (!rail.isConnected) document.body.append(rail);
 		if (!side.isConnected) document.body.append(side);
-		if (!dock.isConnected) document.body.append(dock);
+		if (!dock.isConnected) document.body.append(dock, dockBar);
+		const divider = qs('.$(LibraryWindowDivider@LeftListSizableContainer)');
+		if (divider && listBar.parentElement !== divider) divider.append(listBar);
 		const nav = qs('.$(SuperNavBar) .$(SuperNav)');
 		if (nav && !crumb.isConnected) nav.append(crumb);
 		if (nav && crumb.isConnected && sideBtn.nextSibling !== crumb) nav.insertBefore(sideBtn, crumb);

@@ -417,9 +417,11 @@
 }
 .gr-continue-actions {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 }
 .gr-continue-actions button {
+	white-space: nowrap;
 	height: 40px;
 	padding: 0 16px;
 	border-radius: var(--gr-radius);
@@ -466,6 +468,7 @@
 	right: calc(var(--gr-shell-dock) + 8px);
 	bottom: 8px;
 	z-index: 50;
+	container-type: inline-size;
 	overflow: auto;
 	border: 1px solid var(--gr-border);
 	border-radius: 16px;
@@ -564,6 +567,7 @@
 	border: 1px solid var(--gr-border);
 	border-radius: 14px;
 	background: var(--gr-surface-2);
+	--gr-av-ring: var(--gr-surface-2);
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -1000,8 +1004,8 @@
 	grid-row: 4;
 }
 
-/* narrower windows */
-@media (max-width: 1280px) {
+/* little room: a narrow window or a wide friends dock */
+@container (max-width: 900px) {
 	.gr-hm-top {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1212,16 +1216,23 @@
 	color: var(--gr-accent) !important;
 }
 
-/* Split: list + preview */
+/* Split: list + preview; the list's edge can be dragged (--gr-w-split, shell.css
+   "Panel widths") */
 .gr-lib-split {
 	display: grid;
-	grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+	grid-template-columns: clamp(240px, var(--gr-w-split, 360px), 50%) minmax(0, 1fr);
 }
 .gr-lib-side {
+	position: relative;
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	min-height: 0;
 	border-right: 1px solid var(--gr-border);
+}
+.gr-resize-split {
+	right: -5px;
+	z-index: 1;
 }
 .gr-lib-list {
 	flex: 1;
@@ -1286,6 +1297,7 @@
 }
 .gr-lib-preview {
 	min-width: 0;
+	container-type: inline-size;
 	overflow: auto;
 	padding: 20px 24px 24px;
 	display: flex;
@@ -1637,10 +1649,22 @@
 /* narrower windows */
 @media (max-width: 1280px) {
 	.gr-lib-split {
-		grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+		grid-template-columns: clamp(240px, var(--gr-w-split, 300px), 50%) minmax(0, 1fr);
 	}
+}
+/* little room for the preview: a narrow window, a wide list or friends dock */
+@container (max-width: 720px) {
 	.gr-lib-cards {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@container (max-width: 440px) {
+	.gr-lib-cards,
+	.gr-lib-facts2 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.gr-lib-about {
+		grid-column: auto;
 	}
 }
 
@@ -2302,11 +2326,12 @@
 ._2CmrnGY-Amtd83ScJkFvx2 {
 	display: none !important;
 }
-/* library */
+/* library: the list as wide as the side column, or as dragged (--gr-w-list, see
+   "Panel widths"); the page next to it keeps Steam's own minimum */
 :is(._298_NBin_2wV9a3P1Smj5i,._9sPoVBFyE_vE87mnZJ5aB) {
-	width: var(--gr-shell-side) !important;
-	min-width: var(--gr-shell-side) !important;
-	max-width: var(--gr-shell-side) !important;
+	width: var(--gr-w-list, var(--gr-shell-side)) !important;
+	min-width: 200px !important;
+	max-width: min(50%, 100% - 400px) !important;
 }
 /* header row: "Library  226" + collections button; Home is in the rail */
 ._2TKEazUUS3TlniZfpc8OOe {
@@ -2337,8 +2362,12 @@
 	font-size: 12px;
 }
 :is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc) {
+	position: relative;
 	width: 8px !important;
 	min-width: 8px !important;
+}
+:root :is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc):is(._1fn9cBVE8vtlKR4cGUNx2a,._2g5K_hJWc7jVo81zuejhk2):hover {
+	background: transparent !important; /* the line of our handle shows instead */
 }
 :is(._1iWOJQlrzyvbZvZo_x2KA3,._3BFcmjAaMyP6GTPwc0VyWi) {
 	margin: 0 8px 8px 0 !important;
@@ -2554,8 +2583,9 @@
 	--gr-st-online: #62c3e0;
 	--gr-tx-ingame: #a3d16a;
 }
+/* open: 300px, or as dragged ("Panel widths") */
 :root.gr-dock-is-open {
-	--gr-shell-dock: 300px;
+	--gr-shell-dock: clamp(240px, var(--gr-w-dock, 300px), min(40vw, 640px));
 }
 :root.gr-dock-is-mini {
 	--gr-shell-dock: 56px;
@@ -2703,8 +2733,12 @@
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
-	box-shadow: 0 0 0 2.5px var(--gr-bg);
+	box-shadow: 0 0 0 2.5px var(--gr-av-ring, var(--gr-bg));
 	background: transparent;
+}
+/* option "Game icons for friends" (friend-game-icons.css) */
+.gr-av .gr-av-game {
+	display: none;
 }
 .gr-av.gr-st-ingame i { background: var(--gr-st-ingame); }
 .gr-av.gr-st-online i { background: var(--gr-st-online); }
@@ -2876,6 +2910,47 @@
 	font-size: 12px;
 }
 
+/* --- Panel widths (shell.js) --------------------------------------------------------- */
+/* The handle on the edge of the library's list and of the friends dock, in the gap
+   between the panel and the page: a line shows while it is hovered or held. */
+.gr-resize {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 8px;
+	outline: 0;
+	cursor: ew-resize;
+	touch-action: none;
+}
+.gr-resize::before {
+	content: "";
+	position: absolute;
+	inset: 16px 3px;
+	border-radius: 2px;
+	background: var(--gr-accent);
+	opacity: 0;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.gr-resize:hover::before {
+	opacity: 0.5;
+}
+.gr-resize.gr-on::before,
+.gr-resize:focus-visible::before {
+	opacity: 1;
+}
+/* above the frame that the start pages, library views and the Graphite page draw
+   around themselves */
+.gr-resize-dock {
+	position: fixed;
+	top: var(--gr-shell-top);
+	bottom: 8px;
+	right: var(--gr-shell-dock);
+	z-index: 61;
+}
+:root:not(.gr-dock-is-open) .gr-resize-dock {
+	display: none;
+}
+
 /* --- Chat inside the dock ------------------------------------------------------------ */
 .gr-chat {
 	display: none;
@@ -2897,6 +2972,7 @@
 	display: none !important;
 }
 .gr-chat-head {
+	--gr-av-ring: color-mix(in srgb, var(--gr-surface) 70%, var(--gr-bg));
 	flex: none;
 	display: flex;
 	align-items: center;
@@ -2910,9 +2986,6 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-}
-.gr-chat-head .gr-av i {
-	box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--gr-surface) 70%, var(--gr-bg));
 }
 .gr-chat-log {
 	flex: 1;
@@ -3143,10 +3216,13 @@
 	margin-right: 56px !important;
 }
 :root.gr-dock-overlay .gr-dock {
-	width: 316px;
+	box-sizing: content-box;
 	padding-left: 8px;
 	background: var(--gr-bg);
 	box-shadow: -24px 0 48px rgba(0, 0, 0, 0.45);
+}
+:root.gr-dock-overlay .gr-resize-dock {
+	right: calc(var(--gr-shell-dock) + 8px);
 }
 
 /* --- Graphite settings page: next to the rail (styles: partials/theme-page.css) --- */

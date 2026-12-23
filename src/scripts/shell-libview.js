@@ -231,6 +231,7 @@
 	cleanup.push(() => lib.remove());
 	let libBuilt = '';
 	const keys = { chips: '', list: '', preview: '' };
+	const splitBar = resizeHandle('split', () => qs('.gr-lib-side', lib));
 	const buildLib = () => {
 		if (libBuilt === libStyle) return;
 		libBuilt = libStyle;
@@ -239,6 +240,7 @@
 		lib.innerHTML = libStyle === 'Split'
 			? `<aside class="gr-lib-side">${tools()}<div class="gr-lib-list" role="listbox"></div></aside><section class="gr-lib-preview"></section>`
 			: `<div class="gr-lib-in">${tools()}<div class="gr-lib-body"></div></div>`;
+		if (libStyle === 'Split') qs('.gr-lib-side', lib).append(splitBar);
 		const input = qs('.gr-lib-search input', lib);
 		input.value = libQuery;
 		input.addEventListener('input', () => { libQuery = input.value; paintLib(); });

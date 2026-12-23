@@ -831,6 +831,11 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 {
 	background: var(--gr-active) !important;
 }
+/* the whole name of a hovered game, when the list is too narrow for it: Steam
+   lays it over the page, so it needs a solid background */
+._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
+	background: linear-gradient(var(--gr-active), var(--gr-active)) var(--gr-bg) !important;
+}
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 ._1vO6BoiVslZgs1kqDGdUs8 {
 	color: var(--gr-text) !important;
 }
