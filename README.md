@@ -40,6 +40,7 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 
 **Since 2.2.0**
 
+- **2.2.7**: drag the edge of the friends dock or of the library's list to make it wider or narrower; a new option **Game icons for friends**, which shows the game's icon on a playing friend's avatar; a "Last added" row on the Cockpit and Bento start pages by [skonuksal](https://github.com/skonuksal); in narrow windows the store no longer covers the friends dock.
 - **2.2.6**: the friends list and chat windows: group chats have their header with notifications, invites and settings back, "leave voice chat" can be clicked again, Steam's chat font size and compact view work, favorites and unread tabs look right, and links and invites are calm cards.
 - **2.2.5**: French and Russian; a compact **title bar**, and the window moves by its search box; the library views list games and software like Steam does, with new filters for tools and for games in no collection, and leave out games you've hidden; the Steam overlay is see-through again with game recording on; View / Friends / Games / Help are back behind the logo.
 - **2.2.4**: the new Community Market in Graphite style (no green, accent buttons), Valve's newer buttons and grey-blue texts in Graphite colors, a calm review chart on game pages, the cart notice, the guides page and creator pages; hero card prices in your store's currency.
@@ -52,9 +53,9 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 ![Start page: Cockpit](docs/home-cockpit.jpg)
 
 - **Start pages** for Home in Graphite 2.0, set under **Start page**:
-  - **Cockpit** (default): a greeting, your last game with Play, friends online, downloads or recently updated games, and your recently played games.
+  - **Cockpit** (default): a greeting, your last game with Play, friends online, downloads or recently updated games, and your recently played and last added games.
   - **Spotlight**: your last game full-bleed, with recent games and friends / downloads along the bottom.
-  - **Bento**: tiles for your game, friends, downloads, playtime (last two weeks, most played) and collections.
+  - **Bento**: tiles for your game, friends, downloads, playtime (last two weeks, most played), collections and last added games.
   - **Library**: Steam's library home with a "continue playing" card, as in 2.0.
 
   It switches right away on the Graphite page. Your custom game art is used where you set it.
@@ -83,7 +84,8 @@ Graphite 2.0 is the default layout for the main window. The earlier layouts stay
 - **Library views** instead of Steam's game list: **Split** (a searchable list and a large preview of the selected game), **Grid** (every cover at a glance) or **Rows** (one row per collection); see [What's new in 2.2](#whats-new-in-22). Search, filters (installed, your collections, uncategorized, tools) and sort order are shared; game pages get the full width.
 - **One search** in the title bar for your library and the store, with live store suggestions, prices and discounts as you type (`Ctrl K`). Hold the search box and drag to move the window.
 - **Side navigation** for the store (Discover, Wishlist, Points Shop, Cart, browse, categories, news, charts) and the community (activity, profile, friends, groups, discussions, workshop, market, inventory, badges ...). Cart and Steam Support sit at its foot. The page sits next to it in a rounded frame with a floating scrollbar and a thin loading bar. The button next to back / forward folds the side navigation away for a full-width page.
-- **Friends dock** on the right: your favorites from Steam's friends list on top, then friends by status, a status menu (Online, Away, Invisible, Offline, Do not disturb), unread glow and your chats.
+- **Friends dock** on the right: your favorites from Steam's friends list on top, then friends by status, a status menu (Online, Away, Invisible, Offline, Do not disturb), unread glow and your chats. Friends who are playing can show the game's icon on their avatar instead of the green dot (**Game icons for friends**).
+- **Your widths**: drag the edge of the friends dock or of the library's list to make it wider or narrower, double-click it for the default. Graphite remembers it.
 - **Store, redesigned**: hero cards on the store front and on every category page (art, logo, description, price, add to cart, wishlist), a Points Shop with its own banner and category chips, calm capsules, prices and hover cards.
 - **Graphite settings page**: accent presets and every color applied live, font, corners and layout options, one click to reload the UI. Since 2.1 also in Clean and Classic.
 - **The details**: a startup screen and loading spinners with the Graphite logo, notifications and toasts in the same style.
@@ -127,6 +129,7 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 | **Font** | Inter (default), System (Segoe UI), Motiva Sans |
 | **Corners** | Rounded (default), Sharp |
 | **Hide scrollbars** | Hide every scrollbar; scrolling with wheel, touchpad and keys still works (off by default) |
+| **Game icons for friends** | Friends who are playing show the game's icon on their avatar instead of the green dot (2.0, off by default). Switches right away on the Graphite page |
 | **Navigation** | Graphite 2.0 (default), Clean, Classic (Steam's own menus and hover dropdowns) |
 | **Header** | Clean and Classic: single row (default) or the classic two-row layout |
 | **Store & community pages** | Restyle the in-client web pages (on by default) |
