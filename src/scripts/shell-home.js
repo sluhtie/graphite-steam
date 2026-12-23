@@ -61,6 +61,9 @@
 	const recentGames = n => {
 		try { return games().filter(a => a.rt_last_time_played).sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, n); } catch (e) { return []; }
 	};
+	const lastAddedGames = n => {
+		try { return games().filter(a => a.rt_purchased_time > 0).sort((a, b) => b.rt_purchased_time - a.rt_purchased_time).slice(0, n); } catch (e) { return []; }
+	};
 	const friendsNow = () => {
 		try {
 			return friendStore().all_friends.map(friendView).filter(v => v.st === 'ingame' || v.st === 'online')
@@ -102,9 +105,9 @@
 	const hero = a => (a
 		? `<section class="gr-hm-hero"><img class="gr-hm-art" alt="" ${artAttrs(a, 'hero')}>${heroBody(a)}</section>`
 		: `<section class="gr-hm-hero gr-hm-empty"><span>${esc(HS.none)}</span></section>`);
-	const capsule = a => `<button type="button" class="gr-hm-cap" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
+	const capsule = (a, ts = a.rt_last_time_played) => `<button type="button" class="gr-hm-cap" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
 		+ `<span class="gr-hm-cap-art" data-name="${esc(a.display_name)}"><img alt="" loading="lazy" ${artAttrs(a, 'capsule')}></span>`
-		+ `<b>${esc(a.display_name)}</b><small>${esc(ago(a.rt_last_time_played))}</small></button>`;
+		+ `<b>${esc(a.display_name)}</b><small>${esc(ago(ts))}</small></button>`;
 	const tile = a => `<button type="button" class="gr-hm-tile" data-act="app" data-id="${a.appid}" title="${esc(a.display_name)}">`
 		+ `<span class="gr-hm-tile-art" data-name="${esc(a.display_name)}"><img alt="" loading="lazy" ${artAttrs(a, 'header')}></span></button>`;
 	const friendRows = (list, max) => (list.length
@@ -150,8 +153,10 @@
 	const BUILD = {
 		Cockpit: () => {
 			const r = recentGames(9);
+			const added = lastAddedGames(8);
 			return `<div class="gr-hm-in">${greeting()}<div class="gr-hm-top">${hero(r[0])}<div class="gr-hm-side">${friendsCard(5)}${dlCard()}</div></div>`
-				+ (r.length > 1 ? `<section class="gr-hm-row"><h2>${esc(HS.recent)}</h2><div class="gr-hm-caps">${r.slice(1).map(capsule).join('')}</div></section>` : '') + '</div>';
+				+ (r.length > 1 ? `<section class="gr-hm-row"><h2>${esc(HS.recent)}</h2><div class="gr-hm-caps">${r.slice(1).map(a => capsule(a, a.rt_last_time_played)).join('')}</div></section>` : '')
+				+ (added.length ? `<section class="gr-hm-row"><h2>${esc(HS.lastAdded)}</h2><div class="gr-hm-caps">${added.map(a => capsule(a, a.rt_purchased_time)).join('')}</div></section>` : '') + '</div>';
 		},
 		Spotlight: () => {
 			const r = recentGames(8);
@@ -167,8 +172,11 @@
 		},
 		Bento: () => {
 			const r = recentGames(7);
+			const added = lastAddedGames(8);
 			return `<div class="gr-hm-in">${greeting()}<div class="gr-hm-bento">${hero(r[0])}${friendsCard(7, ' gr-b-friends')}${dlCard(' gr-b-dl')}${statsCard(' gr-b-stats')}`
-				+ `<section class="gr-hm-card gr-b-recent"><h2>${esc(HS.recent)}</h2><div class="gr-hm-strip">${r.slice(1).map(tile).join('')}</div></section>${collCard(' gr-b-colls')}</div></div>`;
+				+ `<section class="gr-hm-card gr-b-recent"><h2>${esc(HS.recent)}</h2><div class="gr-hm-strip">${r.slice(1).map(tile).join('')}</div></section>${collCard(' gr-b-colls')}`
+				+ (added.length ? `<section class="gr-hm-card gr-b-added"><h2>${esc(HS.lastAdded)}</h2><div class="gr-hm-strip">${added.map(tile).join('')}</div></section>` : '')
+				+ '</div></div>';
 		},
 	};
 
@@ -195,12 +203,13 @@
 	let homeKey = '';
 	const homeData = () => {
 		const r = recentGames(9).map(a => [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed].join(':')).join(',');
+		const added = lastAddedGames(8).map(a => [a.appid, a.rt_purchased_time].join(':')).join(',');
 		const f = friendsNow().map(v => [v.id, v.st, v.status, v.avatar].join(':')).join(',');
 		const d = dlNow();
 		let c = '';
 		if (homeStyle === 'Bento') c = JSON.stringify([collections(), playStats().two, playStats().ever.map(a => a.appid + ':' + a.minutes_playtime_forever), dlDone()]);
 		else if (homeStyle === 'Cockpit') c = JSON.stringify(dlDone());
-		return [homeStyle, new Date().getHours(), myName(), r, f, d ? d.id : 0, c].join('|');
+		return [homeStyle, new Date().getHours(), myName(), r, added, f, d ? d.id : 0, c].join('|');
 	};
 	// download progress changes every second: updated in place, not re-rendered
 	const homeProgress = () => {
