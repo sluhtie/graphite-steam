@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { unfold } from './unfold.mjs';
 
 /*
  * :has() in the CSS for Steam's web pages.
@@ -12,8 +13,15 @@ import test from 'node:test';
  * ".gr-card:has(> img)". It costs 30 ms per frame, a whole CPU core, once a rule
  * was tried on the outer boxes of the page. These tests keep the shapes out that
  * do that; such parts get a class in src/scripts/web-recolor.js instead.
+ *
+ * The styles that scripts bring along count too: "html:has(.gr-ps-cats) ..." in
+ * points.js made the Points Shop need 17 s for its styles in a narrow window,
+ * because the script marks hundreds of elements and each mark had it checked.
  */
-const css = fs.readFileSync(new URL('../build/options/webkit.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const inScripts = ['points', 'marketing', 'nav', 'shell'].flatMap(f => [...read(`src/scripts/${f}.js`).matchAll(/const (?:css|frame) = `([\s\S]*?)`/g)].map(m => m[1].replace(/\$\{[^}]*\}/g, 'x')));
+// (brackets and commas in quotes would confuse the parser below)
+const css = [read('build/options/webkit.css'), ...inScripts].join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"\n]*"/g, q => q.replace(/[^\w"-]/g, '_'));
 
 // splits at the given characters, but not inside of brackets
 const split = (text, at) => {
@@ -54,7 +62,8 @@ const plain = compound => { let s = compound, before; do { before = s; s = s.rep
 const withHas = [...new Set(selectors(css))].filter(s => s.includes(':has('));
 
 test('the parser finds the rules', () => {
-  assert.ok(withHas.length > 50, `${withHas.length} selectors with :has()`);
+  assert.ok(withHas.length > 100, `${withHas.length} selectors with :has()`);
+  assert.equal(inScripts.length, 6, 'stylesheets in scripts');
 });
 
 test('no :has() on the page itself', () => {
@@ -68,7 +77,33 @@ test('no "div:has(...) something"', () => {
   assert.deepEqual(bad, [], 'use ">" or a class from web-recolor.js');
 });
 
-test('no :has() that depends on what Steam changes all the time', () => {
-  const bad = withHas.filter(s => /:has\((?:[^()]|\([^()]*\))*\[(?:style|class|id)\b/.test(s));
+test('no "#page div:has(...)"', () => {
+  // tried on every box in it, the outer ones too: whenever something is added inside,
+  // Chromium computes all of the page anew (the news hub needed nine times as long to scroll)
+  const page = /^(?:#responsive_page_template_content|#(?:Store|Community)Template|\.react_landing_background|\.gr-(?:newshub|hub-browser|com|[pc]-[\w-]+))$/;
+  const bad = withHas.filter(s => compounds(s).some(([c], i, all) => i && c.includes(':has(') && /^(?:div|\*)?(?:$|:)/.test(plain(c)) && all[i - 1][1] === ' ' && page.test(plain(all[i - 1][0]))));
+  assert.deepEqual(bad, [], 'use a class from web-recolor.js (BOXES)');
+});
+
+test('no :has() that depends on what Steam or we change all the time', () => {
+  const bad = withHas.filter(s => /:has\((?:[^()]|\([^()]*\))*\[(?:style|class|id|data-gr-[\w-]+)\b/.test(s));
   assert.deepEqual(bad, [], 'look for a class, a tag or another attribute');
+});
+
+test('no "[style...] > div" or "[class...] *"', () => {
+  // whatever changes its style, its classes or its id, Chromium then computes all divs
+  // below it anew, or everything: on every page, for every element (a hub loaded with six
+  // such runs over 2700 elements instead of two)
+  const bad = [...new Set(selectors(css))].filter(s => { const c = compounds(s).map(([x]) => x); return c.slice(0, -1).some(x => /\[(?:style|class|id)\b/.test(x)) && !/[.#]/.test(plain(c.at(-1))); });
+  assert.deepEqual(bad, [], 'name the classes, or set one (BOXES in web-recolor.js)');
+});
+
+test('lists at the end of a selector are written out (tools/unfold.mjs)', () => {
+  assert.deepEqual(unfold('.x > :is(.a, .b):hover'), ['.x > .a:hover', '.x > .b:hover']);
+  assert.deepEqual(unfold(':is(#a, .b.c)::before'), ['#a::before', ':where(.b.c):not(#gr-0)::before']);
+  assert.deepEqual(unfold('.x :is(a[href="/x, y"], a:not(.b, #c))'), ['.x :where(a[href="/x, y"]):not(#gr-0):not(gr-0)', '.x a:not(.b, #c)']);
+  assert.deepEqual(unfold('.x :is(.a .b, .c)'), ['.x :is(.a .b)', '.x .c:not(.gr-0)']);
+  for (const s of ['.x', ':is(.a, .b) .c', '.x:is(.a, .b)', '.x :is(.a)', '.x :is(.a::part(b), .c)']) assert.deepEqual(unfold(s), [s]);
+  const bad = selectors(css).filter(s => { const [c] = compounds(s).at(-1); return c.startsWith(':is(') && split(c.slice(4, c.indexOf(')')), ',').length > 1 && !plain(c).match(/[.#[]/); });
+  assert.deepEqual(bad.filter(s => unfold(s).length > 1), [], 'tried on every element of the page');
 });
