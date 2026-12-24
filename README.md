@@ -33,6 +33,10 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 | --- | --- |
 | ![Community hub](docs/hub.jpg) | ![Workshop](docs/workshop.jpg) |
 
+**Since 2.3.0**
+
+- **2.3.1**: one **Filters** button next to the library's search instead of the row of tabs. Its list holds all, installed, your collections, uncategorized and tools, each with its number of games. The filter that is set stays in view, one click removes it.
+
 ## What's new in 2.2
 
 ![Library view: Split](docs/library.jpg)
