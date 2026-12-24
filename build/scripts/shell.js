@@ -667,6 +667,8 @@
 		.gr-ps-hero p { margin: 0 0 6px; color: var(--gr-text-2); font-size: 14px; line-height: 1.5; }
 		.gr-ps-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 		.gr-ps-balance { height: 40px; box-sizing: border-box; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(11,11,13,.55); border: 1px solid rgba(255,255,255,.1); }
+		/* (narrow windows: Steam doesn't have the balance on every page there) */
+		.gr-ps-balance:not(.gr-known) { display: none; }
 		.gr-ps-balance svg { width: 26px; height: 26px; flex: none; }
 		.gr-ps-balance b { color: var(--gr-text); font-size: 17px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 		.gr-ps-balance span { color: var(--gr-text-3); font-size: 12.5px; }
@@ -678,6 +680,11 @@
 		.gr-ps-compact h1 { font-size: 28px; }
 		.gr-ps-compact p { display: none; }
 		.gr-ps-compact .gr-ps-mosaic { top: -110px; }
+		/* narrow windows: the items stay clear of the text */
+		@media (max-width: 910px) {
+			.gr-ps-mosaic { -webkit-mask-image: linear-gradient(to right, transparent 52%, #000 90%); mask-image: linear-gradient(to right, transparent 52%, #000 90%); }
+			.gr-ps-hero p { max-width: 400px; }
+		}
 
 		/* category chips (the shop's menu) */
 		.gr-ps-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 26px; font-family: var(--gr-font); }
@@ -759,15 +766,36 @@
 		el.dataset.grPs = v;
 		if (!keepColors) own(el);
 	};
+	// the same for what there is only one of
+	const markOnly = (el, v) => {
+		if (el) for (const e of document.querySelectorAll('[data-gr-ps="' + v + '"]')) if (e !== el) delete e.dataset.grPs;
+		mark(el, v, true);
+	};
 	const inBanner = (e) => !!e.closest('[data-gr-ps="banner"], .gr-ps-hero, .gr-ps-cats');
+	// (writing the same text again would wake the observer below, over and over)
+	const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
 
 	let hero = null;
 	let cats = null;
 	let navBox = null;
+	let narrow = false;
 
-	const climb = (e, maxH) => {
-		while (e.parentElement && e.parentElement !== document.body && e.parentElement.getBoundingClientRect().height < maxH) e = e.parentElement;
-		return e;
+	const menu = (e) => e.querySelectorAll('a[href^="/points/shop"]').length > 5;
+	const items = (e) => [...e.querySelectorAll('[role="button"].Panel')].some((c) => c.querySelector('img'));
+	// the header an element stands in: all of its block that holds neither items nor
+	// the menu. (Going by the height alone would take the whole page while the items
+	// are still loading.)
+	const header = (e, maxH) => {
+		const block = e.closest('.padding-bottom-xlarge, .padding-bottom-medium');
+		const own = block && !menu(block);
+		let el = e;
+		for (let p = e.parentElement; p && p !== document.body && el !== block && !menu(p) && !items(p) && (own || p.getBoundingClientRect().height < maxH); p = p.parentElement) el = p;
+		return el === e || el.dataset.grPs === 'main' ? null : el;
+	};
+	// Steam's header and menu are hidden. Never the items: a mark from when the page
+	// was still being built may sit on the box they came into.
+	const heal = () => {
+		for (const e of document.querySelectorAll('[data-gr-ps="banner"], [data-gr-ps="nav"]')) if (items(e)) delete e.dataset.grPs;
 	};
 	let subtitle = '';
 
@@ -785,14 +813,14 @@
 				'<div class="gr-ps-actions"><div class="gr-ps-balance"><b>–</b><span>' + T.points + '</span></div>' +
 				'<a class="gr-ps-btn" data-gr-how href="/points/howitworks">' + T.how + '</a>' +
 				'<a class="gr-ps-btn" data-gr-history href="/pointssummary/">' + T.history + '</a></div></div>';
-			const col = main.querySelector('div') || main;
+			const col = [...main.children].find((c) => c.dataset.grPs !== 'nav') || main;
 			col.prepend(hero);
 		}
-		hero.classList.add('gr-ps-compact');
-		hero.querySelector('h1').textContent = T.how;
+		hero.classList.toggle('gr-ps-compact', true);
+		say(hero.querySelector('h1'), T.how);
 		// here the second button leads back to the shop
 		const how = hero.querySelector('[data-gr-how]');
-		if (how) { how.textContent = T.shop; how.setAttribute('href', '/points/shop'); }
+		if (how) { say(how, T.shop); how.setAttribute('href', '/points/shop'); }
 	}
 
 	// Steam's header: the comic banner on the start page (it links to "how it
@@ -800,17 +828,22 @@
 	function banner() {
 		const main = document.querySelector('[data-gr-ps="main"]') || document.body;
 		const howBtn = hero && hero.querySelector('[data-gr-how]');
-		if (howBtn) { howBtn.textContent = T.how; howBtn.setAttribute('href', '/points/howitworks'); }
-		const how = [...main.querySelectorAll('a[href*="howitworks"]')].find((a) => !inBanner(a) && !a.closest('[data-gr-ps="nav"]') && a.getBoundingClientRect().width > 0 && a.getBoundingClientRect().top < 300);
+		if (howBtn) { say(howBtn, T.how); howBtn.setAttribute('href', '/points/howitworks'); }
+		// (near the top: right below our own banner and chips once they are there)
+		const top = [hero, cats].reduce((y, e) => (e && main.contains(e) ? Math.max(y, e.getBoundingClientRect().bottom) : y), main.getBoundingClientRect().top);
+		const near = (e) => { const r = e.getBoundingClientRect(); return !r.height || r.top < top + 320; };
+		const how = [...main.querySelectorAll('a[href*="howitworks"]')].find((a) => !inBanner(a) && !a.closest('[data-gr-ps="nav"]') && a.getBoundingClientRect().width > 0 && near(a));
 		let old = null;
 		subtitle = '';
-		if (how) old = climb(how, 400);
+		if (how) old = header(how, 400);
 		else {
-			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the |la )?(punkteshop|points shop|tienda de puntos|boutique des points|(магазин )?предмет(ы|ов) за очки)$/i.test(e.textContent.trim()) && e.getBoundingClientRect().top < 320);
+			const t = [...main.querySelectorAll('div, span, h1, h2')].find((e) => !e.children.length && !e.closest('.gr-ps-hero, .gr-ps-cats') && /^(der |the |la )?(punkteshop|points shop|tienda de puntos|boutique des points|(магазин )?предмет(ы|ов) за очки)$/i.test(e.textContent.trim()) && near(e));
 			if (t) {
-				old = climb(t, 260);
-				const next = [...old.querySelectorAll('div, span, h1, h2, h3')].find((e) => !e.children.length && e !== t && e.textContent.trim());
-				subtitle = next ? next.textContent.trim() : '';
+				old = header(t, 260);
+				const next = old && [...old.querySelectorAll('div, span, h1, h2, h3')].find((e) => !e.children.length && e !== t && /\p{L}/u.test(e.textContent) && !BALANCE.test(e.textContent.trim()));
+				// (in narrow windows the category is only in the menu)
+				const open = cats && cats.querySelector('button.gr-on:not([data-home])');
+				subtitle = next ? next.textContent.trim() : open ? open.textContent.trim() : '';
 			}
 		}
 		if (old) mark(old, 'banner', true);
@@ -825,16 +858,14 @@
 				'<a class="gr-ps-btn" data-gr-how href="/points/howitworks">' + T.how + '</a>' +
 				'<a class="gr-ps-btn" data-gr-history href="/pointssummary/">' + T.history + '</a></div></div>';
 			(old || main.firstElementChild).before(hero);
-		}
+		} else if (old && old.previousElementSibling !== hero && old.previousElementSibling !== cats) old.before(hero);
 		// start page: the full banner; a category: compact, its name as the title
 		let path = location.pathname;
 		while (path.endsWith('/')) path = path.slice(0, -1);
 		const home = path === '/points' || path === '/points/shop';
 		const compact = !home && !!subtitle;
 		hero.classList.toggle('gr-ps-compact', compact);
-		const h1 = hero.querySelector('h1');
-		const title = compact ? subtitle : T.title;
-		if (h1.textContent !== title) h1.textContent = title;
+		say(hero.querySelector('h1'), compact ? subtitle : T.title);
 	}
 
 	// the items on the page, for the banner mosaic (rebuilt per page)
@@ -862,7 +893,7 @@
 	function nav() {
 		// the balance label in the menu column (wording differs per language / build)
 		const label = leafText(document, BALANCE);
-		if (!label) return;
+		if (!label) { tabs(); return; }
 		let box = label.closest('.Panel') || label.parentElement;
 		const text = box.textContent.trim();
 		while (box.parentElement && box.parentElement.textContent.trim() === text && box.parentElement.getBoundingClientRect().height < 120) box = box.parentElement;
@@ -870,21 +901,46 @@
 		const value = [...box.querySelectorAll('*')].map((e) => (e.children.length === 0 ? e.textContent.trim() : '')).find((t) => /^[\d.,\s]+$/.test(t) && t.length > 0);
 		if (hero && value) {
 			const bal = hero.querySelector('.gr-ps-balance');
-			bal.querySelector('b').textContent = value;
+			say(bal.querySelector('b'), value);
+			bal.classList.toggle('gr-known', true);
 			const coin = box.querySelector('svg');
 			if (coin && !bal.querySelector('svg')) bal.prepend(coin.cloneNode(true));
 		}
 		// the whole menu column (narrow), its row (layout) and the content next to it (main)
 		let col = box;
 		while (col.parentElement && col.parentElement.getBoundingClientRect().width < 320) col = col.parentElement;
-		mark(col, 'nav', true);
+		// (in narrow windows some pages have the balance, but no menu around it)
+		if (!menu(col) || items(col)) { navBox = null; tabs(); return; }
+		narrow = false;
+		markOnly(col, 'nav');
 		const row = col.parentElement;
 		if (row) {
-			mark(row, 'layout', true);
-			const main = [...row.children].find((c) => c !== col && c.getBoundingClientRect().width > 400);
-			if (main) mark(main, 'main', true);
+			markOnly(row, 'layout');
+			const main = [...row.children].find((c) => c !== col && !inBanner(c) && c.getBoundingClientRect().width > 400);
+			if (main) markOnly(main, 'main');
 		}
 		chips(col);
+	}
+
+	// narrow windows have no menu column: its links stand in a row on top of the
+	// page, and the balance is not on it at all
+	function tabs() {
+		// (the element with the most of these links right inside it, and its wrapper)
+		const rows = new Map();
+		for (const a of document.querySelectorAll('#points_shop_root a[href^="/points/shop"]')) {
+			if (!inBanner(a)) rows.set(a.parentElement, (rows.get(a.parentElement) || 0) + 1);
+		}
+		const best = [...rows].sort((x, y) => y[1] - x[1])[0];
+		if (!best || best[1] < 6) return;
+		let bar = best[0];
+		while (bar.parentElement && bar.parentElement.childElementCount === 1) bar = bar.parentElement;
+		const main = bar.parentElement;
+		if (!main || main.id === 'points_shop_root') return;
+		narrow = true;
+		markOnly(bar, 'nav');
+		markOnly(main, 'main');
+		markOnly(main.parentElement, 'layout');
+		chips(bar);
 	}
 
 	// the menu as chips: labels start a new group
@@ -902,9 +958,9 @@
 				items.push({ group: true });
 			}
 		}
-		const links = items.filter((i) => !i.group && i.text);
-		if (!links.length || !hero || !hero.isConnected) return;
-		const sig = links.map((l) => l.href).join('|');
+		if (!items.some((i) => i.text) || !hero || !hero.isConnected) return;
+		// (the groups too: narrow windows have others)
+		const sig = items.map((i) => (i.group ? '' : i.href)).join('|');
 		if (!cats || !cats.isConnected || cats.dataset.sig !== sig) {
 			if (cats) cats.remove();
 			cats = document.createElement('nav');
@@ -912,27 +968,27 @@
 			cats.dataset.sig = sig;
 			let html = '';
 			let started = false;
-			items.forEach((it, n) => {
-				if (it.group) { if (started) html += '<i></i>'; return; }
-				if (!it.text) return;
+			for (const it of items) {
+				if (it.group) { if (started) html += '<i></i>'; continue; }
+				if (!it.text) continue;
 				started = true;
-				html += '<button type="button" data-i="' + n + '">' + it.text.replace(/</g, '&lt;') + '</button>';
-			});
+				html += '<button type="button" data-href="' + it.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' + (/^\/points\/shop\/?$/.test(it.href) ? ' data-home' : '') + '>' + it.text.replace(/</g, '&lt;') + '</button>';
+			}
 			cats.innerHTML = html;
 			cats.addEventListener('click', (ev) => {
-				const b = ev.target.closest('button[data-i]');
-				const it = b && items[Number(b.dataset.i)];
-				if (it) it.a.click();
+				const b = ev.target.closest('button[data-href]');
+				// (looked up now: Steam builds its menu anew when the window's width changes)
+				const link = b && [...document.querySelectorAll('[data-gr-ps="nav"] a')].find((a) => a.getAttribute('href') === b.dataset.href);
+				if (link) link.click();
 			});
-			hero.after(cats);
 		}
+		if (hero.nextElementSibling !== cats) hero.after(cats);
 		categorySearch(col);
 		// the open category
 		const path = location.pathname.replace(/\/$/, '');
 		let best = null;
-		for (const b of cats.querySelectorAll('button[data-i]')) {
-			const it = items[Number(b.dataset.i)];
-			const p = new URL(it.a.href, location.href).pathname.replace(/\/$/, '');
+		for (const b of cats.querySelectorAll('button[data-href]')) {
+			const p = new URL(b.dataset.href, location.href).pathname.replace(/\/$/, '');
 			if ((path === p || path.startsWith(p + '/')) && (!best || p.length > best.p.length)) best = { b, p };
 		}
 		for (const b of cats.querySelectorAll('button')) b.classList.toggle('gr-on', !!best && b === best.b);
@@ -963,11 +1019,19 @@
 		for (const btn of document.querySelectorAll('a[href*="/points/shop/c/"] > button')) {
 			if (inBanner(btn)) continue;
 			mark(btn, 'pill');
+			// next to it the title and a line, in an order that depends on the width
 			const wrap = btn.parentElement.parentElement;
-			const title = wrap && wrap.previousElementSibling;
-			if (title && !title.children.length && parseFloat(getComputedStyle(title).fontSize) < 24) mark(title, 'rowtitle');
-			const line = wrap && wrap.nextElementSibling;
-			if (line && !line.children.length && !line.textContent.trim()) mark(line, 'rowline');
+			for (const c of wrap && wrap.parentElement ? wrap.parentElement.children : []) {
+				if (c.children.length) continue;
+				if (!c.textContent.trim()) mark(c, 'rowline');
+				else if (parseFloat(getComputedStyle(c).fontSize) < 24) mark(c, 'rowtitle');
+			}
+		}
+		// narrow windows also have titles without a line, in capitals
+		for (const t of narrow ? document.querySelectorAll('[data-gr-ps="main"] :is(.padding-bottom-xlarge, .padding-bottom-medium) div:not([data-gr-ps])') : []) {
+			if (t.children.length || !t.textContent.trim() || inBanner(t) || t.closest('[data-gr-ps="card"]')) continue;
+			const cs = getComputedStyle(t);
+			if (cs.textTransform === 'uppercase' && parseFloat(cs.letterSpacing) > 1 && +cs.fontWeight >= 600) mark(t, 'rowtitle');
 		}
 	}
 
@@ -996,7 +1060,7 @@
 		for (const box of document.querySelectorAll('.ModalPosition_Content')) {
 			const lab = [...box.querySelectorAll('div, span')].find((e) => !e.children.length && BALANCE.test(e.textContent.trim()));
 			if (!lab) continue;
-			box.classList.add('gr-ps-modal');
+			box.classList.toggle('gr-ps-modal', true);
 			const card = [...box.querySelectorAll('.Panel')].find((e) => getComputedStyle(e).backgroundImage !== 'none' && e.getBoundingClientRect().width > 400);
 			if (card) mark(card, 'mcard');
 			// the balance block: the label, its value, the coin next to them
@@ -1086,10 +1150,9 @@
 		const how = location.pathname.startsWith('/points/howitworks');
 		document.documentElement.classList.toggle('gr-ps-off', !shop && !how);
 		if (!shop && !how) return;
-		try {
-			if (shop) { nav(); banner(); nav(); rows(); features(); cards(); mosaic(); widths(); modal(); }
-			else { nav(); howBanner(); nav(); widths(); }
-		} catch (e) { /* page still building */ }
+		for (const step of shop ? [heal, nav, banner, nav, rows, features, cards, mosaic, widths, modal] : [nav, howBanner, nav, widths]) {
+			try { step(); } catch (e) { /* this part is still being built */ }
+		}
 	};
 	const start = () => {
 		const st = document.createElement('style');
