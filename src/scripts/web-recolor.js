@@ -21,6 +21,12 @@
 	if (window.__graphiteRecolor) return;
 	window.__graphiteRecolor = true;
 
+	// What a page holds, as a class on <html>. (Not body:has(#...) in the CSS: one such
+	// rule makes Chromium look through the whole page again whenever anything on it
+	// moves, and Valve's banners move in every frame.)
+	const HOLDS = { 'gr-has-history': '.rewards_token_summary', 'gr-has-help': '#help_home_block, #wizard_contents', 'gr-has-ct': '#CommunityTemplate' };
+	const holds = () => { for (const c in HOLDS) document.documentElement.classList.toggle(c, !!document.querySelector(HOLDS[c])); };
+
 	const DONE = 'grRecolored';
 	const applied = new WeakMap(); // element -> properties we set
 
@@ -249,6 +255,7 @@
 		}
 	}
 
+	// (adding a class that is there already would wake the observer below, over and over)
 	const addCls = (el, c) => { if (el && !el.classList.contains(c)) el.classList.add(c); };
 
 	// shopping cart (store.steampowered.com/cart): React with hashed class
@@ -345,7 +352,7 @@
 				const grid = c.firstElementChild.nextElementSibling;
 				if (grid) { addCls(grid, 'gr-cart-recgrid'); [...grid.children].forEach(it => addCls(it, 'gr-cart-rec')); }
 			}
-			hookHoverCards('.gr-cart-recs');
+			hookHoverCards('.gr-cart-recs .WishlistButtonText');
 		}
 	}
 
@@ -550,7 +557,7 @@
 				const red = !!vc && !verdict.classList.contains('gr-rv-verdict-seen') && vc.r > vc.b + 20;
 				if (verdict) {
 					if (red) verdict.dataset.grNeg = '1';
-					verdict.classList.add('gr-rv-verdict-seen');
+					addCls(verdict, 'gr-rv-verdict-seen');
 				}
 				card.classList.toggle('gr-rv-neg', NEG.test(head.textContent) || (verdict && verdict.dataset.grNeg === '1'));
 			}
@@ -868,7 +875,7 @@
 			const row = tc.firstElementChild;
 			if (!row) continue;
 			const tabs = [...row.children];
-			tabs.forEach((t) => t.classList.add('gr-hub-tab'));
+			tabs.forEach((t) => addCls(t, 'gr-hub-tab'));
 			if (tabs.length > 1) hubOn(tabs, activeTab(tabs));
 		}
 		// discovery queue banner, "DLC for your games"
@@ -878,33 +885,58 @@
 		for (const sib of document.querySelectorAll('.sale_item_browser .SaleSectionForCustomCSS')) {
 			hook(sib, 'gr-hub-browser');
 			const first = sib.querySelector('.LibraryAssetExpandedDisplay');
-			if (first && first.parentElement.previousElementSibling) first.parentElement.previousElementSibling.classList.add('gr-hub-filter');
+			if (first) addCls(first.parentElement.previousElementSibling, 'gr-hub-filter');
 			for (const it of sib.querySelectorAll('.LibraryAssetExpandedDisplay:not(.gr-hub-item)')) it.classList.add('gr-hub-item');
 			// the tab row is the first row with several short text buttons
 			const row = [...sib.querySelectorAll('div')].find((d) => d.children.length >= 4 && [...d.children].filter((c) => c.classList.contains('Focusable') && c.textContent.trim().length < 40).length >= 4);
 			if (row) {
 				const tabs = [...row.children].filter((c) => c.classList.contains('Focusable'));
-				tabs.forEach((t) => t.classList.add('gr-hub-btab'));
+				tabs.forEach((t) => addCls(t, 'gr-hub-btab'));
 				hubOn(tabs, activeTab(tabs));
 			}
 		}
-		hookHoverCards('.SaleSectionCtn');
+		hookHoverCards('.SaleSectionCtn .WishlistButtonText');
+	}
+	// big rows (also in the charts): the bar with the platforms and the price
+	function hookHubItems() {
+		for (const p of document.querySelectorAll('.gr-hub-item div > div > div > .StoreSalePriceWidgetContainer')) addCls(p.parentElement.parentElement.parentElement, 'gr-hub-foot');
 	}
 	// hover card over a capsule: [media with the star button] [capsule, price, name, tags, ...]
 	// (hubs, sale pages and the cart's recommendations)
 	function hookHoverCards(scope) {
-		for (const txt of document.querySelectorAll(scope + ' .WishlistButtonText')) {
+		for (const txt of document.querySelectorAll(scope)) {
 			const star = txt.parentElement;
-			if (!star || star.classList.contains('WishlistButton') || star.closest('.LibraryAssetExpandedDisplay')) continue;
-			const media = star.parentElement;
+			const media = star && star.parentElement;
 			const card = media && media.parentElement;
-			if (!card || card.children.length < 2) continue;
+			if (!card) continue;
+			// what the CSS needs, whatever else is in there
+			if (star.tagName === 'DIV' && media.tagName === 'A' && !card.matches('.LibraryAssetExpandedDisplay div')) addCls(card, 'gr-hub-card');
+			if (star.classList.contains('WishlistButton') || star.closest('.LibraryAssetExpandedDisplay')) continue;
+			addCls(star, 'gr-hub-star');
+			if (card.children.length < 2) continue;
 			hook(card, 'gr-hub-hover');
-			star.classList.add('gr-hub-star');
 			// on the wishlist: Valve swaps the label text
 			star.classList.toggle('gr-on', !/hinzuf|add to|añadir/i.test(txt.textContent));
+			if (card.querySelector('.gr-hub-hname')) continue;
 			const name = [...card.querySelectorAll('a > div')].find((d) => !d.children.length && parseFloat(getComputedStyle(d).fontSize) >= 18);
-			if (name) name.classList.add('gr-hub-hname');
+			addCls(name, 'gr-hub-hname');
+		}
+	}
+
+	// Steam's own navigation bar, found by its search form: the bar, the panels in it,
+	// the box with the field and its suggestions (web-store.css). Narrow windows have
+	// another bar, without the form.
+	function hookNavBar() {
+		const parts = { 'gr-navfind': [], 'gr-navpart': [], 'gr-navbar': [] };
+		const find = document.querySelector('form[role="search"]');
+		if (find) parts['gr-navfind'].push(find.parentElement);
+		for (let p = find && find.parentElement; p && !parts['gr-navbar'].length; p = p.parentElement) {
+			if (p.matches('.responsive_page_content > div:first-child [class*="Panel"][class*="Focusable"]')) parts['gr-navpart'].push(p);
+			if (p.matches('.responsive_page_content > div:first-child > div > div > div')) parts['gr-navbar'].push(p);
+		}
+		for (const c in parts) {
+			for (const e of document.querySelectorAll('.' + c)) if (!parts[c].includes(e)) e.classList.remove(c);
+			for (const e of parts[c]) addCls(e, c);
 		}
 	}
 
@@ -967,7 +999,7 @@
 	function flush(deadline) {
 		scheduled = false;
 		const t0 = performance.now();
-		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookNotifications(); hookCommunityTemplate(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); } catch (e) { /* never break the page */ }
+		try { hookWishlist(); hookCart(); hookAddCart(); hookSpecials(); hookGallery(); hookReviews(); hookAwardDialog(); hookCharts(); hookStoreNav(); hookNewsHub(); hookNotifications(); hookCommunityTemplate(); hookEventModal(); hookStoreHome(); hookAppPage(); hookHub(); hookHubItems(); } catch (e) { /* never break the page */ }
 		for (const root of queue) {
 			queue.delete(root);
 			if (!root.isConnected) continue;
@@ -988,10 +1020,19 @@
 	function add(node) {
 		if (node.nodeType === 1) { queue.add(node); schedule(); }
 	}
+	// what would be seen changing gets its class before it is painted (again and
+	// again: React sets the classes of its elements anew)
+	function atOnce() {
+		holds();
+		hookNavBar();
+		hookHoverCards(':is(.SaleSectionCtn, .gr-cart-recs) .WishlistButtonText');
+	}
 
 	function start() {
+		atOnce();
 		add(document.body);
 		new MutationObserver(muts => {
+			atOnce();
 			for (const m of muts) {
 				if (m.type === 'childList') m.addedNodes.forEach(add);
 				else if (m.type === 'attributes' && m.target.dataset) {
@@ -1006,6 +1047,12 @@
 		}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 	}
 
+	// (the same while the page is still coming in)
+	(function early() {
+		if (document.readyState !== 'loading') return;
+		atOnce();
+		requestAnimationFrame(early);
+	})();
 	if (document.body) start();
 	else document.addEventListener('DOMContentLoaded', start, { once: true });
 })();

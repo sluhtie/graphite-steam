@@ -207,7 +207,7 @@ Graphite has no server of its own and sends no data anywhere. Besides the Inter 
 | Command | Purpose |
 | --- | --- |
 | `npm run build` | Resolve tokens and write `build/` |
-| `npm test` | Build, then check that every language has every text and that the generated scripts parse |
+| `npm test` | Build, then check that every language has every text, that the generated scripts parse, and that no `:has()` in the web CSS makes pages slow (why: `tools/test-selectors.mjs`) |
 | `npm run live` | Inject the built theme into a running Steam started with `-dev` (DevTools on port 8080), without restarting Steam. `--set "Option=Value"` previews an option, `--colors` also injects `colors.css`. On Steam's current client the injected files skip Millennium's class name mapping, so rules on Steam's own classes only show after a Steam restart |
 | `node tools/lookup.mjs <Key or hash>` | Show which Steam module defines a class, plus unique anchors (needs a webpack client, before December 2026) |
 | `node tools/render-docs.mjs ...` | Render the README images from `docs/src` (see [docs/src/README.md](docs/src/README.md)) |

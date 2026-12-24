@@ -19,12 +19,11 @@
 }
 
 /* the points history reads better narrower */
-.page_content:has(.rewards_token_summary),
-.page_header_ctn:has(+ .page_content_ctn .rewards_token_summary) .page_content {
+.gr-has-history .page_content {
 	max-width: 860px !important;
 	margin: 0 auto !important;
 }
-.page_header_ctn:has(+ .page_content_ctn .rewards_token_summary) {
+.gr-has-history .page_header_ctn {
 	padding-top: 24px !important;
 	background: transparent !important;
 	border: 0 !important;

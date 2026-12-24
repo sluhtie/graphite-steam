@@ -51,7 +51,7 @@
 		/* the store's top bar (React, hashed classes: found by its mount point, or by its
 		   search form, which it only has on wide pages) and the legacy header */
 		[data-featuretarget="store-menu-v7"],
-		.responsive_page_content > div:has(form[role="search"]),
+		.responsive_page_content > div:first-child:has(form[role="search"]),
 		#store_header, .store_header_btn_gray, #global_header { display: none !important; }
 		/* the room Steam keeps for that bar */
 		.responsive_page_template_content { padding-top: 0 !important; }

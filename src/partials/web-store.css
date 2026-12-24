@@ -8,20 +8,20 @@
 	background: transparent !important;
 }
 /* the sticky nav bar is the first React block in the page content, found by
-   its search form (the same structure exists on other sites, e.g. Steam
-   Support, where these rules hid the whole page) */
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]),
-.responsive_page_content > div:first-child [class*="Panel"][class*="Focusable"]:has(form) {
+   its search form (web-recolor.js, hookNavBar; the same structure exists on
+   other sites, e.g. Steam Support, where these rules hid the whole page) */
+.responsive_page_content > div:first-child .gr-navbar,
+.responsive_page_content > div:first-child .gr-navpart {
 	background: var(--gr-bg) !important;
 	background-image: none !important;
 	box-shadow: none !important;
 }
 /* nav bar: one hairline instead of the extra tinted strip below it */
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) {
+.responsive_page_content > div:first-child .gr-navbar {
 	border-bottom: 1px solid var(--gr-border);
 	height: auto !important;
 }
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) > div:last-child:not(.Panel) {
+.responsive_page_content > div:first-child .gr-navbar > div:last-child:not(.Panel) {
 	display: none !important;
 }
 .responsive_page_content > div:first-child form {
@@ -393,7 +393,7 @@ form[role="search"] button::before {
 	-webkit-mask: var(--gr-icon-search) center / 16px 16px no-repeat;
 }
 /* suggestions dropdown under the field */
-:has(> form[role="search"]) > div > div > div {
+.gr-navfind > div > div > div {
 	margin-top: 6px;
 	padding: 6px !important;
 	background: var(--gr-surface-2) !important;
@@ -402,12 +402,12 @@ form[role="search"] button::before {
 	border-radius: var(--gr-radius) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
-:has(> form[role="search"]) > div > div > div a {
+.gr-navfind > div > div > div a {
 	background: transparent !important;
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
-:has(> form[role="search"]) > div > div > div a:hover {
+.gr-navfind > div > div > div a:hover {
 	background: var(--gr-hover) !important;
 }
 

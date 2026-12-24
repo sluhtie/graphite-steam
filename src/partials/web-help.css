@@ -2,7 +2,7 @@
    Valve's wizard: a title, a breadcrumb, lists of large buttons (products,
    topics, options) and forms. Here: the Graphite look of the client, cards
    with a chevron, one accent. */
-body.v6.responsive_page:has(#help_home_block, #wizard_contents),
+.gr-has-help body.v6.responsive_page,
 .page_body_ctn {
 	background: var(--gr-bg) !important;
 }

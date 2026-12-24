@@ -395,7 +395,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 
 /* New community template (React): page wrapper and hero band use fixed colors */
 #CommunityTemplate,
-body:has(#CommunityTemplate) {
+.gr-has-ct body {
 	background: var(--gr-bg) !important;
 }
 #CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div {
@@ -788,20 +788,20 @@ footer {
 	background: transparent !important;
 }
 /* the sticky nav bar is the first React block in the page content, found by
-   its search form (the same structure exists on other sites, e.g. Steam
-   Support, where these rules hid the whole page) */
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]),
-.responsive_page_content > div:first-child [class*="Panel"][class*="Focusable"]:has(form) {
+   its search form (web-recolor.js, hookNavBar; the same structure exists on
+   other sites, e.g. Steam Support, where these rules hid the whole page) */
+.responsive_page_content > div:first-child .gr-navbar,
+.responsive_page_content > div:first-child .gr-navpart {
 	background: var(--gr-bg) !important;
 	background-image: none !important;
 	box-shadow: none !important;
 }
 /* nav bar: one hairline instead of the extra tinted strip below it */
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) {
+.responsive_page_content > div:first-child .gr-navbar {
 	border-bottom: 1px solid var(--gr-border);
 	height: auto !important;
 }
-.responsive_page_content > div:first-child > div > div > div:has(form[role="search"]) > div:last-child:not(.Panel) {
+.responsive_page_content > div:first-child .gr-navbar > div:last-child:not(.Panel) {
 	display: none !important;
 }
 .responsive_page_content > div:first-child form {
@@ -1173,7 +1173,7 @@ form[role="search"] button::before {
 	-webkit-mask: var(--gr-icon-search) center / 16px 16px no-repeat;
 }
 /* suggestions dropdown under the field */
-:has(> form[role="search"]) > div > div > div {
+.gr-navfind > div > div > div {
 	margin-top: 6px;
 	padding: 6px !important;
 	background: var(--gr-surface-2) !important;
@@ -1182,12 +1182,12 @@ form[role="search"] button::before {
 	border-radius: var(--gr-radius) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
-:has(> form[role="search"]) > div > div > div a {
+.gr-navfind > div > div > div a {
 	background: transparent !important;
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
-:has(> form[role="search"]) > div > div > div a:hover {
+.gr-navfind > div > div > div a:hover {
 	background: var(--gr-hover) !important;
 }
 
@@ -1759,12 +1759,11 @@ form[role="search"] button::before {
 }
 
 /* the points history reads better narrower */
-.page_content:has(.rewards_token_summary),
-.page_header_ctn:has(+ .page_content_ctn .rewards_token_summary) .page_content {
+.gr-has-history .page_content {
 	max-width: 860px !important;
 	margin: 0 auto !important;
 }
-.page_header_ctn:has(+ .page_content_ctn .rewards_token_summary) {
+.gr-has-history .page_header_ctn {
 	padding-top: 24px !important;
 	background: transparent !important;
 	border: 0 !important;
@@ -4548,7 +4547,7 @@ h1.market_header,
 	color: var(--gr-text-2) !important;
 	font-size: 13px !important;
 }
-.gr-newshub .gr-nh-side div:has(> svg) svg {
+.gr-newshub .gr-nh-side div > svg {
 	fill: currentColor !important;
 }
 
@@ -5493,12 +5492,12 @@ h1.market_header,
 	background-image: none !important;
 }
 /* the row's bottom bar (platforms, price) and the labels in capitals */
-.gr-hub-item div:has(> div > div > .StoreSalePriceWidgetContainer) {
+.gr-hub-item div.gr-hub-foot {
 	border-top: 1px solid var(--gr-border) !important;
 	background: color-mix(in srgb, var(--gr-surface) 70%, transparent) !important;
 	background-image: none !important;
 }
-.gr-hub-item div:has(> div > div > .StoreSalePriceWidgetContainer) svg {
+.gr-hub-item div.gr-hub-foot svg {
 	fill: var(--gr-text-3) !important;
 }
 .gr-hub-item * {
@@ -5536,10 +5535,11 @@ h1.market_header,
 
 /* --- Hover card over a capsule ------------------------------------------------------- */
 /* (hubs and sale pages, and the cart's recommendations: .gr-cart-recs)
-   Valve builds it fresh on every hover, so it is found by structure right away
-   (the card: [media with the wishlist star] [capsule, price, name, tags ...]);
-   web-recolor.js only adds the wishlist state (gr-on) and keeps recolor off it. */
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) {
+   Valve builds it fresh on every hover; web-recolor.js finds it by structure
+   (the card: [media with the wishlist star] [capsule, price, name, tags ...]) before
+   it is painted. Not with :has() here: Valve's banners move in every frame, and
+   Chromium then checks such a rule anew for all of the page, a whole CPU core. */
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: 14px !important;
 	overflow: hidden;
@@ -5547,28 +5547,28 @@ h1.market_header,
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
 	font-family: var(--gr-font) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div,
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div * {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div,
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div * {
 	background-color: transparent !important;
 	background-image: none !important;
 	letter-spacing: 0 !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div {
 	background-color: var(--gr-surface-2) !important;
 }
 /* the name */
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div > div > div > a:first-child > div {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div > div > div > a:first-child > div {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) .StoreSaleDiscountBox {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card .StoreSaleDiscountBox {
 	background: #4c6b22 !important;
 }
 /* the star: a quiet icon button like the hero's heart */
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -5582,15 +5582,15 @@ h1.market_header,
 	backdrop-filter: blur(8px);
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div):hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star:hover {
 	background: rgba(11, 11, 13, 0.8) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star svg {
 	width: 18px !important;
 	height: 18px !important;
 	padding: 0 !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> .WishlistButtonText):not(.WishlistButton):not(.LibraryAssetExpandedDisplay div) svg * {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star svg * {
 	fill: none !important;
 	stroke: #ececf0 !important;
 	stroke-width: 2px !important;
@@ -5601,10 +5601,10 @@ h1.market_header,
 	stroke: var(--gr-accent) !important;
 }
 /* tags in the hover card keep their pill (the rule above clears the inner backgrounds) */
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div .WidgetTag {
 	background-color: rgba(255, 255, 255, 0.07) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div:has(> a > div > .WishlistButtonText):not(.LibraryAssetExpandedDisplay div) > div .WidgetTag:hover {
+:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div .WidgetTag:hover {
 	background-color: rgba(255, 255, 255, 0.13) !important;
 }
 
@@ -7155,7 +7155,7 @@ a.communitylink_achievement_more,
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 }
-.gr-rv-helpful button > div:has(> svg) svg * {
+.gr-rv-helpful button > div > svg * {
 	fill: currentColor !important;
 }
 /* helpful buttons: icon and label centred, icons the same size */
@@ -8263,7 +8263,7 @@ a.communitylink_achievement_more,
    Valve's wizard: a title, a breadcrumb, lists of large buttons (products,
    topics, options) and forms. Here: the Graphite look of the client, cards
    with a chevron, one accent. */
-body.v6.responsive_page:has(#help_home_block, #wizard_contents),
+.gr-has-help body.v6.responsive_page,
 .page_body_ctn {
 	background: var(--gr-bg) !important;
 }

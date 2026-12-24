@@ -77,7 +77,7 @@
 
 /* New community template (React): page wrapper and hero band use fixed colors */
 #CommunityTemplate,
-body:has(#CommunityTemplate) {
+.gr-has-ct body {
 	background: var(--gr-bg) !important;
 }
 #CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div {

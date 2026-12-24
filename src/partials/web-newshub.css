@@ -185,7 +185,7 @@
 	color: var(--gr-text-2) !important;
 	font-size: 13px !important;
 }
-.gr-newshub .gr-nh-side div:has(> svg) svg {
+.gr-newshub .gr-nh-side div > svg {
 	fill: currentColor !important;
 }
 

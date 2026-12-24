@@ -1545,7 +1545,7 @@ a.communitylink_achievement_more,
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 }
-.gr-rv-helpful button > div:has(> svg) svg * {
+.gr-rv-helpful button > div > svg * {
 	fill: currentColor !important;
 }
 /* helpful buttons: icon and label centred, icons the same size */
