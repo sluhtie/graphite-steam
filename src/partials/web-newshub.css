@@ -64,10 +64,8 @@
 .gr-newshub .gr-nh-side .gr-nh-label {
 	margin: 18px 0 6px !important;
 	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.06em !important;
-	text-transform: uppercase !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
 }
 .gr-newshub .gr-nh-link {
 	box-sizing: border-box;
@@ -112,7 +110,7 @@
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
-.gr-newshub .gr-nh-side [class*="Panel"] > div[class] {
+.gr-newshub .gr-nh-side .Panel > div[class] {
 	border-radius: var(--gr-radius-sm);
 }
 
@@ -159,7 +157,7 @@
 	border-color: color-mix(in srgb, var(--gr-text) 12%, var(--gr-border)) !important;
 }
 .gr-newshub .gr-nh-card [style*="background-image"],
-.gr-newshub .gr-nh-card div[class] > div[class][style*="url("] {
+.gr-newshub .gr-nh-card.gr-nh-card div > div[class][style*="url("] {
 	border-radius: var(--gr-radius-sm) !important;
 }
 .gr-newshub .gr-nh-card * {
@@ -232,4 +230,684 @@
 /* footer: Steam's grey divider in the border color */
 .gr-newshub .gr-nh-side div:has(> img) {
 	border-top-color: var(--gr-border) !important;
+}
+
+/* --- News of one game: its header, without the game's art ----------------------------- */
+.gr-newshub .gr-nh-top {
+	border-bottom: 1px solid var(--gr-border);
+}
+.gr-newshub .gr-nh-top,
+.gr-newshub .gr-nh-top > div,
+.gr-newshub .gr-nh-top > div > div {
+	height: auto !important;
+}
+.gr-newshub .gr-nh-top > div > div:empty {
+	display: none !important;
+}
+.gr-newshub .gr-nh-top > div > div:has(img) {
+	align-items: center;
+	padding: 24px !important;
+	background: none !important;
+}
+.gr-newshub .gr-nh-top img {
+	border-radius: var(--gr-radius);
+}
+.gr-newshub .gr-nh-top > div > div > div:has(img) {
+	background: none !important;
+}
+.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.25 !important;
+}
+/* ("News Hub") */
+.gr-newshub .gr-nh-top > div > div > div:has(img) + div > div {
+	color: var(--gr-text-3) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* several news of one game in one row: Valve tints the row in the game's color */
+.gr-newshub .gr-nh-group {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.gr-newshub .gr-nh-group div:not([style*="url("]) {
+	background-image: none !important;
+}
+/* (side by side in that card, without boxes of their own) */
+@media (min-width: 911px) {
+	.gr-newshub .gr-nh-item > .gr-nh-group {
+		box-sizing: border-box;
+		width: calc(100% - 16px) !important;
+		margin: 0 8px !important;
+		padding: 14px 6px 10px !important;
+	}
+	.gr-newshub .gr-nh-item > .gr-nh-group .gr-nh-card > div {
+		border-color: transparent !important;
+		background: none !important;
+	}
+	.gr-newshub .gr-nh-item > .gr-nh-group .gr-nh-card:hover > div {
+		background: var(--gr-surface-2) !important;
+	}
+	.gr-newshub .gr-nh-item > .gr-nh-group .gr-nh-card > div > div > div:first-child:not(:only-child) {
+		box-sizing: border-box;
+		width: calc(100% - 24px) !important;
+		max-width: none !important;
+		margin: 0 12px !important;
+	}
+	.gr-newshub .gr-nh-item > .gr-nh-group .gr-nh-card > div > div > div:first-child:not(:only-child) > div {
+		width: 100% !important;
+	}
+}
+/* the bell that reminds you, "Live now" */
+.gr-newshub .RemindMeWidget svg,
+.gr-newshub .RemindMeWidget svg * {
+	fill: var(--gr-text-2) !important;
+}
+.gr-newshub .RemindMeWidget:hover svg * {
+	fill: var(--gr-text) !important;
+}
+
+/* --- One article (/news/app/.../view/...): text on the page, no art above or behind it --
+   (gr-art-*: boxes() in web-recolor.js) */
+.gr-p-news #responsive_page_template_content div.gr-art-pic {
+	display: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-in {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-col {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 32px 0 60px !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-head {
+	padding: 0 !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-head > div:first-child {
+	padding: 0 0 6px !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-head > div:nth-child(2) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.25 !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-head > div:nth-child(n + 3) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	line-height: 1.5 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail {
+	gap: 40px;
+	padding-top: 24px;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:first-child {
+	flex: 1 1 0;
+	width: auto !important;
+	min-width: 0;
+	padding: 0 !important;
+	border: 0 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetailsBody {
+	max-width: 760px;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 400 !important;
+	line-height: 1.65 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetailsBody * {
+	font-family: var(--gr-font) !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetailsBody :is(b, strong) {
+	color: var(--gr-text) !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetailsBody :is(.BB_Header1, .BB_Header2, .BB_Header3, h1, h2, h3) {
+	margin: 12px 0 4px !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+	text-transform: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetailsBody img {
+	border-radius: var(--gr-radius-12);
+}
+/* game, date, kind of news on the right: label and value */
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) div {
+	letter-spacing: 0 !important;
+	font-family: var(--gr-font) !important;
+	text-transform: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div,
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div,
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div > :is(div, span),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div > div > span {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div:first-child:not(:has(*)),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div:first-child:not(:has(*)) {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+/* the star (wishlist) under the game: on black */
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) div:has(> .tool-tip-source) {
+	display: flex;
+	gap: 6px;
+	background: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) .tool-tip-source > div {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 32px;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background: var(--gr-surface-2) !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) .tool-tip-source > div:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) .tool-tip-source svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+
+/* under the article: likes, comments, share */
+.gr-p-news #responsive_page_template_content .EventDetail + div,
+.gr-p-news #responsive_page_template_content .EventDetail + div > div,
+.gr-p-news #responsive_page_template_content .EventDetail + div > div:first-child > div {
+	display: flex !important;
+	align-items: center !important;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div {
+	justify-content: space-between !important;
+	margin-top: 32px !important;
+	padding-top: 20px !important;
+	border-top: 1px solid var(--gr-border);
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div > div:first-child > div {
+	margin-right: 16px !important;
+}
+/* how many */
+.gr-p-news #responsive_page_template_content .EventDetail + div > div:first-child > div > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0 4px 0 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div svg {
+	flex: none;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div svg:not([fill="none"], [fill="none"] *),
+.gr-p-news #responsive_page_template_content .EventDetail + div svg:not([fill="none"]) *:not([fill="none"]) {
+	fill: var(--gr-text-3) !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div > div > div.Panel,
+.gr-p-news #responsive_page_template_content .EventDetail + div > div > div > .Panel,
+.gr-p-news #responsive_page_template_content .EventDetail + div a > div {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	width: auto !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div .Panel:hover,
+.gr-p-news #responsive_page_template_content .EventDetail + div a:hover > div {
+	background: var(--gr-surface-3) !important;
+}
+.gr-p-news #responsive_page_template_content .EventDetail + div span {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 1 !important;
+}
+/* "More events from ..." */
+.gr-p-news #responsive_page_template_content .OtherEventsCtn {
+	margin-top: 56px !important;
+}
+.gr-p-news #responsive_page_template_content .OtherEventsCtn > div:first-child {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0 0 14px !important;
+}
+.gr-p-news #responsive_page_template_content .OtherEventsCtn > div:first-child > div:not(.EventSectionTitle) {
+	display: none !important;
+}
+.gr-p-news #responsive_page_template_content .OtherEventsCtn .EventSectionTitle {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-p-news #responsive_page_template_content .OtherEventsCtn > div:first-child > a {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	height: 32px;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+.gr-p-news #responsive_page_template_content .OtherEventsCtn > div:first-child > a:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+/* "More ways to connect" */
+.EventEditorTextTitle {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-page {
+	padding-bottom: 0 !important;
+}
+
+/* "About this game", "Developed by": in a grey band under it all */
+.gr-p-news #responsive_page_template_content div.gr-art-band {
+	padding: 0 0 60px !important;
+	border: 0 !important;
+	background: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-about {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app {
+	flex: 1 1 520px;
+	min-width: 0;
+	width: auto !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div {
+	flex: 1 1 300px;
+	min-width: 0;
+	width: auto !important;
+	max-width: 380px;
+}
+.gr-p-news #responsive_page_template_content .AppSummaryWidgetCtn {
+	margin: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app > span,
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > span:first-child {
+	display: block;
+	margin: 0 0 12px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.3 !important;
+	text-transform: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+/* (its picture once more, blurred) */
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div > div:empty {
+	display: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div div {
+	background: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div .FollowButton {
+	background: var(--gr-surface-3) !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div .Avatar_Trgt {
+	border-radius: var(--gr-radius);
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div a:not(:has(img)) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 17px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+
+/* narrow windows: the game above the article, without its art behind it */
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner:has(+ div + div .EventDetail, + div .EventDetail) {
+	border-bottom: 1px solid var(--gr-border);
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:empty {
+	display: none !important;
+}
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:has(img) {
+	align-items: center;
+	padding: 14px 24px !important;
+}
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div img {
+	border-radius: var(--gr-radius-sm);
+}
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div > div:has(img) + div {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+/* thin type in the entries */
+.gr-newshub :is(.gr-nh-card, .gr-nh-group) div:not(.gr-nh-headline, .gr-nh-headline *, .gr-nh-live) {
+	font-weight: 400 !important;
+}
+/* "No more older posts found" */
+.gr-newshub .gr-nh-main > div > div > div:last-child:not(:has(*)),
+.gr-newshub .gr-nh-main > div > div > div:last-child > div:not(:has(*)) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* its picture once more behind it all */
+.gr-p-news #responsive_page_template_content div.gr-art-in > div:empty {
+	display: none !important;
+}
+/* "Small update / Patch notes", "News", "2 hours ago": in gold and capitals */
+.gr-newshub .gr-nh-kind,
+.gr-newshub .gr-nh-kind * {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* "Live now" (on lime) and until when (on black) */
+.gr-newshub .gr-nh-live {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	height: 20px !important;
+	padding: 0 8px !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 1 !important;
+	text-transform: none !important;
+}
+.gr-newshub div.gr-nh-livebox {
+	background: none !important;
+}
+.gr-newshub div.gr-nh-liverow + div {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* "Steam<br>News Hub" on one line needs its space back ("Steam-<br>News-Hub" doesn't) */
+:root:not(:lang(de)) .gr-newshub .gr-nh-title br,
+:root.gr-newshub:not(:lang(de)) .gr-nh-title br {
+	display: inline !important;
+	content: " ";
+}
+:root.gr-newshub:not(:lang(de)) .gr-nh-title br::after {
+	content: " ";
+}
+
+/* "Coming soon", "Today", "Yesterday" ...: headings like on every page */
+.gr-newshub .gr-nh-sechead,
+.gr-newshub .gr-nh-sechead :is(div, span) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-newshub .gr-nh-sechead > div > :empty,
+.gr-newshub .gr-nh-sechead ::before,
+.gr-newshub .gr-nh-sechead ::after {
+	display: none !important;
+}
+/* "Follow some of these Steam Curators ...": between the days, over a pink line */
+.gr-newshub .gr-nh-curators {
+	padding: 8px 24px 24px !important;
+	border: 0 !important;
+	background: none !important;
+}
+.gr-newshub .gr-nh-curators > div {
+	position: relative;
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 18px 20px 20px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+.gr-newshub .gr-nh-curators > div > div:first-child {
+	margin: 0 40px 14px 4px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.005em !important;
+	line-height: 1.4 !important;
+}
+/* (its close button) */
+.gr-newshub .gr-nh-curators > div > div:has(> svg) {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	margin: 0 !important;
+}
+/* "Browse more sources" */
+.gr-newshub .gr-nh-curators .Panel > div:last-child:not(:has(img)) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.gr-newshub .gr-nh-curators .Panel > div:last-child:not(:has(img)):hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+
+/* on one line with the cards */
+.gr-newshub .gr-nh-section > .gr-nh-sechead {
+	box-sizing: border-box;
+	height: auto !important;
+	padding: 24px 24px 14px !important;
+}
+/* narrow windows: Steam's dark blue bands, entries from edge to edge */
+@media (max-width: 910px) {
+	.gr-newshub .gr-nh-main > div > div > .Panel > div {
+		background: none !important;
+	}
+	.gr-newshub .gr-nh-item {
+		box-sizing: border-box;
+		padding: 0 24px 20px !important;
+	}
+	.gr-newshub .gr-nh-card > div > div > div {
+		box-sizing: border-box;
+		padding: 12px !important;
+	}
+	/* (pictures are wider than their card) */
+	.gr-newshub .gr-nh-card div {
+		max-width: 100% !important;
+	}
+	.gr-newshub .gr-nh-blur + div > div {
+		width: 100% !important;
+		height: auto !important;
+	}
+	.gr-newshub .gr-nh-item .gr-nh-headline {
+		font-size: 17px !important;
+	}
+	/* (several news of one game stand in a row to scroll) */
+	.gr-newshub .gr-nh-group {
+		box-sizing: border-box;
+		padding: 14px 0 4px !important;
+		overflow: hidden;
+	}
+	.gr-newshub .EventTileCarouselCtn .ScrollSnapCarousel {
+		box-sizing: border-box;
+		gap: 12px;
+		width: 100% !important;
+		margin: 8px 0 0 !important;
+		padding: 0 12px 10px !important;
+		overflow-y: hidden !important;
+		scroll-padding: 0 12px;
+	}
+	.gr-newshub .EventTileCarouselCtn .ScrollSnapCarousel > .Panel {
+		flex: none;
+		width: calc(100% - 24px) !important;
+	}
+	.gr-newshub .EventTileCarouselCtn .ScrollSnapCarousel > .Panel > div,
+	.gr-newshub .EventTileCarouselCtn .gr-nh-card {
+		box-sizing: border-box;
+		width: 100% !important;
+	}
+	.gr-newshub .EventTileCarouselCtn .gr-nh-card > div {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.gr-newshub .gr-nh-card div:has(> .YoutubePreviewContainer) {
+		justify-content: flex-start !important;
+	}
+	.gr-newshub .gr-nh-card .YoutubePreviewContainer {
+		width: 100% !important;
+	}
+	.gr-newshub .gr-nh-top > div > div:has(img) {
+		padding: 14px 24px !important;
+	}
+	.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+		font-size: 20px !important;
+	}
+	/* likes, comments and more: under the card on the right, as in wide windows */
+	.gr-newshub .gr-nh-card + div {
+		justify-content: flex-start !important;
+		width: auto !important;
+		margin: 4px 0 0 !important;
+	}
+	.gr-newshub .gr-nh-card + div > div {
+		align-items: center !important;
+		justify-content: flex-end !important;
+		width: auto !important;
+	}
+	.gr-newshub .gr-nh-card + div > div > div {
+		flex: none !important;
+		width: auto !important;
+		padding: 0 8px 0 2px !important;
+	}
+}
+/* "Live": a broadcast */
+.gr-newshub .gr-nh-onair {
+	border-radius: var(--gr-radius-sm);
+	background-color: rgba(11, 11, 13, 0.84) !important;
+	box-shadow: none !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+}
+/* the picture of a major update once more, blurred, as the ground of its card */
+.gr-newshub .gr-nh-blur {
+	display: none !important;
+}
+/* news with a picture on the side, in narrow windows; titles and names */
+.gr-newshub .gr-nh-item :is(div, a) {
+	letter-spacing: 0 !important;
+}
+.gr-newshub .gr-nh-item div {
+	border-color: var(--gr-border) !important;
 }

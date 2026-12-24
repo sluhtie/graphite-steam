@@ -1,0 +1,454 @@
+/* Pages of the community that stand alone: the older header of a game's workshop
+   (its discussions), what guides and trading cards are (/guides, /tradingcards),
+   a broadcast. */
+
+/* --- Workshop of a game, older header ------------------------------------------------- */
+/* a banner with the game's art; name, text and the menu stay, as on the newer pages */
+.workshop_header {
+	display: flex;
+	flex-direction: column;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 auto 6px !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.workshop_header .customBrowseLink {
+	display: none !important;
+}
+.workshop_header .browseAppDetails,
+.workshop_header .customBrowseDescContainer {
+	display: block !important;
+	width: auto !important;
+	height: auto !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.customBrowseDesc {
+	padding: 0 0 12px !important;
+}
+.customBrowseTitle,
+:is(.Portal2CustomTextTitle, .CustomTextTitleDark) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+}
+.customBrowseText,
+:is(.Portal2CustomTextDesc, .CustomTextDescDark, .CustomTextDescLight) {
+	max-width: 760px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.customBrowseDesc a {
+	color: var(--gr-accent) !important;
+	text-decoration: none !important;
+}
+.workshop_browse_menu_area {
+	flex-wrap: wrap;
+	gap: 6px !important;
+	height: auto !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.workshop_browse_tab {
+	padding: 0 !important;
+	border: 0 !important;
+	line-height: 1 !important;
+}
+.workshop_browse_tab a,
+.workshop_browse_tab a.dropdown {
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 13px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.workshop_browse_tab a.dropdown::after {
+	content: "";
+	width: 11px;
+	height: 11px;
+	margin-inline-start: 7px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 11px no-repeat;
+	mask: var(--gr-icon-chevron) center / 11px no-repeat;
+	opacity: 0.7;
+}
+.workshop_browse_tab a:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.workshop_browse_tab.active a,
+.workshop_browse_tab.active a:hover {
+	border-color: transparent !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.workshop_browse_search {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+}
+.workshop_browse_search input.search_text {
+	flex: 1 1 auto;
+	width: auto !important;
+	min-width: 0;
+	height: 30px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-style: normal !important;
+}
+
+/* --- "Steam Guides" (/guides) ------------------------------------------------------------ */
+.gr-c-guides .main_content {
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 980px;
+	padding: 0 16px 40px !important;
+	background: none !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-c-guides .page_top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	width: auto !important;
+	height: auto !important;
+	padding: 26px 0 0 !important;
+	background: none !important;
+}
+.gr-c-guides :is(.page_top_text, .num_guides_section) {
+	position: static !important;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.gr-c-guides .page_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+}
+.gr-c-guides .page_desc {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	line-height: 22px !important;
+}
+.gr-c-guides .num_guides {
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	line-height: 24px !important;
+}
+.gr-c-guides .section_header {
+	margin: 30px 0 8px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+}
+.gr-c-guides .section_body,
+.gr-c-guides .instructions_text {
+	width: auto !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+.gr-c-guides :is(.section_body_title, .instructions_title) {
+	padding-block: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.gr-c-guides .instructions_title {
+	padding-top: 12px !important;
+}
+.gr-c-guides .section_body > a {
+	color: var(--gr-accent) !important;
+	font-size: inherit !important;
+	text-decoration: none !important;
+}
+.gr-c-guides .preview_images img {
+	box-sizing: border-box;
+	max-width: 100%;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	filter: grayscale(1);
+}
+.gr-c-guides :is(.small_caption, .medium_caption, .medium_caption a, .large_caption) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.gr-c-guides .large_caption {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-c-guides .caption_with_bg {
+	box-sizing: border-box;
+	height: auto !important;
+	padding: 10px 14px !important;
+	background: none !important;
+}
+.gr-c-guides .info_icon {
+	display: none !important;
+}
+.gr-c-guides .guide_example {
+	box-sizing: border-box;
+	height: 78px !important;
+	margin: 0 8px 8px 0 !important;
+	padding: 6px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-c-guides .guide_preview_image {
+	border-radius: var(--gr-radius-sm);
+}
+.gr-c-guides :is(.guide_app_name, .guide_author, .guide_author a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.gr-c-guides .guide_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.gr-c-guides .page_footer {
+	width: auto !important;
+	margin-top: 20px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.gr-c-guides .footer_section {
+	box-sizing: border-box;
+	border: 0 !important;
+}
+.gr-c-guides :is(.footer_section_title, .footer_text a) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	text-transform: none !important;
+}
+.gr-c-guides .footer_section_title {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.gr-c-guides .footer_text {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	line-height: 1.5 !important;
+}
+
+/* --- "Steam Trading Cards" (/tradingcards) -------------------------------------------------- */
+/* large art at fixed places with words between it: the words, in cards */
+.gr-c-tradingcards :is(.section_bg, .section_bg.profile_customization, .section, .section.profile_customization) {
+	border: 0 !important;
+	background: none !important;
+}
+.gr-c-tradingcards .main_content {
+	padding: 0 0 60px;
+}
+.gr-c-tradingcards .section_bg {
+	min-width: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+}
+/* ("and more." under a picture) */
+.gr-c-tradingcards .section.rewards .info_text:has(> .super_title:only-child) {
+	display: none !important;
+}
+.gr-c-tradingcards .positioned_image {
+	display: none !important;
+}
+.gr-c-tradingcards .section {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+	gap: 12px;
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 982px;
+	height: auto !important;
+	margin: 0 auto !important;
+	padding: 0 16px 12px !important;
+}
+.gr-c-tradingcards .section > div:empty,
+.gr-c-tradingcards .FixedElementOnScrollWrapper_padding {
+	display: none !important;
+}
+.gr-c-tradingcards :is(.info_text, .info_text.info_text_wide) {
+	position: static !important;
+	box-sizing: border-box;
+	width: auto !important;
+	height: auto !important;
+	padding: 16px 18px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface);
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+}
+.gr-c-tradingcards :is(.title, .sub_title, .main_title) {
+	position: static !important;
+	padding: 0 0 4px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 22px !important;
+}
+.gr-c-tradingcards .super_title {
+	float: none !important;
+	height: auto !important;
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+}
+.gr-c-tradingcards .info_text a {
+	color: var(--gr-accent) !important;
+	font-weight: 400 !important;
+	text-decoration: none !important;
+}
+/* title and links to the parts */
+.gr-c-tradingcards #TopBarNavigation {
+	position: static !important;
+	display: flex;
+	flex-flow: row-reverse wrap-reverse;
+	justify-content: flex-end;
+	grid-column: 1 / -1;
+	gap: 2px;
+	width: auto !important;
+	height: auto !important;
+	padding: 26px 0 8px !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-c-tradingcards #TopBarNavigation > div:not(.navigation_link) {
+	display: none;
+}
+.gr-c-tradingcards .navigation_link {
+	float: none !important;
+	padding: 0 !important;
+}
+.gr-c-tradingcards .navigation_link a {
+	display: block;
+	padding: 0 13px !important;
+	border-radius: 999px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 34px !important;
+	text-decoration: none !important;
+}
+.gr-c-tradingcards .navigation_link a:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text) !important;
+}
+.gr-c-tradingcards .navigation_link:nth-last-child(1 of .navigation_link) {
+	flex: 0 0 100%;
+}
+.gr-c-tradingcards .navigation_link:nth-last-child(1 of .navigation_link) a {
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+}
+.gr-c-tradingcards .group_link {
+	display: none !important;
+}
+
+/* --- A broadcast (/broadcast/watch/<id>) ----------------------------------------------------- */
+.gr-c-broadcast .ChatPanel {
+	border-inline-start: 1px solid var(--gr-border);
+	background: var(--gr-surface) !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-c-broadcast .ChatMessages span {
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.gr-c-broadcast .DialogButton.Secondary {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+/* the game's picture once more, blurred, behind its price */
+.gr-c-broadcast .StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child > div:last-child:has(> .CapsuleImageCtn) {
+	display: none !important;
+}
+.gr-light {
+	font-family: var(--gr-font) !important;
+	font-weight: 400 !important;
+}
+/* thin headings in capitals */
+.gr-thin {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-thin + div {
+	border-color: var(--gr-border) !important;
+}

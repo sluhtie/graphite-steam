@@ -1,159 +1,756 @@
-/* Inventory, trade offers and other "small header" profile subpages. */
+/* Inventory, gifts and trade offers of a profile (/id/<name>/inventory,
+   /inventory/history, /tradeoffers). */
 
-/* Small profile header (avatar + "name » Inventory") */
-.profile_small_header_bg,
-.profile_small_header_texture {
-	background: transparent !important;
-	background-image: none !important;
-	box-shadow: none !important;
-}
-.profile_small_header_texture {
-	border-bottom: 1px solid var(--gr-border);
-}
-.profile_small_header_name a,
-.profile_small_header_name,
-.profile_small_header_location {
-	color: var(--gr-text) !important;
-	font-weight: 600 !important;
-}
-.profile_small_header_arrow,
-.profile_small_header_location {
-	color: var(--gr-text-3) !important;
-}
-.profile_small_header_avatar .playerAvatar img {
-	border-radius: var(--gr-radius-sm);
-}
-
-/* Game tabs */
+/* --- Games ------------------------------------------------------------------------------ */
 .games_list_tabs_ctn {
-	background: transparent !important;
-	border: none !important;
-	box-shadow: none !important;
+	margin: 0 !important;
 	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
 }
 .games_list_tabs {
-	display: flex !important;
-	flex-wrap: wrap;
-	gap: 6px;
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+	gap: 8px;
+	padding: 0 !important;
 }
-.games_list_tab {
-	background: var(--gr-surface-2) !important;
+.games_list_tab,
+a.games_list_tab {
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	height: 48px;
+	margin: 0 !important;
+	padding: 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
 	box-shadow: none !important;
-	margin: 0 !important;
+	line-height: 1.3 !important;
 	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
 }
 .games_list_tab:hover {
-	background: var(--gr-surface-3) !important;
+	background: var(--gr-surface-2) !important;
 }
-.games_list_tab.active {
-	background: var(--gr-surface-3) !important;
-	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
+.games_list_tab.active,
+.games_list_tab.active:hover {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	background: color-mix(in srgb, var(--gr-accent) 12%, transparent) !important;
 }
-.games_list_tab_name {
+.games_list_tab > span {
+	float: none !important;
+	flex: 0 0 auto;
+	line-height: 1.3 !important;
+}
+.games_list_tab > .games_list_tab_icon {
+	display: flex !important;
+	align-items: center;
+	width: auto !important;
+	height: 28px;
+}
+.games_list_tab_icon img {
+	display: block;
+	width: 28px !important;
+	height: 28px !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+.games_list_tab > .games_list_tab_name {
+	flex: 0 1 auto;
+	max-width: none !important;
+	min-width: 0;
 	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
 	font-weight: 500 !important;
 }
 .games_list_tab_number {
+	padding-inline-start: 6px !important;
 	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
 }
 .games_list_tab_separator,
 .games_list_tab_row_separator {
 	display: none !important;
 }
+/* "Active inventories", "Unavailable inventories" (opens on click) */
+.games_list_separator,
+.games_list_separator.actionable:hover {
+	justify-content: flex-start !important;
+	gap: 10px;
+	margin: 0 !important;
+	padding: 0 0 10px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 20px !important;
+	text-transform: none !important;
+}
+.games_list_tabs_ctn + .games_list_separator {
+	padding-top: 18px !important;
+	color: var(--gr-text-2) !important;
+	font-weight: 500 !important;
+}
+.games_list_separator.actionable:hover {
+	color: var(--gr-text) !important;
+}
+.games_list_separator .arrow {
+	border-width: 5px 4px 0 !important;
+	border-color: var(--gr-text-3) transparent transparent !important;
+}
 
-/* Inventory body */
-#tabcontent_inventory,
-.inventory_page_right,
-.inventory_iteminfo,
-.inventory_rightnav {
-	background: transparent !important;
-	border: none !important;
+/* --- Items --------------------------------------------------------------------------------- */
+:is(.inventory_page_right, .inventory_rightnav, .trade_item_box, #inventories.trade_item_box) {
+	border: 0 !important;
+	background: none !important;
 	box-shadow: none !important;
 }
-#tabcontent_inventory {
-	background: var(--gr-surface) !important;
+#tabcontent_inventory,
+#tabcontent_pendinggifts.no_pending_gifts {
+	margin-top: 16px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
 	/* no extra padding: Steam's float layout needs the full width */
 }
-.trade_item_box,
-#inventories.trade_item_box {
-	background: transparent !important;
-	border: none !important;
-}
-.inventory_page .itemHolder,
-.itemHolder {
-	background-color: var(--gr-surface-2) !important;
-	background-image: none !important;
-	border: 1px solid var(--gr-border) !important;
-	border-radius: var(--gr-radius-sm) !important;
-	box-sizing: border-box !important;
+/* the game's logo over its items: the list above already names it */
+#inventory_logos,
+.view_inventory_logo {
+	height: 0 !important;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
 	overflow: hidden;
 }
+.itemHolder {
+	box-sizing: border-box !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
 .itemHolder.disabled {
-	background-color: color-mix(in srgb, var(--gr-surface-2) 60%, transparent) !important;
+	background: color-mix(in srgb, var(--gr-surface-2) 60%, transparent) !important;
 }
-.item.app730,
-.inventory_page .item {
-	border-radius: var(--gr-radius-sm) !important;
-}
-.inventory_item_link:hover + *,
 .itemHolder:hover {
 	border-color: color-mix(in srgb, var(--gr-text) 25%, transparent) !important;
 }
-.inventory_page_left .pagecontrol_element,
-.pagebtn {
-	background: var(--gr-surface-3) !important;
-	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-text) !important;
+/* (Steam puts an item's color on its frame and paints the box: a line under it is
+   enough, as on the market) */
+.trade_item_box .item,
+.itemHolder .item,
+.item_desc_content .item {
+	box-sizing: border-box;
+	border-width: 0 0 2px !important;
+	border-radius: 0 !important;
+	background: none !important;
 }
-.pagecontrol_element.disabled,
-.pagebtn.disabled {
+.view_inventory_page .item:is(.activeInfo, :hover) {
+	background-image: none !important;
+}
+.itemHolder .item.activeInfo {
+	box-shadow: inset 0 0 0 2px var(--gr-accent);
+}
+/* the item picked: picture, name, game, texts, market */
+.inventory_iteminfo {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.item_desc_content,
+.inventory_iteminfo .item_desc_content {
+	background: none !important;
+}
+/* (the newer one, React, has the item's color on a thick frame and a light behind) */
+:is(#iteminfo0, #iteminfo1) > div > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, var(--gr-surface) 50%, var(--gr-surface-2)) !important;
+	overflow: hidden;
+}
+:is(#iteminfo0, #iteminfo1) h1,
+:is(#iteminfo0, #iteminfo1) h1 span {
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 24px !important;
+}
+:is(#iteminfo0, #iteminfo1) > div > div > div:last-child:not(:first-child) {
+	border-top: 1px solid var(--gr-border);
+	background: none !important;
+}
+.item_desc_content :is(.item_desc_description, .item_desc_descriptors, .descriptor),
+.item_desc_content .item_desc_descriptors {
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.5;
+}
+.item_desc_content .hover_item_name {
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+:is(.item_desc_game_info, .item_desc_game_info div, .hover_item_name_conversion, .fraud_warning_sub_text, .not_tradable_note a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+.item_market_actions {
+	border-top: 1px solid var(--gr-border);
+	background: none !important;
+}
+a.item_action,
+.item_market_action_button {
+	border-radius: 999px !important;
+}
+.fraud_warning_box {
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface-2) !important;
+}
+/* pages */
+.pagecontrol_element.pagecounts {
+	height: 28px !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 28px !important;
+}
+.pagecounts span {
+	color: inherit !important;
+	font-size: inherit !important;
+}
+.pagecontrol_element.disabled {
 	opacity: 0.4;
 }
 
-/* Filter row */
-.filter_search_box {
-	height: 32px !important;
-}
-.filter_ctn,
-.filter_tag_options,
+/* --- Search and filters ---------------------------------------------------------------------- */
+.gr-com .filter_label,
+.gr-com .filter_ctn,
 .econ_tag_filter_category {
-	background: transparent !important;
+	background: none !important;
 	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.filter_tag_button {
+	height: 32px !important;
+	border-radius: 999px !important;
+}
+.filter_tag_button > span {
+	align-items: center;
+	height: 100%;
+	padding: 0 14px !important;
+	background: none !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 30px !important;
+}
+input.filter_search_box {
+	height: 32px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+input.filter_search_box::placeholder {
+	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+}
+.filter_tag_options {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: none !important;
+}
+#filter_control.filtered,
+#inventories.filtered,
+.filter_tag_options.filtered {
+	border: 1px solid color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
 }
 .econ_tag_filter_category_label {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+.econ_tag_filter_collapsable_tags_showlink {
 	color: var(--gr-text-3) !important;
+}
+#contextselect_trigger,
+html:not(.GamepadMode) #contextselect_trigger {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background-color: var(--gr-surface-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
 	font-weight: 600 !important;
 }
 
-/* "More" dropdown + trade offers button */
+/* --- Notices ------------------------------------------------------------------------------------ */
+:is(.missing_items_in_escrow, .listed_item_help_link_ctn, .provisional_item_help_link_ctn, .provisional_trades_hl, .inventory_load_error, .economy_popup_msg) {
+	padding: 12px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.5 !important;
+}
+.inventory_load_error {
+	margin: 0 10px 16px !important;
+}
+.inventory_load_error :is(.message, .inventory_load_error_header) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.economy_popup_msg b {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.welcome_dismiss {
+	border-radius: 999px;
+	background-color: transparent !important;
+	opacity: 0.7;
+}
+:is(.listed_item_caption, .provisional_item_caption) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.alertbox_header,
+.alertbox_header :is(.leftcap, .rightcap) {
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.alertbox_content {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.alertbox_scrollcontrol,
+.alertbox_scrollcontrol .scrollcontrol_button {
+	border-color: var(--gr-border) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+}
+
+/* --- Gifts ----------------------------------------------------------------------------------------- */
+.pending_gifts_header {
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.pending_gifts_header span {
+	padding: 0 !important;
+	background: none !important;
+	color: inherit !important;
+}
+:is(.pending_gift, .pending_gift_template_1, .sent_gift) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+:is(.pending_gift .content, .pending_gift_template_1 .content) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+:is(.pending_gift .gift_message, .gift_controls, .gift_controls .gift_status, .accepted_gift_info, .accepted_gift_info a) {
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+:is(.sent_gift .gift_item, .sent_gift .gift_status_area, .sent_gift .gift_item .item_icon) {
+	border-color: var(--gr-border) !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+#pending_gift_link {
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	box-shadow: none !important;
+}
+
+/* --- "More", trade offers ---------------------------------------------------------------------------- */
 .dselect_container .trigger,
 #inventory_more_trigger {
+	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
-	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
 /* only an open list is a menu card: the closed container is an empty 2px
    strip under the button (it showed as a broken line below sort buttons) */
 .dselect_container .dropcontainer {
-	background: transparent !important;
 	border: 0 !important;
+	background: transparent !important;
 	box-shadow: none !important;
 }
 .dselect_container .dropcontainer ul:not(.dropdownhidden) {
-	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
 .dselect_container .dropcontainer a {
-	color: var(--gr-text-2) !important;
 	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.inventory_rightnav :is(.new_trade_offer_btn, .new_trade_offer_btn > span, #inventory_more_trigger) {
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+#inventory_more_droplist {
+	width: max-content !important;
+	padding: 4px !important;
+}
+#inventory_more_droplist a {
+	display: block;
+	padding: 7px 12px !important;
+	border-radius: var(--gr-radius-sm);
+	font-size: 13px !important;
+	line-height: 18px !important;
 }
 .dselect_container .dropcontainer a:hover {
 	background: var(--gr-active) !important;
 	color: var(--gr-text) !important;
+}
+
+/* --- Trade offers (/tradeoffers, /tradeoffers/sent, /tradeoffers/privacy) ------------------------------- */
+.tradeoffer_header {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.tradeoffer_items_ctn,
+.tradeoffer_items_ctn.active,
+.tradeoffer_items_ctn.inactive {
+	padding: 14px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.tradeoffer_items_ctn.active:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent) !important;
+}
+.tradeoffer_items_header {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.tradeoffer_items_rule {
+	height: 1px !important;
+	margin: 12px 0 !important;
+	background: var(--gr-border) !important;
+}
+.tradeoffer_item_list .trade_item {
+	box-sizing: border-box;
+	border-width: 0 0 2px !important;
+	border-radius: var(--gr-radius-8) var(--gr-radius-8) 0 0 !important;
+	background: var(--gr-surface-2) !important;
+}
+.tradeoffer_items_banner,
+.tradeoffer_items_banner:is(.accepted, .in_escrow) {
+	margin: -14px -16px 14px !important;
+	padding: 10px 14px !important;
+	border-radius: 0 !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.tradeoffer_items_banner.accepted {
+	color: var(--gr-sale) !important;
+}
+:is(.tradeoffer_footer, .tradeoffer_hint, .tradeoffer_hint p) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.tradeoffer_hint h2 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.tradeoffer_message .quote {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-style: normal !important;
+}
+.tradeoffer_message .quote_arrow {
+	display: none !important;
+}
+.tradeoffer_welcome_ctn {
+	padding: 90px 10% !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.tradeoffer_welcome_ctn h2 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+}
+.tradeoffer_welcome_ctn :is(p, a) {
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.tradeoffer_welcome_ctn .content {
+	padding-top: 0 !important;
+}
+.trade_offers_escrow_explanation {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.trade_offers_escrow_explanation .title {
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.trade_offers_escrow_explanation .subtitle {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+/* who may send you some, your link */
+.tradeoffer_privacy_box {
+	margin: 0 0 12px !important;
+	padding: 18px 20px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.tradeoffer_privacy_box h2 {
+	margin: 0 0 6px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.tradeoffer_privacy_box p {
+	margin: 0 0 10px !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.tradeoffer_privacy_box p.tradeoffer_privacy_note,
+.tradeoffer_privacy_secondary {
+	margin: 10px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.tradeoffer_privacy_box :is(.btn_medium, .btn_medium > span) {
+	border-radius: 999px !important;
+}
+/* column: new offer, incoming, sent ... */
+.rightcol_controls {
+	margin: 0 0 12px !important;
+	padding: 14px 8px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.rightcol_controls + br {
+	display: none;
+}
+.rightcol_controls_content {
+	padding: 0 8px !important;
+}
+.rightcol_controls_rule {
+	height: 1px !important;
+	margin: 12px 8px !important;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+.rightcol_controls .new_trade_offer_btn,
+.rightcol_controls .new_trade_offer_btn > span {
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+a.right_controls_large_block {
+	margin: 0 0 10px !important;
+}
+.right_controls_large_block div.title,
+.rightcol_controls_content > a.whiteLink,
+.rightcol_controls_secondary_link_ctn > a.whiteLink {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+.right_controls_large_block div.secondary,
+.right_controls_large_block div.secondary b,
+.right_controls_secondary_link {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	text-decoration: none !important;
+}
+.right_controls_secondary_link:hover {
+	color: var(--gr-text) !important;
+}
+/* the open one: a blue arrow, now a tint */
+:is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) {
+	inset: -6px -10px -5px !important;
+	width: auto !important;
+	height: auto !important;
+	border-radius: var(--gr-radius-8);
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+}
+:is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) ~ :is(.title, a) {
+	color: var(--gr-accent) !important;
+}
+/* "Trade protection" */
+.trade_protection_modal_container :is(.callout, .trade_protection_description span) {
+	color: var(--gr-text) !important;
+}
+.trade_protection_modal_container > img {
+	display: none !important;
+}
+.trade_protection_example {
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+}
+
+/* --- History of an inventory (/inventoryhistory) ------------------------------------------------------------ */
+.inventory_history_pagingrow {
+	margin: 0 0 8px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.inventory_history_pagingrow a {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+.tradehistoryrow,
+.tradehistoryrow:nth-child(even) {
+	margin: 0 0 8px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.tradehistory_date {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.tradehistory_timestamp {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+}
+.tradehistory_event_description,
+.history_item {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.tradehistory_items_plusminus {
+	color: var(--gr-text-3) !important;
+}
+.tradehistory_items img {
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+}
+#load_more_button {
+	min-width: 0 !important;
+	height: auto !important;
+	padding: 9px 18px !important;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+#load_more_button:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.inventory_history_active_filter {
+	padding: 4px 10px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+}
+:is(.inventory_history_message, .inventory_history_message.inventory_history_message_blue, .inventory_history_unsettled) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.econ_tag_filter_category > select {
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+}
+.econ_tag_filter_label > span {
+	text-shadow: none !important;
 }

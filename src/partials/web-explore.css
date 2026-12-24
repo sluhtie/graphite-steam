@@ -1,0 +1,894 @@
+/* Discovery queue, new and upcoming releases, recommendations (yours, by friends,
+   similar games, the community's) and popular tags: older pages with readable
+   class names. */
+
+/* section headings of all older store pages (the game page has its own, web-app.css) */
+html.gr-store body:not(.app) .page_content h2:not(.pageheader, .cta_title, .single_title) {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.35 !important;
+	text-transform: none !important;
+}
+html.gr-store .page_content h2 .header_inline {
+	margin-left: 4px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+.page_content h2 .home_actions_icon {
+	display: none !important;
+}
+.page_content h2 > a:first-of-type {
+	color: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	letter-spacing: inherit !important;
+	text-transform: none !important;
+}
+
+/* --- Discovery queue --------------------------------------------------------------------- */
+.queue_page_desc,
+.tag_browse_header_desc {
+	max-width: 760px;
+	margin-top: 4px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.discovery_queue .dq_item {
+	border-radius: var(--gr-radius-12);
+	overflow: hidden;
+	box-shadow: 0 0 0 1px var(--gr-border), 0 12px 30px rgba(0, 0, 0, 0.4) !important;
+}
+.discovery_queue_customize_ctn {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.discovery_queue_customize_ctn > span {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+.explore_rightcol_box {
+	padding: 14px 16px !important;
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface) !important;
+}
+.explore_rightcol_header,
+.explore_rightcol_explain,
+.explore_rightcol_text {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 1.5 !important;
+}
+.explore_rightcol_header {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.explore_rightcol_count {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.5 !important;
+}
+.gr-p-explore .leftcol h2.pageheader {
+	margin: 0 0 8px !important;
+	padding: 0 !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.gr-p-explore .faq_question {
+	padding: 14px 0 2px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+}
+.gr-p-explore .faq_answer,
+.gr-p-explore .leftcol p {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.55 !important;
+}
+
+/* --- Upcoming releases: the two large capsules like those on "New releases" ---------------- */
+.comingsoon_headercap {
+	overflow: hidden;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.comingsoon_headercap:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important;
+}
+.comingsoon_headercap .info {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+
+/* --- "Popular upcoming releases": rows, and a preview of the one under the mouse -------------
+   The old front page's lists, which only these pages still have: both in pale blue. */
+.gr-p-explore .tab_see_more {
+	background: none !important;
+}
+.gr-p-explore .tab_item {
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-p-explore .tab_item:hover,
+.gr-p-explore .tab_item.focus {
+	margin-inline-end: 0 !important;
+	padding-inline-end: 0 !important;
+	background: var(--gr-surface-2) !important;
+}
+.gr-p-explore .tab_item_cap img {
+	border-radius: var(--gr-radius-sm);
+}
+.gr-p-explore .home_rightcol,
+.gr-p-explore #tab_preview_container {
+	background: none !important;
+}
+.gr-p-explore .tab_preview {
+	box-sizing: border-box;
+	top: 0 !important;
+	inset-inline: 10px 0 !important;
+	padding: 14px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-p-explore .home_rightcol .tab_preview .tab_title {
+	height: auto !important;
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 17px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.35 !important;
+}
+.gr-p-explore .tab_review_summary {
+	width: auto !important;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.gr-p-explore .tab_review_summary > * {
+	display: inline !important;
+	margin-right: 6px;
+	color: inherit;
+}
+.gr-p-explore .tab_preview .tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	height: 22px !important;
+	margin: 0 0 12px !important;
+	overflow: hidden;
+}
+.gr-p-explore .tab_preview .tags > a {
+	box-sizing: border-box;
+	height: 22px;
+	margin: 0 !important;
+	padding: 0 9px !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	line-height: 22px !important;
+}
+.gr-p-explore .tab_preview .screenshot {
+	margin-top: 8px !important;
+	border-radius: var(--gr-radius-8);
+}
+/* "Customize your queue" */
+.gr-p-explore .btnv6_blue_hoverfade span {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+/* --- Recommendations ------------------------------------------------------------------------- */
+.gr-p-recommended :is(.page_background, .page_background > .page_header_ctn) {
+	background: none !important;
+}
+.gr-p-recommended :is(.page_content, .page_header_ctn .page_content) {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	margin: 0 auto !important;
+	background: none !important;
+}
+.gr-p-recommended .search > .page_content {
+	padding-top: 28px !important;
+}
+.gr-p-recommended .search > .page_content > h2.pageheader {
+	font-size: 28px !important;
+}
+.gr-p-recommended .recommendation_title_area {
+	padding: 0 !important;
+}
+.gr-p-recommended .recommendation_section h2.pageheader {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.gr-p-recommended .recommendation_section h2 .right,
+.gr-p-recommended .recommendation_section h2.pageheader > a {
+	margin-left: auto;
+	letter-spacing: 0 !important;
+}
+.gr-p-recommended .recommendation_section h2.pageheader > a {
+	padding: 0 12px;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 28px !important;
+}
+.recommendation_bodytext {
+	margin: 0 0 8px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+/* one game large: picture, reason, price */
+.recommendation_highlight {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.recommendation_highlight .header_image,
+.recommendation_area_content ~ .app_and_morebtn_ctn .app_header,
+.recommendation_row .recommendation_app,
+.app_header.app_impression_tracked {
+	border: 0 !important;
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+	background: none !important;
+}
+.recommendation_highlight .highlight_description h2 {
+	margin: 0 0 4px !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+}
+.recommendation_highlight .highlight_description h4,
+.morelikethis_block h4 {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+.btn_addtocart.btn_clickfordetails,
+.btn_addtocart.btn_clickfordetails > * {
+	width: auto !important;
+	white-space: nowrap;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.game_purchase_action .btn_addtocart.btn_clickfordetails a.btn_addtocart_content {
+	padding: 0 14px !important;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+.recommendation_btn {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+.recommendation_btn:hover {
+	color: var(--gr-text) !important;
+}
+/* the row of smaller ones under it */
+.recommendation_carousel {
+	background: none !important;
+}
+.recommendation_carousel_item h4 {
+	overflow: hidden;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.recommendation_carousel_item .carousel_cap {
+	position: relative;
+	display: block;
+}
+.recommendation_carousel_item .carousel_cap .ds_flag {
+	top: 14px !important;
+	left: 14px !important;
+}
+.recommendation_carousel_item .small_cap_img {
+	border-radius: var(--gr-radius-8);
+}
+.recommendation_carousel .scroll_btn {
+	display: grid !important;
+	place-items: center;
+	background: none !important;
+	color: var(--gr-text-2);
+}
+.recommendation_carousel .scroll_btn::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 16px 16px no-repeat;
+	transform: rotate(90deg);
+}
+.recommendation_carousel .scroll_btn.right::before {
+	transform: rotate(-90deg);
+}
+.recommendation_carousel .scroll_btn:hover {
+	color: var(--gr-text);
+}
+.recommendation_carousel .scroll_btn.disabled {
+	opacity: 0.25;
+}
+/* what friends wrote */
+.recommendation_area_ctn.recommendation_detail,
+.recommendation_row {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.recommendation_row .header {
+	padding: 0 !important;
+	background: none !important;
+}
+.recommendation_row .commentCount {
+	display: none !important;
+}
+.recommendation_row .quote,
+.recommendation_area .quote,
+.quote.quote_serif {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-style: normal !important;
+	line-height: 1.55 !important;
+}
+.recommendation_row .quote *,
+.recommendation_area .quote * {
+	font-style: normal !important;
+}
+.recommendation_row .persona_name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 600 !important;
+}
+.recommendation_row .posted_date {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.gr-p-recommended [class*="friend_block_avatar"],
+.gr-p-recommended :is(.friend_block_avatar, .friend_block_avatar_92) img {
+	background: none !important;
+}
+.gr-p-recommended :is(.friend_block_avatar, .friend_block_avatar_92) img {
+	padding: 0 !important;
+	border-radius: var(--gr-radius-8);
+}
+
+/* --- Friend activity, popular tags: tabs as pills --------------------------------------------- */
+:is(.gr-p-recommended, .gr-p-tag) .tabbar {
+	display: flex !important;
+	gap: 4px;
+	height: auto !important;
+	margin: 0 0 14px !important;
+	border: 0 !important;
+}
+:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab {
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab > div {
+	height: 34px !important;
+	padding: 0 14px !important;
+	border-radius: 999px !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 34px !important;
+	text-shadow: none !important;
+}
+:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab:hover > div {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab.active > div {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+.friendactivity_tab_header {
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.friendactivity_togglebtns {
+	padding-right: 0 !important;
+}
+.friendactivity_togglebtns :is(.view_active, .view_inactive) {
+	padding: 4px 10px !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.friendactivity_togglebtns .view_inactive:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.friendactivity_togglebtns .view_active {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.friendactivity_tab_row {
+	margin: 0 !important;
+	border-top: 1px solid var(--gr-border);
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.friendactivity_tab_row img {
+	border-radius: var(--gr-radius-sm);
+}
+/* how long, as a bar behind the number */
+.friendactivity_tab_row .time_bar {
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface-2) !important;
+}
+.gr-p-recommended .rightcol .block {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+}
+.gr-p-recommended .rightcol .block_header {
+	height: auto !important;
+	padding: 14px 16px 4px !important;
+	background: none !important;
+}
+.gr-p-recommended .rightcol .block_header div {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.gr-p-recommended .rightcol .block_content_inner {
+	padding: 8px 16px !important;
+	border: 0 !important;
+	background: none !important;
+}
+.gr-p-recommended .friend_block_text > div {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 1.35 !important;
+}
+
+/* --- "More like this" ----------------------------------------------------------------------------- */
+.morelikethis_border {
+	display: none !important;
+}
+.similar_grid_ctn {
+	gap: 20px 12px;
+}
+.similar_grid_item {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.similar_grid_capsule {
+	display: block;
+	width: auto !important;
+	height: auto !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-12);
+	overflow: hidden;
+	box-shadow: 0 0 0 1px var(--gr-border);
+}
+.similar_grid_capsule img {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+}
+.similar_grid_price {
+	margin: 8px 0 4px !important;
+}
+.similar_grid_price .regular_price {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divider {
+	margin: 44px 0 14px !important;
+	border: 0 !important;
+}
+
+/* --- "The community recommends" --------------------------------------------------------------------- */
+.gr-p-communityrecommendations {
+	& .page_content {
+		box-sizing: border-box;
+		width: min(1200px, 100% - 48px) !important;
+		margin: 0 auto !important;
+		padding-top: 28px !important;
+	}
+	& .header_area h2.pageheader {
+		margin: 0 !important;
+		padding: 0 !important;
+		font-size: 28px !important;
+	}
+	& .header_area h3 {
+		margin: 4px 0 0 !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+	}
+	& .header_area {
+		height: auto !important;
+	}
+	& .trending_reviews_controls_ctn {
+		margin: 16px 0 !important;
+		padding: 0 !important;
+		background: none !important;
+	}
+	& .trending_reviews_controls_ctn :is(.trending_reviews_controls, .preferencesSavedCtn) {
+		background: none !important;
+	}
+	& .trending_reviews_control_header {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13.5px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& #ShowAdvancedControls,
+	& .bottomControls .btn_blue_steamui {
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-2) !important;
+	}
+	& .bottomControls .btn_blue_steamui > span {
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+	}
+	/* a game and what is said about it */
+	& .main_cap_discount {
+		right: 10px !important;
+		bottom: 10px !important;
+		padding: 3px 8px 3px 3px !important;
+		border-radius: var(--gr-radius);
+		background: rgba(11, 11, 13, 0.86) !important;
+	}
+	& .main_cap_discount.no_discount {
+		padding-left: 8px !important;
+	}
+	& .main_cap_discount .discount_prices {
+		flex-direction: row !important;
+		align-items: baseline;
+		gap: 6px;
+		padding: 0 !important;
+		background: none !important;
+	}
+	& .reviewed_app {
+		width: 100% !important;
+		transform: none !important;
+		margin: 0 0 12px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg);
+		overflow: hidden;
+		background: var(--gr-surface) !important;
+		box-shadow: none !important;
+	}
+	& .reviewed_app :is(.reviewed_app_media, .right_col) {
+		border-radius: 0 !important;
+	}
+	& .reviewed_app .right_col {
+		background: none !important;
+	}
+	& .reviewed_app .reviewCopy {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.55 !important;
+	}
+	& .reviewed_app .gradient {
+		background: linear-gradient(to bottom, transparent, var(--gr-surface)) !important;
+	}
+	& .reviewed_app .view_more a {
+		border-radius: 999px !important;
+		padding: 5px 12px !important;
+		font-family: var(--gr-font) !important;
+	}
+	& .reviewed_app .author_block * {
+		font-family: var(--gr-font) !important;
+	}
+	& .reviewed_app .author_block :is(.hours, .vote_info) {
+		color: var(--gr-text-3) !important;
+		font-size: 11px !important;
+	}
+	& .reviewed_app .avatar img {
+		border-radius: var(--gr-radius-8);
+	}
+}
+
+/* --- Popular tags ------------------------------------------------------------------------------------- */
+.gr-p-tag {
+	& .tag_browse_header_area {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	& .tag_browse_description {
+		padding: 0 0 14px !important;
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		font-weight: 400 !important;
+	}
+	& .tag_browse_description > div {
+		color: inherit !important;
+	}
+	& .tag_browse_ctn {
+		gap: 24px !important;
+	}
+	& .tag_browse_tag {
+		height: 32px !important;
+		margin: 0 0 1px !important;
+		padding: 0 10px !important;
+		border-radius: var(--gr-radius-8);
+		background: none !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		line-height: 32px !important;
+	}
+	& .tag_browse_tag:hover {
+		background: var(--gr-hover) !important;
+		color: var(--gr-text) !important;
+	}
+	& .tag_browse_tag.active {
+		background: var(--gr-surface-2) !important;
+		color: var(--gr-text) !important;
+	}
+	& .browse_tag_games {
+		padding: 0 !important;
+		background: none !important;
+	}
+	& .browse_tag_games h3 {
+		align-items: center;
+	}
+	& .browse_tag_games .tag_name {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+	}
+	& .browse_tag_games h3 .btnv6_blue_hoverfade {
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: none !important;
+	}
+	& .browse_tag_games h3 .btnv6_blue_hoverfade > span {
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+		font-weight: 500 !important;
+		letter-spacing: 0 !important;
+	}
+	& .browse_tag_game_cap {
+		border-radius: var(--gr-radius);
+		overflow: hidden;
+	}
+	& .browse_tag_game_name {
+		margin-top: 6px;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13.5px !important;
+		font-weight: 500 !important;
+	}
+	& .browse_tag_game_price {
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+	}
+}
+
+/* "Make your own recommendations" */
+.recommendation_makeyourown {
+	box-sizing: border-box;
+	display: flow-root;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.recommendation_makeyourown .quote_arrow {
+	display: none !important;
+}
+.recommendation_makeyourown_instructions {
+	padding: 12px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.55 !important;
+}
+.recommendation_makeyourown_instructions .btn_checkout_green .text {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 34px;
+	padding: 0 16px;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background: var(--gr-surface-2);
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.recommendation_makeyourown_instructions .btn_checkout_green:hover .text {
+	background: var(--gr-surface-3);
+}
+/* "Friends' favorite games", "Most recently viewed by you": title, note, "See all" */
+.gr-p-recommended .recommendation_mainsection > h2.pageheader {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.gr-p-recommended .recommendation_mainsection > h2 .recommendation_bodytext {
+	margin: 0 !important;
+	letter-spacing: 0 !important;
+}
+.gr-p-recommended .recommendation_mainsection > h2 .right {
+	float: none !important;
+	margin-left: auto;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+}
+/* games friends play: cover, who and how long. In a blue box */
+.friendplaytime_ctn {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 14px;
+}
+.friendplaytime_ctn > .friend_games_clear_ctn {
+	display: none;
+}
+.friendplaytime_game {
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.friendplaytime_appheader {
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+}
+.friendplaytime_appheader img {
+	display: block;
+	box-sizing: border-box;
+	width: 100% !important;
+	height: auto !important;
+	border: 0 !important;
+}
+.friendplaytime_game .friend_blocks_row {
+	margin: 12px 14px 0 !important;
+}
+.friendplaytime_hours {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.friendplaytime_buttons {
+	margin: 0 14px 14px !important;
+}
+/* (lines at the ends of the rows of covers) */
+.recommendation_carousel :is(.recommendation_carousel_view, .scroll_btn) {
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+/* narrow windows: the row of covers ends at the arrow, whatever fits in between */
+.recommendation_carousel_view {
+	width: auto !important;
+}
+.gr-p-recommended :is(.quote, .recommendation_makeyourown_instructions) {
+	box-sizing: border-box !important;
+	max-width: 100% !important;
+}
+@media (max-width: 910px) {
+	.gr-p-recommended .btn_clickfordetails {
+		display: none !important; /* (the cover next to it leads there as well) */
+	}
+}
+/* "Community recommendations": frames of avatars, arrows under the covers */
+.author_block :is(.playerAvatar, img) {
+	background: none !important;
+}
+.paging_thumbs .arrow {
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+}
+.paging_thumbs .arrow:hover {
+	background: var(--gr-surface-3) !important;
+}
+.home_block_footer {
+	color: var(--gr-text-3) !important;
+}
+.pagebtn {
+	border-color: var(--gr-border) !important;
+}

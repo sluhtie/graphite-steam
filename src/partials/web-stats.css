@@ -1,0 +1,284 @@
+/* Leaderboards of a game (/stats/<app>/leaderboards), a player's awards
+   (/id/<name>/awards) and what those pages say when something went wrong. The
+   achievements are React: web-template.css. */
+
+/* --- Header: the game --------------------------------------------------------------- */
+.profile_subpage_column .profile_small_header_texture > div:not([class]) {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 2px;
+	padding: 24px 0 0;
+}
+.profile_subpage_column .profile_small_header_texture :is(h1, h2) {
+	margin: 0 !important;
+	padding: 0 !important;
+	padding-inline-start: 26px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+}
+.profile_subpage_column .profile_small_header_texture h2 {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+}
+.profile_small_header_additional .gameLogo {
+	margin-top: 12px;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.profile_small_header_additional .gameLogo img {
+	border: 0 !important;
+	border-radius: var(--gr-radius-8);
+}
+
+/* --- Leaderboards ------------------------------------------------------------------------ */
+#achievementsLink a,
+#friendBoardLink,
+#friendBoardLink a {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+#leaderHeader,
+.achieveHeader {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+#leaderHeader form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px !important;
+}
+#friendBoardLink,
+#leaderHeader form {
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+#leaderHeader select {
+	height: 32px;
+	padding: 0 10px !important;
+	border-radius: var(--gr-radius-8) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+#stats .infoBar {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	height: auto !important;
+	margin: 0 0 8px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+#stats .infoBar .pageLinks,
+#stats .infoBar p {
+	position: static !important;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+#stats .infoBar .pageLink {
+	padding: 5px 9px;
+	border-radius: 999px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	text-decoration: none !important;
+}
+#stats .infoBar .pageLink:hover {
+	background: var(--gr-surface-3);
+	color: var(--gr-text) !important;
+}
+:is(.lbentry, .lbentrySelf) {
+	align-items: center;
+	box-sizing: border-box;
+	height: 48px;
+	margin: 0 0 6px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface);
+	overflow: hidden;
+}
+.lbentrySelf {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent);
+	background: color-mix(in srgb, var(--gr-accent) 10%, transparent);
+}
+:is(.lbentry, .lbentrySelf) :is(.rR, .rRh, .player, .playerh, .score, .scoreh, .globalRank, .globalRankh, .relativeRank) {
+	height: auto !important;
+	padding-block: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	font-variant-numeric: tabular-nums;
+	line-height: 32px !important;
+}
+:is(.lbentry, .lbentrySelf) :is(.player, .playerh) {
+	align-items: center;
+}
+:is(.lbentry, .lbentrySelf) :is(.score, .scoreh) {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+}
+:is(.lbentry, .lbentrySelf) .friendBlockIcon,
+:is(.lbentry, .lbentrySelf) .friendBlockIcon div {
+	display: flex;
+	align-items: center;
+	height: 32px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+:is(.lbentry, .lbentrySelf) .friendBlockIcon {
+	flex: 0 0 auto;
+	width: 44px !important;
+}
+#showButton,
+#mainContents > form input[type="submit"],
+#leaderHeader input[type="submit"],
+#leaderHeader input[type="button"] {
+	height: 32px;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	cursor: pointer;
+}
+#showButton:hover {
+	background: var(--gr-surface-3) !important;
+}
+:is(.lbentry, .lbentrySelf) .friendBlockIcon img {
+	display: block;
+	border-radius: var(--gr-radius-sm);
+}
+a.playerName {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+/* a player's numbers in older games */
+:is(.statBetter, .statBetterOpen) {
+	color: var(--gr-sale) !important;
+}
+:is(.statWorse, .statWorseOpen) {
+	color: #ec7a7e !important;
+}
+.statSame {
+	color: var(--gr-text-2) !important;
+}
+:is(.tabOff, .tabOn) {
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.tabOn {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.tabOn a {
+	color: var(--gr-accent) !important;
+}
+#subtabs {
+	background: none !important;
+}
+:is(.tabOnL, .tabOnR, .tabOffL, .tabOffR) {
+	visibility: hidden;
+}
+.achievementProgressBar {
+	border-radius: 999px;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+
+/* --- Awards ----------------------------------------------------------------------------------- */
+.profile_awards_header_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+}
+.profile_awards_header_subtitle {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+}
+.profile_award {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.profile_award_name {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+
+/* --- "Sorry!" ----------------------------------------------------------------------------------- */
+:is(.profile_subpage_general, .profile_subpage_column) > .maincontent {
+	border: 0 !important;
+}
+.profile_fatalerror {
+	box-sizing: border-box;
+	max-width: 640px;
+	margin: 24px auto !important;
+	padding: 24px 28px 28px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.profile_fatalerror :is(h1, h3, .profile_fatalerror_message, .profile_fatalerror_links) {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+	box-shadow: none !important;
+}
+.profile_fatalerror h1 {
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.profile_fatalerror .profile_fatalerror_links {
+	margin-top: 14px !important;
+}
+.profile_fatalerror_links a {
+	color: var(--gr-accent) !important;
+	font-size: 13px !important;
+}

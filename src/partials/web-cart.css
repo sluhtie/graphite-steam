@@ -11,7 +11,7 @@
 	text-shadow: none !important;
 }
 .gr-cart .gr-cart-page {
-	padding-top: 10px !important;
+	padding-top: calc(var(--store-menu-overlap-height, 46px) + 6px) !important;
 	background: var(--gr-bg) !important;
 }
 /* Valve's blurred picture behind the page */
@@ -40,13 +40,20 @@
 }
 .gr-cart .gr-cart-cols {
 	gap: 24px;
+	max-width: none !important;
+}
+@media (max-width: 1260px) {
+	.gr-cart .gr-cart-page .Panel:has(> .gr-cart-cols) {
+		padding-left: 24px !important;
+		padding-right: 24px !important;
+	}
 }
 
 /* --- Items ------------------------------------------------------------------- */
 :is(.gr-cart, .gr-addcart) .gr-cart-item {
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	box-shadow: none !important;
 	outline: none !important;
 	transition: border-color var(--gr-fast) var(--gr-ease);
@@ -59,7 +66,7 @@
 }
 :is(.gr-cart, .gr-addcart) .gr-cart-cap,
 :is(.gr-cart, .gr-addcart) .gr-cart-cap img {
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	overflow: hidden;
 }
 :is(.gr-cart, .gr-addcart) .gr-cart-name {
@@ -108,7 +115,7 @@
 }
 :is(.gr-cart, .gr-addcart) .gr-cart-act {
 	padding: 4px 8px !important;
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
 	text-decoration: none !important;
@@ -180,11 +187,11 @@
 }
 .gr-cart .gr-cart-label {
 	margin-bottom: 12px !important;
-	color: var(--gr-text-3) !important;
-	font-size: 11.5px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
 }
 /* an entry without a product behind it (Valve sends app 0 now and then) */
 .gr-cart .gr-cart-rec:has(a[href*="/app/0/"], a[href*="/app/0?"]) {
@@ -194,25 +201,24 @@
 .gr-cart .gr-cart-rec a:has(.CapsuleBottomBar) {
 	display: block;
 	border: 1px solid var(--gr-border);
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 	overflow: hidden;
-	transition: border-color var(--gr-fast) var(--gr-ease), transform var(--gr-fast) var(--gr-ease);
+	transition: border-color var(--gr-fast) var(--gr-ease);
 }
 .gr-cart .gr-cart-rec a:has(.CapsuleBottomBar):hover {
 	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
-	transform: translateY(-2px);
 }
 .gr-cart .gr-cart-rec .CapsuleBottomBar {
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 }
 
 /* --- Summary ----------------------------------------------------------------- */
 .gr-cart .gr-cart-total {
 	box-sizing: border-box;
 	padding: 20px !important;
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 }
 .gr-cart .gr-cart-total > div:first-child {
 	align-items: baseline !important;
@@ -247,7 +253,7 @@
 	padding: 16px 18px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 }
 .gr-cart .gr-cart-license img {
 	display: none !important;
@@ -279,9 +285,9 @@
 	box-sizing: border-box;
 	margin-top: 12px !important;
 	padding: 18px !important;
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 }
 .gr-cart .gr-cart-creators > div:first-child {
 	color: var(--gr-text) !important;
@@ -301,7 +307,7 @@
 	margin-bottom: 8px !important;
 	padding: 8px !important;
 	background: var(--gr-surface-3) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 }
 .gr-cart .gr-cart-creator:last-child {
 	margin-bottom: 0 !important;
@@ -310,7 +316,7 @@
 	background-color: transparent !important;
 }
 .gr-cart .gr-cart-creator img {
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 }
 .gr-cart .gr-cart-creator a {
 	color: var(--gr-text) !important;
@@ -328,7 +334,7 @@
 .gr-cart .gr-cart-creator .gr-cart-follow {
 	padding: 0 12px !important;
 	background: var(--gr-accent-soft) !important;
-	border-radius: 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -350,7 +356,7 @@
 	padding: 0 !important;
 	background: transparent !important;
 	border: 0 !important;
-	border-radius: 18px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--gr-border) !important;
 	overflow: hidden;
 }
@@ -361,7 +367,7 @@
 .gr-addcart .gr-addcart-panel {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
-	border-radius: 18px !important;
+	border-radius: var(--gr-radius-lg) !important;
 }
 /* Valve's blue gradient line along the top edge */
 .gr-addcart .gr-addcart-panel::before {
@@ -409,7 +415,7 @@
 	padding: 0 !important;
 	background: transparent !important;
 	border: 0 !important;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -472,12 +478,50 @@
 }
 
 /* Valve's yellow notice bar ("One or more of the items below have changed in
-   price"): still a warning, but a calm one */
+   price") */
 .gr-cart .gr-cart-page .gr-cart-note {
-	padding: 10px 14px !important;
-	border: 1px solid color-mix(in srgb, #ffc82c 30%, var(--gr-border)) !important;
-	border-left: 3px solid #ffc82c !important;
-	border-radius: var(--gr-radius-sm) !important;
-	background: color-mix(in srgb, #ffc82c 9%, var(--gr-surface)) !important;
-	color: #ffd479 !important;
+	padding: 12px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+/* the same at the item: "The price of this item has changed" */
+.gr-cart .gr-cart-item .Panel:not(:has(*)),
+.gr-cart .gr-cart-item .Panel > div:only-child:not(:has(*)):not([class*="gr-"]) {
+	color: var(--gr-text-2) !important;
+}
+/* "This purchase will earn you ... trading cards": progress to the next card */
+.gr-cart .gr-cart-event {
+	box-sizing: border-box;
+	padding: 16px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-cart .gr-cart-event * {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.gr-cart .gr-cart-event > div:first-child,
+.gr-cart .gr-cart-event > div:first-child * {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.gr-cart .gr-cart-track {
+	height: 6px !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.gr-cart .gr-cart-track > div {
+	height: 100% !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent) !important;
+	box-shadow: none !important;
 }

@@ -12,7 +12,7 @@
 	margin: 4px 0 20px !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 22px !important;
+	font-size: 28px !important;
 	font-weight: 700 !important;
 	letter-spacing: -0.02em !important;
 	text-transform: none !important;
@@ -50,8 +50,8 @@
 	margin-bottom: 24px !important;
 	padding: 18px 20px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
-	background: var(--gr-surface-2) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 }
@@ -141,8 +141,150 @@
 }
 #audit_history th {
 	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+/* --- "How points work" ---------------------------------------------------------------
+   Steam's page is an advert: huge capitals over rows of glowing icons. Here the same
+   text in one column. (Hashed class names: found by their place under #Title.) */
+.gr-p-points-howitworks #Title {
+	box-sizing: border-box;
+	align-items: flex-start !important;
+	width: 1070px !important;
+	max-width: 100% !important;
+	margin: 0 auto !important;
+}
+.gr-p-points-howitworks .gr-ps-hero {
+	margin-top: 32px;
+}
+.gr-p-points-howitworks #Title :is(div, a) {
+	box-sizing: border-box;
+	align-items: flex-start !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.6 !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.gr-p-points-howitworks #Title > div {
+	width: 100% !important;
+	max-width: 760px !important;
+	margin-top: 32px !important;
+}
+.gr-p-points-howitworks #Title#Title > div {
+	margin-top: 32px !important;
+}
+.gr-p-points-howitworks #Title#Title > div:first-child {
+	margin-top: 0 !important;
+}
+/* the art: rows of icons across the page, the coin, stickers, a sample dialog */
+.gr-p-points-howitworks #Title .Panel:has(> svg:nth-child(6), > img:nth-child(6), > img:first-child + img),
+.gr-p-points-howitworks #Title > div > img,
+.gr-p-points-howitworks #CommunityAwards > img,
+.gr-p-points-howitworks #Title > div > .Panel > svg {
+	display: none !important;
+}
+/* headings */
+.gr-p-points-howitworks #Title :is(
+	#Title > div:first-child > div:first-child,
+	#Title > div:nth-child(3) > .Panel:last-child > div:first-child,
+	#Title > div:nth-child(3) > .Panel:last-child > div:first-child span,
+	#Title > div:nth-child(4) a > div,
+	#CommunityAwards > div:first-child,
+	#Title > div:last-child > .Panel > div:first-child) {
+	margin-bottom: 6px !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.35 !important;
+}
+.gr-p-points-howitworks #Title span {
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.06em !important;
-	text-transform: uppercase !important;
+}
+/* "111 points for every 1 € you spend" */
+.gr-p-points-howitworks #Title#Title > div:nth-child(2) {
+	margin-top: 12px !important;
+}
+.gr-p-points-howitworks #Title > div:nth-child(2) > div {
+	width: 100% !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+/* lists with a small icon */
+.gr-p-points-howitworks #Title .Panel:has(> .Panel + .Panel),
+.gr-p-points-howitworks #Title .Panel:has(> div > div > svg) {
+	margin-top: 10px !important;
+}
+.gr-p-points-howitworks #Title div:has(> div > svg) {
+	display: flex !important;
+	align-items: flex-start !important;
+	gap: 12px;
+	margin-top: 8px !important;
+}
+.gr-p-points-howitworks #Title div:not(.Panel):has(> svg) {
+	flex: none;
+	justify-content: flex-start !important;
+	width: 20px !important;
+	height: auto !important;
+	margin-top: 2px !important;
+}
+.gr-p-points-howitworks #Title div > svg {
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+}
+.gr-p-points-howitworks #Title div > svg,
+.gr-p-points-howitworks #Title div > svg * {
+	color: var(--gr-text-3) !important;
+	fill: currentColor;
+}
+.gr-p-points-howitworks #Title .Panel:has(> img:first-child + .Panel) {
+	gap: 14px;
+	margin-top: 14px !important;
+}
+.gr-p-points-howitworks #Title .Panel > img:first-child {
+	flex: none;
+	width: 40px !important;
+	height: 40px !important;
+	padding: 0 !important;
+	object-fit: contain;
+}
+.gr-p-points-howitworks #Title a,
+.gr-p-points-howitworks #Title a > div {
+	text-decoration: none !important;
+}
+.gr-p-points-howitworks #Title .Panel > .Panel > a > div {
+	color: var(--gr-accent) !important;
+}
+/* questions and answers */
+.gr-p-points-howitworks #Title > div:last-child > .Panel > .Panel {
+	width: 100% !important;
+	margin-top: 10px !important;
+	padding-top: 14px !important;
+	border-top: 1px solid var(--gr-border);
+}
+.gr-p-points-howitworks #Title > div:last-child > .Panel > .Panel > div:first-child {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-p-points-howitworks #Title > div:last-child > .Panel > .Panel > div + div {
+	margin-top: 4px !important;
 }

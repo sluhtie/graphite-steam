@@ -7,38 +7,36 @@
 .home_ctn {
 	background: transparent !important;
 }
-/* the sticky nav bar is the first React block in the page content, found by
-   its search form (web-recolor.js, hookNavBar; the same structure exists on
-   other sites, e.g. Steam Support, where these rules hid the whole page) */
-.responsive_page_content > div:first-child .gr-navbar,
-.responsive_page_content > div:first-child .gr-navpart {
+/* the sticky nav bar, found by its search form (web-recolor.js, hookNavBar) */
+.gr-navbar,
+.gr-navpart {
 	background: var(--gr-bg) !important;
 	background-image: none !important;
 	box-shadow: none !important;
 }
 /* nav bar: one hairline instead of the extra tinted strip below it */
-.responsive_page_content > div:first-child .gr-navbar {
+.gr-navbar {
 	border-bottom: 1px solid var(--gr-border);
 	height: auto !important;
 }
-.responsive_page_content > div:first-child .gr-navbar > div:last-child:not(.Panel) {
+.gr-navbar > div:last-child:not(.Panel) {
 	display: none !important;
 }
-.responsive_page_content > div:first-child form {
+:where(html:not(.gr-help)) .responsive_page_content > div:first-child form {
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-sm) !important;
 	overflow: hidden;
 }
-.responsive_page_content > div:first-child form input {
+:where(html:not(.gr-help)) .responsive_page_content > div:first-child form input {
 	background: transparent !important;
 	border: none !important;
 }
-.responsive_page_content > div:first-child form button {
+:where(html:not(.gr-help)) .responsive_page_content > div:first-child form button {
 	background: transparent !important;
 }
-.responsive_page_content > div:first-child form button svg,
-.responsive_page_content > div:first-child form button img {
+:where(html:not(.gr-help)) .responsive_page_content > div:first-child form button svg,
+:where(html:not(.gr-help)) .responsive_page_content > div:first-child form button img {
 	opacity: 0.7;
 }
 
@@ -127,7 +125,6 @@
 .sale_capsule,
 .store_capsule .capsule,
 .top_new_releases_carousel_bg,
-.deep_dive_block .deep_dive_key_tags,
 .home_page_sign_in_ctn,
 .home_accountblocks_section > div {
 	background-color: var(--gr-surface-2) !important;
@@ -150,10 +147,12 @@
 	box-shadow: 0 0 0 1px var(--gr-border) !important;
 }
 .top_new_releases_date {
-	background: var(--gr-surface-3) !important;
-	background-image: none !important;
-	color: var(--gr-text) !important;
-	border-radius: var(--gr-radius-sm) !important;
+	padding: 0 0 0 4px !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
 }
 
 /* Gift card link */
@@ -183,14 +182,25 @@
 	color: var(--gr-text) !important;
 }
 .tab_row_item {
+	margin-bottom: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	overflow: hidden;
 	background: var(--gr-surface-2) !important;
-	border-radius: var(--gr-radius-sm) !important;
-	margin-bottom: 4px !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .tab_row_item:hover,
 .tab_row_item.focus {
 	background: var(--gr-surface-3) !important;
+}
+/* "VR only", "VR supported" next to the platforms */
+span.vr_supported,
+span.vr_required {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
 .tab_item_name {
 	color: var(--gr-text) !important;
@@ -211,18 +221,54 @@
 /* App page: see web-app.css */
 
 /* --- Explore / discovery queue page --------------------------------------- */
-/* no line under the page title: on several pages it ran straight behind the
-   first row of capsules */
+/* page title: clear of the top edge, no line under it (on several pages it ran
+   straight behind the first row of capsules) */
 .page_header_ctn {
-	background-image: none !important;
+	margin: 0 !important;
+	padding: 32px 0 16px !important;
 	border-bottom: 0 !important;
+	background-image: none !important;
+}
+.page_header_ctn .header_area {
+	padding: 0 !important;
+}
+.breadcrumbs {
+	padding: 0 !important;
+}
+.breadcrumbs,
+.breadcrumbs a,
+.breadcrumbs span,
+.breadcrumbs .pageheader {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.5 !important;
+}
+.breadcrumbs a:hover {
+	color: var(--gr-text) !important;
+}
+.breadcrumbs .breadcrumb_separator {
+	margin: 0 6px;
+}
+body .page_header_ctn .page_content h2.pageheader.pageheader {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+	text-transform: none !important;
 }
 
 /* New & noteworthy: the two large capsules at the top */
 .newonsteam_headercap {
 	overflow: hidden;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	transition: border-color var(--gr-fast) var(--gr-ease), transform var(--gr-med) var(--gr-ease);
@@ -392,6 +438,14 @@ form[role="search"] button::before {
 	background: currentColor;
 	-webkit-mask: var(--gr-icon-search) center / 16px 16px no-repeat;
 }
+/* the cart button at its end */
+.gr-navbar [role="navigation"] a[href*="/cart"] {
+	border-radius: var(--gr-radius-8) !important;
+	font-weight: 600 !important;
+}
+.gr-navbar [role="navigation"] a[href*="/cart"] * {
+	color: inherit !important;
+}
 /* suggestions dropdown under the field */
 .gr-navfind > div > div > div {
 	margin-top: 6px;
@@ -451,7 +505,7 @@ form[role="search"] button::before {
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
-.SaleSectionTabContainer [class*="Panel"] > div {
+.SaleSectionTabContainer .Panel > div {
 	font-size: 14px !important;
 	font-weight: 500 !important;
 }
@@ -459,7 +513,7 @@ form[role="search"] button::before {
 .VideoRow {
 	overflow: hidden;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -498,4 +552,158 @@ form[role="search"] button::before {
 }
 .filter_ctn h4 {
 	color: var(--gr-text-3) !important;
+}
+
+/* --- Older blocks that only show up now and then ----------------------------------- */
+/* "Pre-purchase" on capsules and in lists */
+.prepurchase_tag {
+	padding: 2px 8px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.prepurchase_tag::before,
+.prepurchase_tag::after {
+	display: none !important;
+}
+/* bundle and event discounts (the Lunar New Year's red envelopes) */
+.discount_icon,
+.search_discount_icon,
+.additional_cart_discount {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-sale-bg) !important;
+	box-shadow: none !important;
+	color: var(--gr-sale) !important;
+	font-family: var(--gr-font) !important;
+	animation: none !important;
+}
+.additional_cart_discount * {
+	color: var(--gr-sale) !important;
+}
+.search_price.discounted {
+	color: var(--gr-text) !important;
+}
+/* "Today's deal" */
+.dailydeal_ctn {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.dailydeal_desc,
+.dailydeal_countdown {
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.spotlight_weeklong_ctn,
+.spotlight_weeklong_ctn:hover {
+	border-color: var(--gr-border) !important;
+	background: var(--gr-surface) !important;
+}
+/* notices on top of a page */
+.important_notice_ctn,
+.contenthub_mature_content_notice,
+.content_consumer_rights_notice {
+	box-sizing: border-box;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.5 !important;
+}
+.content_consumer_rights_notice a,
+.content_consumer_rights_notice a:hover {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.browse_header .page_title .blockbg {
+	background: var(--gr-surface-3) !important;
+}
+/* page numbers under lists */
+:is(.paged_items_paging_pagelink, .paged_items_paging_controls .commentthread_pagelink, .paged_items_paging_size_item, .search_pagination_right a, .search_pagination_right .pagebtn) {
+	color: var(--gr-text-2) !important;
+}
+:is(.paged_items_paging_pagelink, .paged_items_paging_controls .commentthread_pagelink, .paged_items_paging_size_item, .search_pagination_right a, .search_pagination_right .pagebtn):hover {
+	color: var(--gr-text) !important;
+}
+.search_pagination_left {
+	color: var(--gr-text-3) !important;
+}
+/* the open page of such a list */
+.paged_items_paging_pagelink.active {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+/* arrows and tabs of the old lists keep their quiet look while hovered */
+.slider_ctn :is(.slider_left, .slider_right):hover,
+:is(.tab_page_link_prev, .tab_page_link_next) a:hover,
+.tabarea .tab :is(.tab_browse_option_label, .tab_content):hover,
+.friend_game_block .friend_activity:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.tab_item_overlay img:hover,
+.large .tab_item_overlay img:hover {
+	border-color: transparent !important;
+}
+/* narrow windows: the handle on the right that opens the column of filters */
+.responsive_local_menu_tab.active {
+	--line: linear-gradient(var(--gr-text-2), var(--gr-text-2));
+	box-sizing: border-box;
+	top: 10px !important;
+	width: 38px !important;
+	height: 34px !important;
+	border: 1px solid var(--gr-border);
+	border-right: 0;
+	border-radius: 999px 0 0 999px !important;
+	background:
+		var(--line) 13px 11px / 14px 1.5px no-repeat,
+		var(--line) 15px 15.5px / 10px 1.5px no-repeat,
+		var(--line) 17px 20px / 6px 1.5px no-repeat,
+		var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	cursor: pointer;
+}
+.responsive_local_menu_tab.active:hover {
+	--line: linear-gradient(var(--gr-text), var(--gr-text));
+}
+.responsive_app_menu .menu_ellipses {
+	background-color: var(--gr-surface-3) !important;
+}
+
+/* --- Side margins ---------------------------------------------------------------------
+   In narrow windows Steam leaves 10px at the sides of its older pages, 50 or 59 on the
+   front page and the hubs, and nothing on the newest ones. Here it is always 24px,
+   with at most 1200px in between. */
+body.v6:not(.narrowstore) .page_content:not(.page_content *, .creator_grid_ctn *),
+body.v6 .home_page_content:not(.home_page_content *, .home_pagecontent_ctn *),
+body.v6 .queue_ctn:not(.page_content *),
+body.v6 .game_area_play_stats:not(.page_content *) {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+body.v6 .home_pagecontent_ctn {
+	box-sizing: border-box !important;
+	max-width: 1248px !important;
+	padding-left: 24px !important;
+	padding-right: 24px !important;
+}
+body.v6.narrowstore .page_content:not(.page_content *) {
+	max-width: calc(100% - 48px) !important;
 }

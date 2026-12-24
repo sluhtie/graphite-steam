@@ -68,45 +68,90 @@
 	--color-accent-contrast: var(--gr-bg) !important;
 }
 
+/* The store's named blue-greys and blues, and the page background that sales
+   replace with a picture or a gradient of their own */
+:root:root:root {
+	--store-body-background: var(--gr-bg) !important;
+	--store-gamepad-body-background: var(--gr-bg) !important;
+	--store-background-color: var(--gr-bg) !important;
+	--gpStoreDarkestGrey: var(--gr-bg) !important;
+	--gpStoreDarkerGrey: var(--gr-surface) !important;
+	--gpStoreDarkGrey: var(--gr-surface-2) !important;
+	--gpStoreGrey: var(--gr-surface-3) !important;
+	--gpStoreLightGrey: var(--gr-text-3) !important;
+	--gpStoreLighterGrey: var(--gr-text-2) !important;
+	--gpStoreLightestGrey: var(--gr-text) !important;
+	--gpSystemDarkestGrey: var(--gr-bg) !important;
+	--gpSystemDarkerGrey: var(--gr-surface) !important;
+	--gpSystemDarkGrey: var(--gr-surface-2) !important;
+	--gpSystemGrey: var(--gr-text-3) !important;
+	--gpSystemLightGrey: var(--gr-text-3) !important;
+	--gpSystemLighterGrey: var(--gr-text-2) !important;
+	--gpSystemLightestGrey: var(--gr-text) !important;
+	--gpColor-Blue: var(--gr-accent) !important;
+	--gpColor-BlueHi: var(--gr-accent) !important;
+	--gpColor-ChalkyBlue: var(--gr-accent) !important;
+	--gpColor-DustyBlue: var(--gr-accent) !important;
+	--gpColor-LightBlue: var(--gr-accent) !important;
+	--gpBackground-LightSofter: color-mix(in srgb, var(--gr-text) 8%, transparent) !important;
+	--gpBackground-Neutral-LightSofter: color-mix(in srgb, var(--gr-text) 8%, transparent) !important;
+	--gpBackground-LightSoft: color-mix(in srgb, var(--gr-text) 14%, transparent) !important;
+	--gpBackground-Neutral-LightSoft: color-mix(in srgb, var(--gr-text) 14%, transparent) !important;
+	--gpBackground-LightMedium: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
+	--gpBackground-Neutral-LightMedium: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
+	--gpBackground-LightHard: color-mix(in srgb, var(--gr-text) 32%, transparent) !important;
+	--gpBackground-Neutral-LightHard: color-mix(in srgb, var(--gr-text) 32%, transparent) !important;
+	--gpBackground-LightHarder: color-mix(in srgb, var(--gr-text) 44%, transparent) !important;
+	--gpBackground-Neutral-LightHarder: color-mix(in srgb, var(--gr-text) 44%, transparent) !important;
+	--gpBackground-DarkSofter: color-mix(in srgb, var(--gr-bg) 20%, transparent) !important;
+	--gpBackground-DarkSoft: color-mix(in srgb, var(--gr-bg) 40%, transparent) !important;
+	--gpBackground-DarkMedium: color-mix(in srgb, var(--gr-bg) 60%, transparent) !important;
+	--gpBackground-DarkHard: color-mix(in srgb, var(--gr-bg) 80%, transparent) !important;
+	--gpGradient-LibraryBackground: linear-gradient(var(--gr-bg), var(--gr-bg)) !important;
+	--gpGradient-StoreBackground: linear-gradient(var(--gr-bg), var(--gr-bg)) !important;
+}
+/* tabs, page dots and headings in the color of a sale */
+.PaginationPillsPage,
+.SaleBackground,
+.SaleOuterContainer {
+	--SaleTabActiveColor: var(--gr-accent) !important;
+	--pagination-pill-selected-color: var(--gr-text-2) !important;
+}
+
+/* The store front's own names for its panels, gradients and highlights. During
+   a sale .seasonal_sale gives them that sale's colors. */
+:root:root:root,
+:root:root:root .seasonal_sale {
+	--page-background: var(--gr-bg) !important;
+	--dark-ctn-bg: var(--gr-surface) !important;
+	--dark-ctn-bg-gradient: none !important;
+	--light-ctn-bg: var(--gr-surface-2) !important;
+	--light-ctn-bg-gradient: none !important;
+	--light-ctn-bg-gradient-top-color: var(--gr-surface-2) !important;
+	--light-ctn-bg-hover: var(--gr-surface-3) !important;
+	--mid-ctn-bg: var(--gr-surface-3) !important;
+	--price-dark-bg: transparent !important;
+	--light-fg: var(--gr-text-2) !important;
+	--green: var(--gr-sale) !important;
+	--green-mid: var(--gr-sale) !important;
+	--blue: var(--gr-accent) !important;
+	--bright-teal: var(--gr-accent) !important;
+	--blue-translucent: color-mix(in srgb, var(--gr-accent) 12%, transparent) !important;
+	--blue-translucent-light: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
+	--blue-gradient-bg-bold: var(--gr-surface-2) !important;
+	--blue-gradient-bg-muted: var(--gr-surface-2) !important;
+	--blue-gradient-bg-muted-opaque: var(--gr-surface-2) !important;
+	--multi-color-bg-gradient-1: var(--gr-surface) !important;
+	--multi-color-bg-gradient-2: var(--gr-surface) !important;
+	--multi-color-bg-gradient-3: var(--gr-surface-2) !important;
+	--multi-color-bg-gradient-4: var(--gr-surface) !important;
+	--multi-color-bg-gradient-5: var(--gr-surface-2) !important;
+	--multi-color-bg-gradient-6: var(--gr-surface-2) !important;
+}
+
 /* neutral color schemes ("dull", "greyneutral": secondary buttons) take the
    grey ramp above; their text on that grey is light, not the accent's dark */
 :root:root [data-accent-color="dull"],
 :root:root [data-accent-color="greyneutral"] {
 	--color-accent-contrast: var(--gr-text) !important;
-}
-
-/* New community template (React): page wrapper and hero band use fixed colors */
-#CommunityTemplate,
-.gr-has-ct body {
-	background: var(--gr-bg) !important;
-}
-#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div {
-	background-color: var(--gr-bg) !important;
-}
-/* blurred full-page art behind the page */
-#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div > img:first-child {
-	display: none !important;
-}
-/* tinted hero band at the top */
-#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div > div:first-of-type {
-	background-image: none !important;
-}
-/* the header (found by web-recolor.js: the element that sets
-   --header-fill-opacity): no green fill, glow or noise; its green subtitle
-   and the green glows behind sections become neutral */
-.gr-ct-head {
-	--header-fill-opacity: 0 !important;
-}
-.gr-ct-head::after {
-	display: none !important;
-}
-.gr-ct-sub {
-	color: var(--gr-text-3) !important;
-}
-.gr-ct-glow {
-	background-image: none !important;
-}
-/* animated "pixel" squares around header and sections */
-#CommunityTemplate [style*="--blocks-display"] {
-	display: none !important;
 }

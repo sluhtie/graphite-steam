@@ -1,7 +1,9 @@
 /* Derived design tokens. Colors come from colors.css (editable in Millennium). */
 :where(:root) {
 	--gr-radius-sm: 6px;
+	--gr-radius-8: 8px;
 	--gr-radius: 10px;
+	--gr-radius-12: 12px;
 	--gr-radius-lg: 14px;
 
 	--gr-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -10,6 +12,9 @@
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
+	/* discounts: a calm green, on its own tint */
+	--gr-sale: #a9d672;
+	--gr-sale-bg: color-mix(in srgb, #8fc45a 20%, var(--gr-surface-2));
 	--gr-active: color-mix(in srgb, var(--gr-text) 10%, transparent);
 	--gr-scrim: color-mix(in srgb, var(--gr-bg) 70%, transparent);
 

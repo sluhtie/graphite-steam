@@ -53,6 +53,7 @@
 		.responsive_page_content > div:first-child:has(form[role="search"]),
 		#store_header, .store_header_btn_gray, #global_header { display: none !important; }
 		/* the room Steam keeps for that bar */
+		html, body, #responsive_page_template_content, #StoreTemplate section { --store-menu-overlap-height: 0px !important; --store-menu-floating-height: 0px !important; }
 		.responsive_page_template_content { padding-top: 0 !important; }
 	` + (framed ? frame : '');
 	const add = () => {
@@ -237,7 +238,7 @@
 		.gr-shero-buy { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 		.gr-shero-price { height: 40px; padding: 0 14px; box-sizing: border-box; border-radius: 10px; background: rgba(11,11,13,.6); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
 		.gr-shero-price:empty { display: none; }
-		.gr-shero-price b { padding: 1px 6px; border-radius: 5px; background: #4c6b22; color: #beee11; font-size: 13px; }
+		.gr-shero-price b { padding: 1px 6px; border-radius: 5px; background: var(--gr-sale-bg, #2f3a2a); color: var(--gr-sale, #a9d672); font-size: 13px; }
 		.gr-shero-price s { color: #9a9aa4; font-size: 13px; font-weight: 400; }
 		.gr-shero button { font-family: inherit; cursor: pointer; }
 		.gr-shero button:focus { outline: none; }
@@ -575,8 +576,6 @@
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attempt, { once: true });
 	else attempt();
 })();
-
-/* @include points.js */
 
 /* @include nav.js */
 

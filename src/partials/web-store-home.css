@@ -2,16 +2,128 @@
    background art, no panels behind carousels, small round carousel arrows,
    plain "see more" links and more room between sections. */
 
+/* --- Sales: no takeover art --------------------------------------------------- */
+/* the picture or video behind the top of the page, its strip behind the menu
+   and the room kept for it */
+.menu_takeover_background,
+#takeover_videos,
+.page_background_overlay,
+.static_takeover_ctn,
+.home_page_takeover_sizer_mobile {
+	display: none !important;
+}
+.home_page_takeover_sizer {
+	height: 24px !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	padding: 0 !important;
+}
+.home_page_takeover_sizer > * {
+	display: none !important;
+}
+/* "Steam Awards", "Steam Replay": two calm cards */
+.home_seasonal_banner {
+	animation: none !important; /* (its picture drifted along behind it, unseen here) */
+	box-sizing: border-box !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 16px !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 16px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	transform: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.home_seasonal_banner:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+.home_seasonal_banner::before,
+.home_seasonal_banner::after,
+.home_seasonal_banner_art,
+.home_seasonal_banner_trophy,
+.home_seasonal_banner_replay_logo {
+	display: none !important;
+}
+.home_seasonal_banner_eyebrow,
+.home_seasonal_banner_title {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	line-height: 1.4 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.home_seasonal_banner_title {
+	-webkit-text-stroke: 0 !important;
+}
+.home_seasonal_banner_eyebrow {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.home_seasonal_banner_title {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 650 !important;
+}
+.home_seasonal_banner_button {
+	flex: none;
+	height: 32px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 30px !important;
+	text-transform: none !important;
+}
+
 /* --- Sections ---------------------------------------------------------------- */
+/* one distance between all of them */
 .home_pagecontent_ctn {
-	margin-bottom: 18px !important;
+	margin-bottom: 48px !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+.top_new_releases_carousel.top_new_releases_ctn {
+	margin: 0 !important;
+}
+.home_pagecontent_ctn .salerow:last-child {
+	margin-bottom: 0 !important;
 }
 .home_title_ctn,
 .title_grid {
 	display: flex !important;
 	align-items: center !important;
-	min-height: 36px;
+	gap: 0 10px;
+	min-height: 32px;
 	margin-bottom: 12px !important;
+	padding: 0 !important;
+}
+.home_section_title {
+	padding: 0 !important;
+}
+/* what the section is about: next to the title, quieter */
+.home_section_subtitle {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 .home_title_ctn h2,
 .title_grid h2,
@@ -20,9 +132,9 @@
 	margin: 0 !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 20px !important;
+	font-size: 18px !important;
 	font-weight: 650 !important;
-	letter-spacing: -0.02em !important;
+	letter-spacing: -0.01em !important;
 	text-transform: none !important;
 }
 /* "see more" buttons -> quiet text links */
@@ -30,6 +142,14 @@
 .title_grid .see_more_link {
 	margin-left: auto !important;
 	text-align: right;
+}
+/* "See more: [one] or [the other]" */
+.see_more_link,
+.see_more_link > div:not(:has(a)) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
 }
 .see_more_link a,
 .title_grid a[class*="btn_"],
@@ -55,9 +175,12 @@
 	border-color: var(--gr-text-3) !important;
 	color: var(--gr-text) !important;
 }
+.btnv6_white_transparent > span {
+	border: 0 !important;
+}
 .see_more_link a > span,
-.title_grid a[class*="btn_"] > span,
-.home_title_ctn a[class*="btn_"] > span {
+.title_grid a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span,
+.home_title_ctn a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
 	padding: 0 !important;
 	background: transparent !important;
 	color: inherit !important;
@@ -82,6 +205,198 @@
 	box-shadow: none !important;
 }
 
+/* the box around "Special deals" and the like, and the inset it needs */
+.home_pagecontent_ctn > .ctn_background {
+	background: none !important;
+}
+.home_pagecontent_ctn > .ctn_background .carousel_container {
+	padding: 0 !important;
+}
+.home_discount_games_ctn {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* "Browse by Category": the pictures without their colors until hovered */
+.content_hub_capsule_ctn {
+	border-radius: var(--gr-radius-12) !important;
+	overflow: hidden;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+}
+.content_hub_capsule_ctn img {
+	box-shadow: none !important;
+	filter: grayscale(1) brightness(0.5) !important;
+	transform: none !important;
+	transition: filter var(--gr-med) var(--gr-ease) !important;
+}
+.content_hub_capsule_ctn:hover img {
+	filter: brightness(0.65) !important;
+}
+.content_hub_capsule_ctn .label_ctn {
+	transform: translateY(50%) !important;
+}
+.content_hub_capsule_ctn .gradient {
+	display: none !important;
+}
+.content_hub_capsule_ctn .label {
+	padding: 0 !important;
+	background: none !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6) !important;
+	text-transform: none !important;
+}
+/* "Because you played ...": two full rows of tags, no third one cut in half */
+.deep_dive_key_tags {
+	box-sizing: border-box !important;
+	max-height: 74px !important;
+	padding: 8px 8px 0 !important;
+	overflow: hidden;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.capsule_row_ctn:has(> .deep_dive_key_tags) {
+	height: auto !important;
+}
+/* "Top new releases": in line with the sections around it */
+.top_new_releases_carousel .carousel_container {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* developers and publishers: name and "Follow" under the game */
+.creator_capsule_ctn {
+	background: none !important;
+}
+.curator_capsule_avatar {
+	border-radius: var(--gr-radius-8);
+}
+/* the Steam Awards' winners: a normal section, one card per award */
+.home_steamawards_panel {
+	--steamawards-panel-padding: 0px !important;
+	--steamawards-panel-border: 0px !important;
+	gap: 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.home_steamawards_panel::before,
+.home_steamawards_trophy,
+.winner_category_art {
+	display: none !important;
+}
+.home_steamawards_heading {
+	flex-flow: row wrap !important;
+	align-items: baseline;
+	gap: 2px 10px !important;
+}
+.home_steamawards_title {
+	-webkit-text-stroke: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.home_steamawards_subtitle {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.home_steamawards_row {
+	--row-gap: 12px !important;
+	margin: 0 !important;
+	padding: 1px !important;
+}
+.winner_ctn,
+.winner_ctn[data-category] {
+	--winner-color: var(--gr-surface-2) !important;
+	--winner-edge: transparent !important;
+	overflow: hidden;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+	translate: none !important;
+	transition: box-shadow var(--gr-fast) var(--gr-ease);
+}
+.winner_ctn:hover {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--gr-text) 22%, var(--gr-border)), var(--gr-shadow) !important;
+}
+.winner_category_title,
+.winner_ctn[data-category] .winner_category_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	text-shadow: none !important;
+}
+.winner_capsule {
+	border: 0 !important;
+}
+.home_steamawards_autoadvance {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+/* sections with a title column on the left ("Browse by theme" in some sales) */
+.home_category_ctn .home_category_title_ctn {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius) 0 0 var(--gr-radius);
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.home_category_games_ctn {
+	background: none !important;
+}
+.home_category_top_decoration {
+	display: none !important;
+}
+.home_category_title,
+.home_category_title b {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.home_category_subtitle,
+.home_category_subtitle b,
+.home_category_subtitle_tags {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	text-shadow: none !important;
+}
+/* curators you follow */
+.steam_curator {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.steam_curator:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 22%, var(--gr-border)) !important;
+	background: var(--gr-surface-2) !important;
+}
+.steam_curator_name {
+	color: var(--gr-text) !important;
+}
+.steam_curator_desc,
+.giant_curator_controls > span {
+	color: var(--gr-text-2) !important;
+	font-style: normal !important;
+}
+.responsive_giant_curator_capsule .curator_content {
+	background: var(--gr-surface-2) !important;
+}
+
 /* no panels behind carousels: the capsules carry their own surfaces */
 .carousel__slider,
 .home_discount_games_ctn,
@@ -91,6 +406,70 @@
 	background: transparent !important;
 	background-image: none !important;
 	box-shadow: none !important;
+}
+
+/* --- Hero in a sale: three portrait covers -------------------------------------- */
+.hero_capsule {
+	border-radius: var(--gr-radius-lg, 16px) !important;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+	font-family: var(--gr-font) !important;
+}
+/* hovered: a trailer on top, name and tags under it */
+.hero_data {
+	background: var(--gr-surface) !important;
+}
+.hero_capsule:hover .hero_data,
+.hero_capsule.gpfocus .hero_data {
+	opacity: 1 !important;
+}
+.hero_name {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 20px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.hero_stat {
+	padding: 0 0 4px !important;
+}
+.hero_stat span {
+	font-family: var(--gr-font) !important;
+}
+.hero_stat span:not(.game_review_summary) {
+	color: var(--gr-text-3) !important;
+}
+.hero_capsule .hero_tag,
+.tab_preview_details .tags a {
+	height: 24px !important;
+	box-sizing: border-box !important;
+	margin: 6px 6px 0 0 !important;
+	padding: 0 9px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 400 !important;
+	line-height: 24px !important;
+}
+.tab_preview_details .tags a:hover {
+	color: var(--gr-text) !important;
+}
+/* the price stands on the cover: on a dark chip */
+.hero_discount {
+	right: 10px !important;
+	bottom: 10px !important;
+	padding: 3px 0 3px 3px !important;
+	border-radius: var(--gr-radius) !important;
+	background: rgba(11, 11, 13, 0.86) !important;
+	transition: background var(--gr-fast) var(--gr-ease) !important;
+}
+.hero_capsule:hover .hero_discount {
+	bottom: 14px !important;
+	background: none !important;
+}
+.hero_add_to_cart {
+	bottom: 14px !important;
 }
 
 /* --- Hero ---------------------------------------------------------------------- */
@@ -193,7 +572,13 @@
 	transform: rotate(-90deg);
 }
 
-/* page dots */
+/* page dots; a single page needs neither dots nor the room for them */
+.carousel_thumbs:not(:has(> :nth-child(2))) {
+	display: none !important;
+}
+.carousel_container.gr-single .arrow {
+	top: 50% !important;
+}
 .carousel_thumbs {
 	display: flex !important;
 	justify-content: center;
@@ -235,6 +620,85 @@
 }
 
 /* --- Tab section (new & trending, top sellers, ...) ---------------------------- */
+.home_tab_bg_ctn {
+	border: 0 !important;
+}
+/* tabs on the left, their options on the right of the same line */
+.tabs_menu_ctn {
+	display: flex !important;
+	flex-flow: row wrap !important;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 14px !important;
+}
+.home_tabs_row_ctn {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 4px !important;
+	width: auto !important;
+}
+.tab_controls_ctn {
+	width: auto !important;
+	margin-left: auto !important;
+}
+.tab_controls_ctn > div {
+	display: flex !important;
+	align-items: center;
+	gap: 16px;
+}
+.tab_controls_ctn > div[style*="none"] {
+	display: none !important;
+}
+.tab_check_control label {
+	display: flex !important;
+	align-items: center;
+	gap: 7px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.tab_check_control input {
+	margin: 0 !important;
+}
+.tab_content_items {
+	gap: 8px !important;
+}
+.home_tab_content > .see_more_link {
+	margin-top: 12px !important;
+}
+.tab_preview .screenshot.empty {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-3) !important;
+}
+.home_tab_button {
+	height: 34px;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: 0 !important;
+	border-radius: 999px;
+	opacity: 1 !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.home_tab_button .tab_content {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 34px !important;
+}
+.home_tab_button:hover {
+	background: var(--gr-hover);
+}
+.home_tab_button:hover .tab_content {
+	color: var(--gr-text) !important;
+}
+.home_tab_button.active {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.home_tab_button.active .tab_content {
+	color: var(--gr-accent) !important;
+}
 .home_tabs_row {
 	display: flex !important;
 	gap: 4px;
@@ -273,7 +737,11 @@
 	background: var(--gr-surface-2) !important;
 }
 .tab_content_ctn .tab_item_cap img {
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
+}
+.tab_preview_video,
+.tab_screenshots_ctn .screenshot {
+	border-radius: var(--gr-radius-8);
 }
 .tab_preview,
 .tab_preview_container {
@@ -281,6 +749,154 @@
 	background-image: none !important;
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius) !important;
+}
+
+/* --- The endless part at the bottom ---------------------------------------------- */
+#content_more .home_content {
+	gap: 0 !important;
+	margin: 0 0 48px !important;
+	padding: 0 !important;
+}
+#content_more .home_pagecontent_ctn > .home_content:last-child {
+	margin-bottom: 0 !important;
+}
+#content_more .home_content h2 {
+	display: flex !important;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 2px 10px;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	line-height: 1.4 !important;
+}
+#content_more .home_content h2 a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+#content_more .home_content .header_inline {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+/* two or four games side by side */
+#content_more .home_content:is(.twowide, .fourwide) .home_content_items {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px !important;
+}
+#content_more .home_content.fourwide .home_content_items {
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+#content_more a.home_content_item {
+	box-sizing: border-box !important;
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+	transition: box-shadow var(--gr-fast) var(--gr-ease);
+}
+#content_more a.home_content_item:hover {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--gr-text) 22%, var(--gr-border)), var(--gr-shadow) !important;
+}
+#content_more a.home_content_item img {
+	display: block;
+}
+/* one game with its screenshots */
+#content_more .home_content.single {
+	box-sizing: border-box !important;
+	margin: 0 0 16px !important;
+	padding: 18px 20px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+#content_more .home_content_single_ctn:last-child .home_content.single {
+	margin-bottom: 0 !important;
+}
+#content_more .home_content.single .single_title {
+	margin: 0 0 2px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+#content_more .home_content_reason {
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.45 !important;
+}
+#content_more .home_content_reason a {
+	color: var(--gr-text-2) !important;
+	font-size: inherit !important;
+}
+#content_more .home_content_reason a:hover {
+	color: var(--gr-text) !important;
+}
+#content_more .home_content.single_buttonbar {
+	gap: 6px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+#content_more .home_content.single_buttonbar .btnv6_white_transparent {
+	height: 30px;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+#content_more .home_content.single_buttonbar .btnv6_white_transparent > span {
+	padding: 0 12px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+}
+#content_more .home_content.single_buttonbar .btnv6_white_transparent:hover {
+	background: color-mix(in srgb, var(--gr-text) 14%, var(--gr-surface-2)) !important;
+}
+#content_more .home_content.single_buttonbar .btnv6_white_transparent:hover > span {
+	color: var(--gr-text) !important;
+}
+#content_more .home_content.single :is(.capsule, .screenshot, .microtrailer_wrapper, .microtrailer_wrapper video) {
+	border-radius: var(--gr-radius) !important;
+}
+#content_more .home_content.single .microtrailer_wrapper {
+	flex: 0 1 54% !important;
+	overflow: hidden;
+}
+#content_more .home_content.single .capsule {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+}
+#content_more .home_content.single .screenshots {
+	flex: 1 1 0;
+	align-content: space-between;
+	min-width: 0;
+}
+#content_more .home_content.single .screenshot {
+	transform: none !important;
+	box-shadow: none !important;
+	transition: filter var(--gr-fast) var(--gr-ease);
+}
+#content_more .home_content.single .screenshot:hover {
+	filter: brightness(1.12);
 }
 
 /* --- React carousels (discounts & events, calendar, ...) ----------------------- */
@@ -346,7 +962,6 @@
 	border-radius: 999px !important;
 }
 /* "see more" buttons of the React modules (light grey blocks) */
-.home_pagecontent_ctn [class*="Ready"] > div:first-child a,
 .home_pagecontent_ctn .Panel > div:first-child > div:last-child > a:only-child {
 	display: inline-flex !important;
 	align-items: center;
@@ -358,10 +973,6 @@
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
-}
-.home_pagecontent_ctn [class*="Ready"] > div:first-child a:hover {
-	border-color: var(--gr-text-3) !important;
-	color: var(--gr-text) !important;
 }
 /* discount & event capsules: rounded artwork */
 .home_pagecontent_ctn .carousel__inner-slide a img {

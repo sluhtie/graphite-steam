@@ -1,0 +1,710 @@
+/* Steam groups (steamcommunity.com/groups/<name>), the search for people and
+   groups, and the community's plain pages (error, "you are leaving Steam"). */
+
+/* --- Header: picture, name, tabs ----------------------------------------------------- */
+/* a wall of member pictures under a blue veil */
+.grouppage_member_tiles,
+.grouppage_membertiles_overlay {
+	display: none !important;
+}
+.grouppage_header_content,
+.grouppage_header {
+	background: none !important;
+}
+.grouppage_header > .responsive_hidden {
+	position: relative;
+	box-sizing: border-box;
+	height: 152px !important;
+}
+.grouppage_header {
+	height: auto !important;
+}
+.grouppage_logo {
+	top: 24px !important;
+	left: 0 !important;
+	inset-inline-start: 0 !important;
+	width: 64px !important;
+	height: 64px !important;
+	background: none !important;
+}
+.grouppage_logo img {
+	position: static !important;
+	width: 64px !important;
+	height: 64px !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius-12);
+}
+.grouppage_header_label {
+	display: none !important;
+}
+.grouppage_header_name {
+	top: 24px !important;
+	left: 82px !important;
+	inset-inline-start: 82px !important;
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	height: 64px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 64px !important;
+	text-shadow: none !important;
+}
+.grouppage_header_abbrev {
+	color: var(--gr-text-3) !important;
+	font-size: 16px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0;
+}
+.grouppage_join_area,
+.grouppage_join_area.rightbox {
+	top: 38px !important;
+	right: 0 !important;
+	inset-inline-end: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) {
+	border-radius: 999px !important;
+}
+.grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) > span {
+	padding: 0 16px !important;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 32px !important;
+}
+.group_tabs {
+	right: 0;
+	bottom: 0 !important;
+	left: 0 !important;
+}
+.group_tabs .responsive_hidden {
+	display: flex !important;
+	gap: 2px;
+	border: 0 !important;
+}
+.group_tab,
+a.group_tab,
+a.group_tab.active,
+.discussions_header .group_tab {
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	float: none !important;
+	height: 34px !important;
+	margin: 0 !important;
+	padding: 0 13px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.group_tab > span {
+	padding: 0 !important;
+	background: none !important;
+	color: inherit !important;
+	font-size: inherit !important;
+}
+a.group_tab:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+a.group_tab.active,
+a.group_tab.active:hover {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+
+/* the same in narrow windows, where Valve has another one */
+.grouppage_resp_header {
+	box-sizing: border-box;
+	padding: 24px 15px 0 !important;
+}
+.grouppage_resp_logo {
+	width: 64px !important;
+	height: 64px !important;
+	margin: 0 !important;
+	margin-inline-end: 16px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.grouppage_resp_logo img {
+	width: 64px !important;
+	height: 64px !important;
+	border-radius: var(--gr-radius-12);
+}
+.grouppage_resp_title_ctn,
+.grouppage_resp_title {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 28px !important;
+	text-shadow: none !important;
+}
+.grouppage_resp_stats,
+.grouppage_resp_stats .responsive_group_stats {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.grouppage_resp_stats .responsive_group_stats:not(.membercounts) {
+	display: none !important;
+}
+.grouppage_resp_stats .membercount {
+	display: flex;
+	align-items: baseline;
+	gap: 5px;
+}
+.grouppage_resp_stats .membercount a {
+	display: contents;
+}
+.grouppage_resp_stats .membercount .count {
+	font-size: 14px !important;
+}
+@media (max-width: 910px) {
+	.grouppage_header {
+		overflow: visible !important;
+	}
+	.grouppage_header .group_tabs {
+		position: static !important;
+		box-sizing: border-box;
+		padding: 10px 2px 6px !important;
+	}
+	.group_tabs .responsive_hidden {
+		flex-wrap: wrap;
+	}
+}
+
+/* --- Content ---------------------------------------------------------------------------- */
+:is(.group_content, .group_content.group_summary, .group_content.bottomless, .grouppage_content_area, .group_overview_announcement_fade, .grouppage_resp_header) {
+	background: none !important;
+}
+:is(.group_content_rule, .rightbox .rule, .group_overview_announcement_fade) {
+	display: none !important;
+}
+.grouppage_content_area {
+	padding-top: 14px;
+}
+.group_content {
+	margin: 0 0 28px !important;
+	padding: 0 !important;
+}
+.group_content_header {
+	display: flex !important;
+	flex-direction: row-reverse;
+	align-items: baseline;
+	justify-content: flex-end;
+	gap: 12px;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+	text-transform: none !important;
+}
+.group_content_header_viewmore,
+.group_content_header_viewmore a {
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.group_content_header_viewmore a:hover {
+	color: var(--gr-text) !important;
+}
+.group_summary h1 {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+.formatted_group_summary {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+/* announcements: cards */
+.group_overview_announcement,
+.announcement,
+.group_announcement {
+	box-sizing: border-box;
+	margin: 0 0 10px !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.group_overview_announcement_content {
+	-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+	mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.group_overview_announcement_content,
+.group_overview_announcement_content :is(p, ul, li, div),
+.announcement_body,
+.group_body_links {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+}
+.grouppage_content_area :is(a.large_title, h2.large_title),
+.announcement .large_title {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	text-decoration: none !important;
+}
+:is(.group_overview_announcement_footer, .group_overview_announcement_footer span, .announcement_byline, .announcement_byline a, .announcement_byline a.whiteLink) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	text-transform: none !important;
+}
+.group_overview_announcement_readmore {
+	margin: 0 !important;
+	padding: 10px 0 0 !important;
+	border: 0 !important;
+}
+a.readmore_link {
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+/* right column: members, chat, facts */
+.membercounts {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	margin: 0 0 12px !important;
+}
+.membercount,
+.membercount.members,
+.membercount:is(.ingame, .online) {
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	text-align: left !important;
+}
+.membercount .count {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 17px !important;
+	font-weight: 600 !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+	line-height: 1.3 !important;
+}
+.membercount .label,
+.membercount .label a {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	text-transform: lowercase !important;
+}
+.membercount .label::first-letter {
+	text-transform: uppercase;
+}
+.joinchat_bg {
+	display: flex !important;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.joinchat_bg > * {
+	position: static !important;
+	float: none !important;
+}
+.joinchat_membercount,
+.joinchat_membercount * {
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) > span {
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+}
+.groupstat,
+.groupstat * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+
+/* members */
+.member_block {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.member_block:hover {
+	background: var(--gr-surface-2) !important;
+}
+.member_block .rank_icon,
+.member_block .rank_icon img {
+	background: none !important;
+}
+.member_block .rank_icon img {
+	filter: grayscale(1) brightness(1.3);
+	opacity: 0.6;
+}
+.member_block_content,
+.member_block_content a,
+.member_block_content:is(.online, .in-game, .offline) a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.member_block_content .friendSmallText {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.member_block_content.in-game .friendSmallText {
+	color: var(--gr-sale) !important;
+}
+.gr-com .gray_bevel.for_text_input {
+	box-sizing: border-box;
+	height: 36px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+}
+.gr-com .gray_bevel.for_text_input input {
+	height: 34px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+
+/* events: the calendar */
+.calendarBox {
+	box-sizing: border-box;
+	width: 230px !important;
+	height: auto !important;
+	padding: 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	font-family: var(--gr-font) !important;
+}
+.calendarBox :is(.days, .weekHead) {
+	display: flow-root;
+	height: auto !important;
+}
+.calendarBox .monthTitle {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.calendarBox .monthNav img {
+	filter: grayscale(1) brightness(1.4);
+	opacity: 0.7;
+}
+.calendarBox .weekHead .day {
+	border: 0 !important;
+	color: var(--gr-text-3) !important;
+}
+.calendarBox .days a {
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2) !important;
+}
+.calendarBox .days a.otherMonth {
+	color: color-mix(in srgb, var(--gr-text-3) 55%, transparent) !important;
+}
+.calendarBox .days a.isCurrent {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+
+/* --- Search for people and groups --------------------------------------------------------- */
+.community_search_container {
+	padding: 26px 0 0 !important;
+	text-align: start !important;
+}
+.community_search_container :is(h2, p) {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+	text-align: start !important;
+	text-transform: none !important;
+}
+.community_search_container p {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 20px !important;
+}
+input.community_search_text_box {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: 520px;
+	height: 38px !important;
+	margin: 0 0 20px !important;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-style: normal !important;
+}
+input.community_search_text_box:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
+}
+.community_searchresults_title,
+.community_searchresults_subtitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.community_searchresults_paging,
+.community_searchresults_paging * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.search_row {
+	box-sizing: border-box;
+	margin: 0 0 8px !important;
+	padding: 14px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.search_row .searchPersonaInfo,
+.search_row .searchPersonaInfo * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.search_row :is(.searchPersonaName, a.searchPersonaName) {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.search_match_info,
+.search_row .search_match_info {
+	margin: 10px 0 0 !important;
+	padding: 10px 12px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.search_row .avatarMedium img,
+.search_row .mediumHolder_default img {
+	border-radius: var(--gr-radius);
+}
+.search_row .mediumHolder_default {
+	background: none !important;
+}
+
+/* --- Error page, "you are leaving Steam" -------------------------------------------------- */
+#mainContents:has(> #message),
+.error_ctn,
+.fatalerror,
+#errorPageContainer {
+	box-sizing: border-box;
+	padding: 28px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+#message,
+#message :is(h1, h2, h3, p) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	text-align: left !important;
+}
+/* "You are leaving Steam" (/linkfilter): a card with a sign. Amber for any page
+   outside of Steam, red for one Valve warns about. */
+div.warningPanel {
+	--gr-warn: #ec5d5e;
+	box-sizing: border-box;
+	max-width: 640px;
+	margin: 48px auto !important;
+	padding: 26px 28px 28px !important;
+	border: 1px solid color-mix(in srgb, var(--gr-warn) 40%, var(--gr-border)) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	text-align: start;
+}
+div.warningPanel.friendlyInterstital {
+	--gr-warn: #e2ab4a;
+	border-color: var(--gr-border) !important;
+}
+.warningPanel .warningSign {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	column-gap: 16px;
+	min-height: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.warningPanel .warningSign > img {
+	display: none !important;
+}
+.warningPanel .warningSign::before,
+.warningPanel .warningSign::after {
+	content: "";
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--gr-radius-12);
+	background: color-mix(in srgb, var(--gr-warn) 16%, transparent);
+}
+.warningPanel .warningSign::after {
+	border-radius: 0;
+	background: var(--gr-warn);
+	-webkit-mask: var(--gr-icon-alert) center / 22px no-repeat;
+	mask: var(--gr-icon-alert) center / 22px no-repeat;
+}
+.warningPanel .warningSign :is(h1, h2) {
+	grid-column: 2;
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 24px !important;
+}
+.warningPanel .warningSign h2 {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 20px !important;
+}
+.warningPanel .warningExplanation {
+	padding: 22px 0 0 !important;
+}
+.warningPanel .warningExplanation h2 {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 500 !important;
+	line-height: 1.5 !important;
+}
+.warningPanel .warningExplanation span.url {
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
+	font-weight: 650 !important;
+	letter-spacing: 0 !important;
+}
+.warningPanel p {
+	margin: 8px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.warningPanel #warningActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 22px 0 0 !important;
+	text-align: start !important;
+}
+.warningPanel #warningActions br {
+	display: none;
+}
+.warningPanel span.evCert {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.warningPanel a.warningButton,
+.warningPanel a.warningButton:not(.btn_disabled):not(.btn_active):hover:not(.active):hover,
+.warningPanel a.warningButton > span,
+.warningPanel a.warningButton:not(.btn_disabled):not(.btn_active):hover:not(.active):hover > span {
+	margin: 0 !important;
+	border-color: color-mix(in srgb, var(--gr-warn) 45%, transparent) !important;
+	background: none !important;
+	color: var(--gr-warn) !important;
+}

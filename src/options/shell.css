@@ -349,8 +349,8 @@
 .gr-search-shop small em {
 	padding: 1px 5px;
 	border-radius: 4px;
-	background: #4c6b22;
-	color: #beee11;
+	background: var(--gr-sale-bg);
+	color: var(--gr-sale);
 	font-size: 11px;
 	font-style: normal;
 	font-weight: 600;

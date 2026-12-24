@@ -118,7 +118,7 @@ test('every text a script reads exists', () => {
 });
 
 test('generated scripts parse and carry their texts in every language', () => {
-  const sections = { 'shell.js': Object.keys(catalogs.english), 'clean.js': ['navigation', 'settings'], 'theme-page.js': ['settings'] };
+  const sections = { 'shell.js': Object.keys(catalogs.english).filter(s => s !== 'points'), 'web-recolor.js': ['points'], 'clean.js': ['navigation', 'settings'], 'theme-page.js': ['settings'] };
   for (const [name, own] of Object.entries(sections)) {
     const code = read('build/scripts/' + name);
     new vm.Script(code, { filename: name });

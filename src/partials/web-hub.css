@@ -3,6 +3,220 @@
    (CapsuleBottomBar, StoreSalePriceWidgetContainer, ...); the rest is tagged by
    web-recolor.js (hookHub: gr-hub-*). The hero at the top is shell.js. */
 
+/* --- Page: nothing behind the content, the name as text -------------------------- */
+/* the sale's art: page background, its repeating lower part, the header picture */
+.SaleBackground > div:not(.SaleOuterContainer),
+.SalePageLogoCtn,
+/* a strip of it behind the store's menu */
+.react_landing_background div.gr-hub-strip {
+	display: none !important;
+}
+.react_landing_background,
+.SaleBackgroundCtn,
+.SaleBackground {
+	background: none !important;
+}
+.SaleOuterContainer {
+	margin-top: 0 !important; /* the room for that picture */
+	padding-top: 12px !important;
+}
+.SaleOuterContainer .SaleSectionCtn .ContentHubTitleCtn {
+	box-sizing: border-box !important;
+	padding: 0 !important;
+	background: none !important;
+	text-align: left !important;
+}
+.SaleOuterContainer .SaleSectionCtn .ContentHubTitle,
+.SaleOuterContainer[data-gr-title]::before {
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+	text-align: left !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+/* pages that only had their name in the picture get the page title (hookHub) */
+.SaleOuterContainer[data-gr-title]::before {
+	content: attr(data-gr-title);
+	display: block;
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px);
+	margin: 20px auto 0;
+}
+/* the line under the name */
+.ContentHubTitleCtn > :not(.ContentHubTitle) {
+	margin: 4px 0 0 !important;
+	opacity: 1 !important;
+	font-weight: 400 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-style: normal !important;
+	text-align: left !important;
+}
+
+/* the specials page: its pattern, the lines over it and the strips of covers
+   between the sections */
+.PaginationPillsPage {
+	background: none !important;
+}
+.PaginationPillsPage > div:empty::before,
+.SaleSectionCtn.specials_tile_band {
+	display: none !important;
+}
+.PaginationPillsPage .SaleSectionCtn:not(.footer_default_social_share, :empty) {
+	margin-bottom: 0 !important;
+	padding-top: 36px !important;
+}
+
+/* "Keep exploring your tags" at its end: a heading, then one group per tag */
+.specials_tag_show_more > .SaleSectionDeferred > div > .Panel {
+	align-items: flex-start !important;
+	background: none !important;
+}
+.specials_tag_show_more > .SaleSectionDeferred > div > .Panel:first-child {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 24px 0 0 !important;
+	padding: 36px 0 0 !important;
+	border: 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: none !important;
+	text-align: left !important;
+}
+/* "Explore more Survival games" under a group */
+.specials_tag_show_more > .SaleSectionDeferred > div > .Panel > div:last-child:not(.SaleSectionCtn) {
+	padding: 0 !important;
+}
+/* "There are still more ways to explore" and the tabs once more, at the very end */
+.specials_tag_show_more > .SaleSectionDeferred > div > div:last-child:not(.Panel) {
+	margin: 36px 0 0 !important;
+	border-top: 1px solid var(--gr-border);
+	padding: 24px 0 0 !important;
+}
+.specials_tag_show_more > .SaleSectionDeferred > div > div:last-child:not(.Panel)::before {
+	content: none !important;
+}
+.specials_tag_show_more > .SaleSectionDeferred > div > div:last-child:not(.Panel) > h2 {
+	margin-bottom: 14px !important;
+	font-size: 20px !important;
+	text-align: left !important;
+}
+.specials_tag_show_more.specials_tag_show_more > .SaleSectionDeferred .gr-hub-tabbar {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+}
+/* (every other group on a lighter band) */
+.specials_tag_show_more > .SaleSectionDeferred > div > .Panel::before {
+	content: none !important;
+}
+.specials_tag_show_more > .SaleSectionDeferred > div > .Panel + .Panel + .Panel {
+	margin-top: 36px !important;
+	border-top: 1px solid var(--gr-border) !important;
+	padding-top: 24px !important;
+}
+.specials_tag_show_more .Panel:has(> h2)::before,
+.specials_tag_show_more .Panel:has(> h2)::after,
+.specials_tag_show_more :is(h2, h3):not(:first-child) {
+	position: static !important;
+}
+.specials_tag_show_more div:has(+ h2),
+.specials_tag_show_more div:has(+ h3) {
+	display: none !important;
+}
+.specials_tag_show_more .Panel:has(> h2)::before,
+.specials_tag_show_more .Panel:has(> h2)::after {
+	content: none !important;
+}
+.specials_tag_show_more :is(h2, h3) {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.25 !important;
+	text-transform: none !important;
+}
+.specials_tag_show_more h3 {
+	font-size: 20px !important;
+}
+.specials_tag_show_more h2 + div {
+	margin: 4px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.specials_tag_show_more div:has(> div > h3) {
+	margin-top: 12px !important;
+	margin-bottom: 0 !important;
+	padding: 0 !important;
+}
+.specials_tag_show_more .SaleSectionCtn {
+	padding-top: 20px !important;
+}
+.specials_tag_show_more .SaleSectionCtn .SaleSectionHeader {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+
+/* --- Sections: plain on the page, no boxes ----------------------------------------- */
+.SaleSectionCtn.Panel:not(.contenthubtitle, .contenthubmaincarousel, .footer_default_social_share, :empty) {
+	padding-top: 36px !important;
+}
+/* (some have nothing for you: no gap for them) */
+.SaleSectionCtn.SaleSectionCtn.SaleSectionCtn.SaleSectionCtn:is(:empty, :has(> .SaleSectionDeferred:empty)) {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.SaleSectionForCustomCSS {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+/* the section's own background layer (a grey box or a publisher's picture) */
+.SaleSectionForCustomCSS > div:first-child:empty {
+	display: none !important;
+}
+.SaleSectionLabelCtn {
+	align-items: center !important;
+	min-height: 30px;
+	margin-bottom: 12px !important;
+}
+.SaleSectionLabelCtn > div:first-child {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* (the specials page moves "Browse all" under the row in narrow windows) */
+html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .SaleSectionLabelCtn.SaleSectionLabelCtn {
+	display: flex !important;
+}
+html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .SaleSectionLabelCtn > div:nth-child(2) > div:only-child {
+	margin: 0 0 0 auto !important;
+}
+.SaleSectionHeader {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.3 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+/* the scroll track under every row; the arrows at its sides are enough */
+.SaleSectionCtn .carousel > .SliderBody + div {
+	display: none !important;
+}
+
 /* --- Section headings ------------------------------------------------------------- */
 .SaleSectionSubtitle {
 	margin-top: 2px !important;
@@ -39,31 +253,32 @@
 /* --- Tab row (sticky): a floating bar with pill tabs ----------------------------- */
 .gr-hub-tabbar {
 	top: calc(var(--store-menu-floating-height, 0px) + 10px) !important;
+	margin-top: 20px !important;
 	box-sizing: border-box !important;
-	width: auto !important;
+	width: min(1200px, 100% - 48px) !important;
 	min-width: 0 !important;
-	max-width: 1200px !important;
+	max-width: none !important;
 	margin-left: auto !important;
 	margin-right: auto !important;
 	padding: 10px 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: color-mix(in srgb, var(--gr-surface) 86%, transparent) !important;
 	background-image: none !important;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
 	-webkit-backdrop-filter: blur(16px);
 	backdrop-filter: blur(16px);
 }
-.gr-hub-tabbar .SaleSectionTabContainer,
-.gr-hub-tabbar .SaleSectionTabContainer > div {
+.SaleSectionTabContainer,
+.SaleSectionTabContainer > div {
 	height: auto !important;
 	min-height: 0 !important;
 }
-.gr-hub-tabbar .SaleSectionTabContainer > div {
+.SaleSectionTabContainer > div {
 	gap: 4px;
 }
 /* Valve gives each tab 12px above and below, which made the bar 82px tall */
-.gr-hub-tabbar .gr-hub-tab {
+.SaleSectionTabContainer > div > div {
 	margin-top: 0 !important;
 	margin-bottom: 0 !important;
 }
@@ -97,151 +312,821 @@
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 }
+/* the open tab's own list ("By genre": Action, Adventure, ...) */
+.gr-hub-tabbar > .SaleSectionTabContainer ~ div,
+.gr-hub-tabbar > .SaleSectionTabContainer ~ div div:not(.gr-hub-subtab) {
+	background: none !important;
+}
+.gr-hub-tabbar > .SaleSectionTabContainer ~ div {
+	margin-bottom: 0 !important;
+}
+.gr-hub-subtab {
+	display: inline-flex !important;
+	align-items: center;
+	height: 30px !important;
+	padding: 0 12px !important;
+	border-radius: 999px !important;
+	color: var(--gr-text-2) !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-hub-subtab * {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.gr-hub-subtab::before,
+.gr-hub-subtab::after,
+.gr-hub-subtab ~ span {
+	display: none !important;
+}
+.gr-hub-subtab:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.gr-hub-subtab.gr-hub-on {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
 
 /* --- Capsules: image + a quiet bottom bar, one rounded card -------------------- */
-.SaleSectionCtn a:has(> .CapsuleBottomBar) {
+a:has(> .CapsuleBottomBar) {
 	display: block;
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 	overflow: hidden;
 	outline: 1px solid var(--gr-border);
 	outline-offset: -1px;
 	background: var(--gr-surface-2);
 	transition: outline-color var(--gr-fast) var(--gr-ease);
 }
-.SaleSectionCtn a:has(> .CapsuleBottomBar):hover {
+a:has(> .CapsuleBottomBar):hover {
 	outline-color: color-mix(in srgb, var(--gr-text) 24%, transparent);
 }
 .CapsuleBottomBar {
 	box-sizing: border-box;
+	padding: 0 10px !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
+}
+/* (two lines on small capsules: "Pre-purchase" and a discount, the prices) */
+.CapsuleBottomBar:not(.gr-cart-rec *, .gr-app-shelf *) {
+	height: auto !important;
+	min-height: 38px;
+}
+.CapsuleBottomBar .StoreSalePriceWidgetContainer {
+	row-gap: 3px !important;
+	padding-top: 5px !important;
+	padding-bottom: 5px !important;
 }
 .CapsuleBottomBar svg {
 	color: var(--gr-text-3) !important;
 	fill: var(--gr-text-3) !important;
 }
 
-/* --- Price: discount pill, struck original, the price ------------------------------ */
-.StoreSalePriceWidgetContainer {
-	align-items: center !important;
-	gap: 8px;
-	height: auto !important;
-	padding-right: 8px !important;
-	background: transparent !important;
-	font-family: var(--gr-font) !important;
-}
-.StoreSaleDiscountBox {
-	height: auto !important;
-	padding: 2px 7px !important;
-	border-radius: 6px !important;
-	background: #4c6b22 !important;
-	color: #beee11 !important;
-	font-family: var(--gr-font) !important;
-	font-size: 13px !important;
-	font-weight: 700 !important;
-	line-height: 1.35 !important;
-}
-.StoreSalePriceWidgetContainer.Discounted > div:last-child {
-	display: flex !important;
-	flex-direction: row !important;
-	align-items: baseline !important;
-	gap: 6px;
-	height: auto !important;
-	padding: 0 !important;
-}
-.StoreSalePriceWidgetContainer.Discounted > div:last-child > div:first-child {
-	color: var(--gr-text-3) !important;
-	font-size: 12px !important;
-}
-.StoreSalePriceWidgetContainer.Discounted > div:last-child > div:last-child,
-.StoreSalePriceWidgetContainer:not(.Discounted) div {
-	color: var(--gr-text) !important;
-	font-size: 14px !important;
-	font-weight: 600 !important;
-}
-
-/* --- Carousels: side arrows and the scroll track below a row ------------------- */
-.SaleSectionCtn .SliderBody > .carousel__back-button,
-.SaleSectionCtn .SliderBody > .carousel__next-button {
-	width: 36px !important;
-	height: 36px !important;
-	border: 1px solid var(--gr-border) !important;
-	border-radius: 50% !important;
-	background: color-mix(in srgb, var(--gr-surface-2) 92%, transparent) !important;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
-	color: var(--gr-text) !important;
-	transition: background var(--gr-fast) var(--gr-ease);
-}
-.SaleSectionCtn .SliderBody > .carousel__back-button:hover,
-.SaleSectionCtn .SliderBody > .carousel__next-button:hover {
-	background: var(--gr-surface-3) !important;
-}
-/* Valve hangs two more arrow buttons on the track; the side arrows are enough */
-.carousel > .SliderBody + div button {
+/* a capsule's picture used once more behind a row's text: every row had another tint */
+:is(.SaleOuterContainer, .AppSummaryWidgetCtn) div > :is(.CapsuleImageCtn, .HeroCapsuleImageContainer):only-child,
+.LibraryAssetExpandedDisplay .ImpressionTrackedElement > div > div:last-child > div:last-child:not(:has(a, button, .StoreSalePriceWidgetContainer)) {
 	display: none !important;
 }
-.carousel > .SliderBody + div > div > div:nth-child(1) {
-	background: var(--gr-border) !important;
+/* rows of capsules line up with the headings */
+.SaleSectionContainer.center_row_trgt:not(.carousel__slide *, .ScrollSnapCarousel *) {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
 }
-.carousel > .SliderBody + div > div > div:nth-child(2) {
-	border-radius: 3px !important;
-	background: color-mix(in srgb, var(--gr-text) 38%, transparent) !important;
+/* and so do rows that are not full: Steam centers them between two empty cells */
+.SaleSectionContainer > .gr-hub-edge {
+	display: none !important;
+}
+/* (or with empty cells as wide as the others: those go to the end) */
+.SaleSectionContainer > .gr-hub-cell {
+	order: 1;
+}
+.SaleSectionContainer.ItemCount_2[style*="fr repeat("] { grid-template-columns: repeat(2, 1fr) !important; }
+.SaleSectionContainer.ItemCount_3[style*="fr repeat("] { grid-template-columns: repeat(3, 1fr) !important; }
+.SaleSectionContainer.ItemCount_4[style*="fr repeat("] { grid-template-columns: repeat(4, 1fr) !important; }
+.SaleSectionContainer.ItemCount_5[style*="fr repeat("] { grid-template-columns: repeat(5, 1fr) !important; }
+.SaleSectionContainer.ItemCount_6[style*="fr repeat("] { grid-template-columns: repeat(6, 1fr) !important; }
+/* "1 hidden", at the end of a section's title */
+.SaleSectionLabelCtn div.Focusable:has(> a:only-child) {
+	align-self: center !important;
+	height: auto !important;
+	margin: 0 0 0 8px !important;
+	padding: 3px 10px !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	opacity: 1 !important;
+}
+.SaleSectionLabelCtn div.Focusable:has(> a:only-child):hover {
+	background: var(--gr-surface-3) !important;
+}
+.SaleSectionLabelCtn div.Focusable:has(> a:only-child) > a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+}
+/* "Filter by supported device": pills like the tabs */
+.gr-hub-kind {
+	box-sizing: border-box;
+	align-items: center;
+	height: 36px !important;
+	margin: 0 8px 0 0 !important;
+	padding: 0 14px 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.gr-hub-kind > * {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.gr-hub-kind svg {
+	display: block;
+	width: 24px !important;
+	height: 24px !important;
+}
+.gr-hub-kind:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-hub-kind.gr-hub-on {
+	border-color: transparent !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.gr-hub-kind.gr-hub-on > * {
+	color: var(--gr-accent) !important;
+}
+/* shadows behind small text, made for Steam's blue */
+.SaleOuterContainer :is(.StoreSalePriceWidgetContainer, .WidgetTag, .SaleSectionSubtitle, .SaleSectionLabelCtn),
+.SaleOuterContainer :is(.StoreSalePriceWidgetContainer, .SaleSectionLabelCtn) *,
+.StoreSalePriceWidgetContainer *,
+.browse_tabs a,
+.follow_btn_stats *,
+.curator_url,
+:is(#filtercuration_container, #filtertags_container, #filtertype_container) *,
+.footer_default_social_share *,
+.gr-nh-top *,
+#StoreTemplate section div {
+	text-shadow: none !important;
+}
+/* buttons in and between sections */
+.SaleSectionCtn .DialogButton.Small,
+.SaleSectionCtn .ShowContentsButton,
+.gr-hub-more,
+.SocialShareButton {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: auto !important;
+	height: 32px !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.SaleSectionCtn .DialogButton.Small:hover,
+.SaleSectionCtn .ShowContentsButton:hover,
+.gr-hub-more:hover,
+.SocialShareButton:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
 }
 
-/* --- Discovery queue banner --------------------------------------------------------- */
-.gr-hub-dq > .Panel > div {
+/* "Recently updated": what is new, under the capsule */
+.just_updated a > div:not(:first-child, .CapsuleBottomBar) {
+	background: var(--gr-surface-2) !important;
+}
+.just_updated a > div:not(:first-child, .CapsuleBottomBar) * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.45 !important;
+}
+
+/* "Share with friends" at the end */
+.SaleSectionCtn.footer_default_social_share:has(.SocialShareButton) {
+	box-sizing: border-box !important;
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	width: min(1200px, 100% - 48px) !important;
+	margin: 32px auto 0 !important;
+	padding: 0 !important;
+}
+.footer_default_social_share > .SaleSectionDeferred {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	min-height: 0 !important;
+}
+.footer_default_social_share > div,
+.footer_default_social_share > .SaleSectionDeferred > div {
+	margin: 0 !important;
+}
+.footer_default_social_share > div:first-child:not(.SocialShareButton, .SaleSectionDeferred),
+.footer_default_social_share > .SaleSectionDeferred > div:first-child:not(.SocialShareButton) {
+	flex: none;
+	width: auto !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+}
+
+/* --- News cards ("Recent & Upcoming Events") --------------------------------------- */
+.OtherEvents_EventCtn {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-12) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.OtherEvents_EventCtn:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+/* the picture once more, blurred */
+.OtherEvents_EventCtn > div:empty {
+	display: none !important;
+}
+.OtherEvents_EventCtn * {
+	text-shadow: none !important;
+}
+/* title and date */
+.OtherEvents_EventCtn > div:last-child > div:last-child > div:first-child {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.005em !important;
+}
+.OtherEvents_EventCtn > div:last-child > div:last-child > div:last-child * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+/* under the mouse: the kind of news (blue, in capitals) and its first lines */
+.OtherEvents_EventCtn > div:first-child > div {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.OtherEvents_EventCtn:hover > div:first-child > div:first-child {
+	color: var(--gr-text-3) !important;
+}
+.OtherEvents_EventCtn:hover > div:first-child > div:nth-child(2) {
+	color: var(--gr-text) !important;
+}
+
+/* --- Texts between sections -------------------------------------------------------- */
+.SaleTextCtn {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.55 !important;
+	text-align: left !important;
+}
+.SaleTextCtn :is(h1, h2, h3, h4, .BB_Header1, .BB_Header2, .BB_Header3) {
+	margin: 0 0 4px !important;
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.45 !important;
+	text-align: left !important;
+}
+.SaleTextCtn .compat_logo {
+	display: none !important;
+}
+.SaleTextCtn img {
+	max-height: 22px;
+	width: auto !important;
+	vertical-align: -5px;
+}
+.SaleTextCtn :is(b, strong) {
+	color: var(--gr-text) !important;
+}
+.SaleTextCtn a {
+	color: var(--gr-text) !important;
+	text-decoration: underline;
+	text-decoration-color: var(--gr-text-3);
+	text-underline-offset: 3px;
+}
+
+/* --- Links as pictures: Valve's blue tiles and banners ----------------------------- */
+/* their text is in the picture, so they stay, without color until hovered */
+.SaleSectionCtn.links a img {
+	border-radius: var(--gr-radius-12);
+	filter: grayscale(1) brightness(0.72) contrast(1.05);
+	transition: filter var(--gr-med) var(--gr-ease);
+}
+.SaleSectionCtn.links a:hover img {
+	filter: none;
+}
+/* a publisher's lists as tiles: Valve tints them with a blown-up picture */
+.creator_list_of_lists a > div {
+	border-radius: var(--gr-radius-12) !important;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
 	overflow: hidden;
 	background: var(--gr-surface-2) !important;
 }
-.gr-hub-dq .WidgetHeaderCtn {
+.creator_list_of_lists a > div > div:not(:last-child) {
+	opacity: 1 !important;
+	filter: grayscale(1) brightness(0.45);
+	transition: filter var(--gr-med) var(--gr-ease);
+}
+.creator_list_of_lists a:hover > div > div:not(:last-child) {
+	filter: brightness(0.6);
+}
+.creator_list_of_lists a > div > div:last-child {
+	background: none !important;
+}
+.creator_list_of_lists a > div > div:last-child > div {
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+.creator_list_of_lists a > div > div:last-child > div:last-child:not(:first-child) {
+	opacity: 0.8 !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+/* a band of its own color across the page behind some sections */
+.SaleSectionTabListContainer > div:not([class]) {
+	background: none !important;
+}
+/* the sale's own banner back to the store front */
+.SaleSectionCtn.links a[href="https://store.steampowered.com/"],
+.SaleSectionCtn.links a[href^="https://store.steampowered.com/?"] {
+	display: none !important;
+}
+
+/* --- "Recommended sale event": the event's picture and some of its games ---------- */
+.SaleSectionCtn.crosspromotesalepage .SaleSectionDeferred > div {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS {
+	margin-bottom: 0 !important;
+}
+/* the event's picture twice more, blurred */
+.crosspromotesalepage .SaleSectionForCustomCSS > div:first-child:not(:has(a, img)) {
+	display: none !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) {
+	align-items: center !important;
+	margin: 0 0 12px !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) div {
+	align-items: baseline !important;
+	justify-content: flex-start !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) div a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) > a {
+	display: inline-flex !important;
+	align-items: center;
+	height: 30px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) > a:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+/* narrow windows: the button once more under the block, and 12px at the sides */
+.crosspromotesalepage .SaleSectionForCustomCSS > div:last-child:not(:nth-child(-n + 2)) > a:only-child {
+	display: none !important;
+}
+.crosspromotesalepage a:has(> img) {
+	border-radius: var(--gr-radius-12) !important;
+	overflow: hidden;
+}
+
+/* --- One game per row with its description ("DLC for your games", wishlist) ------- */
+.StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+/* the half with the text has a blue of its own in narrow windows */
+.StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child {
+	background-color: transparent !important;
+}
+.StoreSaleWidgetOuterContainer svg[class*="SVGIcon_"][class*="Logo"] {
+	color: var(--gr-text-3) !important;
+	fill: var(--gr-text-3) !important;
+}
+/* one row of tags; the next one looked out from under it */
+.StoreSaleWidgetOuterContainer div:has(> .WidgetTag) {
+	height: 18px !important;
+	margin-bottom: 8px !important;
+}
+/* "Install demo" next to the price: a grey block, green under the mouse */
+.StoreSaleWidgetOuterContainer div:has(> .StoreSalePriceWidgetContainer) > div:not(.StoreSalePriceWidgetContainer) {
+	box-sizing: border-box;
+	flex: none !important;
+	width: auto !important;
+	height: 32px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+	text-shadow: none !important;
+}
+.StoreSaleWidgetOuterContainer div:has(> .StoreSalePriceWidgetContainer) > div:not(.StoreSalePriceWidgetContainer):hover {
+	background: color-mix(in srgb, var(--gr-text) 12%, var(--gr-surface-3)) !important;
+}
+/* "Pre-purchase" in front of the price: a lime label in capitals, half on the cover */
+.StoreSalePriceWidgetContainer:has(> .StoreSalePrepurchaseLabel) {
+	flex-flow: row wrap !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	gap: 0 8px;
+}
+.StoreSalePrepurchaseLabel {
+	position: static !important;
+	width: auto !important;
+	margin: 0 !important;
+}
+.StoreSalePrepurchaseLabel > span {
+	margin: 0 !important;
+	padding: 2px 8px !important;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-accent-soft) !important;
+	box-shadow: none !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 14px !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.StoreSalePrepurchaseLabel > span svg {
+	display: none !important;
+}
+/* "New" in front of it */
+.StoreSalePriceWidgetContainer > div:first-child:not(:last-child, .StoreSaleDiscountBox, :has(*)) {
+	align-self: center !important;
+	height: 20px !important;
+	padding: 0 8px !important;
+	border-radius: 999px;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.StoreSaleWidgetTitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+
+/* --- Trailers one after the other --------------------------------------------------- */
+.SaleSectionCtn.trailercarousel > div {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.trailercarousel .VideoRow {
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: visible !important;
+}
+.trailercarousel .VideoRow > div {
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+}
+/* "Gameplay | ...", in the corner of the trailer: a grey strip */
+.VideoRow .AppVideoCtn .Panel > div:not(.Panel):has(> span) {
+	padding: 5px 10px !important;
+	border-radius: 0 0 var(--gr-radius-8) 0;
+	background: rgba(11, 11, 13, 0.72) !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-shadow: none !important;
+}
+/* as wide as the rest of the page; its arrows on the edges like everywhere */
+.SaleSectionCtn.trailercarousel > div {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+.trailercarousel .VideoRow > button {
+	top: calc(50% - 18px) !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 36px !important;
+	height: 36px !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 50% !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+	color: var(--gr-text) !important;
+	opacity: 1 !important;
+	z-index: 5;
+}
+.trailercarousel .VideoRow > button:first-of-type {
+	left: -18px !important;
+	right: auto !important;
+}
+.trailercarousel .VideoRow > button:last-of-type:not(:first-of-type) {
+	left: auto !important;
+	right: -18px !important;
+}
+.trailercarousel .VideoRow > button:hover {
+	background: var(--gr-surface-3) !important;
+}
+.trailercarousel .VideoRow > button > svg {
+	display: none !important;
+}
+.trailercarousel .VideoRow > button::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 16px 16px no-repeat;
+	transform: rotate(90deg);
+}
+.trailercarousel .VideoRow > button:last-of-type:not(:first-of-type)::before {
+	transform: rotate(-90deg);
+}
+.trailercarousel .VideoRow + div {
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+.trailercarousel .gr-hub-hover a:not(:has(img)) {
+	background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* --- Carousels: arrows on the row's edges, shown while it is hovered ------------- */
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__back-button,
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__next-button {
+	width: 36px !important;
+	height: 36px !important;
+	margin: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 50% !important;
+	background: color-mix(in srgb, var(--gr-surface-2) 94%, transparent) !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+	color: var(--gr-text) !important;
+	opacity: 0;
+	transition: background var(--gr-fast) var(--gr-ease), opacity var(--gr-fast) var(--gr-ease);
+}
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__back-button {
+	left: -18px !important;
+}
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__next-button {
+	right: -18px !important;
+}
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody:hover > :is(.carousel__back-button, .carousel__next-button):not(:disabled),
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > :is(.carousel__back-button, .carousel__next-button):focus-visible {
+	opacity: 1;
+}
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__back-button:hover,
+:is(.SaleSectionCtn, .gr-app-shelf) .SliderBody > .carousel__next-button:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Discovery queue banner (hubs and the store front) ------------------------------- */
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > .Panel > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > .Panel > div > div {
+	background-color: transparent !important;
+}
+/* "Earn free stickers ...": one quiet line above the banner */
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) {
+	padding: 0 !important;
+	background: none !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) {
+	margin: 0 0 10px !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:first-child:has(img) {
+	display: none !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 8px;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child::after {
+	display: none !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child > div {
+	color: inherit !important;
+	font-size: inherit !important;
+	font-weight: 400 !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) a {
+	color: var(--gr-text-2) !important;
+}
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn {
 	background: linear-gradient(90deg, var(--gr-surface-2) 40%, transparent 85%) !important;
 }
-.gr-hub-dq .WidgetHeaderCtn > div:first-child {
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn > div:first-child {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 20px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.02em !important;
 }
-.gr-hub-dq .WidgetHeaderCtn > div:nth-child(2) {
+:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn > div:nth-child(2) {
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
 	line-height: 1.5 !important;
 }
 
-/* --- Panels with a header (DLC for your games, ...) ----------------------------- */
-.gr-hub-panel {
-	border: 1px solid var(--gr-border) !important;
-	border-radius: 16px !important;
-	background: var(--gr-surface) !important;
-	background-image: none !important;
+/* --- "DLC for your games": the game under each capsule, as a caption ------------- */
+.dlc_for_you > div,
+.dlc_for_you > div > div {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
 }
-/* "DLC for" under each capsule */
-.gr-hub-panel .carousel__inner-slide .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) * {
-	text-transform: none !important;
+.dlc_for_you > div,
+.dlc_for_you > .SaleSectionDeferred > div {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.dlc_for_you .SaleSectionForCustomCSS {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+/* "30 games in library, 90 DLC in library, 395 DLC available" */
+.dlc_for_you > div > .SaleSectionForCustomCSS:first-child:not(.Panel) {
+	margin: 0 0 24px !important;
+}
+.dlc_for_you > div > .SaleSectionForCustomCSS:first-child:not(.Panel) > div {
+	flex-wrap: wrap;
+	justify-content: flex-start !important;
+	gap: 6px 28px;
+	padding: 0 !important;
+}
+.dlc_for_you > div > .SaleSectionForCustomCSS:first-child:not(.Panel) > div > div {
+	flex-direction: row !important;
+	align-items: baseline !important;
+	gap: 7px;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.dlc_for_you > div > .SaleSectionForCustomCSS:first-child:not(.Panel) > div > div > div {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+}
+.dlc_for_you > div > .SaleSectionForCustomCSS:first-child:not(.Panel) > div > div > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 20px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+/* "Cyberpunk 2077 ... View all DLC" */
+.dlc_for_you .SaleSectionLabelCtn + div {
+	padding: 0 !important;
+}
+/* "Show: Popular DLC first ..." (hookHub) */
+.gr-hub-switch {
+	flex-wrap: wrap;
+	justify-content: flex-start !important;
+	margin-bottom: 20px !important;
+	overflow: visible !important;
+}
+.gr-hub-switch > div {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-start !important;
+	gap: 4px;
+	width: auto !important;
+}
+.gr-hub-switch > div > div {
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border: 0 !important;
+	border-radius: 999px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
 	letter-spacing: 0 !important;
+	line-height: 32px !important;
+	text-transform: none !important;
 }
-.gr-hub-panel .carousel__inner-slide .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) {
-	border-radius: 0 0 10px 10px;
-	background: var(--gr-surface-2) !important;
+.gr-hub-switch > div > div:first-child {
+	padding-left: 0 !important;
+	color: var(--gr-text-3) !important;
+}
+.gr-hub-switch > div > .Focusable:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text) !important;
+}
+.gr-hub-switch > div > .gr-hub-on {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) {
+	background: none !important;
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
-	text-transform: none !important;
+}
+.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) * {
 	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) img {
+	border-radius: 4px;
 }
 
 /* --- "Browse all": tabs, filter column, the big rows ----------------------------- */
-.gr-hub-browser {
-	border: 1px solid var(--gr-border) !important;
-	border-radius: 16px !important;
-	background: var(--gr-surface) !important;
-	background-image: none !important;
+.gr-hub-browser > div,
+.gr-hub-browser > div > .Panel:first-child > .Panel {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+/* (in narrow windows the tabs fade out at both ends, also when all of them fit) */
+.gr-hub-browser > div > .Panel:first-child {
+	-webkit-mask-image: none !important;
+	mask-image: none !important;
+}
+.gr-hub-browser .gr-hub-btab.gr-hub-btab.gr-hub-btab:not(.gr-hub-on, :hover) {
+	background: none !important;
+}
+.gr-hub-browser .gr-hub-btab {
+	margin: 0 4px 0 0 !important;
+}
+/* the rows' other look, without the big cover */
+:is(.gr-hub-browser, .SteamChartsShell) .StoreSaleWidgetOuterContainer {
+	margin-bottom: 8px !important;
 }
 .gr-hub-btab {
 	display: inline-flex !important;
@@ -271,6 +1156,8 @@
 	color: var(--gr-accent) !important;
 }
 .gr-hub-browser .DialogInput {
+	box-sizing: border-box !important;
+	width: 100% !important;
 	height: 32px !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
@@ -279,10 +1166,16 @@
 	color: var(--gr-text) !important;
 }
 .gr-hub-filter {
-	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
-	background: var(--gr-surface-2) !important;
-	background-image: none !important;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+}
+/* chosen filters: Valve marks them orange */
+.gr-hub-filter div {
+	border-color: var(--gr-accent) !important;
+	color: inherit !important;
 }
 /* active filters ("German", "Hide ignored") as removable pills */
 .gr-hub-filter > div:nth-child(2) > a {
@@ -308,27 +1201,86 @@
 .gr-hub-filter > div:nth-child(2) > a:hover {
 	color: var(--gr-text) !important;
 }
+.gr-hub-filter > div:first-child {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+/* narrow windows: a button opens it, over the rows */
+.gr-hub-fbtn {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	height: 32px !important;
+	margin: 0 0 12px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background: var(--gr-surface-2);
+	color: var(--gr-text-2);
+}
+.gr-hub-fbtn:hover {
+	background: var(--gr-surface-3);
+	color: var(--gr-text);
+}
+.gr-hub-fbtn > div {
+	display: flex !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: inherit !important;
+	filter: none !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-hub-fbtn svg {
+	width: 14px !important;
+	height: 14px !important;
+	fill: currentColor !important;
+}
+@media (max-width: 910px) {
+	:is(.gr-hub-browser, .SteamChartsShell) .gr-hub-filter.gr-hub-filter {
+		z-index: 2;
+		box-sizing: border-box !important;
+		align-self: start !important;
+		width: 252px !important;
+		height: auto !important;
+		padding: 16px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+		box-shadow: var(--gr-shadow) !important;
+		opacity: 1 !important;
+	}
+}
 .gr-hub-filter,
 .gr-hub-filter * {
 	font-family: var(--gr-font) !important;
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
+.gr-hub-item:not(.carousel__inner-slide *) {
+	margin: 0 0 12px !important;
+}
 .gr-hub-item {
 	margin-bottom: 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	overflow: hidden;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 }
 /* the row's bottom bar (platforms, price) and the labels in capitals */
-.gr-hub-item div.gr-hub-foot {
+.gr-hub-foot {
 	border-top: 1px solid var(--gr-border) !important;
 	background: color-mix(in srgb, var(--gr-surface) 70%, transparent) !important;
 	background-image: none !important;
 }
-.gr-hub-item div.gr-hub-foot svg {
+.gr-hub-foot svg {
+	color: var(--gr-text-3) !important;
 	fill: var(--gr-text-3) !important;
 }
 .gr-hub-item * {
@@ -343,6 +1295,46 @@
 .gr-hub-item *,
 .gr-hub-hover * {
 	letter-spacing: 0 !important;
+}
+.StoreSaleWidgetOuterContainer .ReviewScore {
+	margin-left: 0 !important;
+}
+/* release date, in capitals */
+.StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child * {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* "Add to wishlist" in a row's corner: a star, with its text while hovered */
+.WishlistButton {
+	align-items: center;
+	box-sizing: border-box;
+	height: 32px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+.WishlistButton:hover {
+	color: var(--gr-text) !important;
+}
+.WishlistButton svg {
+	box-sizing: border-box;
+	width: 30px !important;
+	height: 30px !important;
+	padding: 7px !important;
+}
+.WishlistButton .WishlistButtonText {
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	text-shadow: none !important;
+}
+.WishlistButton:hover .WishlistButtonText {
+	color: var(--gr-text) !important;
+}
+.ReviewScore > div > div:not(:first-child) {
+	color: var(--gr-text-3) !important;
 }
 .WidgetTagTitle {
 	color: var(--gr-text-3) !important;
@@ -366,40 +1358,37 @@
 
 /* --- Hover card over a capsule ------------------------------------------------------- */
 /* (hubs and sale pages, and the cart's recommendations: .gr-cart-recs)
-   Valve builds it fresh on every hover; web-recolor.js finds it by structure
-   (the card: [media with the wishlist star] [capsule, price, name, tags ...]) before
-   it is painted. Not with :has() here: Valve's banners move in every frame, and
-   Chromium then checks such a rule anew for all of the page, a whole CPU core. */
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card {
+   Valve builds it fresh on every hover: web-recolor.js marks it in the moment it
+   is added (the card: [media with the wishlist star] [capsule, price, name, tags ...]).
+   Not found by :has() here: that would be checked for every element of the page,
+   in every frame of an animation. */
+.gr-hub-hover {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	overflow: hidden;
 	background: var(--gr-surface-2) !important;
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6) !important;
 	font-family: var(--gr-font) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div,
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div * {
+.gr-hub-hover > div,
+.gr-hub-hover > div * {
 	background-color: transparent !important;
 	background-image: none !important;
 	letter-spacing: 0 !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div {
+.gr-hub-hover > div {
 	background-color: var(--gr-surface-2) !important;
 }
 /* the name */
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div > div > div > a:first-child > div {
+.gr-hub-hover > div > div > div > a:first-child > div {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card .StoreSaleDiscountBox {
-	background: #4c6b22 !important;
-}
 /* the star: a quiet icon button like the hero's heart */
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star {
+.gr-hub-star {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -407,21 +1396,21 @@
 	height: 34px !important;
 	margin: 10px !important;
 	border: 1px solid rgba(255, 255, 255, 0.16) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: rgba(11, 11, 13, 0.6) !important;
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star:hover {
+.gr-hub-star:hover {
 	background: rgba(11, 11, 13, 0.8) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star svg {
+.gr-hub-star svg {
 	width: 18px !important;
 	height: 18px !important;
 	padding: 0 !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-star svg * {
+.gr-hub-star svg * {
 	fill: none !important;
 	stroke: #ececf0 !important;
 	stroke-width: 2px !important;
@@ -431,10 +1420,176 @@
 	fill: var(--gr-accent) !important;
 	stroke: var(--gr-accent) !important;
 }
-/* tags in the hover card keep their pill (the rule above clears the inner backgrounds) */
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div .WidgetTag {
+/* tags and the discount in the hover card keep their pill (the rule above clears the
+   inner backgrounds) */
+.gr-hub-hover > div .StoreSaleDiscountBox {
+	background-color: var(--gr-sale-bg) !important;
+}
+.gr-hub-hover > div .WidgetTag {
 	background-color: rgba(255, 255, 255, 0.07) !important;
 }
-:is(.SaleSectionCtn, .gr-cart-recs) div.gr-hub-card > div .WidgetTag:hover {
+.gr-hub-hover > div .WidgetTag:hover {
 	background-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* "This third-party event is presented by ..." */
+.PresenterDisclaimer {
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-align: left !important;
+}
+
+/* the room for a partner's advert on top of a hub, while there is none */
+.SaleSectionCtn.contenthubpartnertakeover:not(:has(a, button, img, video)) {
+	display: none !important;
+}
+
+/* --- Side margins: 24px, like on every page (web-store.css) ----------------------------- */
+.SaleOuterContainer {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+.SaleOuterContainer .SaleSectionCtn > :is(.SaleSectionForCustomCSS, .ContentHubTitleCtn, .DiscoveryQueueCSS, .gr-shero-wrap, .dlc_for_you > div:not(.SaleSectionDeferred), .Panel:not(.SocialShareButton, .SaleSectionDeferred)):not(.SaleSectionCtn .SaleSectionCtn > *) {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+.SaleOuterContainer .SaleSectionCtn > .SaleSectionForCustomCSS.SaleSectionForCustomCSS {
+	padding: 0 !important;
+}
+/* (the specials page gives them 12px of its own in narrow windows) */
+html .PaginationPillsPage .SaleOuterContainer .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn > :not(.SaleSectionDeferred) {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+/* sections that load while scrolling have one more element around them */
+html .SaleOuterContainer .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn:not(.footer_default_social_share) > .SaleSectionDeferred.SaleSectionDeferred > div {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+/* (a section in a section has the margin already) */
+html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn > .SaleSectionDeferred.SaleSectionDeferred.SaleSectionDeferred > div {
+	width: 100% !important;
+}
+/* a subscription ("EA Play"): its plans */
+.subscription_pricing > div > span:first-child {
+	display: block;
+	margin: 0 0 14px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.subscription_pricing > div {
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+}
+.subscription_pricing > div > div {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 16px;
+	width: auto !important;
+}
+.SubscriptionBlock {
+	box-sizing: border-box;
+	flex: 1 1 360px;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 24px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	font-family: var(--gr-font) !important;
+}
+.SubscriptionBlock > div:first-child img {
+	width: auto !important;
+	height: 32px !important;
+	filter: grayscale(1) brightness(1.6);
+}
+.SubscriptionBlock .PriceDisplay {
+	color: var(--gr-text) !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+}
+.SubscriptionBlock .SavingsDisplay {
+	padding: 2px 8px;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-sale-bg);
+	color: var(--gr-sale) !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	vertical-align: 4px;
+}
+.SubscriptionBlock > div:nth-child(3) {
+	margin: 8px 0 20px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+.SubscriptionBlock > div:last-child {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: auto !important;
+	height: 40px !important;
+	padding: 0 22px !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.LinkButton {
+	border-radius: var(--gr-radius-8) !important;
+}
+/* the filter column scrolls on its own; without a bar next to the rows */
+.gr-hub-filter,
+.gr-hub-browser div.gr-hub-fcol {
+	scrollbar-width: none;
+}
+/* (two capsules to a page of the row, the pages without a gap) */
+.ScrollSnapCarousel .SaleSectionContainer {
+	box-sizing: border-box !important;
+	padding-left: 0 !important;
+	padding-right: 16px !important;
+}
+/* narrow windows: rows to scroll sideways, with the page's thin bar instead of the
+   system's (Steam sets its colors, which brings that one back) */
+.ScrollSnapCarousel,
+.gr-hub-browser .Panel {
+	scrollbar-color: auto !important;
+}
+.gr-hub-browser > div > div > div:not(:has(*)),
+.gr-hub-browser > div > div:not(:has(*)) {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+@media (max-width: 910px) {
+	/* one game per row: its price does not touch the edge */
+	.StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child {
+		padding: 8px 12px !important;
+	}
+	.gr-hub-browser div:not(.CapsuleDecorators *) {
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
 }

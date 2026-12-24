@@ -1,189 +1,1094 @@
 /* --- Steam Support (help.steampowered.com) ----------------------------------
-   Valve's wizard: a title, a breadcrumb, lists of large buttons (products,
-   topics, options) and forms. Here: the Graphite look of the client, cards
-   with a chevron, one accent. */
-.gr-has-help body.v6.responsive_page,
-.page_body_ctn {
+   Valve's wizard: a title, a breadcrumb, large buttons (products, topics,
+   options), boxes with text, forms and blue banners. Here it looks like the
+   other text pages: one readable column on the page's left edge, the buttons as
+   rows of one card, text without a box, no banners. "gr-help" is set on <html>
+   by web-recolor.js. */
+.gr-help body.v6.responsive_page,
+.gr-help .page_body_ctn,
+.gr-help #page_content.page_content {
 	background: var(--gr-bg) !important;
 }
-#page_content.page_content {
+.gr-help #page_content.page_content {
 	box-sizing: border-box;
-	max-width: 880px;
-	padding: 8px 24px 48px !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	min-height: 0;
+	margin: 0 auto !important;
+	padding: 0 0 72px !important;
 }
-.wizard_content_wrapper {
-	padding-top: 12px;
+.gr-help :is(#wizard_contents, #error_contents) {
+	padding: 28px 0 0;
+}
+.gr-help .wizard_content_wrapper {
+	padding: 0;
+}
+.gr-help .page_body_ctn {
+	padding: 0;
+}
+.gr-help #page_content.AccountDataPage {
+	padding-top: 28px !important;
+}
+.gr-help :is(.wizard_content_wrapper, .AccountDataPage, #error_contents, .forgot_login, .login_page) > * {
+	max-width: 760px;
+}
+.gr-help #wizard_perf_data {
+	display: none;
+}
+.gr-help .wizard_content_wrapper {
+	color: var(--gr-text-2);
+	font-family: var(--gr-font) !important;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.6;
+}
+.gr-help .wizard_content_wrapper :is(p, li, label, td, b, .help_section_body, .help_section_content, .help_text_block, .help_page_text, .help_page_section_text) {
+	font-family: var(--gr-font) !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.gr-help .wizard_content_wrapper :is(b, strong, .bold, .HighlightedText, .help_whitelight_text) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-help .wizard_content_wrapper :is(p, .help_section_body, .help_section_content, .help_text_block) a:not([class]) {
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
+	text-decoration: underline;
+	text-decoration-color: var(--gr-text-3);
+	text-underline-offset: 3px;
+}
+.gr-help .wizard_content_wrapper :is(p, .help_section_body, .help_section_content, .help_text_block) a:not([class]):hover {
+	text-decoration-color: currentColor;
 }
 
-/* title, greeting, breadcrumb */
-.help_header {
+/* --- Titles ------------------------------------------------------------------------------ */
+.gr-help .help_header {
 	display: inline-block;
-	margin-bottom: 4px;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 26px !important;
+	font-size: 28px !important;
 	font-weight: 700 !important;
+	line-height: 36px !important;
 	letter-spacing: -0.02em;
 	text-decoration: none !important;
 }
-.help_intro_text,
-.help_intro_text * {
+.gr-help .breadcrumbs {
+	padding: 4px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 18px;
+}
+.gr-help .breadcrumbs a {
+	color: var(--gr-text-3) !important;
+	font-size: inherit !important;
+}
+.gr-help .breadcrumbs a:hover,
+.gr-help .breadcrumb_current_page {
+	color: var(--gr-text-2) !important;
+}
+/* "You selected the issue: ..." is the name of the page */
+.gr-help .help_your_issue_start {
+	margin: 28px 0 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	font-size: 0 !important;
+}
+.gr-help .help_your_issue {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.01em;
+}
+.gr-help .help_intro_text {
+	margin: 24px 0 12px !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 15px !important;
+	font-weight: 400 !important;
 }
-.breadcrumbs,
-.breadcrumbs a {
-	color: var(--gr-text-3) !important;
-	font-size: 12.5px !important;
-}
-.breadcrumbs a:hover {
+.gr-help :is(.help_page_title, .help_page_inside_title, .feature_title, .help_section_mediumwhite_header, .help_request_track_shipping_title, .no_vac_bans_header, .vac_ban_header, .vac_title, .orderdetails_header, .help_recoveraccount_header, .help_provide_pop_header, .help_pendingform_title, .AccountDataTableDescription + h2),
+.gr-help .wizard_content_wrapper :is(h1, h2, h3) {
+	margin: 32px 0 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
 	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	line-height: 1.35 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
 }
-.breadcrumb_current_page {
-	color: var(--gr-text-2) !important;
+.gr-help :is(.help_section_text, .help_section_small_header, .help_section_small_header_lowercase, .help_section_smallbody_header, .help_subsection_header) {
+	margin: 24px 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
-.help_section_text,
-.help_page_title,
-.help_highlight_text {
+.gr-help :is(.help_section_medium_header, .help_section_medium_header_no_padding, .help_section_mediumsteps_header, .help_page_section_header_large, .help_page_section_header, .help_delete_how, .create_help_request_secondary, .create_help_request_secondary label, .help_request_title) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.45 !important;
+}
+.gr-help :is(.help_highlight_text, .help_lowlight_text, .help_header_nolink, .small_timestamp, .help_game_playtime, .refund_note, .help_faq_text, .help_wizard_button_dark) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 }
-.help_section_text {
-	margin: 22px 0 10px !important;
-	font-size: 11.5px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-.help_page_title {
+.gr-help .help_lowlight_text {
 	color: var(--gr-text) !important;
-	font-size: 20px !important;
-	font-weight: 600 !important;
-	letter-spacing: -0.01em;
 }
-.help_divider {
+.gr-help :is(.help_page_section_hr, .hardware_serial_divider) {
 	height: 1px !important;
-	margin: 18px 0 !important;
-	background: var(--gr-border) !important;
+	margin: 24px 0 !important;
 	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+/* lines between cards: the distance is enough */
+.gr-help .help_app_header_divider {
+	display: none;
+}
+.gr-help .help_divider {
+	height: 0 !important;
+	margin: 16px 0 0 !important;
+	background: none !important;
+}
+.gr-help :is(.help_section_divider, .help_section_divider_dim, .help_issue_details) hr {
+	border: 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+	opacity: 1 !important;
 }
 
-/* the big buttons: products, topics, options */
-.help_wizard_button {
+/* the blue banner with the topic's name: the same name is the title of the text under it
+   (only the list of account data has no other title) */
+.gr-help .feature_banner {
+	display: none;
+}
+.gr-help .AccountDataPage .feature_banner {
+	display: block;
+	min-height: 0;
+	background: none !important;
+}
+.gr-help .AccountDataPage .feature_banner_text {
+	padding: 0;
+	text-align: left;
+}
+.gr-help .AccountDataPage :is(.feature_bannerH2, .help_your_issue_start) {
+	display: none;
+}
+.gr-help .AccountDataPage .feature_bannerH1 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	line-height: 36px !important;
+	letter-spacing: -0.02em;
+}
+
+/* --- The large buttons: rows of one card ---------------------------------------------------- */
+.gr-help .help_wizard_button {
 	position: relative;
-	display: flex !important;
+	display: flex;
 	align-items: center;
 	gap: 12px;
 	box-sizing: border-box;
+	width: 100%;
+	max-width: 760px;
 	min-height: 48px;
-	margin: 0 0 8px !important;
-	padding: 8px 44px 8px 12px !important;
+	margin: 0 !important;
+	padding: 8px 44px 8px 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: var(--gr-radius) !important;
-	background: var(--gr-surface-2) !important;
+	border-radius: 0 !important;
+	background: var(--gr-surface) !important;
 	background-image: none !important;
 	box-shadow: none !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
 	font-weight: 500 !important;
-	line-height: 1.35 !important;
+	line-height: 1.4 !important;
+	text-align: left;
 	text-decoration: none !important;
-	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
 }
-.help_wizard_button * {
+.gr-help .help_wizard_button *:not(.help_highlight_text, .help_purchase_detail_text, .help_wizard_button_dark, .small_timestamp, .help_game_playtime) {
 	color: inherit !important;
 }
-.help_wizard_button:hover {
-	background: var(--gr-surface-3) !important;
-	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important;
+.gr-help .help_wizard_button:not(.disabled):hover,
+.gr-help .help_wizard_button.opened {
+	background: var(--gr-surface-2) !important;
 }
-.help_wizard_button_large {
-	min-height: 58px;
-	padding-left: 18px !important;
-	font-size: 15px !important;
+.gr-help :is(.help_wizard_button + .help_wizard_button, .DLCLineItemRow + .DLCLineItemRow .help_wizard_button) {
+	border-top: 0 !important;
 }
-/* Valve's label inside a button brings its own margins */
-.help_wizard_button > span {
+.gr-help .help_wizard_button:not(.help_wizard_button + .help_wizard_button, .DLCLineItemRow + .DLCLineItemRow > .help_wizard_button) {
+	border-top-left-radius: var(--gr-radius-lg) !important;
+	border-top-right-radius: var(--gr-radius-lg) !important;
+}
+.gr-help .help_wizard_button:not(:has(+ .help_wizard_button)) {
+	border-bottom-left-radius: var(--gr-radius-lg) !important;
+	border-bottom-right-radius: var(--gr-radius-lg) !important;
+}
+.gr-help .DLCLineItemRow:has(+ .DLCLineItemRow) > .help_wizard_button {
+	border-bottom-left-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+}
+/* the form is open: the buttons it replaces are gone */
+.gr-help .show_create_help_request_form .help_hide_for_create_request {
+	display: none;
+}
+.gr-help .show_create_help_request_form .help_wizard_button:has(+ .help_hide_for_create_request) {
+	border-bottom-left-radius: var(--gr-radius-lg) !important;
+	border-bottom-right-radius: var(--gr-radius-lg) !important;
+}
+/* a card of its own under the others: "Contact Steam Support" */
+.gr-help :is(.help_wizard_button_gap, .help_game_other_issues) {
+	margin-top: 12px !important;
+}
+.gr-help .help_wizard_button > span {
 	display: block;
 	margin: 0 !important;
 }
-.help_wizard_button img {
+.gr-help .help_wizard_button > img {
 	flex: none;
+	float: none !important;
 	width: 32px !important;
 	height: 32px !important;
-	border-radius: 6px;
+	margin: 0 !important;
+	border-radius: var(--gr-radius-sm);
 }
 /* chevron instead of Valve's arrow picture */
-.help_wizard_arrow_right::after {
+.gr-help .help_wizard_arrow_right::after {
 	content: "";
 	position: absolute;
-	right: 16px;
 	top: 50%;
+	right: 16px;
 	width: 16px;
 	height: 16px;
 	margin-top: -8px;
 	background: var(--gr-text-3);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
-	transition: transform var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
+	-webkit-mask: var(--gr-icon-chevron) center / contain no-repeat;
+	transform: rotate(-90deg);
+	transition: background var(--gr-fast) var(--gr-ease);
 }
-.help_wizard_arrow_right:hover::after {
+.gr-help .help_wizard_arrow_right:hover::after {
 	background: var(--gr-text);
-	transform: translateX(2px);
+}
+/* the one it recommends (green at Valve) */
+.gr-help .help_wizard_button_highpri > span {
+	color: var(--gr-accent) !important;
+}
+/* purchases: day, cover, name, price */
+.gr-help .help_wizard_button_text {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	padding: 0 !important;
+}
+.gr-help .help_wizard_button_text > :is(.help_purchase_right, .help_purchase_time, .help_purchase_img) {
+	flex: none;
+	float: none !important;
+}
+.gr-help .help_wizard_button_text > .help_purchase_right {
+	order: 2;
+	font-variant-numeric: tabular-nums;
+}
+.gr-help .help_wizard_button_text > .help_purchase_content {
+	flex: 1;
+	min-width: 0;
+}
+.gr-help .help_purchase_time :is(span, .small_timestamp) {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.gr-help .help_purchase_img {
+	display: flex;
+	gap: 6px;
+}
+.gr-help .help_purchase_img img {
+	float: none !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius-sm);
+}
+.gr-help .help_purchases .help_wizard_button {
+	min-height: 56px;
+	padding-right: 16px !important;
 }
 
-/* search, forms */
-#help_search_support_input,
-#page_content input[type="text"],
-#page_content input[type="email"],
-#page_content input[type="password"],
-#page_content textarea,
-#page_content select {
+/* --- The game or purchase the page is about ---------------------------------------------------- */
+.gr-help .help_app_header {
 	box-sizing: border-box;
+	max-width: 760px;
+	margin: 20px 0 24px !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.gr-help .help_app_header .subbox_left {
+	padding: 0;
+}
+.gr-help .help_app_header img {
+	margin-right: 16px;
+	border-radius: var(--gr-radius-sm);
+}
+.gr-help .help_app_header .game_name,
+.gr-help .help_app_header .game_name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	line-height: 1.35 !important;
+}
+.gr-help .account_details {
+	margin-top: 0;
+	font-size: 12.5px;
+}
+.gr-help .account_details :is(.help_highlight_text, .help_lowlight_text) {
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box, .refund_info_box, .purchase_gift_message_box, .purchase_rma_details_box, .refund_game_block, .remove_games_block, .help_page_purchasetoprove) {
+	box-sizing: border-box;
+	width: auto;
+	max-width: 760px;
+	min-height: 0;
+	margin: 12px 0 !important;
+	padding: 14px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.6 !important;
+}
+.gr-help .help_app_header .help_purchase_detail_box {
+	margin: 14px 0 0 !important;
+	padding: 12px 0 0 !important;
+	border-width: 1px 0 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	font-size: 12.5px !important;
+}
+/* a box in a box: only its lines */
+.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) :is(.remove_games_block, .refund_game_block, .help_purchase_detail_box) {
+	margin: 8px 0 0 !important;
+	padding: 10px 0 0 !important;
+	border-width: 1px 0 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) :is(a, span, b, td, div) {
+	font-family: var(--gr-font) !important;
+	font-size: inherit !important;
+}
+.gr-help :is(.help_purchase_detail_box, .help_header_link) a {
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
+	font-weight: 500 !important;
+}
+.gr-help :is(.help_purchase_detail_box, .help_header_link) a:hover {
+	color: var(--gr-accent) !important;
+}
+.gr-help .help_header_right {
+	margin: 0;
+	text-align: right;
+}
+.gr-help .bundle_name a {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+/* the list of what goes with a package: a red cross as a picture */
+.gr-help :is(.remove_app_field, .refund_game_name) {
+	background: none !important;
+	color: var(--gr-text) !important;
+}
+.gr-help .remove_app_field {
+	padding: 0 !important;
+}
+.gr-help .breadcrumbs + .help_purchase_detail_box {
+	margin-top: 20px !important;
+}
+.gr-help .purchase_totals td {
+	padding: 1px 12px 1px 0;
+	line-height: 19px !important;
+}
+.gr-help .purchase_totals .line_break {
+	border-top: 1px solid var(--gr-border) !important;
+}
+.gr-help :is(.refund_value, .refund_value_details, .purchase_detail_field, .help_itembug_currency) {
+	color: var(--gr-text) !important;
+	font-variant-numeric: tabular-nums;
+}
+.gr-help :is(.price_strikeout, .lineitem_price_strikeout) {
+	color: var(--gr-text-3) !important;
+}
+
+/* --- Text boxes: no box ------------------------------------------------------------------------ */
+.gr-help :is(.help_issue_details, .help_notinlibrary_details, .help_missingrefund_details, .help_cannot_launch_game_details, .help_cannot_install_game_details, .help_before_contacting_steam_support_details, .help_section_content, .help_step_section, .help_refund_request_area, .help_official_box, .help_wizard_button_notes, .help_issue_delete, .help_footer_information, .help_restrictedaccount_instructions, .help_chargeback_box, .account_recovery_box, .accountname_area, .change_password_content:not(.page_body_ctn), .help_vacorgameban_account, .help_game_highlight_details, .data_removed_box, .help_page_section_ctn) {
+	box-sizing: border-box;
+	width: auto;
+	max-width: 760px !important;
+	min-height: 0;
+	margin: 12px 0 24px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+	text-align: left;
+}
+.gr-help .help_issue_details .feature_title {
+	margin: 0 0 8px !important;
+}
+.gr-help .help_your_issue_start ~ .help_issue_details .feature_title {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+.gr-help :is(.help_section_body, .help_section_content) img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--gr-radius);
+}
+/* what needs attention: a card with a line in its color */
+.gr-help :is(.help_section_alert, .help_event_limiteduser, .help_important_info_box, .help_purchase_failure_box, .reset_complete_emailprefsdiffer, .lock_code_section, .help_page_trade_box, .help_issue_warning, .help_request_recent_submit, #form_submit_error, #form_submit_search_error, #verify_code_error_msg, #changepw_error_msg, #search_error_msg, #recovery_code_resent, .error_bg) {
+	box-sizing: border-box;
+	max-width: 760px !important;
+	margin: 16px 0 !important;
+	padding: 14px 16px !important;
+	border: 1px solid color-mix(in srgb, var(--gr-warn) 35%, var(--gr-border)) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+.gr-help :is(.help_request_recent_submit, #recovery_code_resent, #form_submit_search_error, .help_page_trade_box) {
+	border-color: var(--gr-border) !important;
+}
+.gr-help :is(.help_page_important_warning, .help_delete_important, .warning, .help_highlight_bans_text, #change_password_error, #validate_email_error_contents, #shipping_error_display, .help_game_cooldown_expirationtime, .help_page_section_contrast) {
+	color: var(--gr-warn) !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-help .help_page_trade_header {
+	margin: 0 0 12px;
+	padding: 0;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-weight: 600;
+}
+.gr-help :is(#error_description, #error_header) {
+	padding-top: 0;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.gr-help .error_reload {
+	margin-top: 14px;
+}
+.gr-help :is(.help_limiteduser_spend_ctn, .help_limiteduser_spend_progress_bar) {
+	border: 0 !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+}
+.gr-help .help_limiteduser_spend_progress_bar {
+	background: var(--gr-accent) !important;
+}
+
+/* --- Fields, buttons, lists to choose from --------------------------------------------------------- */
+.gr-help #page_content :is(input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="time"], input.text, input.text_input, textarea, select) {
+	box-sizing: border-box;
+	min-height: 34px;
+	padding: 7px 12px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 	box-shadow: none !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	outline: none;
-}
-#help_search_support_input {
-	height: 48px !important;
-	padding: 0 16px !important;
 	font-size: 14px !important;
+	font-style: normal !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	outline: none;
+	color-scheme: dark;
 }
-#page_content input:focus,
-#page_content textarea:focus,
-#page_content select:focus {
+.gr-help #page_content :is(input, textarea, select):focus {
 	border-color: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-border)) !important;
 }
-#page_content ::placeholder {
+.gr-help #page_content ::placeholder {
 	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+	text-align: left !important;
 }
-.help_site_button {
-	display: inline-flex !important;
+.gr-help #page_content #help_search_support_input {
+	width: 100%;
+	max-width: 760px;
+	height: 42px;
+	padding: 0 18px !important;
+	border-radius: 999px !important;
+}
+.gr-help #help_search_support_form {
+	margin-top: 24px;
+}
+.gr-help .help_section_text + #help_search_support_form {
+	margin-top: 0;
+}
+.gr-help #page_content :is(#password_twofactor, #twofactor_resetcode, #twofactor_smscode) {
+	width: 96px;
+}
+.gr-help .help_request_textarea_ctn textarea {
+	min-height: 120px !important;
+	resize: vertical;
+}
+.gr-help #page_content :is(.help_site_button, input[type="submit"], .change_password_button, .help_game_request_refund_button, .self_lock_button, .lock_button) {
+	display: inline-flex;
 	align-items: center;
-	height: 32px;
-	padding: 0 14px !important;
-	border: 0 !important;
-	border-radius: var(--gr-radius-sm) !important;
-	background: var(--gr-surface-3) !important;
+	justify-content: center;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 0;
+	height: 34px;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
 	background-image: none !important;
+	box-shadow: none !important;
 	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
+	font-weight: 500 !important;
 	text-decoration: none !important;
+	text-shadow: none !important;
+	cursor: pointer;
 }
-.help_site_button:hover {
-	background: var(--gr-hover) !important;
+.gr-help #page_content :is(.help_site_button, input[type="submit"], .change_password_button, .help_game_request_refund_button, .self_lock_button, .lock_button):hover {
+	background: var(--gr-surface-3) !important;
 }
-/* error notice */
-.error_bg {
+.gr-help #page_content :is(.btn_medium, .btn_small, .btn_small_thin, .btn_large) {
+	border-radius: 999px !important;
+}
+.gr-help #page_content :is(.btn_medium, .btn_large) > span {
+	padding: 0 16px;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 32px;
+}
+.gr-help .dselect_container {
+	font-size: 13px;
+}
+.gr-help .dselect_container .trigger {
+	height: 34px;
+	padding: 0 32px 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 32px !important;
+}
+.gr-help .dselect_container .trigger::after {
+	top: 50%;
+	right: 10px;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	background: var(--gr-text-3);
+	-webkit-mask: var(--gr-icon-chevron) center / contain no-repeat;
+}
+.gr-help .dselect_container .dropcontainer ul:not(.dropdownhidden) {
+	margin-top: 4px;
+	padding: 4px;
+}
+.gr-help .dselect_container .dropcontainer ul li a {
+	padding: 5px 10px !important;
+	border-radius: var(--gr-radius-sm);
+	line-height: 20px !important;
+}
+
+/* writing to Steam Support */
+.gr-help .create_help_request_form {
+	box-sizing: border-box;
+	max-width: 760px;
+	margin-top: 20px;
+	padding: 20px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.gr-help #page_content .create_help_request_form :is(input[type="text"], input[type="email"], input.text, textarea, .trigger) {
 	background: var(--gr-surface-2) !important;
 }
-#error_description {
+.gr-help .create_help_request_avatar_ctn {
+	display: none;
+}
+.gr-help :is(.create_request_form_row .hint_text, .custom_form_label label, .attachment_upload_legacy, .add_upload_text, .attached_file_size, .help_request_email_verification_note) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.gr-help .help_request_email_validation_hightlight {
+	color: var(--gr-text) !important;
+}
+.gr-help .attachment_upload_targetarea {
+	padding: 10px 14px;
+	border: 1px dashed var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: none !important;
+}
+.gr-help .attachment_drop_overlay {
+	border-radius: var(--gr-radius-lg);
+	background: color-mix(in srgb, var(--gr-bg) 85%, transparent) !important;
+}
+.gr-help .attachment_drop_overlay .text {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+}
+.gr-help .help_request_create_action {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	padding-top: 14px;
+}
+.gr-help .help_request_create_action > a {
 	color: var(--gr-text-2) !important;
+	font-size: 13px;
+}
+.gr-help .help_request_create_action > a:hover {
+	color: var(--gr-text) !important;
+}
+.gr-help #page_content .help_request_create_action > .btn_medium {
+	background: var(--gr-accent) !important;
+}
+.gr-help #page_content .help_request_create_action > .btn_medium:hover {
+	background: var(--gr-accent-strong) !important;
+}
+.gr-help #page_content .help_request_create_action > .btn_medium > span {
+	color: var(--gr-bg) !important;
+	font-weight: 600 !important;
+}
+
+/* --- Help requests -------------------------------------------------------------------------------- */
+.gr-help .help_request_table {
+	max-width: 760px;
+	margin-top: 12px;
+	overflow: hidden;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.gr-help :is(.help_request_header, a.help_request_row) {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--gr-border) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-help .help_request_table > :last-child {
+	border-bottom: 0 !important;
+}
+.gr-help a.help_request_row:hover {
+	background: var(--gr-surface-2) !important;
+}
+.gr-help .help_request_headers .col {
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+}
+.gr-help :is(.help_request_name, .help_request_row .col.title) {
+	color: var(--gr-text) !important;
+	font-weight: 500;
+}
+.gr-help a.help_request_row.closed,
+.gr-help a.help_request_row.closed .help_request_name {
+	color: var(--gr-text-3) !important;
+}
+.gr-help .help_request_state_msg,
+.gr-help .help_request_header_row {
+	color: var(--gr-text-3) !important;
+}
+.gr-help :is(.help_request_state_msg, .help_request_header_row) b {
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
+}
+.gr-help .help_request_page {
+	max-width: 760px;
+	background: none !important;
+	font-family: var(--gr-font);
+	font-size: 14px;
+}
+.gr-help :is(.help_request_message, .help_request_footerbox, .help_request_track_shipping, .help_request_legal_dmca_instructions) {
+	margin: 0 0 12px !important;
+	overflow: hidden;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.gr-help .help_request_message.from_steam .help_request_author_bar {
+	border-bottom: 1px solid var(--gr-border);
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Refunds, account data, scams, orders ------------------------------------------------------------ */
+.gr-help :is(.refund_item_header, .refund_game_detail, .refund_token_balance_name, .refund_token_balance_amount, .refund_request_warnings, .self_lock_header, .code_text, .code_explanation) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-help .refund_token_balance_hr {
+	border-top-color: var(--gr-border);
+}
+.gr-help .AccountDataTable {
+	border-collapse: collapse;
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.gr-help .AccountDataTable :is(th, td) {
+	padding: 9px 12px;
+	border: 0;
+	border-bottom: 1px solid var(--gr-border);
+	background: none !important;
+	color: var(--gr-text-2);
+	text-align: left;
+}
+.gr-help .AccountDataTable th {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-weight: 500;
+}
+.gr-help .AccountDataPage > :is(table, .AccountDataTable, div:has(> .AccountDataTable)) {
+	max-width: none;
+}
+.gr-help .fraud_refund_table {
+	border: 0;
+	background: none;
+}
+.gr-help .scam_report_trade {
+	margin-bottom: 8px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.gr-help .scam_report_trade_separator {
+	display: none;
+}
+.gr-help .orderdetails_block:not(:last-child) {
+	border-color: var(--gr-border);
+}
+.gr-help .orderdetails_header {
+	margin-top: 0 !important;
+}
+.gr-help :is(.orderdetails_orderdate, .orderdetails_shiptext, .orderdetails_shippingaddress) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px;
+}
+.gr-help .orderdetails_shipstep.complete .orderdetails_shiptext {
+	color: var(--gr-text) !important;
+}
+.gr-help .orderdetails_shipstep.complete .orderdetails_shippip_highlight {
+	background-color: var(--gr-accent) !important;
+}
+.gr-help .help_search_result {
+	padding: 12px 16px;
+	border-radius: var(--gr-radius-lg);
+}
+.gr-help .help_search_result:hover {
+	background: var(--gr-surface) !important;
+}
+.gr-help .help_search_result h2 {
+	margin: 0 0 2px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.gr-help .help_tooltip {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+	box-shadow: var(--gr-shadow);
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+}
+.gr-help :is(.throbber > div, .LoadingThrobber .Bar) {
+	background-color: var(--gr-text-3) !important;
+}
+
+/* --- Signing in ----------------------------------------------------------------------------------------- */
+.gr-help :is(.loginbox_background, .login_help_links_box, .help_login_nag) {
+	box-sizing: border-box;
+	max-width: 760px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.gr-help :is(.loginbox_highlight, .login_signin_msg) {
+	background: none !important;
+}
+
+/* --- Articles (/faqs/view/...): named by hookSupport() in web-recolor.js --------------------------------- */
+.gr-help .gr-hp-page {
+	display: block !important;
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 28px 0 72px !important;
+}
+.gr-help .gr-hp-top {
+	display: inline-block !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	line-height: 36px !important;
+	letter-spacing: -0.02em;
+}
+.gr-help .gr-hp-row {
+	display: flex !important;
+	align-items: flex-start;
+	gap: 56px;
+	width: auto !important;
+	margin: 0 !important;
+}
+.gr-help .gr-hp-article {
+	flex: 0 1 760px;
+	min-width: 0;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+/* the line above the title */
+.gr-help .gr-hp-article > div:first-child:not(:last-child) {
+	display: none !important;
+}
+.gr-help .gr-hp-article > div:last-child {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.gr-help .gr-hp-title {
+	margin: 28px 0 16px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.01em;
+}
+.gr-help .gr-hp-text,
+.gr-help .gr-hp-text > div {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.gr-help .gr-hp-text,
+.gr-help .gr-hp-text :is(div, p, li, span, td, a, b, i, u, ul, ol) {
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.65 !important;
+}
+.gr-help .gr-hp-text,
+.gr-help .gr-hp-text :is(div, p, li, td) {
+	color: var(--gr-text-2) !important;
+	font-weight: 400 !important;
+}
+.gr-help .gr-hp-text :is(b, strong) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-help .gr-hp-text a[href] {
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-weight: 400 !important;
+	text-decoration: underline !important;
+	text-decoration-color: var(--gr-text-3) !important;
+	text-underline-offset: 3px;
+}
+.gr-help .gr-hp-text a[href]:hover {
+	text-decoration-color: currentColor !important;
+}
+.gr-help .gr-hp-text :is(.BB_Header1, .BB_Header2, .BB_Header3, h1, h2, h3) {
+	margin: 24px 0 8px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	line-height: 1.35 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-help .gr-hp-text :is(.BB_Header2, .BB_Header3, h2, h3) {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+/* Valve's blank lines before a title: the title has its distance */
+.gr-help .gr-hp-text br:has(+ :is(.BB_Header1, .BB_Header2, .BB_Header3)),
+.gr-help .gr-hp-text a:not([href]):empty + br {
+	display: none;
+}
+.gr-help .gr-hp-text :is(ul, ol) {
+	margin: 0 0 8px !important;
+	padding: 0 0 0 20px !important;
+}
+.gr-help .gr-hp-text li {
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+}
+.gr-help .gr-hp-text img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--gr-radius);
+}
+.gr-help .gr-hp-text :is(td, th) {
+	padding: 8px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	background: none !important;
+}
+/* "Sorry, we could not find that page" */
+.gr-help .gr-hp-lost > div:first-child {
+	margin: 60px 0 8px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+}
+.gr-help .gr-hp-lost > a {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+}
+/* "Need more help?", "Community help" */
+.gr-help .gr-hp-side {
+	flex: none;
+	width: 300px !important;
+	margin: 28px 0 0 !important;
+	padding: 0 !important;
+}
+.gr-help .gr-hp-side > div {
+	top: 24px !important;
+	width: auto !important;
+}
+.gr-help .gr-hp-side > div > div {
+	box-sizing: border-box;
+	width: auto !important;
+	margin: 0 0 12px !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.gr-help .gr-hp-side > div > div > div:has(> svg) {
+	display: none !important;
+}
+.gr-help .gr-hp-side > div > div > div {
+	width: 100%;
+}
+.gr-help .gr-hp-side > div > div > div > div {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+.gr-help .gr-hp-side > div > div > div > div:first-child {
+	margin-bottom: 4px;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.gr-help .gr-hp-side a {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100% !important;
+	min-height: 34px;
+	margin: 12px 0 0 !important;
+	padding: 6px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	text-align: center;
+}
+.gr-help .gr-hp-side a:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Steam's narrow layout -------------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+	.gr-help .gr-hp-row {
+		gap: 32px;
+	}
+	.gr-help .gr-hp-side {
+		width: 260px !important;
+	}
+}
+@media (max-width: 910px) {
+	.gr-help .gr-hp-row {
+		display: block !important;
+	}
+	.gr-help .gr-hp-side {
+		width: auto !important;
+		max-width: 760px;
+	}
+	.gr-help .help_app_header .subbox_left {
+		float: none;
+		width: auto;
+		max-width: none;
+	}
+	.gr-help .account_details {
+		float: none;
+		width: auto;
+		margin-top: 12px;
+		padding: 0 !important;
+	}
+	.gr-help .help_header_right {
+		float: none;
+		width: auto;
+		margin: 0 0 8px;
+		padding: 0;
+		border: 0;
+		text-align: left;
+	}
+	.gr-help .help_header_left {
+		float: none;
+		width: auto;
+	}
 }

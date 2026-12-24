@@ -1,0 +1,1144 @@
+/* Game hubs (steamcommunity.com/app/<id>) and the community's start page: the
+   same header, tabs and cards. Valve's older markup with readable class names. */
+
+/* --- Header ------------------------------------------------------------------ */
+/* (game pages of the store have the same names in their header: .gr-com is the
+   community) */
+.gr-com .apphub_HomeHeaderContent {
+	padding-top: 9px !important;
+}
+.gr-com :is(.apphub_HomeHeader, .apphub_HeaderTop, .apphub_HeaderTop.workshop, .apphub_HeaderStandardTop, .apphub_HeaderBottom, .apphub_background),
+.gr-com #ModalContentContainer {
+	background: var(--gr-bg) !important;
+	border: 0 !important;
+}
+/* Valve's blue light behind the header, the line below it */
+:is(.apphub_HeaderBottomBG_ctn, .apphub_HubDivider, .apphub_HubDividerShadow, .apphub_sectionTabsHR, .apphub_WorkshopPistonHolder, .apphub_BackTopTopShadow) {
+	display: none !important;
+}
+.apphub_AppName,
+.community_home_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+}
+.apphub_CommunitySubSection,
+.apphub_CommunitySubSectionArrows,
+.community_home_subtitle {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+}
+.gr-com .apphub_OtherSiteInfo {
+	top: 1px;
+}
+/* quiet pills: "Store Page", "Create your own", "How do I share a screenshot?" */
+.apphub_HomeHeader :is(.btn_medium, .btn_small, .btn_small_thin),
+.apphub_HeaderTop :is(.btn_medium, .btn_small, .btn_small_thin),
+.apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin),
+.apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin):not(:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade)) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.apphub_HomeHeader :is(.btn_medium, .btn_small, .btn_small_thin) > span,
+.apphub_HeaderTop :is(.btn_medium, .btn_small, .btn_small_thin) > span,
+.apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin) > span,
+.apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin) > span {
+	padding: 0 14px !important;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+}
+.apphub_HomeHeader :is(.btn_medium, .btn_small, .btn_small_thin):hover,
+.apphub_HeaderTop :is(.btn_medium, .btn_small, .btn_small_thin):hover,
+.apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin):hover,
+.apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin):not(:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade)):hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* Section tabs (All / Discussions / Screenshots ...): the pills of the store */
+.apphub_sectionTabs,
+.community_home_tabs,
+.sectionTabs {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 2px !important;
+	margin-block: 0 !important;
+	padding: 16px 0 !important;
+	border: 0 !important;
+	background: none !important;
+	overflow: visible !important;
+	white-space: nowrap;
+}
+.apphub_sectionTab,
+a.apphub_sectionTab,
+.sectionTab {
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	height: 34px;
+	margin: 0 !important;
+	padding: 0 13px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	opacity: 1 !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+:is(.apphub_sectionTab, .sectionTab) > span {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: inherit !important;
+}
+:is(.apphub_sectionTab, .sectionTab):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+:is(.apphub_sectionTab, .sectionTab).active,
+:is(.apphub_sectionTab, .sectionTab).active:hover {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+	box-shadow: none !important;
+}
+
+/* players, group chat, stats: one quiet line */
+.apphub_HeaderBottom {
+	min-height: 0 !important;
+}
+.apphub_Stats {
+	float: none !important;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	padding: 0 0 16px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 20px !important;
+}
+.apphub_Stats span,
+.apphub_Stats a {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+.apphub_Stats > .responsive_hidden {
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+}
+.apphub_Stats a:hover {
+	color: var(--gr-text) !important;
+}
+.apphub_Stats .pipe_separator {
+	display: none !important;
+}
+.apphub_Stats .apphub_NumInApp {
+	display: inline-flex;
+	align-items: center;
+	color: var(--gr-text-2) !important;
+}
+.apphub_Stats .apphub_NumInApp::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin-right: 7px;
+	border-radius: 50%;
+	background: var(--gr-sale);
+}
+.apphub_recentFriendsArea {
+	padding: 0 0 16px !important;
+	overflow: visible !important;
+}
+.apphub_recentFriendsArea:empty {
+	display: none !important;
+}
+div.statsselect {
+	position: relative !important;
+	top: 0 !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	cursor: pointer;
+}
+.apphub_friends_who_played_recently_title,
+.apphub_HeaderBottomText {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+a.apphub_more_friends_who_play,
+a.apphub_more_friends_who_play:hover {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+
+/* the game itself: picture, text, price */
+.apphub_StoreInfoHeader {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.apphub_StoreAppLogo {
+	width: 300px !important;
+	height: auto !important;
+	margin: 0 20px 0 0 !important;
+	border-radius: var(--gr-radius) !important;
+}
+.apphub_StoreAppText {
+	padding: 4px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.apphub_StoreAppData {
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+	margin: 14px 0 0 !important;
+	padding: 0 !important;
+}
+.apphub_StorePrice {
+	position: static !important;
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.apphub_StorePrice > * {
+	position: static !important;
+	height: auto !important;
+	margin: 0 !important;
+}
+.apphub_StorePrice .discount_prices {
+	display: flex !important;
+	align-items: baseline;
+	gap: 7px;
+	width: auto !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.apphub_StorePrice .discount_prices > * {
+	position: static !important;
+	width: auto !important;
+	padding: 0 !important;
+}
+.apphub_StorePrice .discount_final_price,
+.apphub_StorePrice .price {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.apphub_StoreAppData .btn_medium {
+	position: static !important;
+	margin: 0 !important;
+}
+.apphub_EarlyAccess {
+	display: none !important;
+}
+
+/* the developer's links, "Most popular ... content for the past week" */
+.social_links {
+	margin-top: 18px !important;
+	font-family: var(--gr-font) !important;
+}
+.social_links > div > :first-child {
+	height: auto !important;
+	margin-bottom: 6px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.social_links svg {
+	width: 20px !important;
+	height: 20px !important;
+	color: var(--gr-text-3) !important;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.social_links svg * {
+	fill: currentColor !important;
+}
+.social_links a:hover svg {
+	color: var(--gr-text) !important;
+}
+.apphub_AllContentText,
+.apphub_NoContentText {
+	margin: 0 !important;
+	padding: 22px 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 18px !important;
+	text-align: left !important;
+}
+.apphub_MostPopularLink {
+	color: var(--gr-text-3) !important;
+}
+
+/* --- Start page of the community ----------------------------------------------- */
+.community_home_header {
+	padding-top: 11px !important;
+}
+.community_home_app_shortcuts,
+.community_home_search_box {
+	box-sizing: border-box;
+	min-height: 0 !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	background-image: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+:is(.community_home_app_shortcuts, .community_home_search_box) :is(h3, .community_home_app_shortcuts_list_header, .community_home_search_title) {
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+	text-transform: none !important;
+}
+.community_home_app_shortcuts img {
+	border-radius: var(--gr-radius-sm);
+}
+.appHubShortcut_Title {
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+:is(.new_items_num, .new_items_text, .appHubShortcut_SeeAll) {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.community_home_shortcut_content,
+.community_home_login {
+	padding: 0 !important;
+}
+.community_home_search_content hr,
+.community_home_search_box hr {
+	border-color: var(--gr-border) !important;
+	background: var(--gr-border) !important;
+}
+.community_home_search_content > div:not(.community_home_search_title) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.community_home_search_content .appHubSearchTextForm {
+	width: auto !important;
+	height: 38px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+.community_home_search_content > div:not(.community_home_search_title) {
+	height: auto !important;
+	padding: 0 4px !important;
+}
+.community_home_search_divider {
+	height: 0 !important;
+	margin: 0 0 18px !important;
+	border: 0 !important;
+	background: none !important;
+}
+.community_home_search_content input {
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-style: normal !important;
+}
+
+/* "Viewing: Most Popular | Most Recent" and the filters of a section */
+.btn_grey_grey_outer_bevel {
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+.community_home_sort_buttons {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.community_home_sort_buttons a {
+	margin: 0 0 0 2px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.community_home_sort_buttons a > span {
+	padding: 0 12px !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 28px !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.community_home_sort_buttons a:hover {
+	background: var(--gr-hover) !important;
+}
+.community_home_sort_buttons a.btn_darkblue_white_innerfade {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.community_home_sort_buttons a.btn_darkblue_white_innerfade > span {
+	color: var(--gr-accent) !important;
+}
+.btn_uppercase > span {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+.apphub_SectionFilter {
+	display: flex !important;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	line-height: 32px !important;
+}
+.apphub_SectionFilter > * {
+	float: none !important;
+	margin: 0 !important;
+	padding: 0;
+}
+.apphub_SectionFilterLabel,
+.apphub_FollowGameTooltip {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+div.filterselect {
+	position: relative !important;
+	box-sizing: border-box;
+	height: 32px !important;
+	padding: 0 30px 0 13px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 30px !important;
+	text-transform: none !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+div.filterselect:hover {
+	background: var(--gr-surface-3) !important;
+}
+div.filterselect * {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+div.filterselect :is(.filterselect_activefilter, #filterselect_activefilter) {
+	height: 30px !important;
+	padding: 0 !important;
+	background: none !important;
+	line-height: 30px !important;
+	white-space: nowrap;
+}
+div.filterselect :is(.filterselect_arrow, #filterselect_arrow),
+div.statsselect #statsselect_arrow {
+	position: absolute !important;
+	top: 9px !important;
+	right: 11px !important;
+	left: auto !important;
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 !important;
+	background: currentColor !important;
+	-webkit-mask: var(--gr-icon-chevron) center / 12px no-repeat;
+	mask: var(--gr-icon-chevron) center / 12px no-repeat;
+	opacity: 0.7;
+}
+div.statsselect #statsselect_arrow {
+	position: static !important;
+	display: inline-block !important;
+	vertical-align: -1px;
+}
+div.statsselect #statsselect_activestats {
+	display: inline !important;
+	height: auto !important;
+	padding: 0 4px 0 0 !important;
+	background: none !important;
+	color: inherit !important;
+	line-height: 20px !important;
+}
+.filterselect_options,
+div.statsselect_options,
+#statsselect_options {
+	min-width: 180px;
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+:is(.filterselect_options, div.statsselect_options, #statsselect_options) .option {
+	height: auto !important;
+	padding: 7px 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+	text-transform: none !important;
+}
+:is(.filterselect_options, div.statsselect_options, #statsselect_options) .option:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+:is(.filterselect_options, div.statsselect_options, #statsselect_options) .option * {
+	color: inherit !important;
+	text-transform: none !important;
+}
+
+/* search in a section: a field like the others, its button on the right */
+.appHubSearchTextForm {
+	display: flex !important;
+	align-items: center;
+	position: relative;
+	box-sizing: border-box;
+	height: 32px !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+.appHubSearchTextForm :is(.appHubSearchTextContainer, .appHubSearchTextInput, input[type="text"]) {
+	float: none !important;
+	height: 30px !important;
+	margin: 0 !important;
+	padding: 0 0 0 13px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 30px !important;
+}
+.appHubSearchTextForm .appHubSearchTextContainer {
+	display: flex !important;
+	align-items: center;
+	padding: 0 !important;
+}
+
+/* --- Cards --------------------------------------------------------------------- */
+.apphub_Cards,
+#AppHubCards {
+	font-family: var(--gr-font) !important;
+}
+.apphub_Card,
+.apphub_Card.interactable {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.apphub_Card.interactable:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent) !important;
+}
+/* Valve's blue drawings in the corners */
+:is(.apphub_CardAnnouncementBG, .apphub_CardBG, .apphub_CardContentSpeechCorner) {
+	display: none !important;
+}
+.apphub_CardPinnedIcon {
+	filter: grayscale(1) brightness(1.7);
+	opacity: 0.55;
+}
+.apphub_CardContentMain,
+.apphub_CardContentMain * {
+	font-family: var(--gr-font) !important;
+}
+:is(.apphub_CardContentNewsTitle, .apphub_CardContentDiscussionTitle, .apphub_CardContentType.guide) {
+	box-sizing: border-box;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 16px 40px 6px 16px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.005em;
+	line-height: 1.35 !important;
+}
+.apphub_CardContentNewsDate {
+	padding: 0 16px 8px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.apphub_CardContentNewsDesc,
+.apphub_CardTextContent {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.apphub_CardContentNewsDesc {
+	padding: 0 16px !important;
+}
+.apphub_CardContentNewsDesc img {
+	border-radius: var(--gr-radius-8);
+}
+.apphub_CardContentNewsFade,
+.apphub_CardContentMain .UserReviewCardContent_Footer .gradient {
+	background: linear-gradient(to bottom, transparent, var(--gr-surface) 85%) !important;
+	background-image: linear-gradient(to bottom, transparent, var(--gr-surface) 85%) !important;
+}
+.apphub_CardContentMain .UserReviewCardContent_Footer .content {
+	padding: 0 16px !important;
+	background: var(--gr-surface) !important;
+}
+.apphub_CardContentMain .hr {
+	display: none !important;
+}
+
+/* pictures and videos run to the card's edge */
+.apphub_CardContentPreviewImageBorder {
+	padding: 0 !important;
+}
+.apphub_CardContentPreviewImageBorder img.apphub_CardContentPreviewImage {
+	display: block;
+	width: 100% !important;
+	object-fit: cover;
+}
+.apphub_CardContentTitle {
+	box-sizing: border-box;
+	padding: 6px 12px 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 20px !important;
+}
+.apphub_CardContentTitle a {
+	color: inherit !important;
+}
+.apphub_CardContentType:not(.guide) {
+	margin: 10px !important;
+	padding: 4px 10px !important;
+	border-radius: 999px !important;
+	background: rgba(11, 11, 13, 0.72) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+}
+
+/* guides: the picture and the title in a box, then the text */
+.apphub_CardContentGuideTitle {
+	margin: 4px 16px 0 !important;
+	padding: 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+}
+.apphub_CardContentGuideImage {
+	padding: 0 !important;
+	margin-inline-end: 12px;
+	border-radius: var(--gr-radius-8);
+}
+.apphub_CardContentGuideImage img {
+	border-radius: var(--gr-radius-8);
+}
+.apphub_CardContentGuideDesc {
+	padding: 12px 16px 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+	-webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+	mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+.apphub_CardContentGuideForApp {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+
+/* discussions: the first words, who and when */
+.apphub_CardContentDiscussionText {
+	box-sizing: border-box;
+	min-height: 0 !important;
+	margin: 4px 0 14px !important;
+	padding: 12px 14px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+}
+.apphub_CardContentDiscussionAuthorBlock {
+	padding: 0 16px !important;
+}
+.apphub_CardContentDiscussionDate {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.apphub_CardContentDiscussionType,
+.apphub_Card.interactable:hover .apphub_CardContentDiscussionType {
+	padding: 6px 16px !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+
+/* reviews: verdict like on the game's store page */
+.apphub_UserReviewCardContent {
+	padding: 16px !important;
+}
+.apphub_UserReviewCardContent .found_helpful {
+	margin: 0 0 12px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.5 !important;
+}
+.apphub_UserReviewCardContent .vote_header {
+	display: flex !important;
+	align-items: center;
+	margin-bottom: 12px !important;
+}
+.apphub_UserReviewCardContent .vote_header .reviewInfo {
+	display: grid;
+	grid-template-columns: 36px 1fr;
+	column-gap: 12px;
+	float: none !important;
+	width: auto !important;
+}
+.apphub_UserReviewCardContent .vote_header .thumb {
+	position: relative;
+	grid-row: span 2;
+	float: none !important;
+	width: 36px !important;
+	height: 36px !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-accent-soft) !important;
+	vertical-align: middle;
+}
+.apphub_UserReviewCardContent .vote_header .thumb img,
+.reviewInfo .thumb img {
+	display: none !important;
+}
+.apphub_UserReviewCardContent .vote_header .thumb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--gr-accent);
+	-webkit-mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
+}
+.apphub_UserReviewCardContent .vote_header .thumb:has(> img[src*="Down"]) {
+	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
+}
+.apphub_UserReviewCardContent .vote_header .thumb:has(> img[src*="Down"])::after {
+	background: var(--gr-text-2);
+	transform: scaleY(-1);
+}
+.apphub_UserReviewCardContent .vote_header .title {
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+}
+.apphub_UserReviewCardContent .vote_header .hours {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+}
+.apphub_CardContentMain .apphub_CardTextContent :is(.date_posted, .received_compensation, .refunded) {
+	margin-bottom: 6px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.UserReviewCardContent_Footer .control_block .text {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.UserReviewCardContent_Footer .developer_response {
+	color: var(--gr-accent) !important;
+}
+
+/* votes, awards, comments: one quiet row */
+.apphub_CardMetaData {
+	box-sizing: border-box;
+	height: auto !important;
+	min-height: 30px;
+	padding: 4px 12px 6px !important;
+	background: var(--gr-surface) !important;
+	font-family: var(--gr-font) !important;
+}
+.apphub_CardControls {
+	align-items: center;
+	min-height: 24px;
+}
+:is(.apphub_CardRating, .apphub_CardCommentCount, .review_award_aggregated),
+.apphub_CardMetaData .review_award_aggregated,
+.apphub_UserReviewCardContent .review_award_aggregated {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-variant-numeric: tabular-nums;
+}
+.apphub_CardRating.rateUp,
+.apphub_CardCommentCount {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0 0 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.apphub_CardRating.rateUp::before,
+.apphub_CardCommentCount::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	margin-right: 5px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-thumb-up) center / 14px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 14px no-repeat;
+}
+.apphub_CardCommentCount::before {
+	-webkit-mask: var(--gr-icon-comment) center / 14px no-repeat;
+	mask: var(--gr-icon-comment) center / 14px no-repeat;
+}
+.review_award_aggregated,
+.apphub_UserReviewCardContent .review_award_aggregated {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0 0 0 12px !important;
+	padding: 0 !important;
+	vertical-align: top;
+}
+.review_award_aggregated > img,
+.apphub_CardRatingButtons .reward_btn_icon {
+	display: none !important;
+}
+.review_award_aggregated::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	margin-right: 5px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-award) center / 14px no-repeat;
+	mask: var(--gr-icon-award) center / 14px no-repeat;
+}
+/* stars: one picture per rating, green */
+.apphub_CardRating.starRating {
+	margin: 0 !important;
+	filter: grayscale(1) brightness(1.55);
+}
+.apphub_CardRatingButtons {
+	display: flex !important;
+	align-items: center;
+	gap: 4px;
+	height: 24px !important;
+	padding: 0 !important;
+}
+.apphub_CardRatingButtons :is(.btn_grey_black, .btn_small_thin, .btn_small) {
+	display: inline-flex !important;
+	align-items: center;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.apphub_CardRatingButtons :is(.btn_grey_black, .btn_small_thin, .btn_small):hover {
+	background: var(--gr-surface-3) !important;
+}
+.apphub_CardRatingButtons :is(.btn_grey_black, .btn_small_thin, .btn_small) > span {
+	padding: 0 6px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 24px !important;
+}
+.apphub_CardRatingButtons .ico16 {
+	vertical-align: -3px;
+}
+
+/* the foot of a card: who made it, the game */
+.apphub_CardContentAuthorBlock,
+.apphub_CardContentAuthorBlock.tall,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorBlock {
+	box-sizing: border-box;
+	padding: 6px 12px !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: none !important;
+}
+.apphub_CardContentAuthorBlock.tall {
+	height: 45px !important;
+}
+.appHubIconHolder.greyOverlay,
+.appHubNewsIconHolder.greyOverlay,
+.appHubIconHolder.large.greyOverlay {
+	display: none !important;
+}
+:is(.appHubIconHolder, .appHubNewsIconHolder),
+:is(.appHubIconHolder, .appHubNewsIconHolder) img {
+	border-radius: var(--gr-radius-sm);
+	background: none !important;
+}
+.apphub_CardContentAuthorName,
+.apphub_CardContentAuthorName a,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName:is(.online, .offline, .in-game, .ignored) a {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.apphub_CardContentAppName,
+.apphub_CardContentAppName a,
+.apphub_Card.interactable:hover .apphub_CardContentAppName,
+.apphub_Card.interactable:hover .apphub_CardContentAppName a,
+.apphub_CardContentMoreLink,
+.apphub_CardContentMoreLink a,
+.apphub_Card.interactable:hover .apphub_CardContentMoreLink,
+.apphub_Card.interactable:hover .apphub_CardContentMoreLink a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	text-decoration: none !important;
+}
+.apphub_NewsCardStats {
+	right: 12px;
+	inset-inline-end: 12px !important;
+	bottom: 11px !important;
+}
+.apphub_CardCommentCount:is(.alignIcon, .alignUserReviews) {
+	inset-inline-end: 14px !important;
+	bottom: 13px !important;
+}
+.apphub_CardCommentCount.alignDiscussion {
+	margin: 10px 16px 0 0 !important;
+}
+.apphub_UserReviewCardStats {
+	position: absolute;
+	right: 14px;
+	bottom: 12px;
+	padding: 0 !important;
+}
+
+/* the end of the list, "Back to top", more on the way */
+.apphub_NoMoreContent {
+	height: auto !important;
+	padding: 40px 0 60px !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+.apphub_NoMoreContent * {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+	text-shadow: none !important;
+}
+.apphub_NoMoreContent img {
+	display: none !important;
+}
+.apphub_BackToTop {
+	right: 24px;
+}
+.apphub_BackToTopButton,
+.apphub_BackToTop:hover .apphub_BackToTopButton {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: auto !important;
+	height: 34px !important;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.apphub_BackToTopText {
+	position: static !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+/* Valve's footer, a small box that hangs in the corner of these endless pages */
+#footer.compact {
+	display: none !important;
+}
+
+/* "This game contains content you have asked not to see" */
+.contentcheck_desc_ctn {
+	max-width: 620px;
+	margin: 12% auto !important;
+	padding: 32px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+.contentcheck_app_img {
+	margin: 0 0 24px !important;
+	border-radius: var(--gr-radius) !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.contentcheck_header,
+.contentcheck_descriptor,
+.contentcheck_descriptor_list {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+}
+:is(.contentcheck_dev_header, .contentcheck_affirmation, .contentcheck_settings_ctn, .contentcheck_dev_ctn) {
+	color: var(--gr-text-3) !important;
+}
+.contentcheck_linebreak {
+	border-color: var(--gr-border) !important;
+}
+.contentcheck_btns_ctn {
+	margin-top: 24px !important;
+}
+.adultcontent_warningbar_ctn {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+
+/* a word that was searched for ("Results for ... x") */
+.searchedTermsContainer button {
+	height: 30px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent-soft) !important;
+}
+.searchedTermsContainer button > span {
+	padding: 0 12px !important;
+	background: none !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+}
+.searchedTermsContainer .searchedForTermImage {
+	margin-inline-start: 6px;
+	vertical-align: middle;
+	opacity: 0.7;
+}
+/* hidden words in reviews and posts: grey instead of black */
+span.bb_spoiler {
+	border-radius: 4px;
+	background: var(--gr-surface-3) !important;
+	color: transparent !important;
+}
+span.bb_spoiler:hover {
+	color: var(--gr-text-2) !important;
+}
+
+/* --- Narrow windows (Steam's layout below 910px) ------------------------------------ */
+/* Valve swaps the tabs for a menu; ours stay and wrap, so the menu goes. Where there
+   are no tabs (a forum's sub forums, the games of an inventory) it is a quiet field. */
+:is(.community_home_tabs, .apphub_HeaderTop, .group_tabs, .discussions_page, #mainContents_sharedfiles, #mainContents, #mainContentsCollectionTop, .homeTabSpacer) > .responsive_tab_ctn.sharedfiles_responsive_tab {
+	display: none !important;
+}
+.responsive_tab_ctn.sharedfiles_responsive_tab .responsive_tab_control {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-image: none !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.responsive_tab_control :is(select, .dselect_container .trigger) {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: none !important;
+	height: 34px !important;
+	padding: 0 14px !important;
+	border: 0 !important;
+	background-color: transparent !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 34px !important;
+	text-align: start;
+}
+.responsive_tab_control select option {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}

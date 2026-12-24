@@ -203,7 +203,7 @@ body.checkout .checkout_install_area {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	box-shadow: none !important;
 }
 body.checkout .form_row {
@@ -301,7 +301,7 @@ body.checkout .dselect_container .dropcontainer ul:not(.dropdownhidden) {
 	box-shadow: var(--gr-shadow) !important;
 }
 body.checkout .dselect_container .dropcontainer li a {
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 	color: var(--gr-text-2) !important;
 	background: transparent !important;
 	font-size: 13.5px !important;
@@ -348,8 +348,8 @@ body.checkout .cart_checkout_buttons [class*="btn_medium"] {
 	margin: 0 !important;
 	height: auto !important;
 }
-body.checkout .button_row [class*="btn_medium"] > span,
-body.checkout .cart_checkout_buttons [class*="btn_medium"] > span {
+body.checkout .button_row :is(.btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall) > span,
+body.checkout .cart_checkout_buttons :is(.btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall) > span {
 	display: block;
 	padding: 0 22px !important;
 	font-size: 14px !important;
@@ -368,7 +368,7 @@ body.checkout .rightcol .block {
 	background: transparent !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 }
 body.checkout .rightcol .block_header {
 	margin: 0 0 10px !important;
@@ -389,7 +389,7 @@ body.checkout .rightcol .block_content {
 }
 body.checkout .payment_method_logo {
 	margin: 0 4px 6px 0;
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 }
 
 /* --- Review step ------------------------------------------------------------- */
@@ -398,7 +398,7 @@ body.checkout #checkout_review_cart_area {
 	margin: 0 0 14px !important;
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	overflow: hidden;
 }
 body.checkout .checkout_review_cart_item {
@@ -423,7 +423,7 @@ body.checkout .checkout_review_item_img {
 }
 body.checkout .checkout_review_item_img img {
 	display: block;
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 }
 body.checkout .checkout_review_item_desc {
 	order: 2;
@@ -566,7 +566,7 @@ body.checkout .checkout_steam_rewards_banner {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	box-shadow: none !important;
 }
 body.checkout .checkout_steam_rewards_banner .left {

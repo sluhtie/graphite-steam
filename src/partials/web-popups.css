@@ -1,0 +1,345 @@
+/* Tooltips and small windows on Steam's web pages. The frame of its dialogs
+   (.newmodal) and the hover cards are in web-base.css. */
+
+/* --- Tooltips (Valve: light grey) ------------------------------------------------------
+   Those of its React pages have hashed names only: web-recolor.js finds them by
+   the inline position of the two boxes around them, in the moment they are added,
+   or by their light grey (.gr-tip). */
+.store_tooltip,
+.jsTooltip,
+.gr-tip,
+#review_event_tooltip,
+#review_histogram_tooltip,
+.reaction_award_hover {
+	box-sizing: border-box;
+	max-width: 320px !important;
+	padding: 9px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	text-shadow: none !important;
+}
+.gr-tip * {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.store_tooltip :is(b, strong),
+.gr-tip :is(b, strong, span:not(:has(*))),
+#review_histogram_tooltip :is(.positive, .negative) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.store_tooltip:has(.reaction_award_hover),
+.store_tooltip.reaction_award_hover {
+	padding: 0 !important;
+}
+.store_tooltip .reaction_award_hover {
+	border: 0 !important;
+	box-shadow: none !important;
+}
+.reaction_award_hover :is(.reaction_award_name, .reaction_award_desc) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.reaction_award_hover .reaction_award_name {
+	color: var(--gr-text) !important;
+}
+
+/* --- "View and edit tags" ----------------------------------------------------------------- */
+.newmodal .title_text {
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.app_tag_modal h2 {
+	margin-bottom: 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.app_tag_modal .app_tag_modal_tooltip {
+	color: var(--gr-text-3) !important;
+}
+.app_tag_modal_seperator {
+	background: var(--gr-border) !important;
+}
+.app_tag_modal .app_tag_control {
+	margin: 0 !important;
+	padding: 4px 6px !important;
+	border-radius: var(--gr-radius-sm);
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.app_tag_modal .app_tag_control:not(.no_tags_yet):hover {
+	background: var(--gr-hover) !important;
+}
+.app_tag_modal .app_tag_control .app_tag {
+	margin: 0 !important;
+	padding: 0 2px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.app_tag_modal .app_tag_control:hover .app_tag {
+	color: var(--gr-text) !important;
+}
+.app_tag_modal .app_tag_control.user_defined .app_tag,
+.app_tag_modal .app_tag_control.checked .app_tag {
+	color: var(--gr-accent) !important;
+}
+.app_tag_modal p {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.app_tag_modal p.small {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.45 !important;
+}
+/* fields in dialogs: one frame, not two */
+.newmodal .gray_bevel:has(> :is(input, textarea)) {
+	display: flow-root !important;
+	height: auto !important;
+	overflow: visible !important;
+}
+.newmodal .gray_bevel:has(> :is(input, textarea)),
+.newmodal .app_embed_dialog_description {
+	box-sizing: border-box;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.newmodal .gray_bevel > input[type="text"] {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	height: 34px !important;
+	padding: 0 12px !important;
+}
+.newmodal textarea,
+.newmodal textarea.app_report_dialog_reason {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 10px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+}
+
+/* --- Steam's React dialogs (all store pages, community, support) ----------------------------- */
+.ModalPosition_TopBar {
+	display: none !important;
+}
+.ModalPosition_Content {
+	background: none !important;
+	box-shadow: none !important;
+}
+.ModalPosition :where(.DialogContent:not(.gr-award)) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.ModalPosition .closeButton {
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+}
+.ModalPosition .closeButton:hover {
+	background: var(--gr-hover) !important;
+}
+.ModalPosition .closeButton svg * {
+	fill: var(--gr-text-2) !important;
+	stroke: var(--gr-text-2) !important;
+}
+.ModalPosition .DialogHeader {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.35 !important;
+	text-transform: none !important;
+}
+.ModalPosition :is(.DialogBodyText, .DialogBodyText p, .DialogSubHeader) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.ModalPosition .DialogButton {
+	border-radius: var(--gr-radius-8) !important;
+	box-shadow: none !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+/* "User reviews: language breakdown": three times a title, a line and a box */
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) {
+	margin-top: 20px !important;
+}
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div:first-child {
+	align-items: center;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div:first-child > div {
+	padding: 1px 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+}
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(even) {
+	padding: 12px 14px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+}
+.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(even) :is(.tool-tip-source > span, button) {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Rare light boxes ------------------------------------------------------------------------- */
+.wishlist_added_temp_notice {
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.popup_body.search_v2 .match.match_v2:is(.hover, .focus, :hover) {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.user_reviews_filter_menu_flyout,
+[aria-expanded="true"] ~ .user_reviews_filter_menu_flyout {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 0 var(--gr-radius-12) var(--gr-radius-12) var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+}
+.review_language_outliers_your_language_group {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+.user_reviews_filter_menu.beta .title span {
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.notification:is(.flagged_by_developer, .failed_content_check) {
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+}
+#enter_address input,
+input[type="date"] {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	color-scheme: dark;
+}
+#app_reviews_playtime_slider .ui-slider-handle {
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: var(--gr-text) !important;
+}
+
+/* --- Dialogs of the newest pages (<dialog>): wishlist categories, sharing, ... ------------------ */
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) {
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent))::backdrop {
+	background: rgba(0, 0, 0, 0.55);
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) > div {
+	opacity: 1 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
+	overflow: hidden;
+}
+/* (a thin line from cyan to blue along the top) */
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) > div::before {
+	display: none !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) .Panel > div:first-child:not(:has(*)):has(+ button) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) :is(input[type="text"], input:not([type])) {
+	box-sizing: border-box;
+	height: 36px !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:focus {
+	border-color: var(--gr-accent) !important;
+	outline: none !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button {
+	border-color: var(--gr-border) !important;
+	border-radius: 999px !important;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button:has(> span) {
+	border-radius: var(--gr-radius-8) !important;
+	overflow: hidden;
+}
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button > span:not([class]) {
+	border-radius: var(--gr-radius-8) !important;
+	background-color: var(--gr-surface-3) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	text-shadow: none !important;
+}
+/* ("Done" at the end of the dialog) */
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > button:last-child > span:not([class]) {
+	background-color: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+}

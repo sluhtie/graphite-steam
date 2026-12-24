@@ -1,176 +1,519 @@
-/* Friend activity feed (/id/<you>/home) and shared comment / progress bits. */
+/* Friend activity (/id/<you>/home): what friends bought, played, wrote and shared
+   lately, and the column next to it. */
 
-/* --- Status post box ------------------------------------------------------- */
+/* --- Header --------------------------------------------------------------------------- */
+#blotter_page .blotter_page_title {
+	margin: 0 0 14px !important;
+	padding: 26px 0 0 !important;
+	line-height: 34px !important;
+}
+.blotter_page_title h1 {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+}
+.blotter_page_title > span,
+.blotter_page_title > span a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+.blotter_page_title > span a:hover {
+	color: var(--gr-text) !important;
+}
+div#headerSearch.friend_activity_header_search {
+	box-sizing: border-box;
+	height: 34px !important;
+	margin-top: 26px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.friend_activity_header_search input#searchInputBoxNew {
+	top: 0 !important;
+	inset-inline-start: 0 !important;
+	box-sizing: border-box;
+	width: 100% !important;
+	height: 32px !important;
+	padding: 0 40px 0 14px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.friend_activity_header_search #searchSubmitImg {
+	top: 7px !important;
+	inset-inline-end: 10px !important;
+	border: 0 !important;
+	background: none !important;
+	opacity: 0.7;
+}
+
+/* --- What are you up to? --------------------------------------------------------------- */
 .blotter_status_entry .commentthread_entry {
-	background: var(--gr-surface-2) !important;
-	border: 1px solid var(--gr-border);
-	border-radius: var(--gr-radius) !important;
-	padding: 12px !important;
+	box-sizing: border-box;
+	padding: 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
 }
 .blotter_status_entry .commentthread_entry_quotebox {
-	background: transparent !important;
-	border: none !important;
+	padding: 0 0 8px !important;
+	border: 0 !important;
+	background: none !important;
 }
-.commentthread_textarea,
+.blotter_status_entry .commentthread_textarea,
 .blotter_status_entry textarea {
-	background: var(--gr-surface-3) !important;
+	box-sizing: border-box;
+	min-height: 38px;
+	padding: 9px 12px !important;
 	border: 1px solid transparent !important;
-	border-radius: var(--gr-radius-sm) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
-	padding: 8px 10px !important;
-	min-height: 36px;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
 }
-.commentthread_textarea:focus {
+.blotter_status_entry textarea:focus {
 	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
 }
 .blotter_appselect,
 .blotter_appselect .option {
-	background: var(--gr-surface-3) !important;
-	background-image: none !important;
-	border: none !important;
-	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-text-2) !important;
-	box-shadow: none !important;
-	text-transform: none !important;
-	letter-spacing: 0 !important;
-}
-.blotter_appselect_options {
+	border: 0 !important;
+	border-radius: 999px !important;
 	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.blotter_appselect .option {
+	padding-inline-start: 12px !important;
+}
+#blotter_statuspost_submit,
+#blotter_statuspost_submit > span {
+	border-radius: 999px !important;
+}
+.blotter_appselect_options,
+#blotter_appselect_app_filterable {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+:is(.blotter_appselect_options, #blotter_appselect_app_filterable) div.option:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
 }
 
-/* --- Day separators -------------------------------------------------------- */
+/* --- Days --------------------------------------------------------------------------------- */
+/* (the date stood outside, next to a blue line) */
 .blotter_day_header {
-	margin: 24px 0 10px !important;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 26px 0 10px !important;
+	padding: 0 !important;
 }
 .blotter_day_header_date {
-	color: var(--gr-text-3) !important;
-	font-size: 11.5px !important;
+	position: static !important;
+	float: none !important;
+	width: auto !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase;
+	letter-spacing: 0 !important;
+	line-height: 22px !important;
+	text-align: start !important;
+	text-transform: none !important;
 }
 .blotter_day_header_divider {
-	background: var(--gr-border) !important;
-	height: 1px !important;
+	display: none !important;
 }
 
-/* --- Feed cards ------------------------------------------------------------ */
+/* --- Entries ------------------------------------------------------------------------------- */
 .blotter_block {
-	background: var(--gr-surface-2) !important;
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	margin: 0 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: var(--gr-radius) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
 	box-shadow: none !important;
+	font-family: var(--gr-font);
 	overflow: hidden;
-	margin-bottom: 10px !important;
 }
-.blotter_daily_rollup,
-.blotter_author_block,
-.blotter_gamepurchase,
-.blotter_screenshot,
-.blotter_userstatus {
-	background: transparent !important;
+.blotter_block :is(.blotter_daily_rollup, .blotter_author_block, .blotter_gamepurchase, .blotter_screenshot, .blotter_userstatus, .blotter_comment_thread, .blotter_workshopitem, .blotter_workshopcollection, .blotter_group_announcement_header, .blotter_group_announcement_header_ogg, .blotter_screenshot_gallery, .blotter_video_player, .blotter_comment_thread_showall_container, .blotter_user_status_delete) {
+	border-color: var(--gr-border) !important;
+	background: none !important;
+	box-shadow: none !important;
 }
 .blotter_author_block {
-	border-bottom: 1px solid var(--gr-border);
+	padding: 14px 16px 8px !important;
+	border: 0 !important;
+}
+.blotter_author_block > div:not(.blotter_avatar_holder) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 18px !important;
+}
+.blotter_author_block a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+.blotter_daily_rollup {
+	padding: 12px 4px 4px !important;
 }
 .blotter_daily_rollup_line {
 	color: var(--gr-text-2) !important;
-	padding-top: 4px !important;
-	padding-bottom: 4px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.45;
 }
-.blotter_daily_rollup {
-	padding: 10px 14px !important;
-}.blotter_daily_rollup_line a,
-.blotter_author_block a {
+:is(.blotter_daily_rollup_line, .blotter_userstatus_content) a {
 	color: var(--gr-text) !important;
-	font-weight: 500;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+.blotter_daily_rollup_line a:hover,
+.blotter_author_block a:hover {
+	color: var(--gr-accent) !important;
+}
+.blotter_daily_rollup_line img {
+	border-radius: var(--gr-radius-sm);
+}
+/* a frame in the color of "online" and "in-game" around small pictures */
+.blotter_playerAvatarSmall,
+.blotter_playerAvatarSmall:is(.online, .offline, .in-game, .ignored) {
+	padding: 2px !important;
+	background: none !important;
+}
+.blotter_playerAvatarSmall img {
+	border-radius: var(--gr-radius-sm);
+}
+.rollup_plus {
+	box-sizing: border-box;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+:is(.blotter_userstatus_content, .blotter_group_announcement_content, .blotter_workshopitem_description) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+}
+.blotter_userstatus_content,
+.blotter_group_announcement_content {
+	min-height: 0 !important;
+	padding: 4px 16px 12px !important;
+}
+:is(.blotter_group_announcement_headline, .blotter_group_announcement_headline a, .blotter_workshopitem_title, .blotter_workshopitem_title a) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	text-decoration: none !important;
+}
+.blotter_screenshot_title,
+.blotter_screenshot_title a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.blotter_screenshot_image {
+	padding: 0 !important;
+	background: none !important;
+}
+.blotter_screenshots_metadata {
+	background: color-mix(in srgb, var(--gr-bg) 75%, transparent) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+:is(.blotter_screenshot_gallery_image, .blotter_screenshot_gallery_image_selected) {
+	border: 2px solid transparent !important;
+	border-radius: var(--gr-radius-sm);
+	overflow: hidden;
+}
+.blotter_screenshot_gallery_image_selected {
+	border-color: var(--gr-accent) !important;
+}
+:is(.blotter_workshopitem_preview, .blotter_workshopitem_collection_preview) img,
+:is(.blotter_workshopitem_preview, .blotter_workshopitem_collection_preview) img:hover,
+.blotter_userstatus_game {
+	border: 0 !important;
+	border-radius: var(--gr-radius-8);
+}
+/* games bought */
+.blotter_gamepurchase_content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 4px 16px 8px !important;
+}
+.blotter_gamepurchase_content > div:empty {
+	display: none;
+}
+.blotter_gamepurchase_logo,
+.blotter_gamepurchase_logo img,
+.blotter_gamepurchase_content .blotter_gamepurchase_logo:not(.single_item) img {
+	display: block;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+}
+.blotter_gamepurchase_content .blotter_gamepurchase_logo:not(.single_item) {
+	width: 204px;
+}
+.blotter_gamepurchase_content .blotter_gamepurchase_logo:not(.single_item) img {
+	width: 100% !important;
+}
+.blotter_gamepurchase_content .plus_block {
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
 }
 .blotter_gamepurchase_details,
-.blotter_gamepurchase_text {
+.blotter_gamepurchase_details a {
 	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
 }
-.blotter_gamepurchase_logo img,
-.blotter_gamepurchase_logo {
-	border-radius: var(--gr-radius-sm) !important;
-	border: none !important;
+.blotter_gamepurchase_details {
+	padding: 0 16px 8px !important;
+	color: var(--gr-text-3) !important;
 }
-.blotter_control_container .btn_grey_grey,
-.blotter_control_container .btn_grey_grey > span {
-	background: var(--gr-surface-3) !important;
-	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-text-2) !important;
-}
-.blotter_block .commentthread_area {
-	background: transparent !important;
-	border: none !important;
-	border-top: 1px solid var(--gr-border) !important;
-	border-radius: 0 !important;
-}
-
-/* --- Right column ---------------------------------------------------------- */
-#friendactivity_right_column .box,
-#friendactivity_right_column .friends_add_block,
-#friendactivity_right_column .panel,
-.friend_activity_header_search {
-	background: var(--gr-surface-2) !important;
-	background-image: none !important;
-	border: 1px solid var(--gr-border) !important;
-	border-radius: var(--gr-radius) !important;
-	box-shadow: none !important;
-}
-#friendactivity_right_column .friends_launch_area.panel {
-	background: transparent !important;
-	border: none !important;
-}
-#friendactivity_right_column .box,
-#friendactivity_right_column .friends_add_block {
-	margin-bottom: 10px !important;
-}
-.profileFriendSearchBox {
-	background: transparent !important;
-	border: none !important;
-}
-.profile_menu_item a,
-.profile_menu_text {
-	color: var(--gr-text-2) !important;
-}
-.profile_menu_item:hover a,
-.profile_menu_item a:hover .profile_menu_text {
+.blotter_gamepurchase_details a:hover {
 	color: var(--gr-text) !important;
 }
+/* "Rate up", who did, comments */
+.blotter_control_container {
+	padding: 0 16px 12px !important;
+}
+.blotter_control_container .btn_grey_grey {
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.blotter_control_container .btn_grey_grey > span {
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.blotter_control_container .btn_grey_grey:hover {
+	background: var(--gr-surface-3) !important;
+}
+:is(.blotter_voters_names, .blotter_voters_names a, .blotter_comment_count, .blotter_vote_count) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.blotter_comment_thread {
+	padding: 0 16px 12px !important;
+	border-top: 1px solid var(--gr-border) !important;
+}
+.blotter_comment_thread .commentthread_area {
+	border: 0 !important;
+	background: none !important;
+}
+.blotter_comment_thread .commentthread_entry {
+	padding: 0 !important;
+	background: none !important;
+}
+.blotter_comment_thread .commentthread_entry_quotebox {
+	margin-inline-start: 44px !important;
+}
+.ss_spoiler_cover,
+.ss_thumb_spoiler_cover {
+	background: var(--gr-surface-3) !important;
+}
+#blotter_page div.slider {
+	border-radius: 999px;
+	background: var(--gr-surface-2) !important;
+}
+#blotter_page div.slider div.handle {
+	border-radius: 999px;
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Right column --------------------------------------------------------------------------- */
+#friendactivity_right_column .friends_launch_area.panel {
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+#friendactivity_right_column :is(.box, .friends_add_block, .blotter_eventsblock) {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+#friendactivity_right_column .friends_add_block,
+#friendactivity_right_column .blotter_eventsblock {
+	padding: 14px 16px !important;
+}
+#friendactivity_right_column .friends_link_block:hover {
+	background: var(--gr-surface-2) !important;
+}
+.profile_button_text,
+.profile_add_friends_title,
+.profile_friends_ingame,
+.blotter_eventsblock_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+}
+.profile_link_block_text_friends {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+#friendactivity_right_column .profileFriendSearchBox {
+	box-sizing: border-box;
+	height: 34px !important;
+	margin: 10px 0 0 !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+input#profileFriendSearchInputBox {
+	box-sizing: border-box;
+	width: 100% !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 40px 0 14px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-style: normal !important;
+}
+#profileFriendSearchSubmitImg {
+	top: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	opacity: 0.7;
+}
+.profile_link_block.box {
+	padding: 14px 12px 10px !important;
+}
+.profile_link_block #persona {
+	margin: 0 4px !important;
+}
+.profile_link_block #persona .friendName {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 36px !important;
+}
+.profile_options_divider,
+#friendactivity_right_column .panel .hr {
+	width: auto !important;
+	margin: 10px 4px !important;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+.profile_options_divider {
+	height: 1px !important;
+}
 .profile_menu_item {
-	border-radius: var(--gr-radius-sm);
+	box-sizing: border-box;
+	height: 32px !important;
+	border-radius: var(--gr-radius-8);
+	transition: background var(--gr-fast) var(--gr-ease);
 }
 .profile_menu_item:hover {
 	background: var(--gr-hover);
 }
-.profile_link_block hr,
-.profile_menu hr {
-	border-color: var(--gr-border) !important;
-	background: var(--gr-border) !important;
+.profile_menu_item a {
+	display: flex !important;
+	align-items: center;
+	gap: 11px;
+	height: 32px;
+	padding: 0 8px;
+	text-decoration: none !important;
+}
+.profile_menu_item a img {
+	position: static !important;
+	opacity: 0.75;
+}
+.profile_menu_item .profile_menu_text {
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1 !important;
+}
+.profile_menu_item:hover .profile_menu_text {
+	color: var(--gr-text) !important;
+}
+.profile_friends_ingame {
+	height: auto !important;
+	padding: 8px 4px 8px !important;
+}
+#friendactivity_right_column .friendBlock {
+	height: auto !important;
+	min-height: 44px;
+	margin: 0 0 2px !important;
+	border-radius: var(--gr-radius) !important;
+	background: none !important;
+}
+#friendactivity_right_column .friendBlock:hover {
+	background: var(--gr-hover) !important;
+}
+:is(.profile_friends_ingame_viewall, .blotter_eventsblock_sublinks) a,
+.blotter_eventsblock_content .eventSubLinks {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+:is(.profile_friends_ingame_viewall, .blotter_eventsblock_sublinks) a:hover {
+	color: var(--gr-text) !important;
 }
 
-/* --- Progress bars (achievements on profiles, badges) ---------------------- */
+/* --- Progress bars (achievements on profiles, badges) ------------------------------------------ */
 .achievement_progress_bar_ctn,
-.profile_xp_block_remaining_bar,
 .badge_progress_bar,
 .progress_bar_ctn {
+	border: 0 !important;
+	border-radius: 999px !important;
 	background: var(--gr-surface-3) !important;
-	border: none !important;
-	border-radius: 4px !important;
 	overflow: hidden;
 }
 .achievement_progress_bar_ctn .progress_bar,
-.profile_xp_block_remaining_bar_progress,
 .badge_progress_bar_inner,
 .progress_bar {
 	background: var(--gr-accent) !important;
-	background-image: none !important;
-}
-.game_info_achievements_summary_area,
-.game_info_stats {
-	background: var(--gr-surface-3) !important;
-	border-radius: var(--gr-radius-sm) !important;
 }

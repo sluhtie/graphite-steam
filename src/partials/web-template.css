@@ -1,0 +1,603 @@
+/* The community's newer pages (React, #CommunityTemplate): market, a game's
+   workshop, achievements. All class names are hashed; web-recolor.js finds the
+   parts by structure and gives them gr-ct-* (all of them), gr-ws-* (workshop) and
+   gr-mk-* (market) classes, see src/scripts/community.js. */
+
+/* --- Page ------------------------------------------------------------------------- */
+#CommunityTemplate,
+.gr-has-ct body {
+	background: var(--gr-bg) !important;
+}
+#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div {
+	background-color: var(--gr-bg) !important;
+}
+/* pictures, patterns and lights behind the content; Valve's animated squares */
+.gr-ct-art,
+#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div > img:first-child,
+#CommunityTemplate [style*="--blocks-display"] {
+	display: none !important;
+}
+#CommunityTemplate > .noOpinionatedGlobalStyles > div > div > div > div > div:first-of-type {
+	background-image: none !important;
+}
+.gr-ct-flat {
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-ct-box {
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border) !important;
+}
+.gr-ct-dark::before,
+.gr-ct-dark::after {
+	display: none !important;
+}
+#CommunityTemplate * {
+	text-transform: none !important;
+}
+
+/* header band: no green fill, glow or noise */
+.gr-ct-head {
+	--header-fill-opacity: 0 !important;
+}
+.gr-ct-head::after {
+	display: none !important;
+}
+.gr-ct-sub {
+	color: var(--gr-text-3) !important;
+}
+.gr-ct-plain {
+	color: var(--gr-text) !important;
+}
+/* (its content is 10px narrower than the header) */
+.gr-ct-head :is(.gr-ct-title, .gr-ct-sub) {
+	padding-left: 10px;
+}
+.gr-ct-title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+	text-shadow: none !important;
+}
+#CommunityTemplate h2 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.gr-ct-quiet {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+h2 > .gr-ct-quiet {
+	padding: 0 14px !important;
+	letter-spacing: 0 !important;
+	line-height: 28px !important;
+}
+.gr-ct-quiet:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* buttons: pills, quiet ones in the grey of the store's. Valve's tokens say which are
+   which; its 8 is the fill, 9 the one under the mouse. */
+#CommunityTemplate :is(a, button)[data-accent-color] {
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 500 !important;
+}
+:root:root #CommunityTemplate :is(a, button)[data-accent-color="dull"] {
+	--color-accent-8: var(--gr-surface-2) !important;
+	--color-accent-9: var(--gr-surface-3) !important;
+	--color-accent-10: var(--gr-surface-3) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border) !important;
+}
+/* lists to choose from, text fields (a field in another box): one box */
+#CommunityTemplate div[role="combobox"],
+#CommunityTemplate .gr-ct-field {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
+}
+#CommunityTemplate div[role="combobox"]:hover {
+	background: var(--gr-surface-2) !important;
+}
+#CommunityTemplate div[role="combobox"] span {
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+#CommunityTemplate .gr-ct-field:focus-within {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
+}
+#CommunityTemplate .gr-ct-field input {
+	min-height: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+
+#CommunityTemplate .gr-ct-field select.gr-ct-select {
+	width: 100% !important;
+	height: 34px !important;
+	padding: 0 14px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+/* tabs of a game ("All, Discussions, Screenshots ..."): the pills of its hub */
+.gr-ct-tabs {
+	flex-wrap: wrap;
+	gap: 2px !important;
+	padding: 14px 0 !important;
+	margin-inline: -13px 0;
+}
+.gr-ct-tab {
+	height: 34px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.gr-ct-tab a {
+	display: flex !important;
+	align-items: center;
+	height: 34px;
+	padding: 0 13px;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+}
+.gr-ct-tab:hover {
+	background: var(--gr-hover) !important;
+}
+.gr-ct-tab:hover a {
+	color: var(--gr-text) !important;
+}
+.gr-ct-tab.gr-on {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.gr-ct-tab.gr-on a {
+	color: var(--gr-accent) !important;
+}
+
+/* --- A player's pages: whose, tabs, order --------------------------------------------- */
+.gr-ct-who {
+	min-height: 44px;
+	gap: 15px !important;
+	padding: 24px 0 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-ct-who > a:first-child > div {
+	--min-height: 44px !important;
+	--max-height: 44px !important;
+}
+.gr-ct-who > a:first-child img {
+	border-radius: var(--gr-radius-8);
+}
+.gr-ct-who > div:last-child {
+	gap: 7px !important;
+}
+.gr-ct-who > div:last-child :is(div, a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	text-decoration: none !important;
+}
+.gr-ct-who > div:last-child a:hover {
+	color: var(--gr-text) !important;
+}
+.gr-ct-who > div:last-child > span:first-child,
+.gr-ct-who > div:last-child > span:first-child a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.015em !important;
+}
+/* (the tabs are the links themselves here) */
+a.gr-ct-tab {
+	display: flex !important;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 0 13px !important;
+	color: var(--gr-text-2) !important;
+	text-decoration: none !important;
+}
+a.gr-ct-tab span {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+a.gr-ct-tab:hover {
+	color: var(--gr-text) !important;
+}
+a.gr-ct-tab.gr-on {
+	color: var(--gr-accent) !important;
+}
+#CommunityTemplate input.gr-ct-lone {
+	box-sizing: border-box;
+	height: 34px !important;
+	padding: 0 38px 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.gr-ct-order {
+	align-items: center;
+	gap: 2px !important;
+}
+.gr-ct-order button {
+	margin: 0 !important;
+	padding: 0 11px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 28px !important;
+	text-decoration: none !important;
+}
+.gr-ct-order button:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ct-order button.gr-on {
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+.gr-pl-btn {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.gr-pl-btn:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-pl-btn span {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.gr-pl-pop {
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	overflow: hidden;
+}
+.gr-pl-pop :is(a, button) {
+	padding: 7px 12px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
+}
+.gr-pl-pop :is(a, button):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+#CommunityTemplate .gr-pl-label {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+}
+#CommunityTemplate .gr-caps {
+	text-transform: lowercase !important;
+}
+/* games: the header as wide as the list under it */
+.gr-c-profile-games .gr-ct-who {
+	flex: 0 1 936px !important;
+	margin-inline: auto !important;
+}
+
+/* --- Achievements of a game, everybody's or a player's ------------------------------- */
+.gr-ach-head {
+	margin-top: 24px !important;
+}
+.gr-ach-head a img,
+.gr-ach-head a > div {
+	border-radius: var(--gr-radius);
+}
+.gr-ach-head .gr-ct-title,
+.gr-ach-head .gr-ct-title a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.015em !important;
+	line-height: 30px !important;
+	text-decoration: none !important;
+}
+.gr-ach-link {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
+}
+.gr-ach-link:hover {
+	color: var(--gr-text) !important;
+}
+.gr-ach-head > div:last-child div {
+	background: none !important;
+	box-shadow: none !important;
+}
+#CommunityTemplate .gr-ach-label {
+	display: inline-block;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+}
+/* the list: rows on the page, no grey boxes */
+:is(.gr-c-stats, .gr-c-achievements, .gr-c-profile-achievements) #CommunityTemplate [style*="--background: var(--color-greyneutral"] {
+	--background: transparent !important;
+}
+
+/* --- Workshop of a game ------------------------------------------------------------- */
+/* the banner: its picture goes, name and text stay */
+.gr-ws-banner {
+	height: auto !important;
+	min-height: 0 !important;
+	background: none !important;
+}
+.gr-ws-banner > img {
+	display: none !important;
+}
+.gr-ws-banner > div {
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	max-width: 760px;
+	margin: 0 !important;
+	padding: 4px 0 14px !important;
+	text-shadow: none !important;
+}
+.gr-ws-banner > div > div {
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	text-shadow: none !important;
+}
+.gr-ws-banner > div > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em;
+}
+.gr-ws-banner a {
+	color: var(--gr-accent) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
+}
+/* Home, Browse, Your Items, Discussions, About */
+.gr-ws-nav {
+	flex-wrap: wrap;
+	gap: 6px !important;
+	height: auto !important;
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-ws-navitem {
+	display: flex !important;
+	align-items: center;
+	gap: 7px;
+	box-sizing: border-box;
+	width: auto !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 13px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-ws-navitem::before,
+.gr-ws-navitem::after {
+	display: none !important;
+}
+.gr-ws-navitem svg {
+	position: static !important;
+	width: 9px !important;
+	margin: 0 !important;
+	opacity: 0.6;
+}
+.gr-ws-navitem:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ws-navitem.gr-on,
+.gr-ws-navitem.gr-on:hover {
+	border-color: transparent !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.gr-ws-gear {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 42px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	cursor: pointer;
+}
+.gr-ws-gear:hover {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ws-gear svg {
+	width: 18px !important;
+}
+/* items */
+.gr-ws-card {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-ws-card:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent) !important;
+}
+.gr-ws-card a {
+	text-decoration: none !important;
+}
+.gr-ws-card > div:last-child a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+.gr-ws-card > div:last-child > div:last-of-type a,
+.gr-ws-card > div:last-child a[href*="/myworkshopfiles"] {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+#CommunityTemplate :is(.SVGIcon_Star_Filled, .SVGIcon_Star_Half, .SVGIcon_Star_Unfilled) {
+	color: var(--gr-text-2) !important;
+	fill: currentColor !important;
+}
+#CommunityTemplate .SVGIcon_Star_Unfilled {
+	opacity: 0.35;
+}
+
+/* --- Market --------------------------------------------------------------------------- */
+/* a band from edge to edge (3); charts, "place an order", an item's details, its
+   offers (4 to 6): cards */
+/* "My Watchlist" next to its icon: one line, and the icon keeps its size */
+.gr-c-market #CommunityTemplate svg + span {
+	white-space: nowrap;
+}
+.gr-c-market #CommunityTemplate svg:first-child:not(:only-child, .recharts-surface) {
+	flex: none;
+	max-width: 26px;
+}
+.gr-c-market #CommunityTemplate [style*="--background: var(--color-dull-3)"] {
+	--background: transparent !important;
+}
+.gr-c-market #CommunityTemplate :is([style*="--background: var(--color-dull-4)"], [style*="--background: var(--color-dull-5)"], [style*="--background: var(--color-dull-6)"]):not(.gr-mk-card, .gr-ct-band) {
+	--background: var(--gr-surface) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border) !important;
+}
+/* narrow windows: "Info", "Sales graph", "Buy orders" to open */
+.gr-c-market #CommunityTemplate [style*="--background: var(--color-dull-7)"] {
+	--background: var(--gr-surface) !important;
+	border-radius: var(--gr-radius) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+}
+/* a box in a box (boxes() in web-recolor.js) */
+.gr-c-market #CommunityTemplate .gr-mk-inner.gr-mk-inner.gr-mk-inner {
+	--background: transparent !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-mk-card {
+	border: 0 !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+/* the item's rarity: a short line at the top edge instead of a colored card */
+.gr-mk-frame {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: none !important;
+	box-shadow: none !important;
+	pointer-events: none;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-mk-frame::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	left: 14px;
+	width: 28px;
+	height: 2px;
+	border-radius: 0 0 2px 2px;
+	background: var(--gr-rarity, transparent);
+}
+.gr-mk-link:hover .gr-mk-frame {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent) !important;
+}
+/* the price at the foot of a card: text, not a button */
+.gr-mk-link .gr-mk-card span {
+	font-family: var(--gr-font) !important;
+}
+
+/* charts: one curve takes the accent; several keep their colors */
+#CommunityTemplate .recharts-area-area {
+	fill: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+#CommunityTemplate .recharts-area-curve {
+	stroke: var(--gr-accent) !important;
+}
+#CommunityTemplate .gr-mk-one .recharts-line-curve {
+	stroke: var(--gr-accent) !important;
+}
+#CommunityTemplate .recharts-bar-rectangle path {
+	fill: color-mix(in srgb, var(--gr-text-3) 55%, transparent) !important;
+}
+#CommunityTemplate .recharts-text {
+	fill: var(--gr-text-3) !important;
+}
+/* icons in Valve's blue */
+#CommunityTemplate svg [fill="#1A9FFF"] {
+	fill: var(--gr-accent) !important;
+}
+#CommunityTemplate svg stop:is([stop-color="#1A9FFF"], [stop-color="#1465CF"]) {
+	stop-color: var(--gr-accent) !important;
+}

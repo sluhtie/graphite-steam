@@ -1,0 +1,1432 @@
+/* Text and info pages of the store: legal notices, agreements, refunds, EULAs, sign up,
+   hardware survey and stats, "About Steam", mobile apps, Steam Labs, gift cards. */
+
+/* --- Texts: a title on the page's left edge, one readable column under it, no box -------- */
+.gr-has-legal #main,
+.gr-has-legal #main #main_content,
+body.eula_body #main,
+body.refund_policy #main_content {
+	box-sizing: border-box !important;
+	float: none !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+}
+.gr-has-legal #main #main_content {
+	width: 100% !important;
+}
+#legal_box,
+#main #ssa_box,
+body.eula_body #main,
+body.refund_policy #main_content {
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.65 !important;
+}
+#legal_box,
+#main #ssa_box {
+	box-sizing: border-box !important;
+	width: auto !important;
+	max-width: 760px !important;
+	margin: 16px 0 72px !important;
+	padding: 0 !important;
+}
+#ssa_body {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+body.refund_policy #main_content > *,
+body.eula_body #main > * {
+	max-width: 760px;
+}
+body.refund_policy #main_content {
+	padding: 0 0 72px !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) :is(p, li, div, span, td, small) {
+	color: inherit !important;
+	font-family: inherit !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) p {
+	margin: 0 0 14px !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) :is(ul, ol) {
+	margin: 0 0 14px !important;
+	padding: 0 0 0 20px !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) li {
+	margin: 0 !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) a {
+	color: var(--gr-text) !important;
+	text-decoration: underline;
+	text-decoration-color: var(--gr-text-3);
+	text-underline-offset: 3px;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) a:hover {
+	text-decoration-color: currentColor;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) :is(b, strong) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+/* headings; what Valve calls h2 here is a paragraph's title */
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) :is(h1, h2, h3) {
+	margin: 28px 0 6px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.45 !important;
+	text-transform: none !important;
+}
+:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) h1 {
+	margin-top: 36px !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+:is(#legal_box, #ssa_body) > :is(h1, h2, h3):first-child {
+	margin-top: 0 !important;
+}
+/* (Valve puts a line break after some headings, which doubles the gap) */
+:is(#legal_box, #ssa_body) h2 + br {
+	display: none;
+}
+/* the arrow back up in the agreement */
+#ssa_body small {
+	color: var(--gr-text-3) !important;
+}
+/* title of the older text pages, and the one refund page that keeps it in its text */
+.page_title_area:not(.game_title_area) {
+	padding: 32px 0 0 !important;
+}
+.page_title_area:not(.game_title_area) .page_name,
+.page_title_area:not(.game_title_area) .page_name .blockbg,
+body.refund_policy #main_content#main_content .header_ctn h2.pageheader {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+}
+.page_title_area:not(.game_title_area) .breadcrumbs {
+	margin-bottom: 4px;
+}
+body.refund_policy .page_content_ctn {
+	margin-top: 0 !important;
+}
+body.refund_policy #main_content .header_ctn {
+	margin: 32px 0 16px !important;
+}
+body.refund_policy .page_header_ctn h3.pageheader {
+	margin: 4px 0 16px !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+/* the agreements in other languages: a row of little flags */
+#languages {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 16px !important;
+}
+#languages a img {
+	display: block;
+	width: 18px;
+	height: auto;
+	border-radius: 2px;
+	opacity: 0.55;
+	filter: grayscale(0.6);
+	transition: opacity var(--gr-fast) var(--gr-ease), filter var(--gr-fast) var(--gr-ease);
+}
+#languages a:hover img {
+	opacity: 1;
+	filter: none;
+}
+
+/* --- EULAs: the language on top, then the text ----------------------------------------------- */
+body.eula_body #eula_main {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 32px 0 72px !important;
+}
+#eula_language_select {
+	width: auto !important;
+	margin: 0 0 16px !important;
+}
+#eula_language_label {
+	margin-right: 8px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+body.eula_body .block {
+	width: auto !important;
+}
+#eula_content {
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.65 !important;
+}
+#eula_content b {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+
+/* --- Lists of choice on the older pages --------------------------------------------------------- */
+:is(#eula_language_select, #substats_sort, #hws_main, #account_form_box) select {
+	height: 32px !important;
+	padding: 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+#substats_sort input {
+	height: 32px !important;
+	margin-left: 4px;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	cursor: pointer;
+}
+
+/* --- Steam & game stats, download stats ---------------------------------------------------------- */
+:is(.gr-p-stats, .gr-p-stats-content, .gr-p-stats-stats) {
+	& #main {
+		box-sizing: border-box;
+		width: min(1200px, 100% - 48px) !important;
+		padding: 0 !important;
+	}
+	& .page_header_ctn .page_content h2.pageheader.pageheader {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		margin: 0 0 8px !important;
+		font-size: 28px !important;
+		letter-spacing: -0.02em !important;
+	}
+	& .statsTopSmall {
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+	}
+	& .body_text {
+		max-width: 760px;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.55 !important;
+	}
+	/* section headings */
+	& .block_header {
+		margin: 28px 0 10px !important;
+	}
+	& .block_header > div {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+	}
+	& .block_header span {
+		margin-left: 6px;
+		color: var(--gr-text-3) !important;
+		font-size: 13.5px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+	}
+	& .block_content_inner {
+		box-sizing: border-box;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+	}
+	/* links to the other stats: one card */
+	& .stats_links .block_content_inner {
+		padding: 0 !important;
+	}
+	& .stats_links .block_content_inner + .block_content_inner {
+		margin-top: 8px;
+	}
+	& .stats_links .linkbar {
+		display: block;
+		height: auto !important;
+		padding: 11px 14px !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13.5px !important;
+		font-weight: 400 !important;
+	}
+	& .stats_links .linkbar:hover {
+		color: var(--gr-text) !important;
+	}
+	/* the graphs are pictures drawn by a script, in blue on a grey-blue field */
+	& .chartdiv {
+		background: none !important;
+	}
+	& #chartdivUsers canvas {
+		filter: grayscale(1) contrast(1.15) brightness(0.92);
+	}
+	& .statsTopHi {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		font-weight: 600 !important;
+	}
+	& .statsTop td {
+		color: var(--gr-text-3);
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+	}
+	& #detailStats :is(td, td *) {
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		letter-spacing: 0 !important;
+	}
+	& #detailStats tr:first-child :is(td, td *) {
+		color: var(--gr-text-3) !important;
+		font-size: 12px !important;
+		font-weight: 400 !important;
+		text-transform: none !important;
+	}
+	& #detailStats .currentServers {
+		color: var(--gr-text-2) !important;
+		font-variant-numeric: tabular-nums;
+	}
+	& .legendColorBox div {
+		border-color: var(--gr-text-2) !important;
+	}
+	/* map of the traffic: green by amount */
+	& #heatmapArea {
+		border-radius: var(--gr-radius-12);
+		overflow: hidden;
+		background: none !important;
+	}
+	& #heatmapArea svg {
+		filter: grayscale(1);
+	}
+	& :is(.pick-view-current, .pick-data-current) {
+		color: var(--gr-accent) !important;
+	}
+	& :is(.pick-view, .pick-data) {
+		color: var(--gr-text-2) !important;
+	}
+	& #currentRegionStatsPlaceholder h3 {
+		color: var(--gr-text-3) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+	}
+}
+
+/* --- Hardware & software survey ------------------------------------------------------------------- */
+#hws_main {
+	margin: 0 !important;
+	font-family: var(--gr-font) !important;
+
+	& #hws_ctn {
+		padding-top: 10px !important;
+	}
+	& .page_content {
+		box-sizing: border-box;
+		width: min(1200px, 100% - 16px) !important; /* (16px around it already) */
+	}
+	& * {
+		font-family: var(--gr-font) !important;
+	}
+	& h1 {
+		margin: 0 !important;
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+	}
+	& .blurb {
+		max-width: 760px;
+		margin: 6px 0 24px !important;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		line-height: 1.55 !important;
+	}
+	& .backLink {
+		display: inline-block;
+		width: auto !important;
+		margin: 0 0 14px !important;
+		padding: 0 14px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-2) !important;
+		box-shadow: none !important;
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+		font-weight: 500 !important;
+		line-height: 30px !important;
+	}
+	& .backLink:hover {
+		background: var(--gr-surface-3) !important;
+		color: var(--gr-text) !important;
+	}
+	/* one card per graph */
+	& .graph_block {
+		box-sizing: border-box;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg);
+		overflow: hidden;
+		background: var(--gr-surface) !important;
+	}
+	& .graph_block .graph_title {
+		margin: 0 !important;
+		padding: 10px 12px 0 !important;
+		background: none !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 600 !important;
+		text-transform: none !important;
+	}
+	& .graph_block .graph_holder {
+		background: none !important;
+	}
+	& :is(.chartRange, .legendText) {
+		color: var(--gr-text-3) !important;
+		text-transform: none !important;
+	}
+	& .chartdiv {
+		background: none !important;
+	}
+	/* many hues side by side: softer, the key with them */
+	& .chartdiv canvas,
+	& .legendColor,
+	& .chartLegend .legendLabel {
+		filter: saturate(0.55) brightness(0.92);
+	}
+	& .legendColor {
+		border-radius: 2px;
+	}
+	& .chartInfoLink {
+		color: var(--gr-text-2) !important;
+		font-size: 11.5px !important;
+	}
+	& .chartInfoLink:hover {
+		color: var(--gr-text) !important;
+	}
+	/* tables */
+	& :is(#sub_stats, #main_stats) {
+		padding: 0 !important;
+		background: none !important;
+	}
+	& #main_stats_header,
+	& .h1subtext {
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+	}
+	& .col_header,
+	& .col_header strong {
+		color: var(--gr-text-3) !important;
+		font-size: 12px !important;
+		font-weight: 400 !important;
+	}
+	& :is(.substats_row, .stats_row, .stats_row_on) {
+		border-top: 1px solid var(--gr-border);
+		background: none !important;
+		color: var(--gr-text-2) !important;
+	}
+	& :is(.substats_row, .stats_row, .stats_row_on) > div {
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+		font-variant-numeric: tabular-nums;
+	}
+	& :is(.stats_row:hover, .stats_row_on) {
+		background: var(--gr-hover) !important;
+	}
+	& .stats_row_details {
+		background: var(--gr-surface) !important;
+	}
+	& .stat_increase {
+		color: var(--gr-sale) !important;
+	}
+	& .stat_decrease {
+		color: #d99a6c !important;
+	}
+	& .stat_unchanged {
+		color: var(--gr-text-3) !important;
+	}
+}
+
+/* --- About Steam ------------------------------------------------------------------------------------ */
+.gr-p-about #responsive_page_template_content {
+	font-family: var(--gr-font) !important;
+
+	& :is(#about_monitor_video, .learn_more_btn, #about_games_hero, .about_games_cta_bg),
+	& :is(#about_header, .about_feature_icon)::before,
+	& .about_feature_icon::after {
+		display: none !important;
+	}
+	& #about_games_cta_area .about_area_inner_wrapper {
+		display: block !important;
+	}
+	& :is(#about_header_area, #about_games_cta_area, #about_ctas_area, #about_steam_features_area) {
+		box-sizing: border-box !important;
+		width: min(1200px, 100% - 48px) !important;
+		height: auto !important;
+		min-height: 0 !important;
+		margin: 0 auto !important;
+		padding: 0 !important;
+		background: none !important;
+	}
+	& #about_steam_features_area {
+		padding-bottom: 60px !important;
+	}
+	& :is(.about_area_inner_wrapper, #about_header, #about_greeting, #about_games_cta, #about_ctas, .cta_content, #about_steam_features) {
+		position: static !important;
+		width: auto !important;
+		max-width: none !important;
+		height: auto !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		text-align: left !important;
+		transform: none !important;
+	}
+	& #about_header {
+		padding: 40px 0 0 !important;
+	}
+	/* first words */
+	& .steam_logo img {
+		width: 150px;
+		height: auto;
+	}
+	& .about_subtitle {
+		max-width: 560px;
+		margin: 14px 0 0 !important;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 24px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.3 !important;
+	}
+	& .online_stats {
+		width: 380px !important;
+	}
+	& .online_stat {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 18px !important;
+		font-weight: 600 !important;
+		font-variant-numeric: tabular-nums;
+	}
+	& .online_stat_label {
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+		line-height: 1.4 !important;
+		text-transform: none !important;
+	}
+	& .about_install_steam_link {
+		border-radius: 999px !important;
+		background: var(--gr-accent) !important;
+		color: var(--gr-bg) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& .about_install_steam_link:hover {
+		background: var(--gr-accent-strong) !important;
+	}
+	& .about_install_steam_link::after {
+		filter: brightness(0);
+	}
+	& .gamers_online::before {
+		background: var(--gr-accent) !important;
+	}
+	& .gamers_in_game::before {
+		background: var(--gr-sale) !important;
+	}
+	& .available_platforms {
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		letter-spacing: 0 !important;
+	}
+	/* one card per subject; the big line drawings of Valve's fade in while you scroll */
+	& #about_games_cta .cta_content,
+	& .about_cta {
+		box-sizing: border-box !important;
+		min-height: 0 !important;
+		margin: 16px 0 0 !important;
+		padding: 28px 32px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg);
+		background: var(--gr-surface) !important;
+	}
+	& #about_games_cta .cta_content {
+		margin-top: 48px !important;
+	}
+	& .about_cta {
+		flex-direction: row !important;
+		align-items: center;
+		gap: 32px;
+	}
+	& .about_cta .cta_content {
+		flex: 1 1 0;
+	}
+	& .about_cta .cta_hero {
+		flex: none;
+		width: 300px !important;
+		height: auto !important;
+		order: 2;
+	}
+	& .about_cta .cta_hero img {
+		width: 100% !important;
+		height: auto !important;
+		filter: grayscale(1);
+	}
+	& :is(.cta_title, #about_steam_feature_title) {
+		margin: 0 0 4px !important;
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+		line-height: 1.35 !important;
+		text-align: left !important;
+	}
+	& .cta_title br {
+		display: none;
+	}
+	& :is(.cta_text, #about_steam_feature_subtitle, .feature_text) {
+		width: auto !important;
+		max-width: 620px;
+		margin: 0 !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.55 !important;
+		text-align: left !important;
+	}
+	& :is(.cta_btn, .feature_btn),
+	& .cta_btn a {
+		display: inline-block;
+		width: auto !important;
+		margin: 6px 0 0 !important;
+		color: var(--gr-accent) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		font-weight: 500 !important;
+	}
+	& #about_steam_feature_title {
+		margin-top: 48px !important;
+	}
+	& #about_steam_features_grid {
+		display: grid !important;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 12px;
+		margin: 16px 0 40px !important;
+	}
+	/* (narrow windows make a slider out of it: a list again) */
+	& #about_steam_features_grid.slick-slider {
+		display: block !important;
+	}
+	& #about_steam_features_grid .slick-list {
+		height: auto !important;
+		padding: 0 !important;
+		overflow: visible !important;
+	}
+	& #about_steam_features_grid .slick-track {
+		display: grid !important;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 12px;
+		width: auto !important;
+		transform: none !important;
+	}
+	& #about_steam_features_grid :is(.slick-cloned, .slick-dots),
+	& #about_steam_features_grid .slick-track::before,
+	& #about_steam_features_grid .slick-track::after {
+		display: none !important;
+	}
+	& #about_steam_features_grid .slick-slide {
+		float: none !important;
+		height: auto !important;
+		opacity: 1 !important;
+	}
+	& #about_features_more_title {
+		font-size: 22px !important;
+	}
+	& #about_features_more_text,
+	& .available_platforms {
+		font-size: 14px !important;
+		font-weight: 400 !important;
+	}
+	& .feature {
+		width: auto !important;
+		margin: 0 !important;
+	}
+	& .feature a,
+	& .feature:not(:has(a)) {
+		display: flex !important;
+		gap: 14px;
+		box-sizing: border-box;
+		height: 100%;
+		padding: 18px 20px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg);
+		background: var(--gr-surface) !important;
+	}
+	& .about_feature_icon {
+		flex: none;
+		width: 24px !important;
+		height: 24px !important;
+		margin: 0 !important;
+		border-radius: 0 !important;
+		background: none !important;
+	}
+	& .about_feature_icon img {
+		width: 24px !important;
+		height: 24px !important;
+		opacity: 0.8;
+	}
+	& .about_feature_content {
+		flex: 1;
+		margin: 0 !important;
+		padding: 0 !important;
+		border-radius: 0 !important;
+		background: none !important;
+		text-align: left !important;
+	}
+	& .feature_title {
+		margin: 0 0 2px !important;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		text-align: left !important;
+	}
+}
+
+/* --- Mobile apps -------------------------------------------------------------------------------------- */
+.mobile_apps_page {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	margin: 0 auto !important;
+	padding: 32px 0 60px !important;
+	font-family: var(--gr-font) !important;
+
+	& * {
+		font-family: var(--gr-font) !important;
+	}
+	& .mobile_page_header {
+		align-items: flex-start !important;
+		padding: 0 !important;
+		background: none !important;
+		text-align: left !important;
+	}
+	& .mobile_page_header .header_item {
+		width: auto !important;
+		padding: 0 !important;
+		text-align: left !important;
+	}
+	& .mobile_got_apps {
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+	}
+	& .mobile_stay_connected {
+		margin-top: 4px;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+	}
+	& .mobile_links_container {
+		flex-wrap: wrap;
+		justify-content: flex-start !important;
+		gap: 8px;
+		margin: 16px 0 24px !important;
+	}
+	& .mobile_pill_link {
+		align-items: center;
+		height: 36px !important;
+		box-sizing: border-box;
+		margin: 0 !important;
+		padding: 0 16px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-2) !important;
+	}
+	& .mobile_pill_link:hover {
+		background: var(--gr-surface-3) !important;
+	}
+	& .mobile_pill_link .pill_icon {
+		width: 18px !important;
+		height: 18px !important;
+	}
+	& .mobile_pill_link .pill_text {
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+	}
+	/* one dark card per app */
+	& .mobile_page_section,
+	& .mobile_app_more_info_section {
+		box-sizing: border-box !important;
+		margin: 0 0 16px !important;
+		padding: 32px 36px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg);
+		background: var(--gr-surface) !important;
+	}
+	& .mobile_section_rows {
+		width: auto !important;
+		max-width: none !important;
+		margin: 0 !important;
+		gap: 40px;
+	}
+	& .mobile_app_header_ctn {
+		width: 100%;
+	}
+	& :is(.mobile_app_header_text, .section_header_text) {
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 22px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.3 !important;
+	}
+	& .section_icon_header {
+		align-items: center;
+		gap: 12px;
+	}
+	& .section_icon {
+		width: 32px !important;
+		height: 32px !important;
+	}
+	& :is(.mobile_section_subtitle, .section_subtitle, .description_item, .steam_link_desc, .chat_app_apk, .chat_app_apk p) {
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.6 !important;
+	}
+	& .section_subtitle {
+		margin-top: 6px;
+	}
+	& .steam_link_desc_ctn {
+		margin: 12px 0 !important;
+	}
+	& .steam_link_desc {
+		height: auto !important;
+	}
+	& .description_title {
+		margin: 20px 0 4px !important;
+		color: var(--gr-text) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+	}
+	& .description_container {
+		margin: 4px 0 0 18px !important;
+	}
+	& a:not(.mobile_pill_link) {
+		color: var(--gr-text) !important;
+	}
+	/* pictures of the apps; the drawing of a PC sending its picture goes */
+	& :is(.mobile_app_example_image, .steam_link_example, .chat_app_example) {
+		max-height: 420px;
+		width: auto !important;
+		max-width: 100%;
+		margin: 0 auto !important;
+		object-fit: contain;
+		border-radius: var(--gr-radius-lg);
+	}
+	& :is(.steam_link_accent, .mobile_images_ctn, .mobile_app_header_icon) {
+		display: none !important;
+	}
+	& .chat_app_example {
+		padding: 0 !important;
+	}
+	/* the code to scan (it has to stay black on white) and the stores */
+	& .mobile_section_footer {
+		box-sizing: border-box;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 20px 0 0 !important;
+		border-top: 1px solid var(--gr-border);
+		background: none !important;
+	}
+	& .mobile_footer_text {
+		color: var(--gr-text-3) !important;
+		font-size: 12.5px !important;
+		line-height: 1.5 !important;
+	}
+	& .mobile_footer_qr_code {
+		width: 96px !important;
+		height: auto !important;
+		border-radius: var(--gr-radius-8);
+	}
+	& .steam_link_dropdown_wrapper {
+		width: 260px !important;
+		box-sizing: border-box;
+		height: 34px !important;
+		align-items: center;
+		padding: 0 14px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius) !important;
+		background: var(--gr-surface-2) !important;
+	}
+	& .steam_link_dropdown_wrapper :is(div, a) {
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+	}
+	& .mobile_app_more_info_section .mobile_section_columns {
+		align-items: flex-start !important;
+	}
+	& .mobile_app_more_info_section .mobile_links_container {
+		margin: 8px 0 0 !important;
+	}
+	& .mobile_app_more_info_section .description_title:first-child {
+		margin-top: 0 !important;
+	}
+}
+
+/* --- Gift cards --------------------------------------------------------------------------------------------- */
+.giftcard_content {
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px) !important;
+	padding: 32px 0 60px !important;
+	font-family: var(--gr-font) !important;
+
+	& * {
+		font-family: var(--gr-font) !important;
+	}
+	& .giftcard_title {
+		align-items: flex-start !important;
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+	}
+	& .steamlogo_image {
+		display: none !important;
+	}
+	& :is(.giftcard_available, .giftcard_howwork) {
+		width: auto !important;
+		max-width: 760px;
+		margin: 4px 0 0 !important;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.55 !important;
+		text-align: left !important;
+	}
+	& .giftcard_howwork {
+		margin-bottom: 24px !important;
+	}
+	/* digital, physical: a card each */
+	& .giftcard_home_cont {
+		box-sizing: border-box !important;
+		width: auto !important;
+		max-width: none !important;
+		align-items: center !important;
+		gap: 32px !important;
+		margin: 0 0 16px !important;
+		padding: 24px 28px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+		box-shadow: none !important;
+	}
+	& .giftcard_inner_leftcol {
+		width: 190px !important;
+	}
+	& .giftcard_home_image {
+		width: 190px !important;
+		height: auto !important;
+		filter: grayscale(1) brightness(0.9);
+		transition: filter var(--gr-med) var(--gr-ease);
+	}
+	& .giftcard_home_cont:hover .giftcard_home_image {
+		filter: none;
+	}
+	& .giftcard_title_inner {
+		color: var(--gr-text) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+	}
+	& :is(.giftcard_subtitle_inner, .giftcard_text_inner, .giftcard_subtext_inner) {
+		max-width: 640px;
+		padding: 0 !important;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.55 !important;
+	}
+	& .giftcard_subtext_inner {
+		margin-top: 4px;
+		color: var(--gr-text-3) !important;
+		font-size: 13px !important;
+	}
+	& .giftcard_faq {
+		text-align: left !important;
+	}
+	& .giftcard_faq a {
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+	}
+}
+/* choose an amount */
+.giftcard_selectamount {
+	display: block;
+	margin: 24px 0 12px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.giftcard_amounts {
+	gap: 12px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.giftcard_selection {
+	width: auto !important;
+	margin: 0 !important;
+}
+.giftcard_border {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: hidden;
+	background: var(--gr-surface-2) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.giftcard_selection:hover .giftcard_border {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+.giftcard_gradient {
+	background: none !important;
+}
+.giftcard_gradient :is(.giftcard_topseller, .giftcard_corner) {
+	filter: grayscale(1) brightness(0.75);
+	transition: filter var(--gr-med) var(--gr-ease);
+}
+.giftcard_selection:hover .giftcard_gradient :is(.giftcard_topseller, .giftcard_corner) {
+	filter: none;
+}
+.giftcard_style {
+	box-sizing: border-box;
+	height: 38px !important;
+	padding: 0 14px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 38px !important;
+}
+/* the steps "Select amount > Choose friend > Complete purchase" */
+.cart_tabs_ctn :is([class*="cart_tab_left"], [class*="cart_tab_right"]) {
+	display: none !important;
+}
+.cart_tabs_ctn .cart_tab > div {
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.cart_tabs_ctn .cart_tab_on {
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+/* "Your Steam account" on the right */
+.block.accountInfoBlock {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+}
+.accountInfoBlock .block_header {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 14px 16px 0 !important;
+	background: none !important;
+}
+.accountInfoBlock .block_header div {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.accountInfoBlock .block_content_inner {
+	padding: 6px !important;
+	background: none !important;
+}
+.accountInfoBlock a.linkbar {
+	margin: 0 !important;
+	padding: 8px 10px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+.accountInfoBlock a.linkbar:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Create an account ------------------------------------------------------------------------------------------ */
+#account_form_box {
+	font-family: var(--gr-font) !important;
+
+	& * {
+		font-family: var(--gr-font) !important;
+	}
+	& .section_title {
+		margin: 0 0 20px !important;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		text-transform: none !important;
+	}
+	& .form_row {
+		margin: 16px 0 !important;
+	}
+	& label {
+		margin: 0 !important;
+		color: var(--gr-text-2) !important;
+		font-size: 13px !important;
+	}
+	& input:is([type="text"], [type="password"], [type="email"], :not([type])) {
+		box-sizing: border-box;
+		height: 36px !important;
+		margin-top: 6px !important;
+		padding: 0 12px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius) !important;
+		background: var(--gr-surface-2) !important;
+		color: var(--gr-text) !important;
+		font-size: 14px !important;
+	}
+	& .ssa_box {
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+	}
+	& .ssa_box :is(p, li, h3) {
+		color: var(--gr-text-2) !important;
+		font-size: 13px !important;
+		line-height: 1.55 !important;
+	}
+	& .ssa_box h3 {
+		color: var(--gr-text) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+	}
+}
+
+/* --- Steam Labs ------------------------------------------------------------------------------------------- */
+.page_content_ctn.labs {
+	& .page_content {
+		box-sizing: border-box;
+		width: min(1200px, 100% - 48px) !important;
+		padding-top: 32px;
+		font-family: var(--gr-font) !important;
+	}
+	& .page_content * {
+		font-family: var(--gr-font) !important;
+	}
+	/* the logo is the page's only title: white instead of petrol */
+	& .page_content > div:first-child img {
+		width: auto !important;
+		height: 52px !important;
+		margin: 0 !important;
+		filter: grayscale(1) brightness(1.9);
+	}
+	& .labs-content {
+		gap: 40px !important;
+	}
+	& h1 {
+		margin: 28px 0 12px !important;
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+	}
+	& .capsule {
+		margin: 0 0 16px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg) !important;
+		overflow: hidden;
+		background: var(--gr-surface) !important;
+		box-shadow: none !important;
+	}
+	& .capsule-banner {
+		margin: 0 !important;
+	}
+	/* every experiment has a banner in another color */
+	& .capsule-banner-ctn img {
+		display: block;
+		border-radius: 0 !important;
+		filter: grayscale(1) brightness(0.72);
+		transition: filter var(--gr-med) var(--gr-ease);
+	}
+	& .capsule:hover .capsule-banner-ctn img {
+		filter: none;
+	}
+	& :is(.shipped, .shelved) {
+		inset: 12px auto auto 12px !important;
+		width: fit-content !important;
+		height: 24px !important;
+		margin: 0 !important;
+		padding: 0 10px !important;
+		border-radius: var(--gr-radius-8);
+		background: rgba(11, 11, 13, 0.84) !important;
+		box-shadow: none !important;
+		color: #ececf0 !important;
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		line-height: 24px !important;
+		text-transform: none !important;
+		transform: none !important;
+	}
+	& .exp_text_ctn {
+		padding: 16px 18px !important;
+	}
+	/* the numbers in the list on the right: circles in the colors of the banners */
+	& .right-column-box {
+		padding: 0 !important;
+		color: var(--gr-text-2) !important;
+		font-size: 13.5px !important;
+	}
+	& .active-experiments-description {
+		color: var(--gr-text-3) !important;
+		font-size: 13px !important;
+	}
+	& .active-experiments-description a {
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+	}
+	& .active-experiments-icon a {
+		width: 38px !important;
+		height: 38px !important;
+		background: var(--gr-surface-3) !important;
+		color: var(--gr-text-2) !important;
+		font-size: 13px !important;
+		font-style: normal !important;
+	}
+	& h2 {
+		margin: 0 0 4px !important;
+		padding: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& p {
+		color: var(--gr-text-2) !important;
+		font-size: 13.5px !important;
+		line-height: 1.55 !important;
+	}
+	& p b {
+		color: var(--gr-text-3) !important;
+		font-weight: 400 !important;
+	}
+	& p a {
+		color: var(--gr-text) !important;
+		text-decoration: underline;
+		text-decoration-color: var(--gr-text-3);
+		text-underline-offset: 3px;
+	}
+	& .experiment-button,
+	& .experiment-buttons :is(button, .Focusable[role="button"]) {
+		box-sizing: border-box;
+		display: inline-block;
+		width: auto !important;
+		height: 32px !important;
+		margin: 0 6px 0 0 !important;
+		padding: 0 16px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-3) !important;
+		box-shadow: none !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+		line-height: 30px !important;
+	}
+	& .experiment-button:hover {
+		background: color-mix(in srgb, var(--gr-text) 14%, var(--gr-surface-2)) !important;
+	}
+}
+/* the micro trailers' own pages */
+.page_content_ctn.labs .page_content_1024 {
+	box-sizing: border-box;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+	padding: 32px 0 60px !important;
+	font-family: var(--gr-font) !important;
+
+	& * {
+		font-family: var(--gr-font) !important;
+	}
+	& .labs_nav_ctn {
+		display: flex !important;
+		gap: 4px;
+		height: auto !important;
+		margin: 0 0 16px !important;
+	}
+	& .labs_top_menu_item {
+		width: auto !important;
+	}
+	& .labs_top_menu_item a {
+		display: block;
+		margin: 0 !important;
+		padding: 0 14px !important;
+		border-radius: 999px;
+		background: none !important;
+		color: var(--gr-text-2) !important;
+		font-size: 13.5px !important;
+		font-weight: 500 !important;
+		letter-spacing: 0 !important;
+		line-height: 34px !important;
+		text-transform: none !important;
+	}
+	& .labs_top_menu_item a:hover {
+		background: var(--gr-hover) !important;
+		color: var(--gr-text) !important;
+	}
+	& .experiment-title-area {
+		position: static !important;
+		justify-content: flex-start !important;
+		align-items: baseline;
+		gap: 8px;
+		width: auto !important;
+		margin: 0 !important;
+	}
+	& .experiment-title-area > div {
+		margin: 0 !important;
+		padding: 0 !important;
+		color: var(--gr-text-3) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& .experiment-title-area > .experiment-page-title {
+		order: -1;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+	}
+	& .microtrailers_content > p {
+		max-width: 760px;
+	}
+	& p b {
+		color: var(--gr-text) !important;
+		font-weight: 600 !important;
+	}
+	& .microtrailers_flavor_container {
+		box-sizing: border-box;
+		margin: 0 0 16px !important;
+		padding: 24px !important;
+		border: 1px solid var(--gr-border);
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+		box-shadow: none !important;
+	}
+	& .microtrailers_flavor_container h1 {
+		margin-top: 0 !important;
+	}
+	& .microtrailers_flavor_container :is(h1, p) {
+		text-align: left !important;
+	}
+	& .microtrailers_flavor_container > div {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		border-radius: var(--gr-radius-12) !important;
+		overflow: hidden;
+		box-shadow: none !important;
+	}
+	& .microtrailers_flavor_container :is(img, video) {
+		display: block;
+		filter: grayscale(1) brightness(0.8);
+		transition: filter var(--gr-med) var(--gr-ease);
+	}
+	& .microtrailers_flavor_container:hover :is(img, video) {
+		filter: none;
+	}
+}
+
+#hws_main #hws_ctn.page_header_ctn {
+	padding-top: 32px !important;
+}
+
+/* --- Narrow windows ------------------------------------------------------------------------------- */
+#hws_main .blurb {
+	max-width: 100% !important;
+}
+@media (max-width: 980px) {
+	#hws_main #main_stats {
+		width: 100% !important;
+		overflow-x: auto !important;
+	}
+}
+/* labels of the charts on /stats/ */
+.flot-tick-label,
+.legendLabel {
+	color: var(--gr-text-3) !important;
+}
+.microtrailers_grid_item {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}

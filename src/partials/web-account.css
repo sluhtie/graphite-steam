@@ -1,0 +1,585 @@
+/* Account pages on the store: account details, purchase history, licenses,
+   preferences, family, devices, cookies, notifications, phone, Steam Guard,
+   product keys, wallet. Titles and cards of the newer ones are in
+   web-points.css (account_header_line, account_settings_container). */
+
+/* --- Menu on the left ------------------------------------------------------------ */
+.two_column.left:has(> .nav_item),
+.gr-acc-nav {
+	display: flex !important;
+	flex-direction: column;
+	gap: 2px;
+	box-sizing: border-box;
+	width: 200px !important;
+	margin-right: 20px !important;
+}
+.two_column.left > .nav_item,
+.gr-acc-nav > a {
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: center;
+	width: 100% !important;
+	height: auto !important;
+	min-height: 36px;
+	margin: 0 !important;
+	padding: 8px 12px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.35 !important;
+	text-shadow: none !important;
+}
+.two_column.left > .nav_item:hover,
+.gr-acc-nav > a:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.two_column.left > .nav_item::before,
+.two_column.left > .nav_item::after,
+.gr-acc-nav > a::before,
+.gr-acc-nav > a::after {
+	display: none !important;
+}
+.two_column.left > .nav_item.active,
+.gr-acc-nav > a.gr-on {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+}
+
+/* --- Blocks ------------------------------------------------------------------------ */
+.account_header_line {
+	display: flex !important;
+	align-items: center;
+}
+.account_header_line img {
+	height: 18px !important;
+	padding: 0 8px 0 0 !important;
+	vertical-align: middle;
+}
+.account_header_line span {
+	color: var(--gr-text) !important;
+}
+.account_setting_block,
+.account_setting_block_short,
+.account_change_country_content,
+.phone_box,
+.current_phone_box,
+.twofactor_box,
+.deauthorize_box,
+.registerkey_form {
+	box-sizing: border-box !important;
+	min-height: 0 !important;
+	padding: 6px 8px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	overflow: hidden;
+}
+.account_setting_block *,
+.account_setting_block_short * {
+	font-family: var(--gr-font) !important;
+}
+.account_setting_block :is(.account_setting_sub_block, .account_setting_sub_block_long, p, .account_manage_label, .account_data_field),
+.account_setting_block_short :is(.account_setting_sub_block, .account_setting_sub_block_long, p) {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.account_manage_label {
+	color: var(--gr-text-3) !important;
+}
+.account_data_field {
+	color: var(--gr-text) !important;
+}
+.account_manage_subtitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.account_setting_parenthetical {
+	margin-left: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 1.5 !important;
+}
+/* rows of actions: quiet buttons */
+.account_manage_link {
+	box-sizing: border-box;
+	padding: 7px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 1.3 !important;
+	text-decoration: none !important;
+}
+.account_manage_link:hover {
+	background: var(--gr-surface-3) !important;
+}
+.account_setting_block hr,
+.inner_rule {
+	border-color: var(--gr-border) !important;
+}
+.account_setting_block .inner_rule {
+	margin: 14px 0 !important;
+}
+.accountRow.accountBalance,
+.accountRow.accountBalance .accountLabel {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.accountRow.accountBalance .accountData.price,
+.accountRow.accountBalance .accountData.price a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+	text-decoration: none !important;
+}
+.payment_method_box {
+	padding: 8px 10px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+}
+.payment_method_box td {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+}
+/* check boxes in the preferences */
+.account_settings_container :is(label, .preference_row) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 400 !important;
+}
+.account_settings_container p {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.account_settings_container > h2,
+.account_settings_container h2 {
+	margin: 0 0 6px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.account_settings_container > h2:not(:first-child),
+.account_settings_container > .hspacer + h2 {
+	margin-top: 8px !important;
+}
+.preference_row {
+	border-color: var(--gr-border) !important;
+}
+.language_beta {
+	margin-left: 6px;
+	padding: 1px 7px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 11px !important;
+}
+
+/* --- Tables: purchase history, licenses, cloud files ----------------------------------- */
+.account_table_ctn,
+.wallet_history_table {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+:is(.account_table, .accountTable, .wallet_history_table) {
+	border-collapse: collapse !important;
+	background: none !important;
+	font-family: var(--gr-font) !important;
+}
+:is(.account_table, .accountTable, .wallet_history_table) tr,
+:is(.account_table, .accountTable, .wallet_history_table) tr:nth-child(n) {
+	border: 0 !important;
+	background: none !important;
+}
+:is(.account_table, .accountTable, .wallet_history_table) th {
+	padding-top: 6px !important;
+	padding-bottom: 8px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+:is(.account_table, .accountTable, .wallet_history_table) td {
+	padding-top: 10px !important;
+	padding-bottom: 10px !important;
+	border: 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+}
+:is(.account_table, .accountTable) tr > :first-child,
+.wallet_history_table tr > .wht_date {
+	padding-left: 0 !important;
+	white-space: nowrap;
+}
+:is(.account_table, .accountTable, .wallet_history_table) tr:has(td):hover {
+	background: var(--gr-hover) !important;
+}
+.wallet_history_table td,
+.wallet_history_table .wht_date {
+	font-size: 13px !important;
+}
+.wallet_history_table .wht_items > div:first-child {
+	color: var(--gr-text) !important;
+}
+.wallet_history_table :is(.wth_payment, .wth_payment div, .wht_date, .wth_item_refunded, .help_purchase_help) {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.wallet_history_table .wht_discounted_price {
+	color: var(--gr-text) !important;
+}
+.wallet_history_click_hint {
+	padding: 0 0 12px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.license_paginator_ctn {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+
+/* --- Phone, Steam Guard, product key ------------------------------------------------------ */
+:is(.phone_box, .current_phone_box, .twofactor_box, .deauthorize_box, .registerkey_form) {
+	margin: 0 0 12px !important;
+	padding: 18px 20px !important;
+}
+.current_phone_box h2 {
+	display: inline-block;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.phone_header_description,
+.phonebox_content_description,
+.phone_box_subtext,
+.phone_sms_warning,
+.twofactor_settings_choice_description,
+.twofactor_deauthorize_description {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.current_phone_box .phone_header_description {
+	margin: 0 !important;
+}
+.phone_box_subtext,
+.phone_sms_warning {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.phone_highlight {
+	color: var(--gr-text) !important;
+}
+.twofactor_settings_radiobtn_header,
+.twofactor_deauthorize_header {
+	margin: 0 0 6px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.twofactor_settings_choice_description,
+.twofactor_deauthorize_description {
+	margin: 0 0 14px !important;
+}
+.twofactor_settings_choice_rule {
+	border-color: var(--gr-border) !important;
+}
+.registerkey_form h2 {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.registerkey_input_box_text {
+	box-sizing: border-box;
+	height: 36px !important;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.registerkey_instructions_header,
+.registerkey_keyexample_header {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.registerkey_keyexample {
+	margin-left: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+
+/* --- React pages: family, devices, cookies --------------------------------------------------- */
+/* tabs over the family */
+.two_column.right .Panel:has(> .ActiveTab) {
+	gap: 4px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+}
+.two_column.right .Panel:has(> .ActiveTab) > div {
+	padding: 8px 12px !important;
+	border-bottom: 2px solid transparent !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.two_column.right .Panel:has(> .ActiveTab) > div:hover {
+	color: var(--gr-text) !important;
+}
+.two_column.right .Panel:has(> .ActiveTab) > .ActiveTab {
+	border-bottom-color: var(--gr-accent) !important;
+	color: var(--gr-text) !important;
+}
+/* its box, and the people in it */
+.gr-acc-family {
+	padding: 6px 20px 20px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-acc-family .Panel:has(> div:not(.Panel) .avatarHolder) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+}
+.gr-acc-family div:has(> button.DialogButton.Primary:only-child) {
+	padding: 8px 0 0 !important;
+	background: none !important;
+}
+.gr-acc-family button.DialogButton.Primary {
+	height: 40px !important;
+	padding: 0 18px !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+.gr-acc-family button.DialogButton.Primary svg {
+	width: 20px !important;
+	height: 20px !important;
+}
+/* "You" next to one's own name */
+.gr-acc-family .Panel div:has(.avatarHolder) > span:last-child:not(:has(*)) {
+	padding: 2px 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font) !important;
+}
+/* yes / no switches */
+.DialogToggleField._DialogInputContainer {
+	margin: 0 0 10px !important;
+	padding: 10px 10px 10px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.DialogToggleField :is(.DialogToggle_Label, .DialogToggle_Label span) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.DialogToggleField .DialogToggle_Description {
+	padding: 4px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 1.5 !important;
+}
+.DialogToggleField_Control {
+	flex: none;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+.DialogToggleField_Option {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.DialogToggleField_Option.Active {
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+}
+.DialogToggleField_Option.Off.Active {
+	background: color-mix(in srgb, var(--gr-text) 18%, var(--gr-surface-3)) !important;
+	color: var(--gr-text) !important;
+}
+/* "Reject all", "Accept all" */
+.gr-p-account-cookiepreferences .account_settings_container > .Panel:first-child {
+	gap: 8px;
+	justify-content: flex-start !important;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-p-account-cookiepreferences .account_settings_container > .Panel:first-child > div {
+	margin: 0 !important;
+	padding: 8px 18px !important;
+	border-radius: var(--gr-radius-8) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+/* devices: the one in use, the others under it */
+.gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable {
+	border-radius: var(--gr-radius);
+}
+.gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable:has(> svg) {
+	border: 1px solid var(--gr-border);
+	background: var(--gr-surface-2) !important;
+}
+/* Steam Guard: its state and the actions under it */
+.gr-p-account-authorizeddevices .account_settings_container > div:has(> div > img) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+}
+.gr-p-account-authorizeddevices .account_settings_container > div:has(> div > img) > div {
+	background: var(--gr-surface-2) !important;
+}
+.gr-p-account-authorizeddevices .account_settings_container a[class*="-"]:not([href^="http"]),
+.gr-p-account-authorizeddevices .account_settings_container a.Focusable[class*=" "] {
+	border-radius: var(--gr-radius-8);
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+/* "This device" */
+.gr-p-account-authorizeddevices .Panel.Focusable:has(> svg) div:not(:has(*))[style*="accent"] {
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	text-transform: none !important;
+}
+.gr-p-account-authorizeddevices .account_settings_container svg:first-child:not(.Panel > svg, button svg) {
+	color: var(--gr-accent);
+}
+
+/* --- Notification settings (all class names hashed; tagged by web-recolor.js) ------------------- */
+.gr-p-account-notificationsettings section > .Panel > div:first-child {
+	margin: 0 !important;
+	padding: 32px 0 16px !important;
+	background: none !important;
+}
+.gr-p-account-notificationsettings section > .Panel > div:first-child h2 {
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+}
+.gr-p-account-notificationsettings section > .Panel > div:first-child > div > div:first-child {
+	padding-top: 0 !important;
+}
+.gr-acc-main > div:first-child {
+	height: auto !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+}
+.gr-acc-main > div:nth-child(2) {
+	gap: 14px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-acc-main .gr-acc-group {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.gr-acc-main [id^="notificationgroup_"] {
+	padding: 14px 18px 10px !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.gr-acc-main .gr-acc-group > .Panel {
+	padding: 10px 18px !important;
+	border-top: 1px solid var(--gr-border);
+	background: none !important;
+}
+.gr-acc-main .gr-acc-group > .Panel > div:first-child {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+/* the lists behind each of them ("Everywhere", "Never" ...) */
+.gr-acc-main .gr-acc-group > .Panel > div:last-child :is(.DialogDropDown, button, [role="button"], div:has(> div > svg)) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+/* the mark of the open page in the menu */
+.two_column .nav_item.active::after {
+	display: none !important;
+}
+/* what is left of its capitals and thin type */
+.account_settings_container h3,
+.gr-acc-family div,
+.language_beta {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.not_interested_container .count {
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+}

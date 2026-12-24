@@ -1,140 +1,534 @@
-/* Friends / groups / following pages (/id/<you>/friends, /groups, ...). */
+/* Friends, groups and followed players and games of a profile
+   (/id/<name>/friends, /groups, /following) with the pages next to them: add a
+   friend, pending invites, blocked players, played with lately, broadcast
+   moderators. */
 
+/* --- Header: picture and name ------------------------------------------------------- */
 .friends_header_bg {
-	background: transparent !important;
-	background-image: none !important;
-	border-bottom: 1px solid var(--gr-border);
+	box-sizing: border-box;
+	height: 88px !important;
 }
-.friends_header_name a,
-.friends_header_name {
+.friends_header_ctn {
+	align-items: center;
+	margin: 24px 0 0 !important;
+	margin-inline-start: 20px !important;
+	overflow: visible !important;
+}
+.friends_header_avatar,
+.friends_header_avatar > a,
+.friends_header_avatar :is(picture, img) {
+	display: block;
+	width: 44px !important;
+	height: 44px !important;
+	box-shadow: none !important;
+}
+.friends_header_avatar > a img {
+	border-radius: var(--gr-radius-8);
+}
+.friends_header_avatar .profile_avatar_frame {
+	inset: 0 !important;
+	width: 44px !important;
+	height: 44px !important;
+	transform: scale(1.22) !important;
+}
+.friends_header_name,
+.friends_header_link {
+	padding: 0 !important;
+	padding-inline-start: 15px !important;
+}
+.friends_header_link,
+.friends_header_link a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.friends_header_link a:hover {
 	color: var(--gr-text) !important;
-	font-weight: 600 !important;
 }
 
-/* Left navigation */
-.friends_nav h4,
-.friends_nav .nav_header {
-	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
+/* --- Left: the lists ------------------------------------------------------------------ */
+.friends_container,
+.friends_container :is(input, button, select, textarea) {
+	font-family: var(--gr-font) !important;
+	font-weight: 400;
 }
+.friends_nav h4 {
+	margin: 0 !important;
+	padding: 14px 10px 6px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.friends_nav h4:first-child {
+	padding-top: 0 !important;
+}
+.friends_nav a.icon_item,
 .friends_nav .icon_item {
-	border-radius: var(--gr-radius-sm) !important;
-	background: transparent !important;
+	box-sizing: border-box;
+	min-height: 34px;
+	margin: 0 0 1px !important;
+	padding: 9px 10px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
 	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 16px !important;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
 .friends_nav .icon_item:hover {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
-.friends_nav .icon_item.active {
-	background: var(--gr-active) !important;
-	color: var(--gr-text) !important;
+.friends_nav .icon_item.active,
+.friends_nav .icon_item.active:hover {
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+	color: var(--gr-accent) !important;
 }
-.friends_nav .icon_item .title,
-.friends_nav .icon_item span {
+.friends_nav .icon_item .title {
+	padding-inline-start: 26px !important;
 	color: inherit !important;
+	font-size: inherit !important;
+	font-weight: 500 !important;
 }
-.friends_nav .icon_item .count {
+.friends_nav .count,
+.friends_nav .em_count {
 	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	font-variant-numeric: tabular-nums;
 }
-.friends_nav hr,
-.friends_nav .nav_divider {
+.friends_nav .em_count {
+	padding: 0 6px !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+	font-weight: 600 !important;
+}
+.friends_nav :is(hr, .hr, .nav_divider) {
+	margin: 12px 10px !important;
 	border-color: var(--gr-border) !important;
 	background: var(--gr-border) !important;
 }
-
-/* Title bar ("YOUR FRIENDS 20 / 335", "YOUR GROUPS") */
-.profile_friends.title_bar,
-.title_bar {
-	background: transparent !important;
-	background-image: none !important;
-	border-bottom: 1px solid var(--gr-border);
-	padding-left: 0 !important;
+.down_arrow_context_menu {
+	fill: var(--gr-text-3) !important;
 }
-.profile_friends.title_bar .title,
-.title_bar .title {
+
+/* --- Title of the list, search, "Manage Friends List" ----------------------------------- */
+.friends_content {
+	margin-top: 0 !important;
+}
+.friends_list_ctn,
+.groups_list_ctn,
+.groups_pending_ctn {
+	background: none !important;
+}
+.title_bar,
+:is(.profile_friends, .profile_groups).title_bar {
+	gap: 12px;
+	min-height: 34px;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.title_bar .title,
+:is(.profile_friends, .profile_groups).title,
+#friends_add .title {
+	min-width: 0 !important;
 	color: var(--gr-text) !important;
-	font-size: 15px !important;
-	font-weight: 600 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
 	text-transform: none !important;
 }
-.profile_friends.title_bar .title .friends_count,
-.profile_friends.title_bar .title span {
+:is(.profile_friends, .profile_groups).title span {
 	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
 }
-.title_bar input,
-.title_bar .searchBarContainer input {
-	background: var(--gr-surface-2) !important;
+.title_bar > :is(.friends_search_text_box, .groups_search_text_box) {
+	width: 280px !important;
+	margin-inline-start: auto !important;
+}
+.title_bar > .searchBarContainer {
+	flex: 0 1 240px !important;
+	margin: 0 !important;
+	margin-inline-start: auto !important;
+}
+.title_bar > .searchBarContainer input {
+	width: 100% !important;
+	max-width: none !important;
+}
+.title_bar > .manage_link {
+	margin: 0 !important;
+}
+.title_bar > .title + .manage_link {
+	margin-inline-start: auto !important;
+}
+.friends_content > .friends_list_ctn > :is(#search_text_box, .searchBarContainer) {
+	margin-bottom: 4px !important;
+}
+.title_bar :is(button, a):is([class*="btn"]),
+.title_bar :is(button, a):is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.title_bar.pending_sent_invites {
+	margin-top: 26px !important;
+}
+:is(.friends_search_text_box, .groups_search_text_box),
+.searchBarContainer input,
+#search_players_form input[type="text"] {
+	box-sizing: border-box;
+	height: 32px !important;
+	margin-block: 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+:is(.friends_search_text_box, .groups_search_text_box)::placeholder {
+	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+}
+:is(.friends_search_text_box, .groups_search_text_box, #search_players_form input[type="text"]):focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
+}
+.profile_friends.manage_link {
+	margin: 0 !important;
+}
+.profile_friends.manage_link.active {
+	background: none !important;
+}
+.manage_friends_panel {
+	box-sizing: border-box;
+	min-height: 0 !important;
+	margin: 0 0 10px !important;
+	padding: 4px 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	animation: none !important;
+}
+.manage_friends_panel .row,
+.manage_friends_panel .row > .selection_type,
+.dimmed {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-transform: none !important;
+}
+.manage_friends_panel .row > .selection_type:hover {
+	color: var(--gr-text) !important;
 }
 
-/* Section labels (In game / Online / Offline) */
-.state_block .state_block_header,
-.friends_content .state_block > div:first-child,
-.profile_friends .state_label {
-	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
+/* --- Players ------------------------------------------------------------------------------- */
+.profile_friends .state_block,
+.profile_friends .state_label,
+.blocked_text {
+	margin: 0 0 -2px !important;
+	padding: 16px 0 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
+	letter-spacing: 0 !important;
+	line-height: 20px !important;
+	text-transform: none !important;
 }
-
-/* Friend tiles */
+.search_results_none + .state_block {
+	padding-top: 6px !important;
+}
+.profile_friends.search_results {
+	gap: 10px !important;
+	margin: 0 !important;
+}
 .friend_block_v2,
 .friend_block_v2.persona {
-	background: var(--gr-surface-2) !important;
+	box-sizing: border-box;
+	height: 50px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
 	overflow: hidden;
-	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+	transition: background var(--gr-fast) var(--gr-ease);
 }
-.friend_block_v2:hover {
-	background: var(--gr-surface-3) !important;
-	border-color: color-mix(in srgb, var(--gr-text) 16%, transparent) !important;
+.friend_block_v2:hover,
+.friend_block_v2.in-game:hover {
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
 }
-.friend_block_v2.selected {
-	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+.friend_block_v2.selected,
+.selectable.manage.selected {
+	border-color: var(--gr-accent) !important;
 }
 .friend_block_v2 .player_avatar,
 .friend_block_v2 .player_avatar img {
-	border: none !important;
+	border: 0 !important;
 	border-radius: 0 !important;
 }
-.friend_block_v2 .friend_block_content {
+.friend_block_v2 .friend_block_content,
+.friend_block_v2:is(.online, .in-game, .golden) .friend_block_content {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.friend_block_v2.offline .friend_block_content {
 	color: var(--gr-text-2) !important;
 }
-.friend_block_v2.online .friend_block_content {
-	color: #7cc4ff !important;
-}
-.friend_block_v2.in-game .friend_block_content,
-.friend_block_v2.in-game .friend_small_text {
-	color: #a7e07a !important;
-}
-.friend_block_v2 .friend_last_online_text,
-.friend_block_v2 .friend_small_text {
+.friend_block_v2 :is(.friend_small_text, .friend_last_online_text, .friend_game_link),
+.friend_block_v2.in-game :is(.friend_small_text, .friend_game_link) {
 	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+}
+.friend_block_v2.in-game :is(.friend_small_text, .friend_game_link) {
+	color: var(--gr-sale) !important;
+}
+:is(.friend_block_v2, .invite_row) .indicator {
+	background: var(--gr-surface-3) !important;
+}
+.selectable.selected .indicator {
+	background: var(--gr-accent-soft) !important;
+}
+.search_results_none,
+.noCoplayHistory {
+	box-sizing: border-box;
+	margin: 0 !important;
+	padding: 18px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
 }
 
-/* Groups list */
+/* --- Groups, invites: rows -------------------------------------------------------------------- */
 .group_block,
-.group_block.invite_row {
-	background: var(--gr-surface-2) !important;
+.invite_row {
+	box-sizing: border-box;
+	margin: 0 0 8px !important;
+	padding: 14px 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: var(--gr-radius) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
 }
-.group_block .groupTitle a,
-.group_block .linkTitle {
+.invite_row .invite_row_content {
+	align-items: center;
+	padding: 0 !important;
+}
+.group_block_medium,
+.group_block_medium :is(.mediumHolder_default, .avatarMedium, a) {
+	display: block;
+	width: 44px !important;
+	height: 44px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.group_block_medium {
+	flex: 0 0 auto;
+	margin-inline-end: 12px !important;
+}
+.group_block_medium img {
+	width: 44px !important;
+	height: 44px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+}
+.groupTitle,
+.invite_row .groupTitle {
+	margin: 0 !important;
+}
+:is(.group_block, .invite_row) .linkTitle,
+.invite_block_name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+	text-decoration: none !important;
+}
+:is(.group_block, .invite_row) .linkTitle:hover {
+	color: var(--gr-accent) !important;
+}
+.memberRow {
+	margin: 3px 0 0 !important;
+}
+:is(.memberRow, .group_block .pubGroup, .groupLeftBlock, .invite_block_details, .inviterSmallText),
+.memberRow :is(.groupMemberStat, .linkStandard, a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.memberRow a:hover {
 	color: var(--gr-text) !important;
 }
-.group_block .groupMemberStat,
-.group_block .pubGroup,
-.group_block .groupMemberRow {
-	color: var(--gr-text-3) !important;
+.memberRow .infoBreak {
+	margin: 0 5px !important;
+	color: var(--gr-surface-3) !important;
+	font-size: 12px !important;
 }
-.groups_list_search,
-.groups_list_search input {
+.groupInviteFailed {
+	border: 1px solid color-mix(in srgb, #e5484d 45%, transparent) !important;
+}
+.ctnClanInviteErrors {
+	color: #ec7a7e !important;
+}
+
+/* --- Add a friend: your code, search, quick invite ----------------------------------------------- */
+.invite_section_ctn {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	overflow: hidden;
+}
+.invite_section_ctn .header_row {
+	padding: 16px 18px 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.invite_section_ctn .content {
+	padding: 10px 18px 18px !important;
+	font-size: 13.5px !important;
+}
+/* (a large drawing of an envelope) */
+.invite_section_ctn .quickinvite_img_ctn {
+	display: none !important;
+}
+.invite_section_ctn .table_header,
+.description_note {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	text-transform: none !important;
+}
+.invite_section_ctn .table .tr {
 	background: var(--gr-surface-2) !important;
-	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+.invite_section_ctn .table :is(.date_cell, .copy_cell, .url_cell, .revoke_cell) {
+	border: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	text-transform: none !important;
+}
+.url_cell_inner {
+	color: var(--gr-text) !important;
+}
+.facebook_link,
+.add_friend_icon {
+	filter: grayscale(1);
+}
+/* the newer one (React): [title] [your code] [quick invite] [search] */
+.gr-fa-title {
+	height: auto !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 34px !important;
+	text-transform: none !important;
+}
+.gr-fa-card {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	padding: 18px 20px 20px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-fa-card h1 {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+}
+.gr-fa-card p {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+}
+/* your code, your link, with "Copy" */
+.gr-fa-row {
+	align-items: center;
+	box-sizing: border-box;
+	height: 48px !important;
+	padding: 0 8px 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.gr-fa-row > :first-child {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: var(--gr-font) !important;
+	line-height: 1.2 !important;
+}
+.gr-fa-row > h1:first-child {
+	font-size: 18px !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.02em;
+}
+.gr-fa-card button.DialogButton,
+.gr-fa-card button.DialogButton.Primary {
+	height: 32px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+}
+.gr-fa-card button.DialogButton:hover {
+	background: color-mix(in srgb, var(--gr-surface-3) 80%, var(--gr-text-3)) !important;
+}
+.gr-fa-card input.DialogInput {
+	height: 40px !important;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
 }

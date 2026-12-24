@@ -31,6 +31,71 @@ h1, h2, h3,
 	letter-spacing: -0.01em !important;
 }
 
+/* labels Valve wrote in capitals: sentence case (web-recolor.js, sentenceCase).
+   With names, abbreviations or German nouns in them the script writes the text
+   to show into an attribute and takes the size from the original. */
+.gr-caps {
+	letter-spacing: 0 !important;
+}
+:root:not(:lang(de)) .gr-caps {
+	text-transform: lowercase !important;
+}
+:root:not(:lang(de)) .gr-caps::first-letter {
+	text-transform: uppercase;
+}
+:is(span, b).gr-caps {
+	display: inline-block;
+}
+.gr-caps-abbr {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-caps-abbr > * {
+	display: none !important;
+}
+.gr-caps-abbr::before {
+	content: attr(data-gr-text);
+	font-size: var(--gr-caps-size, 18px);
+	line-height: var(--gr-caps-line, normal);
+}
+
+/* native check boxes, radio buttons and lists: dark, with the accent color
+   (set on the control, not on the page: embedded frames would turn white) */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+select,
+progress {
+	accent-color: var(--gr-accent) !important;
+	color-scheme: dark;
+}
+
+/* buttons that are switched on: Valve makes them white */
+.btnv6_blue_hoverfade.btn_active,
+:is(.btn_darkblue_white_innerfade, .btn_darkred_white_innerfade, .btn_teal, .btn_royal_blue, .btn_plum, .btn_grey_black, .btnv6_grey_black, .btn_black).btn_active {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.btnv6_blue_hoverfade.btn_active > span,
+:is(.btn_darkblue_white_innerfade, .btn_darkred_white_innerfade, .btn_teal, .btn_royal_blue, .btn_plum, .btn_grey_black, .btnv6_grey_black, .btn_black).btn_active > span {
+	background: none !important;
+	color: var(--gr-accent) !important;
+}
+/* links turn Steam blue under the mouse unless a rule of their own says
+   otherwise; here they turn into plain text color */
+html body a:hover:where(:not(.noOpinionatedGlobalStyles a)) {
+	color: var(--gr-text);
+}
+
+/* parts that Steam paints blue under the mouse only (tagged by web-recolor.js
+   when the mouse gets there): a light veil over their own color instead */
+.gr-hov:hover {
+	background: linear-gradient(var(--gr-hover), var(--gr-hover)) !important;
+}
+.gr-hov-text:hover {
+	color: var(--gr-text) !important;
+}
+
 /* --- Buttons --------------------------------------------------------------- */
 .btn_green_steamui,
 .btn_green_white_innerfade,
@@ -76,6 +141,10 @@ h1, h2, h3,
 .btn_black,
 .btn_profile_action,
 .btn_medium.btn_grey_grey,
+.btn_darkred_white_innerfade,
+.btn_plum,
+.btn_teal,
+.btn_royal_blue,
 .btnv6_white_transparent {
 	background: var(--gr-surface-3) !important;
 	border: none !important;
@@ -94,6 +163,10 @@ h1, h2, h3,
 .btn_black > span,
 .btn_profile_action > span,
 .btn_medium.btn_grey_grey > span,
+.btn_darkred_white_innerfade > span,
+.btn_plum > span,
+.btn_teal > span,
+.btn_royal_blue > span,
 .btnv6_white_transparent > span {
 	background: transparent !important;
 	color: var(--gr-text) !important;
@@ -110,6 +183,10 @@ h1, h2, h3,
 .btn_black:hover,
 .btn_profile_action:hover,
 .btn_medium.btn_grey_grey:hover,
+.btn_darkred_white_innerfade:hover,
+.btn_plum:hover,
+.btn_teal:hover,
+.btn_royal_blue:hover,
 .btnv6_white_transparent:hover {
 	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
 }
@@ -145,6 +222,7 @@ textarea::placeholder {
 img[src*="searchbox_workshop_submit"],
 img[src*="searchButton"],
 img[src*="search_icon"],
+input.curators_search_image,
 input[type="image"][src*="search"] {
 	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1ab' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") !important;
 	padding: 6px !important;
@@ -152,6 +230,11 @@ input[type="image"][src*="search"] {
 	background: transparent !important;
 	border-radius: var(--gr-radius-sm);
 	opacity: 0.85;
+}
+/* (these are only 23 x 18px: no room for a padding) */
+.discussionSearchTextSubmitImg,
+[src*="searchbox_workshop_submit"] {
+	padding: 1px 3px !important;
 }
 /* the blue button frame is a sprite on ::before */
 .discussionSearchTextContainer::before {
@@ -162,27 +245,6 @@ input[type="image"][src*="search"] {
 .community_home_search_content input[type="text"] {
 	background: transparent !important;
 	border: none !important;
-}
-
-/* --- Prices / discounts ----------------------------------------------------
-   Discount badges keep Steam's green so sales stay recognizable at a glance. */
-.discount_pct {
-	font-weight: 600 !important;
-}
-.discount_prices,
-.discount_block .discount_prices,
-.bundle_base_discount {
-	background: var(--gr-surface-3) !important;
-}
-.discount_final_price {
-	color: var(--gr-text) !important;
-}
-.discount_original_price {
-	color: var(--gr-text-3) !important;
-}
-.discount_block {
-	border-radius: var(--gr-radius-sm);
-	overflow: hidden;
 }
 
 /* --- Hover popups ---------------------------------------------------------- */
@@ -251,6 +313,15 @@ a.app_tag:hover {
 }
 
 /* --- Footer ---------------------------------------------------------------- */
+#footer h3 {
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.35 !important;
+}
 /* (community uses a sticky footer, so no solid band here) */
 #footer,
 #footer_spacer,
@@ -345,4 +416,98 @@ footer {
 	border-radius: var(--gr-radius-lg) !important;
 	overflow: hidden;
 	box-shadow: var(--gr-shadow) !important;
+}
+
+/* --- Rare states of Valve's older blocks -------------------------------------- */
+.popup_menu .hr,
+#footer_nav .popup_menu .hr {
+	background: var(--gr-border) !important;
+}
+#footer_nav .popup_block_new .popup_body {
+	background: var(--gr-surface-2) !important;
+}
+.global_header_toggle_button,
+.global_header_toggle_button:hover,
+.global_header_toggle_button.focus {
+	background-color: var(--gr-surface-3) !important;
+}
+.global_header_toggle_button:is(.has_notifications, .green) {
+	background-color: var(--gr-accent) !important;
+}
+#language_dropdown .language_beta {
+	border-radius: 4px;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+#admin_drop:hover,
+.pagelink:hover,
+a.pagelink:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.searchedForTerm,
+.searchedForTerm:hover {
+	border-color: transparent !important;
+	border-radius: 4px;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.pre_release_review {
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+.ugc_options_tooltip,
+.ds_options_tooltip {
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.ugc_options_tooltip > .option,
+.ds_options_tooltip > .option {
+	padding: 7px 10px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.3 !important;
+}
+.ugc_options_tooltip > .option:hover,
+.ds_options_tooltip > .option:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.bb_wysiwyg blockquote,
+blockquote.bb_blockquote {
+	border-color: var(--gr-border) !important;
+}
+/* colored rings around the avatars of a store page's friends */
+.playerAvatar:is(.in-game, .golden),
+.playerAvatar:is(.in-game, .golden) img {
+	background: none !important;
+}
+/* shadows under small text on the store's older pages, made for its blue */
+:is(.gr-rv-sum, .gr-rv-text, .game_area_bubble, #earlyAccessHeader, .home_section_subtitle, .game_description_column, #purchase_note, #header_curator_details,
+.cart_tab, .itemstore_tab, .join_form, .tag_browse_header_area, .PresenterDisclaimer, #client_filter, .TwoWidthSideInfo, .page_content .stat_increase, .page_content .stat_decrease),
+:is(.gr-rv-sum, .gr-rv-text, .game_area_bubble, #earlyAccessHeader, .game_description_column, #purchase_note, #header_curator_details,
+.cart_tab, .itemstore_tab, .join_form, .tag_browse_header_area, .PresenterDisclaimer, #client_filter, .TwoWidthSideInfo) * {
+	text-shadow: none !important;
+}
+
+/* the community's small icons for votes: a sprite in two blues */
+:is(.ico16, .btnv6_blue_hoverfade .ico16):is(.thumb_up, .thumb_down, .thumb_upv6, .thumb_downv6) {
+	width: 15px !important;
+	height: 15px !important;
+	background: currentColor !important;
+	-webkit-mask: var(--gr-icon-thumb-up) center / 15px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 15px no-repeat;
+}
+.ico16:is(.thumb_down, .thumb_downv6) {
+	transform: scaleY(-1);
 }

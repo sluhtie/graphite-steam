@@ -1,0 +1,1619 @@
+/* Store pages made of hashed class names only. web-recolor.js puts the page's
+   name on <html> (gr-p-personalcalendar, gr-p-labs-search ...) before anything
+   is drawn and keeps its own colors out of these pages (QUIET); from there the
+   parts are found by structure. One look for all of them: a 28px title and a
+   quiet line under it on the left, 18px section headings, no colored panels. */
+
+/* --- Personal calendar ---------------------------------------------------------- */
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel {
+	background: none !important;
+
+	/* the column */
+	& > .Panel {
+		box-sizing: border-box !important;
+		align-items: stretch !important;
+		gap: 0 !important;
+		width: min(1200px, 100% - 48px) !important;
+		padding: 32px 0 64px !important;
+		font-family: var(--gr-font) !important;
+	}
+	/* title */
+	& > .Panel > .Panel:first-child {
+		align-items: flex-start !important;
+		text-align: left !important;
+	}
+	& > .Panel > .Panel:first-child > .Panel:first-child {
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:first-child > .Panel:last-child {
+		margin-top: 4px !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 14px !important;
+		text-align: left !important;
+	}
+	/* filters */
+	& > .Panel > .Panel:nth-child(2) {
+		flex-wrap: wrap !important;
+		align-items: flex-end !important;
+		justify-content: flex-start !important;
+		gap: 14px 20px !important;
+		margin: 24px 0 0 !important;
+		padding: 0 !important;
+	}
+	& > .Panel > .Panel:nth-child(2) > .Panel {
+		align-items: flex-start !important;
+		width: auto !important;
+	}
+	& > .Panel > .Panel:nth-child(2) > .Panel > .Panel:first-child {
+		margin: 0 0 6px !important;
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:nth-child(2) > .Panel:not(:last-child) > div:nth-child(2) {
+		box-sizing: border-box;
+		height: 34px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius) !important;
+		background: var(--gr-surface-2) !important;
+		box-shadow: none !important;
+	}
+	& input {
+		border: 0 !important;
+		background: none !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+	}
+	/* the marker behind the chosen number */
+	& > .Panel > .Panel:nth-child(2) div:last-child > div:only-child:empty {
+		height: 26px !important;
+		margin-top: 1px;
+		border-radius: var(--gr-radius-8) !important;
+		background: var(--gr-surface-3) !important;
+	}
+	& > .Panel > .Panel:nth-child(2) > .Panel:last-child {
+		gap: 6px !important;
+		padding-bottom: 1px;
+	}
+	& > .Panel > .Panel:nth-child(2) > .Panel:last-child > div {
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+	}
+	/* "Released in the last month", "Upcoming" */
+	& > .Panel > .Panel:nth-child(n + 3) {
+		box-sizing: border-box !important;
+		width: 100% !important;
+		gap: 0 !important;
+		margin: 44px 0 0 !important;
+		padding: 0 !important;
+		background: none !important;
+	}
+	& > .Panel > .Panel:nth-child(n + 3) > .Panel:first-child {
+		margin: 0 0 14px !important;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) > .Panel:nth-child(2) {
+		display: grid !important;
+		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+		width: 100% !important;
+		gap: 12px !important;
+	}
+	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) > .Panel:nth-child(2) > .Panel {
+		width: auto !important;
+		background: none !important;
+	}
+	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) :is(.Panel:has(.ImpressionTrackedElement), .ImpressionTrackedElement, .ImpressionTrackedElement > div) {
+		height: auto !important;
+		min-height: 0 !important;
+	}
+	/* weekdays */
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(2) > .Panel {
+		margin: 0 !important;
+		padding: 0 10px 8px !important;
+		border: 0 !important;
+		color: var(--gr-text-3) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+		font-weight: 500 !important;
+		letter-spacing: 0 !important;
+		text-align: left !important;
+		text-transform: none !important;
+	}
+	/* days */
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel {
+		box-sizing: border-box;
+		min-height: 120px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-12) !important;
+		overflow: hidden;
+		background: var(--gr-surface) !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel > .Panel:first-child {
+		padding: 9px 10px 2px !important;
+		background: none !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 12.5px !important;
+		font-weight: 500 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel.gr-on {
+		border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel.gr-on > .Panel:first-child {
+		color: var(--gr-accent) !important;
+	}
+	/* narrow windows: a row is a week, with its name and its days under each other */
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2) {
+		min-height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: none !important;
+		color: var(--gr-text) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		text-align: left !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2):not(:has(+ .Panel img)) {
+		margin-bottom: 10px !important;
+		color: var(--gr-text-3) !important;
+		font-weight: 500 !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child {
+		min-height: 0 !important;
+		margin: 0 0 20px !important;
+		padding: 0 !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-12) !important;
+		background: var(--gr-surface) !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child:not(:has(img)) {
+		display: none !important;
+	}
+	/* a day: its name on the left, the covers next to it */
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel {
+		flex-direction: row !important;
+		align-items: flex-start !important;
+		gap: 12px !important;
+		padding: 12px !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel + .Panel {
+		border-top: 1px solid var(--gr-border) !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:first-child {
+		flex: 0 0 88px;
+		padding: 0 !important;
+		color: var(--gr-text-2) !important;
+		font-family: var(--gr-font) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:last-child {
+		flex: 1;
+		flex-wrap: wrap !important;
+		min-width: 0;
+		padding: 0 !important;
+		background: none !important;
+		overflow: visible !important;
+	}
+}
+
+/* --- Interactive Recommender ------------------------------------------------------- */
+.gr-p-recommender #StoreTemplate section section {
+	padding: 32px 0 64px !important;
+	font-family: var(--gr-font) !important;
+
+	& > div {
+		width: min(1200px, 100% - 48px) !important;
+	}
+	& > div * {
+		font-family: var(--gr-font) !important;
+	}
+	/* title, description */
+	& > div > div:first-child {
+		width: auto !important;
+		margin: 0 0 32px !important;
+	}
+	& > div > div:first-child > div:first-child {
+		margin: 0 0 6px !important;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+		text-transform: none !important;
+	}
+	& > div > div:first-child > div:last-child {
+		max-width: 760px;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		line-height: 1.5 !important;
+	}
+	/* "Your relevant playtime", "Recommendations for you" */
+	& > div > div:last-child {
+		width: auto !important;
+	}
+	& > div > div:last-child > div > div:first-child {
+		margin: 0 0 14px !important;
+		color: var(--gr-text) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+	}
+	/* left: played games */
+	& > div > div:last-child > div:first-child img {
+		margin-left: 0 !important;
+		border-radius: var(--gr-radius-sm);
+	}
+	& > div > div:last-child > div:first-child a + div > div {
+		color: var(--gr-text-3) !important;
+		font-size: 11.5px !important;
+	}
+	& > div > div:last-child > div:first-child a + div > div:first-child {
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+	}
+	& > div > div:last-child > div:first-child button {
+		padding: 0 10px !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-3) !important;
+		color: var(--gr-text-2) !important;
+		font-size: 11.5px !important;
+	}
+	/* right: sliders and filters */
+	& > div > div:last-child > div:last-child {
+		flex: 1 1 0 !important;
+		min-width: 0;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(2) > div {
+		justify-content: flex-start !important;
+		gap: 40px !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(2) > div > div {
+		margin: 0 !important;
+	}
+	& > div > div:last-child > div:last-child > :is(div:nth-child(2), div:nth-child(3)) :is(div, label) {
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+		text-transform: none !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(2) div > div > div {
+		color: var(--gr-text-3) !important;
+		font-size: 12px !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(2) div > div > div::first-letter {
+		text-transform: uppercase;
+	}
+	& input:not([type="checkbox"], [type="text"]) {
+		-webkit-appearance: none;
+		height: 4px !important;
+		margin: 6px 0 !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-3) !important;
+		cursor: pointer;
+	}
+	& input::-webkit-slider-runnable-track {
+		height: 4px !important;
+		border-radius: 999px !important;
+		background: none !important;
+	}
+	& input::-webkit-slider-thumb {
+		margin-top: -6px !important;
+		-webkit-appearance: none;
+		width: 16px !important;
+		height: 16px !important;
+		border: 0 !important;
+		border-radius: 50% !important;
+		background: var(--gr-accent) !important;
+		box-shadow: 0 0 0 3px var(--gr-bg) !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(3) {
+		align-items: flex-end !important;
+		justify-content: flex-start !important;
+		gap: 20px;
+		margin-bottom: 20px !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(3) > * {
+		width: auto !important;
+		margin: 0 !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(3) input:not([type="checkbox"]) {
+		-webkit-appearance: auto;
+		box-sizing: border-box;
+		width: 190px !important;
+		height: 32px !important;
+		margin: 6px 0 0 !important;
+		padding: 0 12px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-2) !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+	}
+	& > div > div:last-child > div:last-child > div:nth-child(3) label {
+		align-items: center !important;
+		height: 32px;
+	}
+	/* the suggestions under them */
+	& [id^="react-autowhatever"] {
+		border-radius: var(--gr-radius);
+		background: var(--gr-surface-2) !important;
+	}
+	/* the games */
+	& > div > div:last-child > div:last-child > div:last-child > a {
+		width: 100% !important;
+		box-sizing: border-box !important;
+		border-radius: var(--gr-radius-12) !important;
+		background: var(--gr-surface-2) !important;
+		box-shadow: 0 0 0 1px var(--gr-border) !important;
+		overflow: hidden;
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a:hover {
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a img,
+	& > div > div:last-child > div:last-child > div:last-child > a video {
+		border-radius: var(--gr-radius);
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:first-child {
+		color: var(--gr-text) !important;
+		font-size: 15px !important;
+		font-weight: 600 !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+	}
+	/* released, how popular, tags */
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child div {
+		color: var(--gr-text-3) !important;
+		font-size: 12px !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:first-child > div:last-child > div {
+		height: 20px !important;
+		box-sizing: border-box;
+		margin: 2px 0 0 !important;
+		padding: 0 8px !important;
+		border-radius: 999px !important;
+		background: rgba(255, 255, 255, 0.07) !important;
+		color: var(--gr-text-2) !important;
+		font-size: 11px !important;
+		line-height: 20px !important;
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:first-child > div:last-child {
+		gap: 4px !important;
+		margin-left: 0 !important;
+	}
+	/* how popular */
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:first-child > div:nth-child(2) > div {
+		height: 4px !important;
+		border-radius: 999px !important;
+		background: color-mix(in srgb, var(--gr-accent) 45%, var(--gr-surface-3)) !important;
+	}
+	/* the trailer's sound button */
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:first-child button {
+		display: grid !important;
+		place-items: center;
+		width: 24px !important;
+		height: 24px !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: var(--gr-radius-sm) !important;
+		background: rgba(11, 11, 13, 0.7) !important;
+		color: #ececf0 !important;
+	}
+	/* on your wishlist */
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:first-child div > span {
+		display: inline-block;
+		margin: 6px;
+		padding: 0 8px !important;
+		border-radius: var(--gr-radius-sm) !important;
+		background: rgba(11, 11, 13, 0.84) !important;
+		color: #ececf0 !important;
+		font-size: 10px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0.03em !important;
+		line-height: 22px !important;
+	}
+	/* hovered: description and buttons */
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:last-child > div:first-child {
+		color: var(--gr-text-2) !important;
+		font-size: 12.5px !important;
+		line-height: 1.45 !important;
+	}
+	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:last-child > div:last-child > div {
+		background: none !important;
+	}
+}
+
+/* --- Steam Hardware, Steam Deck, Controller, Machine, Frame ------------------------------
+   Sale sections made from templates: fields in beige, white and blue, type up to
+   84px, photos as large as the window. Here: dark cards, text in our sizes, the
+   big photos without color and dimmed. web-recolor.js (hookHardware) tells
+   headings from text (data-gr-hw). */
+.gr-p-hardware .SaleSectionCtn:is(.template_media_content, .template_faq, .reservation_widget) > div {
+	box-sizing: border-box !important;
+	row-gap: 24px !important;
+	padding: 36px 40px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.gr-p-hardware .SaleSectionCtn.template_media_overlay > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.gr-p-hardware .SaleSectionCtn :is(.template-carousel, .TemplateMediaOverlay) :is(img, video) {
+	filter: grayscale(1) brightness(0.42) !important;
+	mix-blend-mode: normal;
+}
+/* (the filter lifts the photo over the text that comes before it) */
+.gr-p-hardware .template_media_overlay > div > div > div:not(:has(> :is(img, video))),
+.gr-p-hardware .template-carousel .Panel > div > div:not(:has(> :is(img, video))) {
+	z-index: 1;
+}
+/* pictures and films in the cards: without color until hovered, those on black
+   melt into the card */
+.gr-p-hardware .template_media_content :is(img, video) {
+	border-radius: var(--gr-radius-12);
+	filter: grayscale(1) brightness(0.88);
+	transition: filter var(--gr-med) var(--gr-ease);
+}
+.gr-p-hardware .template_media_content :is(img, video):hover {
+	filter: none;
+}
+.gr-p-hardware .template_media_content video {
+	mix-blend-mode: lighten;
+}
+/* line drawings: the devices above a "Buy now" are black, the signs of buttons
+   and parts navy (hookHardware), both made for a light field */
+.gr-p-hardware .template_media_content .Panel:has(> div .LinkPill) > div a > img,
+.gr-p-hardware .template_media_content img[data-gr-pic="ink"] {
+	filter: invert(0.92) grayscale(1) !important;
+}
+.gr-p-hardware .SaleSectionCtn.SaleSectionCtn.expanded {
+	padding-top: 20px !important;
+}
+.gr-p-hardware .SaleSectionCtn :is([data-gr-hw="title"], [data-gr-hw="title"] *) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.25 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.gr-p-hardware .template_media_overlay :is([data-gr-hw="title"], [data-gr-hw="title"] *) {
+	font-size: 32px !important;
+}
+.gr-p-hardware .SaleSectionCtn [data-gr-hwt] {
+	line-height: 1.25 !important;
+}
+.gr-p-hardware .SaleSectionCtn span {
+	background: none !important;
+}
+.gr-p-hardware .SaleSectionCtn :is([data-gr-hw="text"], [data-gr-hw="text"] *) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+	text-shadow: none !important;
+}
+.gr-p-hardware .SaleSectionCtn b [data-gr-hw="text"] {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-p-hardware .SaleSectionCtn a[data-gr-hw="text"]:not(.LinkPill),
+.gr-p-hardware .SaleSectionCtn a:not(.LinkPill, .DialogButton) [data-gr-hw="text"] {
+	color: var(--gr-text) !important;
+	text-decoration: underline;
+	text-decoration-color: var(--gr-text-3);
+	text-underline-offset: 3px;
+}
+/* fields inside the fields */
+.gr-p-hardware :is(.template_media_content, .template_faq, .reservation_widget) > div div {
+	background-color: transparent !important;
+	border-color: var(--gr-border) !important;
+}
+.gr-p-hardware :is(.template_media_content, .template_faq) > div div,
+.gr-p-hardware .SaleSectionCtn [style*="linear-gradient"] {
+	background-image: none !important;
+}
+/* labels over the accessories: "Recommended with Steam Frame"; where there is
+   none Valve writes spaces, white on white */
+.gr-p-hardware .reservation_ctn > div:first-child[style] {
+	padding: 0 0 6px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.gr-p-hardware [data-gr-hw="none"] {
+	visibility: hidden;
+}
+/* (pictures of the accessories, on white) */
+.gr-p-hardware .reservation_ctn img {
+	border-radius: var(--gr-radius-12) !important;
+}
+/* the models to choose from */
+.gr-p-hardware .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn div[role="radio"] {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-12) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-p-hardware .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn div[role="radio"]:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+.gr-p-hardware .SaleSectionCtn.SaleSectionCtn.SaleSectionCtn div[role="radio"][aria-checked="true"] {
+	border-color: var(--gr-accent) !important;
+	background-color: var(--gr-accent-soft) !important;
+}
+/* "Buy now", "Sign up", "Watch the video" */
+.gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) :is(.LinkPill, button:not([class*="carousel__"], :has(img))) {
+	box-sizing: border-box;
+	height: 36px !important;
+	padding: 0 18px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	line-height: 36px !important;
+	text-decoration: none !important;
+}
+.gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) :is(.LinkPill, button:not([class*="carousel__"], :has(img))):hover {
+	background: var(--gr-accent-strong) !important;
+}
+.gr-p-hardware .SaleSectionCtn button svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+/* the specs */
+.gr-p-hardware .template_faq .QuestionCtn {
+	padding-top: 12px !important;
+	border-top-color: var(--gr-border) !important;
+}
+
+/* --- Remote Play --------------------------------------------------------------------------
+   An advert with readable class names (rpt_..., remoteplay_...): blue fields,
+   line art running out of them, circles of 600px. Its texts, steps and buttons
+   stay, one card per subject; the art goes. */
+.gr-p-remoteplay .page_content * {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+}
+.gr-p-remoteplay :is(.rpt_hands, .rpt_tablet_img, .rpt_lifeisstrange_ctn, .remoteplay_howto_overlay, .rpt_circles_img, .rpt_vr_img, .sale_callout, .together_circle, .rpt_unrailed_ctn, .rpt_overcooked_capsule, .rpt_steamchat_img, .rpt_tech_anywhere_footer, .rpt_anywhere_header_left) {
+	display: none !important;
+}
+.gr-p-remoteplay :is(.rpt_anywhere_header_ctn, .remoteplay_howto_section, .remoteplay_overcooked_section, .rpt_monsterhunter_ctn, .rpt_vr_ctn, .remoteplay_circle) {
+	background: none !important;
+	box-shadow: none !important;
+}
+/* title and the three jump links */
+.gr-p-remoteplay .remoteplay_preamble_section {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 0 20px !important;
+	padding-top: 32px;
+}
+.gr-p-remoteplay .preamble_subheader.remoteplay_section_header {
+	display: flex !important;
+	flex-direction: column-reverse;
+	margin: 0 0 20px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+}
+.gr-p-remoteplay .preamble_subheader br {
+	display: none;
+}
+.gr-p-remoteplay .preamble_subheader span {
+	margin-bottom: 4px;
+	color: var(--gr-text) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+	text-transform: none !important;
+}
+.gr-p-remoteplay .preamble_box_ctn {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	height: auto !important;
+	margin: 0 !important;
+}
+.gr-p-remoteplay .preamble_box {
+	box-sizing: border-box !important;
+	align-items: center;
+	width: auto !important;
+	height: auto !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-p-remoteplay .preamble_box:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+.gr-p-remoteplay .preamble_box_image {
+	flex: none;
+	width: 30px !important;
+	height: 40px !important;
+	margin: 0 16px 0 0 !important;
+	opacity: 0.8;
+}
+.gr-p-remoteplay .preamble_box_header {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	text-transform: none !important;
+}
+.gr-p-remoteplay .preamble_box_desc {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+}
+/* one card per subject, its parts under each other */
+.gr-p-remoteplay :is(.rpt_section1_container, .rpt_section2_container, .rpt_section_vr_container, .rpt_section3_container, .rpt_section4_container) {
+	box-sizing: border-box !important;
+	display: flex !important;
+	flex-direction: column;
+	gap: 44px;
+	width: auto !important;
+	max-width: none !important;
+	height: auto !important;
+	margin: 0 0 20px !important;
+	padding: 36px 40px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+}
+.gr-p-remoteplay .rpt_section1_container .rpt_section3_container {
+	gap: 12px;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0;
+	border-radius: 0;
+	background: none !important;
+}
+.gr-p-remoteplay :is(.rpt_anywhere_header_ctn, .rpt_anywhere_how_ctn, .remoteplay_together_section, .rpt_monsterhunter_ctn, .remoteplay_header_section, .remoteplay_howto_section, .remoteplay_friends_section, .remoteplay_friends_content, .remoteplay_overcooked_section, .rpt_chat_container, .rpt_vr_body_ctn, .about_the_technologies) {
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.gr-p-remoteplay :is(.rpt_anywhere_how_ctn, .rpt_monsterhunter_ctn, .remoteplay_header_section, .remoteplay_howto_section, .remoteplay_friends_columns, .rpt_chat_container) {
+	display: flex !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 48px;
+	width: auto !important;
+	height: auto !important;
+}
+.gr-p-remoteplay :is(.rpt_anywhere_how_ctn, .rpt_monsterhunter_ctn, .remoteplay_header_section, .remoteplay_howto_section, .remoteplay_friends_columns, .rpt_chat_container) > * {
+	flex: 1 1 0 !important;
+	width: auto !important;
+	min-width: 0;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.gr-p-remoteplay :is(.rpt_anywhere_header_right, .rpt_vr_body) {
+	width: auto !important;
+	max-width: 680px;
+	height: auto !important;
+	margin: 0 !important;
+}
+.gr-p-remoteplay :is(.remoteplay_circle, .remoteplay_circle_ctn, .rpt_monsterhunter_right, .rpt_monsterhunter_left, .rpt_anywhere_apps_ctn) {
+	display: block !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+}
+/* headings, text */
+.gr-p-remoteplay .remoteplay_section_header {
+	display: block !important;
+	margin: 0 0 12px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+.gr-p-remoteplay .remoteplay_section_header:not(.preamble_subheader) span {
+	display: block;
+	color: var(--gr-text) !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.3 !important;
+}
+.gr-p-remoteplay .remoteplay_section_header br {
+	display: none;
+}
+.gr-p-remoteplay :is(.rpt_desc_text, .rpt_desc_text p, .rpt_desc_text li, .rpt_desc_text b, .rpt_desc_text a, .friends_btn_desc) {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+}
+.gr-p-remoteplay :is(.rpt_desc_text b, .rpt_desc_text a) {
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+}
+.gr-p-remoteplay .rpt_desc_text {
+	display: block !important;
+	margin: 0 0 12px !important;
+}
+.gr-p-remoteplay .rpt_desc_text p {
+	margin: 0 0 6px !important;
+}
+.gr-p-remoteplay .rpt_desc_text p:empty {
+	display: none;
+}
+.gr-p-remoteplay .rpt_desc_text li {
+	padding: 0 0 2px !important;
+}
+.gr-p-remoteplay .rpt_desc_text .footnote {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	opacity: 1 !important;
+}
+/* steps */
+.gr-p-remoteplay .howto_step {
+	margin: 0 0 14px !important;
+}
+.gr-p-remoteplay .blue_circle_ctn {
+	flex: none;
+	width: 36px !important;
+}
+.gr-p-remoteplay .blue_circle {
+	display: grid;
+	place-items: center;
+	width: 24px !important;
+	height: 24px !important;
+	margin: 0 !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+}
+.gr-p-remoteplay .howto_step_text {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 24px !important;
+}
+.gr-p-remoteplay .howto_step_hint {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+/* buttons */
+.gr-p-remoteplay .remote_play_btn {
+	display: inline-block !important;
+	width: auto !important;
+	height: 38px !important;
+	margin: 8px 0 0 !important;
+	padding: 0 !important;
+	border-radius: 999px !important;
+}
+.gr-p-remoteplay .remote_play_btn > span {
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	height: 38px !important;
+	margin: 0 !important;
+	padding: 0 20px !important;
+	background: none !important;
+	font-size: 13.5px !important;
+	line-height: 38px !important;
+	text-transform: none !important;
+}
+.gr-p-remoteplay .remote_play_btn img {
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	filter: invert(1);
+}
+/* where the Steam Link app runs */
+.gr-p-remoteplay .rpt_anywhere_apps_header.steamlink {
+	width: 170px !important;
+	height: 40px !important;
+	margin: 0 0 12px !important;
+	background-size: contain !important;
+	background-repeat: no-repeat;
+}
+.gr-p-remoteplay .rpt_anywhere_apps_header:not(.steamlink) {
+	width: auto !important;
+	height: auto !important;
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.5 !important;
+}
+.gr-p-remoteplay .rpt_appstore_list {
+	margin: 0 !important;
+}
+.gr-p-remoteplay .rpt_appstore_row_ctn {
+	align-items: center;
+	margin: 0 0 6px !important;
+}
+.gr-p-remoteplay .small_blue_circle {
+	flex: none;
+	width: 5px !important;
+	height: 5px !important;
+	margin: 0 12px 0 2px !important;
+	background: var(--gr-text-3) !important;
+}
+.gr-p-remoteplay .rpt_appstore_desc {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+.gr-p-remoteplay a.rpt_appstore_row_ctn:hover .rpt_appstore_desc {
+	color: var(--gr-text) !important;
+}
+/* "Play", "Access", "Download", "Start up" */
+.gr-p-remoteplay .together_feature_blocks {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 12px;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+}
+.gr-p-remoteplay .together_block_outer {
+	width: auto !important;
+	max-width: none !important;
+	height: auto !important;
+	margin: 0 !important;
+}
+.gr-p-remoteplay .together_block {
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: none !important;
+	height: 100% !important;
+	min-height: 0 !important;
+	padding: 16px 18px !important;
+	border-radius: var(--gr-radius-12);
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.gr-p-remoteplay .together_block_title {
+	margin: 0 0 2px;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-transform: none;
+}
+.gr-p-remoteplay .together_block_text {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+/* films and pictures of the interface */
+.gr-p-remoteplay :is(.rpt_video, .rp_vr_video, .session_ui_image) {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius-12);
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+}
+.gr-p-remoteplay .rpt_vr_ctn {
+	display: flex !important;
+	flex-direction: column;
+	gap: 28px;
+	width: auto !important;
+	height: auto !important;
+}
+.gr-p-remoteplay .session_ui_blocks_ctn {
+	width: auto !important;
+	margin: 0 0 12px !important;
+	box-shadow: none !important;
+}
+.gr-p-remoteplay .session_ui_block {
+	width: auto !important;
+	height: auto !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+.gr-p-remoteplay :is(.rpt_unrailed_content, .rpt_game_content) {
+	display: block !important;
+	width: auto !important;
+	margin: 0 !important;
+}
+.gr-p-remoteplay :is(.rpt_unrailed_content, .rpt_game_content) .friends_btn_desc {
+	margin: 0 !important;
+	text-align: left !important;
+}
+
+/* --- Steam Awards: voting, and the winners of the years before ---------------------------
+   A comic across the top, another pattern and color behind every award. A card is
+   the panel that starts with the award's anchor (span[id]); its first filled part
+   is name, description and trailer, the second the finalists. */
+.gr-p-steamawards #StoreTemplate section {
+	font-family: var(--gr-font) !important;
+
+	& > .Panel {
+		padding: 32px 0 50px !important;
+		background: none !important;
+	}
+	& > .Panel * {
+		font-family: var(--gr-font) !important;
+		text-shadow: none !important;
+		-webkit-text-stroke: 0 !important;
+	}
+	/* title, "10th anniversary", "Vote now!"; the notes under it */
+	& > .Panel > .Panel:first-child,
+	& > .Panel > div:last-child {
+		box-sizing: border-box !important;
+		width: min(1200px, 100% - 48px) !important;
+		margin: 0 auto !important;
+		padding: 0 !important;
+	}
+	& > .Panel > .Panel:first-child div {
+		width: auto !important;
+		max-width: none !important;
+		height: auto !important;
+		min-height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+		text-align: left !important;
+	}
+	& > .Panel > .Panel:first-child div:has(> div) {
+		display: block !important;
+	}
+	& > .Panel > .Panel:first-child div:not(:has(div)) {
+		margin: 4px 0 0 !important;
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		font-weight: 400 !important;
+		letter-spacing: 0 !important;
+		line-height: 1.5 !important;
+		text-transform: none !important;
+	}
+	& > .Panel > .Panel:first-child > div:first-child div:not(:has(div)):first-child {
+		margin: 0 !important;
+		color: var(--gr-text) !important;
+		font-size: 28px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.2 !important;
+	}
+	/* (line breaks in the name) */
+	& > .Panel > .Panel:first-child br {
+		content: " ";
+	}
+	& > .Panel > .Panel:first-child br::after {
+		content: " ";
+	}
+	/* "You've unlocked these chat stickers ..." (2023, 2024) */
+	& > .Panel > div:nth-child(2) > div:not(#Categories) {
+		box-sizing: border-box !important;
+		width: min(1200px, 100% - 48px) !important;
+		max-width: none !important;
+		height: auto !important;
+		margin: 16px auto 0 !important;
+		padding: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+		color: var(--gr-text-3) !important;
+		font-size: 13px !important;
+		text-align: left !important;
+	}
+	& > .Panel > div:nth-child(2) > div:not(#Categories) * {
+		justify-content: flex-start !important;
+		margin-left: 0 !important;
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		text-align: left !important;
+	}
+	/* one card per award */
+	& #Categories {
+		box-sizing: border-box !important;
+		gap: 16px !important;
+		width: min(1200px, 100% - 48px) !important;
+		max-width: none !important;
+		margin: 28px auto 0 !important;
+		padding: 0 !important;
+	}
+	& #Categories .gr-aw-wrap {
+		width: auto !important;
+		max-width: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: none !important;
+	}
+	& #Categories .gr-aw-card {
+		width: auto !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg) !important;
+		overflow: hidden;
+		opacity: 1 !important;
+		background: var(--gr-surface) !important;
+		box-shadow: none !important;
+	}
+	& #Categories .gr-aw-card::before,
+	& #Categories .gr-aw-card::after,
+	& #Categories .gr-aw-card > div:empty {
+		display: none !important;
+	}
+	/* name and description | trailer or the winner */
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) {
+		gap: 32px;
+		padding: 28px !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:first-child > div:first-child {
+		margin: 0 0 8px !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:first-child > div:first-child > div:first-child {
+		display: none !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:first-child > div:first-child > div:last-child {
+		color: var(--gr-text) !important;
+		font-size: 22px !important;
+		font-weight: 700 !important;
+		letter-spacing: -0.02em !important;
+		line-height: 1.25 !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:first-child > div:nth-child(2) {
+		color: var(--gr-text-2) !important;
+		font-size: 14px !important;
+		line-height: 1.6 !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:last-child {
+		margin-left: 0 !important;
+		border-radius: var(--gr-radius-12);
+		overflow: hidden;
+	}
+	/* "Winner" */
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:last-child > div > div:first-child:not(:has(*)) {
+		top: 10px !important;
+		left: 10px !important;
+		right: auto !important;
+		z-index: 2;
+		height: 24px !important;
+		padding: 0 10px !important;
+		border-radius: var(--gr-radius-8) !important;
+		background: rgba(11, 11, 13, 0.84) !important;
+		box-shadow: none !important;
+		color: #ececf0 !important;
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		line-height: 24px !important;
+		text-transform: none !important;
+		transform: none !important;
+	}
+	/* the finalists */
+	& #Categories .gr-aw-card > :nth-child(2 of div:not(:empty)) > div:first-child {
+		margin: 0 28px 14px !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(2 of div:not(:empty)) > div:first-child > div:first-child {
+		color: var(--gr-text-3) !important;
+		font-size: 13px !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(2 of div:not(:empty)) > div:first-child > div:empty {
+		display: none !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(2 of div:not(:empty)) > div:last-child {
+		padding: 0 28px 28px !important;
+	}
+	& #Categories .gr-aw-card > :nth-child(2 of div:not(:empty)) img {
+		border: 0 !important;
+		border-radius: var(--gr-radius-12) !important;
+		box-shadow: 0 0 0 1px var(--gr-border) !important;
+		object-fit: cover;
+	}
+	/* the one whose trailer runs: Valve lifts it, in gold and with sparks */
+	& #Categories .gr-aw-card .Panel > a {
+		margin: 0 !important;
+		transform: none !important;
+		translate: none !important;
+		top: 0 !important;
+	}
+	& #Categories .gr-aw-card .Panel > a::before,
+	& #Categories .gr-aw-card .Panel > a::after,
+	& #Categories .gr-aw-card .Panel > a > :not(img) {
+		display: none !important;
+	}
+	& #Categories .gr-aw-card .Panel.gr-on img {
+		box-shadow: 0 0 0 2px var(--gr-accent) !important;
+	}
+	& #Categories button {
+		height: 32px !important;
+		margin: 12px 0 0 !important;
+		padding: 0 18px !important;
+		border: 1px solid var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-2) !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+	}
+	& #Categories button:hover {
+		background: var(--gr-surface-3) !important;
+	}
+	/* frequently asked questions */
+	& > .Panel > div:last-child {
+		margin-top: 44px !important;
+	}
+	& > .Panel > div:last-child > div:first-child {
+		margin: 0 0 14px !important;
+		color: var(--gr-text) !important;
+		font-size: 18px !important;
+		font-weight: 650 !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+	}
+	& > .Panel > div:last-child .Panel > div {
+		color: var(--gr-text-2) !important;
+		font-size: 13.5px !important;
+		line-height: 1.55 !important;
+	}
+	& > .Panel > div:last-child .Panel > div:first-child {
+		color: var(--gr-text) !important;
+		font-size: 14px !important;
+		font-weight: 600 !important;
+	}
+	& > .Panel > div:last-child a {
+		color: var(--gr-text) !important;
+	}
+}
+
+/* --- Steam Awards 2016 to 2022 (legacy pages, every year another scenery) ----------------- */
+.steamawards_page,
+.steamawards_page :is(.steamawards_header_bg, .steamawards_header_ctn, .steamawards_header_video, .steamawards_header_text, .steamawards_card, .vote_category_bg, .vote_category_ctn, .faq_section, .steamaward_header_background, .steamaward_header_area, .steamaward_header_todaysaward, .results_list, .vote_result_ctn, .winners_leadin, .page_background_holder) {
+	background: none !important;
+}
+.steamawards_page :is(.steamawards_header_trophy, .steamaward_card_background, .category_winner_trophy, .trophy_image, .steamaward_header_title_rule, #scroll_card) {
+	display: none !important;
+}
+.steamawards_page .steamawards_page * {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-shadow: none !important;
+}
+.steamawards_page #sectionTitle,
+.steamawards_page :is(.steamawards_header_ctn, .steamawards_shortcuts_ctn, .vote_category_ctn, .steamaward_header_area, .results_list),
+.steamawards_page .faq_section .page_content,
+.steamawards_page .steamawards_header_bg > div:first-child {
+	box-sizing: border-box !important;
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	height: auto !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+}
+.steamawards_page :is(.steamawards_header_bg, .steamawards_header_text, .steamaward_header_background) {
+	height: auto !important;
+	min-height: 0 !important;
+}
+.steamawards_page .steamawards_header_bg {
+	padding-top: 28px !important;
+}
+.steamawards_page :is(.steamaward_header_todaysaward, .resultsday) {
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+}
+.steamawards_page .steamawards_header_ctn {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 24px;
+}
+.steamawards_page .steamawards_header_text {
+	flex: 1 1 360px;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.steamawards_page :is(.steamawards_header_title, .steamaward_title) {
+	color: var(--gr-text) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.steamawards_page :is(.steamawards_header_title, .steamaward_title) br {
+	content: " ";
+}
+.steamawards_page :is(.steamawards_header_title, .steamaward_title) br::after {
+	content: " ";
+}
+.steamawards_page :is(.steamawards_header_title, .steamaward_title) * {
+	color: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+}
+.steamawards_page :is(.steamawards_header_subtitle, .steamawards_header_desc, .steamawards_header_desc div, .steamaward_dates, .results_announcing, .thewinners, .winners_leadin) {
+	margin: 4px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.steamawards_page .steamawards_header_video {
+	border-radius: var(--gr-radius-12);
+	overflow: hidden;
+}
+.steamawards_page #steamaward_years_pulldown {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 6px 22px 6px 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background-color: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+/* "Categories": a grid of small cards, each leads to its award below */
+.steamawards_page #sectionTitle {
+	margin: 36px auto 12px !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	text-align: left !important;
+	text-transform: none !important;
+}
+.steamawards_page .steamawards_shortcuts_ctn {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 12px;
+}
+.steamawards_page .steamawards_card {
+	box-sizing: border-box !important;
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.steamawards_page .steamawards_card:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
+}
+.steamawards_page .award_card_title {
+	box-sizing: border-box;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 16px 18px !important;
+}
+.steamawards_page .award_card_title div {
+	width: auto !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	text-transform: none !important;
+}
+.steamawards_page :is(.award_card_year, .category_year) {
+	display: none !important;
+}
+.steamawards_page .award_card_voted {
+	margin: 6px 0 0 !important;
+}
+.steamawards_page .award_card_voted div {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.steamawards_page .award_card_voted .award_card_youvoted_txt {
+	color: var(--gr-text-3) !important;
+}
+/* one card per award: text | winner, then the nominees */
+.steamawards_page .vote_category_bg {
+	padding: 16px 0 0 !important;
+}
+.steamawards_page .steamaward_categories_ctn {
+	margin-top: 24px !important;
+}
+.steamawards_page .vote_category_ctn {
+	padding: 28px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.steamawards_page .category_top_row {
+	gap: 32px;
+	width: auto !important;
+	height: auto !important;
+}
+.steamawards_page .category_title_ctn {
+	flex: 1 1 0;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+}
+.steamawards_page .category_title {
+	color: var(--gr-text) !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.25 !important;
+	text-transform: none !important;
+}
+.steamawards_page .category_desc {
+	width: auto !important;
+	margin: 8px 0 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+}
+.steamawards_page .category_winner_ctn {
+	flex: none;
+	height: auto !important;
+	margin: 0 !important;
+}
+.steamawards_page .category_winner_ctn a {
+	display: block;
+	border-radius: var(--gr-radius-12);
+	overflow: hidden;
+}
+.steamawards_page .category_winner_capsule {
+	display: block;
+}
+.steamawards_page .winner_description_ctn {
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 12px 14px !important;
+	background: var(--gr-surface-2) !important;
+}
+.steamawards_page .winner_header {
+	padding: 3px 9px !important;
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+}
+.steamawards_page .winner_name {
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+.steamawards_page .category_nominations_ctn {
+	width: auto !important;
+	height: auto !important;
+	margin: 20px 0 0 !important;
+	padding: 0 !important;
+}
+.steamawards_page :is(.category_nomination, img.category_nomination) {
+	height: auto !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+/* 2016, 2017 */
+.steamawards_page :is(.steamaward_header_area, .title_ctn, .steamaward_header_todaysaward, .resultsday) {
+	height: auto !important;
+	min-height: 0 !important;
+	margin-bottom: 0 !important;
+}
+.steamawards_page .steamaward_header_area {
+	padding: 32px 0 12px !important;
+}
+.steamawards_page .vote_result_ctn {
+	box-sizing: border-box !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 0 16px !important;
+	padding: 28px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+.steamawards_page .vote_result_ctn * {
+	box-shadow: none !important;
+}
+.steamawards_page .vote_result_ctn .awardtitle {
+	color: var(--gr-text) !important;
+	font-size: 22px !important;
+	font-style: normal !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+}
+.steamawards_page :is(.winner_intro, .award_description, .winners_leadin *, .results_announcing *) {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	text-transform: none !important;
+}
+.steamawards_page .vote_result_ctn img {
+	border-radius: var(--gr-radius);
+}
+.steamawards_page .category_nomination img {
+	border-radius: var(--gr-radius-8);
+}
+.steamawards_page .category_nominations_footer {
+	margin-top: 16px !important;
+}
+.steamawards_page .category_nominations_footer * {
+	text-transform: none !important;
+}
+.steamawards_page :is(.faq_section, .faq_section *) {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.steamawards_page .faq_section {
+	margin-top: 44px !important;
+}
+.steamawards_page .faq_section :is(.faq_q, .faq_qa_intro) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+
+/* --- Steam Replay ------------------------------------------------------------------------------
+   The year in a green glow, a wall of tilted covers and the art of the most played
+   games over the whole window. All of that goes; web-recolor.js (hookReplay) finds
+   the cards, bars and colored texts by their computed colors (data-gr-rp). */
+.gr-p-replay #StoreTemplate section {
+	font-family: var(--gr-font) !important;
+
+	& > .Panel *:not(svg, svg *) {
+		font-family: var(--gr-font) !important;
+	}
+	/* layers without a word in them: glow, covers */
+	& > .Panel > .Panel > div > div:not(:has(.Panel, svg, button, a, span)):not([data-gr-rp="keep"]) {
+		display: none !important;
+	}
+	/* walls of tilted covers; the art of a game over the whole width */
+	& img:is([src*="library_hero"], [src*="page_bg"], [src*="page.bg"]),
+	& [style*="library_hero"]:not([data-gr-rp~="keep"], [data-gr-rp~="keep"] *) {
+		display: none !important;
+	}
+	/* Valve blends the next color in while you scroll */
+	& [data-gr-rp~="band"] {
+		background: none !important;
+		box-shadow: none !important;
+	}
+	& [data-gr-rp~="art"] {
+		display: none !important;
+	}
+	& [data-gr-rp~="card"] {
+		border-color: var(--gr-border) !important;
+		border-radius: var(--gr-radius-lg) !important;
+		background: var(--gr-surface) !important;
+		box-shadow: 0 0 0 1px var(--gr-border) !important;
+	}
+	& [data-gr-rp~="inner"] {
+		background: var(--gr-surface-2) !important;
+		box-shadow: none !important;
+	}
+	& [data-gr-rp~="inner"] > svg {
+		filter: grayscale(1) brightness(1.7);
+	}
+	& [data-gr-rp~="bar"] {
+		background: var(--gr-accent) !important;
+		box-shadow: none !important;
+	}
+	& [data-gr-rp~="ink"] {
+		color: var(--gr-text) !important;
+		text-shadow: none !important;
+	}
+	& [data-gr-rp~="chip"] {
+		border-radius: var(--gr-radius-sm) !important;
+		background: rgba(11, 11, 13, 0.84) !important;
+		box-shadow: none !important;
+		color: #ececf0 !important;
+	}
+	& [data-gr-rp~="btn"] {
+		border-color: var(--gr-border) !important;
+		border-radius: 999px !important;
+		background: var(--gr-surface-3) !important;
+		color: var(--gr-text) !important;
+	}
+	/* name and title */
+	& > .Panel > .Panel > div > div:first-child {
+		margin-top: 0 !important;
+	}
+	& > .Panel > .Panel > div > div:first-child > div:first-child > div:first-child {
+		font-size: 44px !important;
+		letter-spacing: -0.03em !important;
+	}
+	& > .Panel > .Panel > div > div:first-child > div:first-child > div:first-child span {
+		font-size: 24px !important;
+		letter-spacing: -0.02em !important;
+	}
+}
+
+/* "VOTE NOW!" and the like in the header of the awards: sentence case (web-base.css, .gr-caps) */
+:root:not(:lang(de)).gr-p-steamawards #StoreTemplate section .gr-caps.gr-caps.gr-caps {
+	text-transform: lowercase !important;
+}
+
+/* 2016 and 2017: room for a trophy above every award, wide-set text */
+.steamawards_page .vote_result_ctn .awardtitle {
+	height: auto !important;
+	margin: 0 0 20px !important;
+}
+.steamawards_page :is(.steamaward_header_area, .results_list) :is(div, span) {
+	letter-spacing: 0 !important;
+	text-shadow: none !important;
+}
+/* Remote Play: the picture of Steam's own overlay, in its blue */
+.gr-p-remoteplay .session_ui_image {
+	filter: grayscale(1) brightness(0.85);
+}
+/* Steam Replay: labels in capitals */
+.gr-p-replay #StoreTemplate section * {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* the calendar's empty days keep fading between two blues, unseen under their surface */
+.gr-p-personalcalendar #StoreTemplate section .Panel {
+	animation: none !important;
+}

@@ -48,7 +48,7 @@
 	border-radius: var(--gr-radius-sm) !important;
 }
 
-/* --- Event cards --------------------------------------------------------------- */
+/* --- Event cards: the text on a plain surface ------------------------------------ */
 .gr-ev-card {
 	background: var(--gr-surface) !important;
 	background-image: none !important;
@@ -59,95 +59,175 @@
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 }
-.gr-ev-card .gr-ev-head,
+/* the game's art on top of it and, blurred, behind the text */
+.gr-ev-card > img {
+	display: none !important;
+}
+.gr-ev-card :is(.gr-ev-head, .gr-ev-body, .gr-ev-foot) {
+	background: none !important;
+	box-shadow: none !important;
+}
 .gr-ev-card .gr-ev-head > div {
-	background: transparent !important;
-	background-image: none !important;
+	padding: 28px 32px 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
 }
-.gr-ev-card .gr-ev-head {
-	border-bottom: 1px solid var(--gr-border);
-}
-.gr-ev-card .gr-ev-head span {
-	color: var(--gr-accent) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.06em !important;
-}
-.gr-ev-card .gr-ev-head div:not(:has(*)) {
+/* "News  Posted Fri, December 11" */
+.gr-ev-card .gr-ev-head :is(span, div) {
 	color: var(--gr-text-3) !important;
-	font-size: 11.5px !important;
-	letter-spacing: 0.02em !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
-.gr-ev-card .gr-ev-title {
+.gr-ev-card .gr-ev-title.gr-ev-title.gr-ev-title {
+	display: block;
+	margin: 4px 0 0;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 24px !important;
-	font-weight: 650 !important;
+	font-weight: 700 !important;
 	letter-spacing: -0.02em !important;
 	line-height: 1.25 !important;
 	text-decoration: none !important;
+	text-transform: none !important;
 }
-.gr-ev-card .gr-ev-title + div,
-.gr-ev-card .gr-ev-head div:has(> .gr-ev-title) ~ div {
+.gr-ev-card .gr-ev-title + div {
+	padding: 6px 0 0 !important;
 	color: var(--gr-text-2) !important;
+	font-size: 15px !important;
+	line-height: 1.5 !important;
 }
 /* body text */
-.gr-ev-card .eventbbcodeparser_EventDetailsBody,
-.gr-ev-card .gr-ev-head ~ div:not(.gr-ev-foot) {
-	background: transparent !important;
+.gr-ev-card .gr-ev-body {
+	padding: 22px 32px 28px !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 14px !important;
+	font-size: 15px !important;
+	font-weight: 400 !important;
 	line-height: 1.65 !important;
 }
-.gr-ev-card .gr-ev-head ~ div:not(.gr-ev-foot) a {
+.gr-ev-card .gr-ev-body :is(div, span, p, li, ul, ol, i, em, u, a):not(.BB_Header1, .BB_Header2, .BB_Header3, .BB_Header1 *, .BB_Header2 *, .BB_Header3 *, h1 *, h2 *, h3 *) {
+	font-family: var(--gr-font) !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.gr-ev-card .gr-ev-body :is(div, p, li, ul, ol) {
+	color: inherit !important;
+	font-weight: 400 !important;
+}
+.gr-ev-card .gr-ev-body :is(b, strong) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.gr-ev-card .gr-ev-body :is([class*="BB_Header"], h1, h2, h3) {
+	margin: 12px 0 4px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+	text-transform: none !important;
+}
+.gr-ev-card .gr-ev-body a:not(:has(img, svg)) {
 	color: var(--gr-accent) !important;
 	text-decoration: none !important;
 }
-.gr-ev-card .gr-ev-head ~ div:not(.gr-ev-foot) a:hover {
+.gr-ev-card .gr-ev-body a:not(:has(img, svg)):hover {
 	text-decoration: underline !important;
 }
-.gr-ev-card .EventEditorTextTitle {
-	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.06em !important;
-	text-transform: uppercase !important;
+.gr-ev-card .gr-ev-body :is(img, iframe, video) {
+	border-radius: var(--gr-radius-12);
 }
-.gr-ev-card img {
-	border-radius: var(--gr-radius-sm);
+/* "More ways to connect" */
+.gr-ev-card .gr-ev-body .EventEditorTextTitle {
+	padding: 20px 0 6px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.gr-ev-card .gr-ev-body a svg {
+	fill: var(--gr-text-3) !important;
+}
+.gr-ev-card .gr-ev-body a:hover svg {
+	fill: var(--gr-text) !important;
 }
 
-/* footer: rating, discussion, share */
+/* footer: likes, discussion */
 .gr-ev-card .gr-ev-foot {
-	background: transparent !important;
-	background-image: none !important;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	padding: 16px 32px !important;
 	border-top: 1px solid var(--gr-border);
 }
-.gr-ev-card .gr-ev-foot div[class]:has(> .Panel, > a) {
-	background: var(--gr-surface-2) !important;
-	border-radius: var(--gr-radius) !important;
-}
-.gr-ev-card .gr-ev-foot .Panel,
-.gr-ev-card .gr-ev-foot a > div {
-	background: var(--gr-surface-3) !important;
-	background-image: none !important;
-	border: none !important;
-	border-radius: var(--gr-radius-sm) !important;
+.gr-ev-card .gr-ev-foot > div,
+.gr-ev-card .gr-ev-foot > div > div {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
 	box-shadow: none !important;
-	color: var(--gr-text) !important;
+}
+.gr-ev-card .gr-ev-foot > div:first-child {
+	gap: 24px;
+}
+/* how many */
+.gr-ev-card .gr-ev-foot > div > div > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0 4px 0 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.gr-ev-card .gr-ev-foot svg {
+	position: static !important;
+	flex: none;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 !important;
+}
+.gr-ev-card .gr-ev-foot svg:not([fill="none"], [fill="none"] *),
+.gr-ev-card .gr-ev-foot svg:not([fill="none"]) *:not([fill="none"]) {
+	fill: var(--gr-text-3) !important;
+}
+.gr-ev-card .gr-ev-foot .Panel.Panel,
+.gr-ev-card .gr-ev-foot a > div {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: auto !important;
+	min-width: 0 !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.gr-ev-card .gr-ev-foot .Panel:hover,
+.gr-ev-card .gr-ev-foot .Panel.Panel:hover,
 .gr-ev-card .gr-ev-foot a:hover > div {
-	background: color-mix(in srgb, var(--gr-text) 14%, var(--gr-surface-2)) !important;
+	background: var(--gr-surface-3) !important;
 }
 .gr-ev-card .gr-ev-foot span {
-	color: var(--gr-text) !important;
-	font-weight: 600 !important;
-}
-.gr-ev-card .gr-ev-foot div:not(:has(*)) {
-	color: var(--gr-text) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 1 !important;
+	text-transform: none !important;
 }
 
 /* --- Close / previous / next / app buttons ------------------------------------- */
@@ -168,10 +248,4 @@
 .gr-ev-navbtn svg {
 	fill: var(--gr-text-2) !important;
 	color: var(--gr-text-2) !important;
-}
-.gr-ev-card .gr-ev-foot svg {
-	fill: var(--gr-text-2) !important;
-}
-.gr-ev-card .gr-ev-foot div:first-child > div:first-child svg {
-	fill: var(--gr-accent) !important;
 }

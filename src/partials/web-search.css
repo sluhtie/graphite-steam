@@ -69,6 +69,7 @@
 	display: none;
 }
 .searchbar .sortbox .label {
+	white-space: nowrap;
 	color: var(--gr-text-3) !important;
 	font-size: 12px !important;
 }
@@ -111,8 +112,47 @@
 	font-size: 12px !important;
 }
 .search_results_filtered_warning {
-	padding: 6px 2px 10px !important;
+	align-items: center;
+	margin: 0 !important;
+	padding: 0 !important;
 	background: transparent !important;
+}
+.search_results_count,
+.search_results_filtered_warning > div {
+	padding: 6px 0 12px !important;
+	background-color: transparent !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.search_results_filtered_warning a:hover {
+	color: var(--gr-text) !important;
+}
+/* what the list is filtered by: "forest" x */
+.searchtag:not([style*="none"]) {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	margin: 0 6px 0 0 !important;
+	padding: 6px 10px 6px 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.searchtag .label {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.searchtag a.btn {
+	width: 10px !important;
+	height: 10px !important;
+	margin: 0 !important;
+	background: var(--gr-text-3) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.searchtag a.btn:hover {
+	background: var(--gr-text) !important;
 }
 
 /* --- Result rows ------------------------------------------------------------------ */
@@ -121,11 +161,30 @@
 	margin-bottom: 6px !important;
 	border: 1px solid transparent;
 	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
 	overflow: hidden;
 	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
 }
 #search_resultsRows .search_result_row:hover {
 	border-color: var(--gr-border);
+	background: var(--gr-surface-2) !important;
+}
+/* rating: a grey thumb instead of a colored square; the tilted ones keep a
+   hint of their color */
+#search_resultsRows .search_review_summary {
+	--gr-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v11H2zM22 11.5c0-1.4-1.1-2.5-2.5-2.5H14l.9-4.3c.2-1.3-.6-2.7-2-2.7-.6 0-1.100.3-1.400.8L8 9.500V19.500c0 .8.7 1.500 1.500 1.500h8.300c1 0 1.900-.7 2.200-1.700l1.900-6.500c.1-.4.1-.900.1-1.300z'/%3E%3C/svg%3E");
+	width: 15px !important;
+	height: 15px !important;
+	background: var(--gr-text-3) !important;
+	-webkit-mask: var(--gr-thumb) center / contain no-repeat;
+}
+#search_resultsRows .search_review_summary.mixed {
+	--gr-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='10.500' width='18' height='3.500' rx='1.700'/%3E%3C/svg%3E");
+	background: #b9a074 !important;
+}
+#search_resultsRows .search_review_summary.negative {
+	background: #e08a6a !important;
+	transform: rotate(180deg);
 }
 #search_resultsRows .search_capsule img {
 	display: block;
@@ -134,9 +193,11 @@
    columns to line up down the list; the price column only grows for a
    price wider than 170px, and "Pre-Purchase" sits above the price instead
    of beside it (it didn't fit Valve's 170px next to discount + price) */
-#search_resultsRows .responsive_search_name_combined {
-	grid-template-columns: minmax(0, 1fr) 96px 34px minmax(170px, max-content) !important;
-	column-gap: 10px;
+@media (min-width: 751px) {
+	#search_resultsRows .responsive_search_name_combined {
+		grid-template-columns: minmax(0, 1fr) 96px 34px minmax(170px, max-content) !important;
+		column-gap: 10px;
+	}
 }
 #search_resultsRows .search_discount_and_price:has(.prepurchase_tag) {
 	flex-direction: column !important;
@@ -150,31 +211,14 @@
 	opacity: 0.55 !important;
 }
 #search_resultsRows .ds_flag {
-	top: 6px !important;
-	left: 6px !important;
 	width: auto !important;
 	max-width: none !important;
 	transition: none !important;
-	height: 20px !important;
-	padding: 0 8px 0 21px !important;
-	border-radius: 6px !important;
-	background-position: 7px center !important;
-	font-family: var(--gr-font) !important;
-	font-size: 10px !important;
-	font-weight: 700 !important;
-	line-height: 20px !important;
-	letter-spacing: 0.04em;
-	white-space: nowrap;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-#search_resultsRows .ds_owned_flag {
-	background-color: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
 }
 #search_resultsRows .prepurchase_tag {
 	padding: 2px 7px !important;
 	border: 0 !important;
-	border-radius: 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -228,9 +272,9 @@
 #search_resultsRows .discount_pct {
 	height: auto !important;
 	padding: 2px 7px !important;
-	border-radius: 6px !important;
-	background: #4c6b22 !important;
-	color: #beee11 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-sale-bg) !important;
+	color: var(--gr-sale) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 700 !important;
@@ -252,7 +296,7 @@
 	margin-bottom: 12px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
-	background: var(--gr-surface-2) !important;
+	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
 /* section header: the label and a chevron; the whole header opens and
@@ -266,17 +310,21 @@
 	cursor: pointer;
 	transition: color var(--gr-fast) var(--gr-ease);
 	background: transparent !important;
-	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.06em !important;
-	text-transform: uppercase !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
 #additional_search_options .block_header * {
 	color: inherit !important;
 }
-#additional_search_options .block_header:hover {
-	color: var(--gr-text) !important;
+#additional_search_options .block_header::after {
+	color: var(--gr-text-3);
+}
+#additional_search_options .block_header:hover::after {
+	color: var(--gr-text);
 }
 #additional_search_options .search_collapse_block .block_header::after {
 	content: "";
@@ -368,7 +416,7 @@
 	width: 18px !important;
 	height: 18px !important;
 	margin-right: 2px;
-	border-radius: 5px;
+	border-radius: var(--gr-radius-sm);
 	opacity: 0;
 	filter: none !important;
 	transition: opacity var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
@@ -413,12 +461,15 @@
 	padding: 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-sm) !important;
-	background: var(--gr-surface) !important;
+	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-style: normal !important;
 	box-shadow: none !important;
+}
+#additional_search_options input[type="text"].blur {
+	color: var(--gr-text-3) !important;
 }
 #additional_search_options input[type="text"]::placeholder {
 	color: var(--gr-text-3) !important;
@@ -446,6 +497,7 @@
 	box-shadow: var(--gr-shadow) !important;
 }
 .searchbar .dropcontainer ul.dropdownvisible a {
+	padding: 7px 10px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 13px !important;

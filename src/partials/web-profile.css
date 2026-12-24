@@ -1,0 +1,916 @@
+/* Profiles (steamcommunity.com/id/<name>) and the header of their subpages
+   (games, badges, inventory, reviews, friends, screenshots ...).
+   A background somebody chose for their own profile stays; Valve's themes, the
+   gradients of the showcases and the glow behind the header go. */
+
+/* --- Profile: background ------------------------------------------------------------ */
+.profile_page:not(.has_profile_background),
+.profile_page:not(.has_profile_background) .profile_content {
+	background-color: var(--gr-bg) !important;
+	background-image: none !important;
+}
+.profile_page.has_profile_background .profile_content.has_profile_background {
+	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0;
+	background: color-mix(in srgb, var(--gr-bg) 86%, transparent) !important;
+}
+:is(.profile_header_bg, .profile_header_bg_texture, .profile_header),
+.profile_page.has_profile_background :is(.profile_header_bg, .profile_header_bg_texture) {
+	background: none !important;
+	box-shadow: none !important;
+}
+.profile_page.has_profile_background .profile_header {
+	border-radius: 0 0 var(--gr-radius-lg) var(--gr-radius-lg);
+	background: color-mix(in srgb, var(--gr-bg) 72%, transparent) !important;
+}
+
+/* --- Profile: header ------------------------------------------------------------------ */
+.playerAvatar,
+.playerAvatar:is(.online, .offline, .in-game),
+.playerAvatar img {
+	background: none !important;
+}
+.playerAvatar img,
+.playerAvatarAutoSizeInner > picture img {
+	border-radius: var(--gr-radius-8);
+}
+.playerAvatar .profile_avatar_frame img {
+	border-radius: 0;
+}
+.profile_header_size .playerAvatarAutoSizeInner > img,
+.profile_header_size .playerAvatarAutoSizeInner > picture img {
+	border-radius: var(--gr-radius-lg);
+}
+.gr-com :is(.persona_name, .actual_persona_name, .persona_name_text_content) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+.profile_header .actual_persona_name {
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 36px !important;
+}
+.header_real_name,
+.header_real_name :is(bdi, .header_location) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.profile_summary,
+.profile_summary_footer {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.profile_summary_footer .whiteLink {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.persona_name.persona_level {
+	color: var(--gr-text-2) !important;
+	font-size: 15px !important;
+	font-weight: 500 !important;
+}
+.profile_header_badge,
+.profile_header_valve_employee {
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, var(--gr-surface-2) 80%, transparent) !important;
+}
+.favorite_badge_description .name {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.favorite_badge_description .xp {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.profile_header_actions .btn_profile_action {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.profile_header_actions .btn_profile_action > span {
+	padding: 0 14px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+}
+.profile_header_actions .btn_profile_action:hover {
+	background: var(--gr-surface-3) !important;
+}
+.profile_private_info,
+.profile_ban_status {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+
+/* --- Profile: showcases (left) ---------------------------------------------------------- */
+.profile_customization,
+.profile_leftcol .profile_customization,
+.profile_leftcol > .profile_recentgame_header,
+.profile_recentgame_header,
+.recent_games,
+.profile_comment_area {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+.profile_customization_header,
+.profile_recentgame_header,
+.profile_recentgame_header h2 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 20px !important;
+	text-transform: none !important;
+}
+.profile_customization_header {
+	height: auto !important;
+	padding: 14px 16px 4px !important;
+	border: 0 !important;
+	background: none !important;
+	background-image: none !important;
+}
+:is(.showcase_content_bg, .showcase_slot, .showcase_stats_row, .showcase_stat, .achievement_showcase, .favoritegame_showcase, .favoritegroup_showcase, .gamecollector_showcase, .customtext_showcase, .screenshot_showcase, .myworkshop_showcase, .game_info_customization_block, .showcase_gamecollector_wishlist) {
+	border: 0 !important;
+	background: none !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+.customtext_showcase .showcase_notes,
+.showcase_notes {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+}
+.favoritegroup_name,
+.favoritegroup_namerow,
+.showcase_item_name,
+.showcase_item_name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+}
+:is(.showcase_stat, .favoritegroup_stats .favoritegroup_stat) :is(.value, .favoritegroup_statvalue) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+}
+:is(.showcase_stat .label, .favoritegroup_stats, .favoritegroup_stat, .favoritegroup_description) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.favoritegroup_chat,
+.favoritegroup_stat.favoritegroup_chat {
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface-2) !important;
+}
+:is(.favoritegroup_avatar, .showcase_gamecapsule, .game_info_cap, .screenshot_showcase_screenshot) img {
+	border: 0 !important;
+	border-radius: var(--gr-radius-8);
+}
+.showcase_item_detail_title,
+.showcase_item_detail_title a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 22px !important;
+	text-decoration: none !important;
+}
+/* games played lately */
+.recent_games {
+	padding: 0 !important;
+}
+.recent_game,
+.recent_game_content {
+	border: 0 !important;
+	background: none !important;
+}
+.recent_game + .recent_game {
+	border-top: 1px solid var(--gr-border) !important;
+}
+.recent_game .game_name a,
+.game_info_details,
+.game_info .game_name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+.game_info_details {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.game_info_stats,
+.game_info_achievements,
+.game_info_achievements_summary_area,
+.game_info_stats_principal_ctn,
+.game_info_badge_border,
+.game_info_stats_rule {
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+}
+.recentgame_quicklinks,
+.recentgame_quicklinks a,
+.recentgame_recentplaytime {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.profile_comment_area {
+	padding: 16px !important;
+}
+.profile_comment_area .commentthread_area {
+	margin-top: 0;
+}
+/* one line: how many, "Subscribe to thread", pages */
+.profile_comment_area .commentthread_header {
+	flex-wrap: nowrap;
+}
+.profile_comment_area .commentthread_header > div {
+	width: auto !important;
+}
+
+/* --- Profile: right column ----------------------------------------------------------------- */
+.profile_rightcol {
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.profile_in_game,
+.profile_in_game_header,
+.responsive_status_info .profile_in_game {
+	border: 0 !important;
+	background: none !important;
+}
+.profile_in_game_header,
+.profile_in_game.persona:is(.online, .in-game, .offline) .profile_in_game_header {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.profile_in_game_name,
+.profile_in_game_joingame {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.profile_in_game.persona.in-game .profile_in_game_header {
+	color: var(--gr-sale) !important;
+}
+.profile_count_link,
+.profile_count_link a,
+.profile_count_link .count_link_label,
+.profile_count_link .profile_count_link_total {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 32px !important;
+	text-decoration: none !important;
+}
+.profile_count_link .profile_count_link_total {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+	font-variant-numeric: tabular-nums;
+}
+.profile_count_link a:hover .count_link_label {
+	color: var(--gr-accent) !important;
+}
+.profile_group .whiteLink {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 500;
+}
+.profile_group_membercount {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.profile_group_avatar img {
+	border-radius: var(--gr-radius-8);
+}
+.profile_topfriends .friendBlock {
+	margin: 0 -6px;
+	padding: 0 6px;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.profile_topfriends .friendBlock:hover {
+	background: var(--gr-hover) !important;
+}
+
+/* narrow windows: the same in cells */
+@media (max-width: 910px) {
+	.profile_page :is(.responsive_status_info, .profile_count_link_preview_ctn, .profile_item_links .profile_count_link) {
+		border-radius: var(--gr-radius) !important;
+		background: var(--gr-surface) !important;
+		box-shadow: inset 0 0 0 1px var(--gr-border);
+	}
+	.profile_page :is(.profile_header_badgeinfo, .profile_header_badgeinfo_badge_area) {
+		background: none !important;
+	}
+}
+
+/* --- Subpages: picture, name, where you are --------------------------------------------------- */
+:is(.profile_small_header_bg, .profile_small_header_texture, .friends_header_bg, #BG_top_sharedfiles, #HeaderUserBreadcrumbs) {
+	border: 0 !important;
+	background: none !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+.profile_small_header_texture {
+	height: 88px !important;
+}
+.profile_small_header_avatar {
+	top: 24px !important;
+	inset-inline-start: 15px !important;
+}
+:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium,
+:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(a, picture, img) {
+	width: 44px !important;
+	height: 44px !important;
+	padding: 0 !important;
+}
+:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(a, picture, img) {
+	display: block;
+}
+/* ("Edit profile" draws its own, 64px, in place of Valve's) */
+.profile_small_header_avatar > div:not(.playerAvatar) {
+	zoom: 0.6875;
+}
+.profile_small_header_avatar > div:not(.playerAvatar) img {
+	border-radius: 12px;
+}
+/* (the frame some players put around their picture) */
+:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(.profile_avatar_frame, .profile_avatar_frame picture, .profile_avatar_frame img) {
+	width: 54px !important;
+	height: 54px !important;
+	transform: none !important;
+}
+:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium .profile_avatar_frame {
+	inset: -5px auto auto -5px !important;
+}
+.profile_small_header_text {
+	top: 28px !important;
+	inset-inline-start: 74px !important;
+	padding-inline-start: 0 !important;
+	line-height: 36px !important;
+}
+:is(.profile_small_header_name, .profile_small_header_name a),
+#HeaderUserInfo :is(#HeaderUserInfoName, #HeaderUserInfoName a),
+:is(.friends_header_name, .friends_header_name a) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.015em !important;
+	text-decoration: none !important;
+}
+:is(.profile_small_header_arrow, .profile_small_header_location, #HeaderUserInfo .separatorArrows, .HeaderUserInfoSection, .HeaderUserInfoSection a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	text-decoration: none !important;
+}
+.whiteLink:hover .profile_small_header_location,
+.HeaderUserInfoSection a:hover {
+	color: var(--gr-text) !important;
+}
+#BG_top_sharedfiles {
+	align-items: center;
+	height: auto !important;
+	padding: 20px 0 0 15px !important;
+}
+#HeaderUserAvatar,
+#HeaderUserInfo {
+	margin: 0 !important;
+}
+#HeaderUserAvatar {
+	width: 44px !important;
+}
+#HeaderUserInfo {
+	width: auto !important;
+}
+#HeaderUserBreadcrumbs {
+	height: auto !important;
+	line-height: 30px !important;
+}
+#FilterContainer,
+#FilterContainer :is(.sharedfiles_usercontrols_label, .favoritesRadioText) {
+	height: auto !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+
+/* --- Reviews of a player ------------------------------------------------------------------------ */
+.review_list h1,
+#leftContents > h1 {
+	margin: 0 0 6px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+.review_list .review_box,
+.review_box.partial .review_box_content,
+#leftContents .review_box {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+#leftContents .review_box .header {
+	padding: 14px 16px 6px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+#leftContents .review_box .review_box_content {
+	padding: 8px 16px 14px !important;
+	background: none !important;
+}
+#leftContents .review_box .review_box_content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+#leftContents .review_box .review_box_content > .leftcol {
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+#leftContents .review_box .review_box_content > .rightcol {
+	flex: 1 1 300px;
+	float: none !important;
+	width: auto !important;
+	min-width: 0;
+	margin: 0 !important;
+}
+#leftContents .review_box .review_box_content > div:empty {
+	display: none;
+}
+#leftContents .review_box .rightcol :is(.content, .posted, .control_block .text) {
+	margin-inline: 0 !important;
+	padding-inline: 0 !important;
+}
+#leftContents .review_box .control_block .text {
+	margin-inline-end: 10px !important;
+}
+#leftContents .review_box .control_block {
+	flex-wrap: wrap;
+	row-gap: 6px;
+	margin-inline: 0 !important;
+	padding-inline: 0 !important;
+}
+#leftContents .review_box .control_block :is(.text, .btn_small_thin) {
+	flex: 0 0 auto;
+	white-space: nowrap;
+}
+#leftContents .review_box .control_block .reward_btn_icon {
+	margin-inline-end: 5px;
+}
+#leftContents .review_box .control_block .btn_small_thin,
+#leftContents .review_box .control_block .btn_small_thin > span {
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+#leftContents .review_box .control_block .btn_small_thin:hover,
+#leftContents .review_box .control_block .btn_small_thin:hover > span {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+#leftContents .review_box .control_block :is(.ico16.funny, .reward_btn_icon) {
+	filter: grayscale(1) brightness(1.5);
+}
+#leftContents .review_box .review_box_content > .leftcol img {
+	border-radius: var(--gr-radius-8);
+}
+#leftContents .review_box .vote_header {
+	display: grid !important;
+	grid-template-columns: 36px 1fr auto;
+	column-gap: 12px;
+	height: auto !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+#leftContents .review_box .vote_header .review_source {
+	grid-column: 3;
+	grid-row: 1;
+	opacity: 0.6;
+}
+#leftContents .review_box .vote_header .thumb {
+	position: relative;
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	float: none !important;
+	width: 36px !important;
+	height: 36px !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-accent-soft) !important;
+}
+#leftContents .review_box .vote_header .thumb img {
+	display: none !important;
+}
+#leftContents .review_box .vote_header .thumb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--gr-accent);
+	-webkit-mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
+	pointer-events: none;
+}
+#leftContents .review_box .vote_header .thumb:has(img[src*="Down"]) {
+	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
+}
+#leftContents .review_box .vote_header .thumb:has(img[src*="Down"])::after {
+	background: var(--gr-text-2);
+	transform: scaleY(-1);
+}
+#leftContents .review_box .vote_header .title {
+	grid-column: 2;
+	height: auto !important;
+	padding: 0 !important;
+	line-height: 20px !important;
+}
+#leftContents .review_box .vote_header .title a {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+#leftContents .review_box .vote_header .hours {
+	grid-column: 2;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+}
+#leftContents .review_box .content {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+#leftContents .review_box .posted {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-style: normal !important;
+}
+#leftContents .review_box .control_block,
+#leftContents .review_box .control_block .text {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+#leftContents .review_box .hr {
+	height: 1px !important;
+	margin: 12px 0 !important;
+	background: var(--gr-border) !important;
+}
+#rightContents .box {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.review_stat .giantNumber {
+	height: auto !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 24px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em;
+	line-height: 32px !important;
+}
+.review_stat .giantNumberSubhead {
+	height: auto !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 32px !important;
+	text-transform: none !important;
+	vertical-align: top;
+}
+.review_stat {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	height: auto !important;
+}
+.review_stat .giantNumberSubhead {
+	width: auto !important;
+	margin: 0 !important;
+}
+
+/* one of them (/id/<name>/recommended/<app>), over the game's art */
+.bluefade {
+	background: none !important;
+}
+.review_page_content :is(.ratingBar, .ratingSummaryHeader, .ratingSummaryBlock, .review_rate_bar) {
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.review_page_content .ratingBar {
+	height: auto !important;
+	padding: 0 !important;
+}
+.review_page_content .ratingSummaryBlock {
+	margin: 14px 0 12px !important;
+}
+.review_page_content .ratingSummaryHeader {
+	position: relative;
+	box-sizing: border-box;
+	height: auto !important;
+	min-height: 40px;
+	padding: 0 !important;
+	padding-inline-start: 52px !important;
+}
+.review_page_content .ratingSummaryHeader > img:not(.review_source) {
+	display: none !important;
+}
+.review_page_content .ratingSummaryHeader::before,
+.review_page_content .ratingSummaryHeader::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--gr-radius);
+	background: var(--gr-accent-soft);
+}
+.review_page_content .ratingSummaryHeader::after {
+	border-radius: 0;
+	background: var(--gr-accent);
+	-webkit-mask: var(--gr-icon-thumb-up) center / 21px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 21px no-repeat;
+}
+.review_page_content .ratingSummaryHeader:has(> img[src*="Down"])::before {
+	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent);
+}
+.review_page_content .ratingSummaryHeader:has(> img[src*="Down"])::after {
+	background: var(--gr-text-2);
+	transform: scaleY(-1);
+}
+.review_page_content .ratingSummary {
+	height: auto !important;
+	padding: 1px 0 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+}
+.review_page_content :is(.playTime, .recommendation_date) {
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 17px !important;
+}
+.review_page_content .recommendation_date {
+	margin: 12px 0 0 !important;
+}
+#ReviewText {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+.review_page_content .clear_br {
+	display: none;
+}
+.review_page_content .review_rate_bar :is(.btn_small_thin, .btn_small_thin > span) {
+	border-radius: 999px !important;
+	background-color: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.review_page_content .review_rate_bar .btn_small_thin:hover,
+.review_page_content .review_rate_bar .btn_small_thin:hover > span {
+	background-color: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.review_page_content .review_rate_bar :is(.ico16.funny, .reward_btn_icon) {
+	filter: grayscale(1) brightness(1.5);
+}
+.review_page_content #comments {
+	border: 0 !important;
+}
+.review_page_content .review_app_actions {
+	padding: 0 !important;
+	background: none !important;
+}
+.review_page_content .review_app_actions .panel_btn {
+	margin: 8px 0 0 !important;
+}
+.review_page_content .gameLogoHolder_default img {
+	border: 0 !important;
+	border-radius: var(--gr-radius);
+}
+
+/* --- "Edit profile" (React; web-recolor.js finds its parts) --------------------------------------- */
+.gr-ed-nav > a {
+	display: block;
+	box-sizing: border-box;
+	height: 34px !important;
+	margin: 0 0 1px !important;
+	padding: 0 12px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 34px !important;
+	text-decoration: none !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-ed-nav > a:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.gr-ed-nav > a.active,
+.gr-ed-nav > a.active:hover {
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+.gr-ed-nav > div:empty {
+	height: 1px !important;
+	margin: 10px 12px !important;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+.gr-ed-nav > div:not(:empty) {
+	padding: 0 12px !important;
+}
+.gr-ed-nav > div > a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	text-decoration: none !important;
+}
+.gr-ed-nav > div > a:hover {
+	color: var(--gr-text) !important;
+}
+/* "Points Shop" */
+.gr-ed-nav > div:last-child > a {
+	display: inline-block;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	line-height: 30px !important;
+}
+.gr-ed-nav > div:last-child > a:hover {
+	background: var(--gr-surface-3) !important;
+}
+.gr-ed-form :is(.DialogHeader, .ProfilePrivacyRoot > .ProfilePrivacyHeader) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-ed-form :is(.DialogBodyText, .DialogBodyText div, .DialogBodyText a, .ProfilePrivacyDesc, .ProfilePrivacyDesc :is(p, div)) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+.gr-ed-form :is(.DialogBodyText, .ProfilePrivacyDesc) a {
+	color: var(--gr-accent) !important;
+}
+.gr-ed-sec {
+	height: auto !important;
+	padding: 10px 0 10px 20px !important;
+	border-color: var(--gr-border) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-ed-form .DialogLabel {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-ed-form :is(.DialogInput, .DialogDropDown) {
+	border-radius: var(--gr-radius) !important;
+}
+.gr-ed-form :is(.DialogDropDown_CurrentDisplay, .ProfilePrivacyDropDown.readonly) {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 18px !important;
+	text-decoration: none !important;
+}
+.gr-ed-form .ProfilePrivacyHeader {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+.gr-ed-form .ProfilePrivacyHeader .DialogDropDown {
+	border-radius: 999px !important;
+	text-decoration: none !important;
+}
+.gr-ed-form .ProfilePrivacyHR {
+	background: var(--gr-border) !important;
+}
+.gr-ed-form button.DialogButton {
+	height: 34px !important;
+	border-radius: 999px !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+/* --- Friends that play a game (/id/<name>/friendsthatplay/<app>) ----------------------------------- */
+.friends_that_play_content .underscoreColor {
+	display: none;
+}
+.responsive_friendblocks {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 8px;
+	margin: 0 0 22px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.responsive_friendblocks > div:not(.friendBlock) {
+	display: none;
+}
+.responsive_friendblocks .friendBlock {
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	min-height: 60px;
+	margin: 0 !important;
+	padding: 8px 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.responsive_friendblocks .friendBlock:hover {
+	background: var(--gr-surface-2) !important;
+}
+.responsive_friendblocks .friendBlockInnerLink {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	text-decoration: none !important;
+}
+.responsive_friendblocks .friendBlockInnerLink:hover {
+	color: var(--gr-text) !important;
+}

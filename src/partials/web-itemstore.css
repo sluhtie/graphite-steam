@@ -1,0 +1,315 @@
+/* Item stores of games (store.steampowered.com/itemstore/<app>) and the list of a
+   game's bundles (/bundlelist/<app>). */
+
+/* --- Item store: header, search, tabs ----------------------------------------------- */
+.gr-p-itemstore .page_title_area.browse {
+	padding: 32px 0 0 !important;
+}
+.gr-p-itemstore .page_title_area.browse h2.pageheader.pageheader {
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
+}
+.gr-p-itemstore .search_bar {
+	width: 940px !important;
+	max-width: 100%;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-p-itemstore .search_bar > .breadcrumbs {
+	margin: 14px 0 0 !important;
+}
+.gr-p-itemstore #store_search,
+.gr-p-itemstore #store_search .searchbox {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-itemstore #store_search,
+.gr-p-itemstore #store_search .searchbox {
+	height: auto !important;
+}
+.gr-p-itemstore #SearchForm {
+	position: relative;
+	margin: 0 !important;
+}
+.gr-p-itemstore #SearchText {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	height: 36px !important;
+	margin: 0 !important;
+	padding: 0 40px 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-style: normal !important;
+	text-shadow: none !important;
+}
+.gr-p-itemstore #SearchText.default {
+	color: var(--gr-text-3) !important;
+}
+.gr-p-itemstore #store_search_link img {
+	box-sizing: border-box;
+	top: 9px !important;
+	right: 12px !important;
+	left: auto !important;
+	width: 18px !important;
+	height: 0 !important;
+	padding-top: 18px;
+	background: var(--gr-text-3) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.itemstore_tabarea {
+	margin-top: 14px;
+}
+.itemstore_tabbar_ctn {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 6px;
+	height: auto !important;
+}
+.itemstore_tab,
+.itemstore_tab.active {
+	float: none !important;
+	height: auto !important;
+	margin: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.itemstore_tab .tab_content {
+	height: auto !important;
+	padding: 0 13px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	line-height: 30px !important;
+}
+.itemstore_tab:hover .tab_content {
+	color: var(--gr-text) !important;
+}
+.itemstore_tab.active {
+	border-color: transparent !important;
+	background: var(--gr-accent-soft) !important;
+}
+.itemstore_tab.active .tab_content {
+	color: var(--gr-accent) !important;
+}
+.gr-p-itemstore .page_content_ctn .page_content {
+	background: none !important;
+}
+
+/* --- Item store: lists --------------------------------------------------------------- */
+.item_store_home_header {
+	padding: 28px 0 12px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-style: normal !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+/* every item brings a color for its name and its picture's background */
+.item_def_name,
+.item_def_name * {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.item_def_price {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.item_def_icon_container,
+.item_def_image_container {
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.item_def_row_item {
+	border: 1px solid transparent !important;
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface) !important;
+}
+.item_def_row_item:hover {
+	border-color: var(--gr-border) !important;
+	background: var(--gr-surface-2) !important;
+}
+.item_def_grid_item,
+.item_def_grid_item:hover {
+	border: 0 !important;
+	background: none !important;
+}
+.item_def_icon_container img {
+	border: 0 !important;
+}
+
+/* --- Item store: one item ---------------------------------------------------------------- */
+.gr-p-itemstore .page_content.with_background {
+	box-sizing: border-box;
+	width: 940px !important;
+	max-width: 940px !important;
+	padding: 24px 0 0 !important;
+}
+.item_def_image_container {
+	border-radius: var(--gr-radius-lg);
+}
+.item_description_snippet {
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+.item_description_snippet,
+.item_description_snippet > * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.item_description_snippet span span {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+}
+.gr-p-itemstore :is(.special_tags, .market_commodity_explanation, .market_commodity_explanation li) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+}
+.gr-p-itemstore .market_commodity_explanation a {
+	color: var(--gr-text-2) !important;
+}
+.gr-p-itemstore .workshop_previews_scroll {
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-p-itemstore .workshop_preview {
+	border: 0 !important;
+	opacity: 0.55;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.gr-p-itemstore .workshop_preview:is(.selected, :hover) {
+	opacity: 1;
+}
+.gr-p-itemstore .workshop_preview_image {
+	border-radius: var(--gr-radius-8);
+}
+.gr-p-itemstore .workshop_preview.selected .workshop_preview_image {
+	outline: 2px solid var(--gr-accent);
+	outline-offset: -2px;
+}
+
+/* --- All bundles of a game ------------------------------------------------------------------ */
+/* the game's art over the whole page, twice */
+.gr-p-bundlelist section > div {
+	background: none !important;
+}
+.gr-p-bundlelist section > div > div:has(> img:only-child) {
+	display: none !important;
+}
+.gr-p-bundlelist section > div > div:not(:has(> img)) {
+	width: min(1200px, 100% - 48px) !important;
+	max-width: none !important;
+	margin: 0 auto !important;
+}
+.gr-p-bundlelist section > div > div > div {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child {
+	align-items: center;
+	margin: 0 !important;
+	padding: 32px 0 20px !important;
+	border: 0 !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:first-child:has(img) {
+	flex: 0 0 230px !important;
+	min-width: 0 !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:first-child:has(img),
+.gr-p-bundlelist section > div > div > div:first-child > div:first-child img {
+	width: 230px !important;
+	height: auto !important;
+	border-radius: var(--gr-radius);
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:nth-child(2) > div:first-child {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:nth-child(2) > a {
+	width: auto !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.3 !important;
+	text-decoration: none !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:nth-child(2) > div:last-child {
+	background: none !important;
+}
+.gr-p-bundlelist section > div > div > div:first-child > div:last-child {
+	position: static !important;
+	align-self: flex-end;
+	margin: 0 0 0 auto !important;
+}
+.gr-p-bundlelist section > div > div > div:nth-child(2) {
+	margin-top: 0 !important;
+}
+.gr-p-bundlelist .StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div {
+	background: var(--gr-surface) !important;
+}
+/* bundles in lists: "Bundle", "Includes 2 items" and the covers */
+.gr-wd-bundle {
+	gap: 6px;
+}
+.gr-wd-covers {
+	gap: 6px !important;
+	justify-content: flex-start !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-wd-covers > div {
+	flex: none !important;
+	width: auto !important;
+	min-width: 0;
+	box-shadow: none !important;
+}
+.gr-wd-covers img {
+	border-radius: var(--gr-radius-sm);
+}
+.gr-wd-note {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-wd-note > span {
+	padding: 1px 7px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: capitalize !important;
+}

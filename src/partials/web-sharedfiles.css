@@ -1,0 +1,1791 @@
+/* What players share (steamcommunity.com/sharedfiles/filedetails, /workshop,
+   /app/<id>/guides, a profile's screenshots, artwork, workshop items, guides):
+   Valve's older template, one for all of them. The newer workshop pages of a
+   game are React (web-template.css). */
+
+/* --- Page -------------------------------------------------------------------- */
+/* pictures and lights behind the page, the Steam Workshop banner */
+:is(#ig_bottom, #workshop_container, #mainContents, #mainContentsCollection, #BG_bottom, #BG_top_sharedfiles, #BG_bottom_sharedfiles, #mainContents_sharedfiles, #tabs_basebg),
+:is(.mainContentsBG, .workshop_browse_page, .sharedfiles_header_ctn, .detailBox, .detailBox.altFooter, .detailBox.collection, .collectionHeader, .collectionBackgroundImageContainer),
+:is(.workshopItemPreviewAreaBG, .workshopItemPreviewAreaPreviewBG, .workshopItemPreviewAreaFooterBG, .workshopItemPreviewArea, .workshop_item_header, .mediaTop, .guideTop),
+:is(.toolsRightSectionHeader, .toolsRightSectionHolder, .toolsRightSectionFooter, .rightSectionFooter, .rightDetailsBlock, .rightSectionHolder, .workshopItemDescription) {
+	border-color: transparent !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+:is(#BG_top_workshop, #BG_top_workshop_small, #BG_top_workshop_medium, #BG_top_greenlight_coming_soon),
+:is(.workshopItemDescriptionHR, .dotHR, .dotted_hr_uri, .hr.padded, .rightSectionDivider, .backgroundImg, .vertical_divider) {
+	display: none !important;
+}
+:is(#ig_bottom, #BG_top_sharedfiles, #sharedfiles_content_ctn, .sharedfiles_item_page_header),
+:is(#ig_bottom, #sharedfiles_content_ctn) :is(input, button, select, textarea) {
+	font-family: var(--gr-font) !important;
+}
+#ig_bottom {
+	color: var(--gr-text-2) !important;
+}
+#ig_bottom a {
+	text-decoration: none;
+}
+.breadcrumbs,
+.breadcrumbs a,
+.breadcrumb_separator {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+.breadcrumbs a:hover {
+	color: var(--gr-text) !important;
+}
+
+/* --- An item: title, stars, tabs ------------------------------------------------ */
+.workshopItemDetailsHeader {
+	display: flex !important;
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 0 !important;
+	background: none !important;
+}
+.workshopItemDetailsHeader > div:last-child:empty {
+	display: none !important;
+}
+:is(.workshopItemDetailsHeader, .guideTopContent) .workshopItemTitle {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.015em !important;
+	line-height: 1.35 !important;
+	text-shadow: none !important;
+}
+#detailsHeaderRight {
+	flex: none;
+	float: none;
+	width: auto !important;
+}
+.guideTop > #detailsHeaderRight {
+	float: right;
+}
+.ratingSection {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	text-align: right;
+}
+.ratingSection img {
+	width: auto !important;
+	height: 17px !important;
+}
+/* stars come as green pictures, one per rating */
+.ratingSection img,
+img.fileRating,
+.fileRating img {
+	filter: grayscale(1) brightness(1.55);
+}
+.numRatings {
+	margin-top: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.sharedfiles_tabs_ctn {
+	margin-block: 0 !important;
+}
+.tabCount {
+	margin: 0 0 0 6px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	opacity: 0.7;
+}
+
+/* picture or video on the left, facts on the right */
+.workshopItemPreviewArea {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.workshop_item_header {
+	gap: 24px;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.highlight_ctn {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+:is(.workshopItemPreviewImageEnlargeableContainer, #highlight_player_area, .highlight_player_item) {
+	border-radius: var(--gr-radius-12);
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.workshop_item_header .col_right {
+	padding: 4px 0 0 !important;
+}
+.actualmediactn {
+	margin-bottom: 12px;
+}
+.actualmediactn img {
+	border-radius: var(--gr-radius-12);
+}
+.highlight_strip_item {
+	border-radius: var(--gr-radius-8) !important;
+	overflow: hidden;
+}
+.highlight_selector {
+	border-color: var(--gr-accent) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+}
+
+/* votes, award, favorite, share, report: a row of quiet buttons */
+.workshopItemControls,
+#ItemControls.workshopItemControls,
+.collectionControls {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	height: auto !important;
+	margin: 12px 0 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.workshopItemControlsCtn.fixed_in_scroll {
+	border-top: 1px solid var(--gr-border);
+	background: var(--gr-bg) !important;
+}
+.fixed_in_scroll > #ItemControls.workshopItemControls {
+	margin: 12px auto 0 !important;
+	padding: 0 0 12px !important;
+}
+.workshopItemRatings {
+	flex: 1 0 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.workshopItemRatings:not(:has(img)) {
+	display: none !important;
+}
+.workshopItemControlCtn {
+	display: flex !important;
+	gap: 6px;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.general_btn,
+a.general_btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	min-width: 32px;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 13px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 1 !important;
+	text-decoration: none !important;
+	text-shadow: none !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.general_btn:hover,
+a.general_btn:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.general_btn span,
+.general_btn div:not(.subscribeIcon) {
+	background: none !important;
+	color: inherit !important;
+	font-size: inherit !important;
+	line-height: 30px !important;
+}
+.general_btn .reward_btn_icon {
+	display: none !important;
+}
+:is(.general_btn.voteUp, .general_btn.voteDown, .general_btn.report) {
+	width: 36px !important;
+	padding: 0 !important;
+}
+:is(.general_btn.voteUp, .general_btn.voteDown, .general_btn.report, .general_btn.favorite)::before {
+	content: "";
+	width: 15px;
+	height: 15px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-thumb-up) center / 15px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 15px no-repeat;
+}
+.general_btn.voteDown::before {
+	transform: scaleY(-1);
+}
+.general_btn.report::before {
+	-webkit-mask-image: var(--gr-icon-flag);
+	mask-image: var(--gr-icon-flag);
+}
+.general_btn.favorite::before {
+	margin-right: 7px;
+	-webkit-mask-image: var(--gr-icon-star);
+	mask-image: var(--gr-icon-star);
+}
+.general_btn.favorite .favoriteText {
+	position: static !important;
+	width: auto !important;
+	height: 30px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.general_btn.toggled,
+.general_btn.toggled:hover {
+	border-color: transparent !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+#VotesUpCountContainer img {
+	display: none !important;
+}
+#VotesUpCountContainer,
+.rateUpCount {
+	float: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+#VotesUpCountContainer::before {
+	content: "";
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 6px;
+	background: currentColor;
+	vertical-align: -2px;
+	-webkit-mask: var(--gr-icon-thumb-up) center / 14px no-repeat;
+	mask: var(--gr-icon-thumb-up) center / 14px no-repeat;
+}
+#VotesUpCountContainer #VotesUpCount {
+	color: inherit !important;
+	font-size: inherit !important;
+}
+/* awards people gave */
+.review_award_ctn {
+	gap: 4px;
+}
+.review_award,
+.review_award.purchaseable {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5px;
+	height: 26px !important;
+	margin: 0 !important;
+	padding: 0 8px !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.review_award .review_award_icon {
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
+}
+.review_award .review_award_count {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+}
+/* "added to your favorites" */
+.just_added_to_list {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+
+/* the game or the author of a picture, bottom right */
+.screenshotApp,
+.screenshotAppBlock {
+	border: 0 !important;
+	background: none !important;
+}
+.linkedAppSmallLogo {
+	border-radius: var(--gr-radius-sm);
+}
+.screenshotAppName a {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+}
+.screenshotAppDesc a {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+
+/* --- Subscribe ------------------------------------------------------------------ */
+#ig_bottom .game_area_purchase_margin {
+	margin: 0 0 24px !important;
+}
+#ig_bottom .game_area_purchase_game {
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+#ig_bottom .game_area_purchase_game h1 {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+#ig_bottom .game_area_purchase_game h1 span {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+}
+.game_area_required_dlc {
+	margin: 0 0 8px !important;
+	padding: 10px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+#SubscribeItemBtn {
+	border: 0 !important;
+	border-radius: 999px !important;
+}
+#SubscribeItemBtn .subscribeOption,
+:is(.workshopItemSubscriptionControls, .subscriptionControls) .subscribeOption {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+:is(.workshopItemSubscriptionControls, .subscriptionControls) .general_btn.subscribe {
+	width: 34px !important;
+	min-width: 0;
+	padding: 0 !important;
+}
+:is(.workshopItemSubscriptionControls, .subscriptionControls) .subscribeIcon {
+	position: static !important;
+	width: 15px !important;
+	height: 15px !important;
+	margin: 0 !important;
+	background: currentColor !important;
+	-webkit-mask: var(--gr-icon-plus) center / 17px no-repeat;
+	mask: var(--gr-icon-plus) center / 17px no-repeat;
+}
+:is(.workshopItemSubscriptionControls, .subscriptionControls) .toggled .subscribeIcon {
+	-webkit-mask-image: var(--gr-icon-check);
+	mask-image: var(--gr-icon-check);
+}
+
+/* --- Text ------------------------------------------------------------------------ */
+.detailBox {
+	padding-top: 0 !important;
+	color: var(--gr-text-2) !important;
+}
+.detailBox.altFooter {
+	padding-bottom: 8px !important;
+}
+/* "In 1 collection by ..." */
+.parentCollectionsTitle {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.parentCollections .parentCollection {
+	margin: 0 0 6px !important;
+	padding: 10px 14px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+.parentCollections .parentCollection:hover {
+	background: var(--gr-surface-2) !important;
+}
+.parentCollections .parentCollectionTitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.parentCollections .parentCollectionNumChildren {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.workshopItemDescriptionTitle,
+.guides_home_section_title,
+.toolsSectionTitle,
+.detailBox > h2 {
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+	text-transform: none !important;
+}
+.workshopItemDescriptionTitle > .detail a {
+	color: var(--gr-accent) !important;
+}
+:is(.workshopItemDescription, .guideTopDescription, .subSectionDesc, .workshopItemDescriptionForCollection, .workshopAnnouncement) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+/* headings, rules, tables, quotes in what players wrote (forums and comments too) */
+:is(.bb_h1, .bb_h2, .bb_h3) {
+	margin: 20px 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+	text-shadow: none !important;
+}
+:is(.bb_h2, .bb_h3) {
+	font-size: 14.5px !important;
+	font-weight: 600 !important;
+}
+:is(#ig_bottom, .forum_op, .commentthread_comment_text) hr {
+	height: 1px !important;
+	margin: 16px 0;
+	border: 0 !important;
+	background: var(--gr-border) !important;
+}
+:is(.bb_table, .bb_table_th, .bb_table_td) {
+	border-color: var(--gr-border) !important;
+}
+.bb_link {
+	color: var(--gr-accent) !important;
+	text-decoration: none;
+}
+.bb_code {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+}
+blockquote.bb_blockquote {
+	border: 0 !important;
+	border-left: 2px solid var(--gr-border) !important;
+	border-radius: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+}
+blockquote.bb_blockquote .bb_quoteauthor {
+	color: var(--gr-text-3) !important;
+}
+
+/* change notes */
+.changeLogCtn {
+	padding: 0 0 20px !important;
+	border: 0 !important;
+}
+.detailBox .headline,
+.detailBox .headline a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.workshopAnnouncement.changeLogCtn p,
+.changelog {
+	color: var(--gr-text-2) !important;
+}
+.workshopAnnouncement.changeLogCtn p {
+	margin: 8px 0 !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.commentsLink.changeLog {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.commentsLink.changeLog a {
+	color: var(--gr-text-2) !important;
+}
+:is(.workshopBrowsePagingInfo, .workshopBrowsePaging, .workshopBrowsePagingControls, .workshopBrowsePagingWithBG) {
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+
+/* --- Right column -------------------------------------------------------------- */
+#ig_bottom .sidebar {
+	padding: 0 !important;
+}
+#ig_bottom .panel,
+#rightContents .panel,
+.sidebar .panel {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	padding: 14px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+.rightSectionTopTitle,
+.rightSectionTitle,
+.guide_category_tags_title,
+.panel > .title,
+.panel:is(.owner, .admin, .adminArea) :is(.title, .rightSectionTitle) {
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+	text-transform: none !important;
+}
+.rightSectionTopTitle.condensed {
+	margin-bottom: 8px !important;
+}
+.rightSectionMinorText {
+	margin: -4px 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
+.rightDetailsBlock {
+	margin: 0 !important;
+	padding: 0 0 6px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 1.6 !important;
+}
+.rightDetailsBlock:last-child {
+	padding-bottom: 0 !important;
+}
+.rightDetailsBlock a {
+	color: var(--gr-text) !important;
+}
+.rightDetailsBlock a:hover {
+	color: var(--gr-accent) !important;
+}
+:is(.workshopTagsTitle, .tag_category_desc, .detailsStatsContainerLeft, .detailsStatLeft) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.tag_category_desc {
+	margin: 12px 0 4px !important;
+}
+:is(.detailsStatsContainerRight, .detailsStatRight) {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+.detailsStatNumChangeNotes {
+	margin-top: 6px;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.stats_table td {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.stats_table td:first-child {
+	color: var(--gr-text) !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+/* who made it, needed items and DLC, the game: rows on their own tint */
+:is(.requiredItem, .requiredDLCItem, .linkedAppBlock, .linkedAppBlock.accepted),
+.creatorsBlock .friendBlock,
+.creatorsBlock :is(.friendBlock_offline, .friendBlock_online, .friendBlock_in-game, .friendBlock_ignored) {
+	box-sizing: border-box;
+	margin: 0 0 4px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	overflow: hidden;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+:is(.requiredItem, .requiredDLCItem, .linkedAppBlock):hover,
+.creatorsBlock .friendBlock:hover {
+	background: var(--gr-surface-3) !important;
+}
+.requiredDLCName,
+.requiredDLCName a {
+	font-size: 12.5px !important;
+}
+.friendBlock .playerAvatar,
+.friendBlock .playerAvatar img {
+	border-radius: var(--gr-radius-sm);
+	background: none !important;
+}
+.friendBlockContent,
+.friendBlock .friendBlockContent {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	line-height: 17px !important;
+}
+.friendBlockContent .friendSmallText {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400;
+}
+
+/* "Browse by" and filters */
+.browseOption {
+	height: auto !important;
+	margin: 0 -8px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.browseOption .rightbox_list_option_content,
+.browseOption > a {
+	display: block;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 7px 10px !important;
+	background: none !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+.browseOption a {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+.browseOption:hover,
+.browseOption.notSelected:hover {
+	background: var(--gr-hover) !important;
+}
+.browseOption:hover a {
+	color: var(--gr-text) !important;
+}
+.browseOption.selected,
+.browseOption.selected:hover {
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+}
+.browseOption.selected a {
+	color: var(--gr-accent) !important;
+}
+.filterOption,
+.filterOption.checked {
+	margin: 0 -8px !important;
+	padding: 3px 8px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+}
+.filterOption:hover {
+	background: var(--gr-hover) !important;
+}
+.filterOption label,
+input.inputTagsFilter + label,
+input.inputTagsFilter:checked + label {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+.filterOption.checked label,
+.filterOption:hover label {
+	color: var(--gr-text) !important;
+}
+.tag_filter_control_not {
+	opacity: 0.6;
+}
+.tagSearch {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
+.guide_category_tags_title {
+	margin: 0 !important;
+	cursor: pointer;
+}
+/* (Valve lets it slide out from under the search field) */
+#ig_bottom .guide_category_tags {
+	top: 0 !important;
+	z-index: auto !important;
+}
+#ig_bottom .guide_category_tags.collapsed {
+	height: 48px !important;
+}
+.guide_category_tags.collapsed .rightSectionHolder {
+	visibility: hidden;
+}
+.rightSectionBrowseBarArrow {
+	width: 14px !important;
+	height: 14px !important;
+	margin-top: 2px !important;
+	background: var(--gr-text-3) !important;
+	-webkit-mask: var(--gr-icon-chevron) center / 14px no-repeat;
+	mask: var(--gr-icon-chevron) center / 14px no-repeat;
+}
+
+/* search in the right column */
+.searchTextContainer {
+	position: relative !important;
+	box-sizing: border-box;
+	width: auto !important;
+	height: 36px !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.searchTextContainer:focus-within {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+.searchTextContainer .searchText {
+	position: static !important;
+	box-sizing: border-box;
+	width: 100% !important;
+	height: 34px !important;
+	margin: 0 !important;
+	padding: 0 40px 0 15px !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-style: normal !important;
+	font-weight: 400 !important;
+}
+.searchTextContainer .searchTextSubmitImg {
+	position: absolute !important;
+	top: 6px !important;
+	right: 10px !important;
+	left: auto !important;
+	inset-inline-start: auto !important;
+	width: 23px !important;
+	height: 22px !important;
+	cursor: pointer;
+}
+
+/* --- Lists: guides, collections, items --------------------------------------------- */
+.workshopItemCollectionContainer {
+	margin: 0 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.workshopItemCollectionContainer:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent) !important;
+}
+.workshopItemCollection,
+.workshopItemCollection:hover {
+	gap: 14px;
+	padding: 14px !important;
+	background: none !important;
+}
+.workshopItemCollection .workshopItem {
+	flex: none;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.workshopItemPreviewHolder {
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+.workshopItemPreviewHolder img {
+	border: 0 !important;
+	border-radius: var(--gr-radius);
+}
+.workshopItemCollection .workshopItemDetails {
+	flex: 1 1 auto;
+	width: auto !important;
+	min-width: 0;
+}
+.workshopItemTitle {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	text-shadow: none !important;
+}
+:is(.workshopItemAuthorLine, .workshopItemAuthorName, .workshopItemAuthorName a),
+.workshopItemCollection :is(.workshopItemAuthorLine, .workshopItemAuthorName) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.workshopItemAuthorName a:hover {
+	color: var(--gr-text) !important;
+}
+.workshopItemShortDesc,
+.workshopItemCollection .workshopItemShortDesc {
+	margin-top: 6px !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.55 !important;
+}
+.workshopBrowseItems .workshopItem {
+	border: 0 !important;
+	background: none !important;
+}
+/* a collection: "Subscribe to all ...", its items */
+.subscribeCollection {
+	gap: 6px;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.subscribeCollection .general_btn {
+	gap: 7px;
+}
+.subscribeCollection .general_btn > div:first-child {
+	position: static !important;
+	width: 15px !important;
+	height: 15px !important;
+	margin: 0 !important;
+	background: currentColor !important;
+	-webkit-mask: var(--gr-icon-plus) center / 16px no-repeat;
+	mask: var(--gr-icon-plus) center / 16px no-repeat;
+}
+.subscribeCollection .unsubscribeIcon {
+	-webkit-mask-image: var(--gr-icon-close) !important;
+	mask-image: var(--gr-icon-close) !important;
+}
+.subscribeCollection .duplicateCollectionIcon {
+	-webkit-mask-image: var(--gr-icon-star) !important;
+	mask-image: var(--gr-icon-star) !important;
+}
+.collectionItem {
+	box-sizing: border-box;
+	margin: 0 0 10px !important;
+	padding: 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.collectionItem .workshopItem {
+	margin: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.collectionItemDetails :is(.workshopItemShortDesc, .fileRating) {
+	margin-top: 4px !important;
+}
+.collectionHeaderContent {
+	padding: 0 !important;
+}
+
+/* --- Guides ----------------------------------------------------------------------- */
+.guideTop {
+	margin: 0 0 24px !important;
+	padding: 0 !important;
+}
+.guideTopContent {
+	padding: 0 !important;
+}
+.guidePreviewImage {
+	margin: 0 16px 0 0 !important;
+}
+.guidePreviewImage img {
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+}
+.guideAuthors {
+	margin-top: 3px;
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+.guideTopDescription {
+	max-width: 760px;
+	padding-top: 12px;
+	clear: both;
+}
+.guide.subSections > .detailBox,
+.subSection.detailBox {
+	margin: 0 0 8px !important;
+	padding: 0 0 12px !important;
+}
+.subSectionTitle {
+	margin: 0 0 8px !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+}
+:is(.guideSubSectionSelectionShort, .guideSubSectionSelection) {
+	margin: 0 -8px !important;
+	padding: 6px 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+}
+:is(.guideSubSectionSelectionShort, .guideSubSectionSelection):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+:is(.guideSubSectionSelectionShort, .guideSubSectionSelection):is(.selected, .active) {
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+/* a game's guides (/app/<id>/guides) */
+.apphub_Guides .subtitle_ctn {
+	align-items: center;
+	margin: 0 0 20px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.apphub_Guides .subtitle {
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+}
+.guides_home_view_all_link a {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.guides_home_view_all_link a:hover {
+	color: var(--gr-text) !important;
+}
+.guides_home_section_title img {
+	display: none !important;
+}
+.guides_home_section_title .guides_home_section_desc {
+	margin-left: 8px;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0;
+}
+.guide_home_category_selection {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.guide_home_category_selection:hover {
+	background: var(--gr-surface-2) !important;
+}
+.guide_home_category_selection img.guide_category_icon,
+.guide_home_category_selection:hover img.guide_category_icon {
+	width: 34px !important;
+	height: 34px !important;
+	margin: 11px 10px !important;
+	filter: grayscale(1) brightness(1.6);
+	mix-blend-mode: screen;
+	opacity: 0.6;
+}
+.guide_home_category_name {
+	padding-top: 10px !important;
+	padding-inline-end: 10px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 18px !important;
+}
+.guide_home_category_count {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+}
+.guideInfo {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.guideInfoTitle {
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+.guideInfo:hover .guideInfoTitle {
+	color: var(--gr-text) !important;
+}
+
+/* --- Steam Workshop, start page (/workshop) and "About Workshop" ----------------------- */
+.workshop_home_content,
+.browseApps {
+	margin: 0 0 28px !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-c-workshop .homeTabSpacer {
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+}
+.gr-c-workshop .homeTabSpacer > div:first-child {
+	margin: 0 !important;
+	padding: 0 !important;
+	inset: auto !important;
+}
+.gr-c-workshop #mainContents > :is(.title, .instructionsTitle) {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 26px 0 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 34px !important;
+}
+.gr-c-workshop #mainContents > :is(.subtitle, .instructions) {
+	height: auto !important;
+	margin: 4px 0 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+}
+.gr-c-workshop #mainContents > .instructions {
+	max-width: 760px;
+	margin-bottom: 6px !important;
+}
+.gr-c-workshop #mainContents > :is(.subtitle, .instructions) a {
+	color: var(--gr-accent) !important;
+}
+@media (min-width: 911px) {
+	/* the title first, then the tabs, as on every other page */
+	.gr-c-workshop #ig_bottom > #mainContents {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: flex-start;
+	}
+	.gr-c-workshop #ig_bottom > #mainContents > :is(.title, .subtitle, .homeTabSpacer, .browseApps, .instructionsTitle, .instructions) {
+		box-sizing: border-box;
+		flex: 0 0 100%;
+	}
+	.gr-c-workshop #mainContents > :is(.title, .instructionsTitle) {
+		order: -3;
+	}
+	.gr-c-workshop #mainContents > .subtitle {
+		order: -2;
+	}
+	.gr-c-workshop #mainContents > .homeTabSpacer {
+		order: -1;
+	}
+	.gr-c-workshop #ig_bottom > #mainContents > #profileBlock {
+		display: block;
+		flex: 0 0 636px;
+		min-width: 0;
+	}
+	.gr-c-workshop #ig_bottom > #mainContents > #rightContents {
+		flex: 0 0 290px;
+		order: 1;
+		margin: 0 !important;
+		margin-inline-start: auto !important;
+	}
+	.workshopApps,
+	.workshop_apps_paging {
+		margin-inline-end: 208px !important;
+	}
+}
+@media (max-width: 980px) {
+	/* (Valve has no layout for narrow windows here: 950px wide at any size) */
+	.gr-c-workshop :is(#ig_bottom, #mainContents, .homeTabSpacer > div) {
+		width: auto !important;
+		min-width: 0 !important;
+	}
+	.gr-c-workshop #ig_bottom > #mainContents {
+		box-sizing: border-box;
+		padding-inline: 16px !important;
+	}
+	.workshopApps {
+		margin-inline-end: 196px !important;
+	}
+	.workshop_apps_paging {
+		margin-inline-end: 0 !important;
+	}
+	.gr-c-workshop #ig_bottom > #mainContents > :is(#profileBlock, #rightContents) {
+		display: block !important;
+		flex: 1 1 100%;
+		float: none !important;
+		width: auto !important;
+		clear: both;
+	}
+}
+.browseAppsTitleContainer {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.browseAppsTitle,
+.browseAppsTitle span,
+.browseAppsTitleSubtitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 32px !important;
+}
+.searchApps {
+	box-sizing: border-box;
+	height: 32px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.searchApps input {
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-style: normal !important;
+}
+.searchApps input.searchAppsInput {
+	top: 0 !important;
+	inset-inline-start: 14px !important;
+	height: 30px !important;
+}
+.searchApps input.searchAppImage {
+	inset-inline-end: 10px !important;
+	opacity: 0.7;
+}
+.workshopApps {
+	width: auto !important;
+	padding: 0 !important;
+}
+.workshopAppsRow {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px;
+	margin: 0 0 10px !important;
+	border: 0 !important;
+	background: none !important;
+}
+.workshopAppsRow > div:not(.app) {
+	display: none;
+}
+/* a game: its picture, how many items. Valve lays the picture over one of the items,
+   with a ribbon and a frame. */
+.workshopAppsRow .app {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	font-size: 0;
+	overflow: hidden;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.workshopAppsRow .app:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important;
+	background: var(--gr-surface-2) !important;
+}
+.workshopAppsRow :is(.appItem, .appCoverHover) {
+	display: none !important;
+}
+.workshopAppsRow :is(.appCover, .appInfo),
+.workshopAppsRow .app:hover :is(.appCover, .appInfo) {
+	position: static !important;
+	flex: 1 0 100%;
+	width: 100% !important;
+	height: auto !important;
+	margin: 0 !important;
+	background: none !important;
+	text-align: start !important;
+	visibility: visible !important;
+}
+.workshopAppsRow .appLogo {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	padding: 0 !important;
+	aspect-ratio: 184 / 69;
+	object-fit: cover;
+}
+.workshopAppsRow .appNumItems {
+	padding: 7px 10px 8px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+}
+/* new: a dot instead of the ribbon */
+.workshopAppsRow .appNew {
+	top: auto !important;
+	right: 11px;
+	bottom: 13px;
+	inset-inline-start: auto !important;
+	width: 6px !important;
+	height: 6px !important;
+	border-radius: 50%;
+	background: var(--gr-accent) !important;
+}
+.workshopAppsRow .appNew img {
+	display: none !important;
+}
+.workshop_apps_paging {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	width: auto !important;
+	height: auto !important;
+	padding: 2px 0 0 !important;
+	line-height: 1 !important;
+}
+.workshop_apps_paging > div:empty {
+	display: none;
+}
+.workshop_apps_paging_summary,
+.workshop_apps_paging_summary span,
+#workshop_apps_links {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+.workshopAppsSort .browseOption {
+	margin: 0 0 1px !important;
+}
+.workshopAppsSortTitle {
+	padding: 0 10px 8px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	line-height: 16px !important;
+	text-transform: none !important;
+}
+.mainSectionHeader,
+.workshop_news_header {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 26px !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+#announcementsBlock .announcement {
+	margin: 0 0 10px !important;
+	padding: 16px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.headline a,
+.workshop_announcement_title,
+a.workshop_announcement_title {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+#announcementsBlock .headline {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+#announcementsBlock :is(.byline, .byline a) {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+#announcementsBlock .bodytext,
+#announcementsBlock .bodytext :is(p, li, b) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.6 !important;
+}
+#announcementsBlock .bodytext {
+	margin: 8px 0 0 !important;
+	padding: 0 !important;
+}
+#announcementsBlock .bodytext img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--gr-radius-8);
+}
+#announcementsBlock .commentsLink {
+	float: none !important;
+	margin: 14px 0 0 !important;
+	padding: 0 !important;
+}
+.subscribeRSS img {
+	filter: grayscale(1);
+	opacity: 0.7;
+}
+.subscribeRSS a,
+#viewAllAnnouncements a {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+:is(.subscribeRSS, #viewAllAnnouncements) a:hover {
+	color: var(--gr-text) !important;
+}
+.primary_panel_border,
+.primary_panel {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.gr-c-workshop #rightContents .primary_panel_border {
+	margin: 0 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+
+/* --- Lightbox: a picture over its hub or profile ----------------------------------------- */
+#modalContent.modal_frame {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: var(--gr-shadow) !important;
+	overflow: hidden;
+}
+#modalContentTitleBar,
+#modalContentTitleBar a {
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+#modalContentTitleBar {
+	padding: 6px 14px !important;
+}
+#modalContentTitleBar a:hover {
+	color: var(--gr-text) !important;
+}
+.modalContentDismissImage {
+	top: 8px !important;
+	inset-inline-end: 8px !important;
+}
+:is(#modalContentFrameContainer, #modalContentWait) {
+	background: var(--gr-bg) !important;
+}
+/* in it: [picture] [whose, votes, comments] (a page of its own, html.in_modal) */
+.mediaSidebar {
+	box-sizing: border-box;
+	padding: 12px 14px !important;
+	background: var(--gr-surface) !important;
+}
+.mediaSidebar .creatorsBlock2 .friendBlock,
+.mediaSidebar .creatorsBlock2 .friendBlock:hover {
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: none !important;
+}
+.mediaSidebar .general_btn {
+	vertical-align: top;
+}
+.mediaSidebar .media_game_logo img {
+	border-radius: var(--gr-radius-sm);
+}
+/* a small window: the logo leaves no room for the name next to it */
+@media (max-width: 800px) {
+	.mediaSidebar .media_game_logo {
+		display: none;
+	}
+}
+.mediaSidebar .mediaTitle {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.in_modal .commentthread_entry_quotebox {
+	margin-inline-start: 46px !important;
+}
+.modalFullItemLink {
+	display: block;
+	box-sizing: border-box;
+	margin: 12px 0 !important;
+	padding: 8px 14px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: 999px;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	text-align: center;
+	text-decoration: none !important;
+}
+.modalFullItemLink:hover {
+	background: var(--gr-surface-3) !important;
+}
+.modalTags,
+.modalTags p,
+.modalTags a {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+:is(.ps-scrollbar-x, .ps-scrollbar-y) {
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
+}
+
+/* --- Notices of the older template --------------------------------------------------- */
+:is(.bannedNotification, .incompatibleNotification, .inappropriateNotification, .needsAcceptanceNotification, .needsFinalizeNotification, .hasLinkedItems, .savedPaymentInfo, .workshop_payment_info_done) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+}
+:is(.bannedNotification, .inappropriateNotification) {
+	border-color: color-mix(in srgb, #e5484d 45%, transparent) !important;
+}
+
+/* --- A profile's shared files ---------------------------------------------------------- */
+.sharedfiles_filterselect,
+.sharedfiles_filterselect .option {
+	padding-right: 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	background-image: none !important;
+	color: var(--gr-text) !important;
+}
+.sharedfiles_filterselect_options,
+.sharedfiles_filterselect .options {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+}
+#instructions_main_container,
+.sharedfiles_main_ctn {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+}
+#instructions_main :is(h1, .instructions_header) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+.instructions_subtext {
+	color: var(--gr-text-2) !important;
+}
+/* nothing in there; how many follow */
+#no_items,
+.inventory_msg_ctn {
+	min-height: 0 !important;
+	background: none !important;
+}
+.current_player_files_ctn {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 6px !important;
+	padding: 0 10px !important;
+}
+.current_player_files_ctn .avatar_ctn,
+.current_player_files_ctn .playerAvatar.workshop,
+.current_player_files_ctn .playerAvatar.workshop img {
+	width: 44px !important;
+	height: 44px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8);
+	background: none !important;
+}
+.avatar_workshop_overlay {
+	display: none !important;
+}
+.current_player_workshop_title {
+	float: none !important;
+	padding: 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+.current_player_workshop_title :is(span, a) {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+/* how to take screenshots, for who has none: words are enough */
+#instructions_main img {
+	display: none !important;
+}
+#instructions_main_container {
+	width: auto !important;
+	margin: 10px 0 !important;
+}
+#instructions_main > * {
+	width: auto !important;
+}
+#instructions_main {
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 700px;
+	margin: 0 auto !important;
+	padding: 20px !important;
+}
+#instructions_main h2 {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+}
+/* the picture "Steam Guides" next to somebody's guides */
+.rightSectionHolder:has(img[src*="/banner_browse_"]) {
+	display: none !important;
+}
+#NoItemsContainer {
+	min-height: 0 !important;
+	margin: 0 0 40px !important;
+	padding: 60px 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+/* "Viewing: newest first", "Manage", "Upload" over somebody's screenshots */
+:is(#ScreenshotManagementControls, #ScreenshotManagementControlsTop, #ScreenshotManagementControlsBottom) {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+#ScreenshotManagementControlsTop {
+	margin: 0 0 12px !important;
+}
+.ScreenshotManagementLabel {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+#ScreenshotManagementInstructions {
+	color: var(--gr-text-2) !important;
+}
+:is(#ScreenshotManagementToggle, #ScreenshotUploadLink, #VideoUploadLink) {
+	display: inline-block;
+	box-sizing: border-box;
+	height: 32px;
+	margin: 0 8px 0 0 !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 30px !important;
+	cursor: pointer;
+}
+:is(#ScreenshotManagementToggle, #ScreenshotUploadLink, #VideoUploadLink):hover {
+	background: var(--gr-surface-3) !important;
+}
+.ScreenshotManagementButton,
+.ScreenshotManagementButton :is(.leftcap, .rightcap, span) {
+	border-radius: 999px;
+	background-image: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+.ScreenshotManagementButton {
+	background-color: var(--gr-surface-3) !important;
+}
+a.ScreenshotManagementButtonInactive,
+a.ScreenshotManagementButtonInactive:hover {
+	color: var(--gr-text-3) !important;
+	opacity: 0.6;
+}
+/* the wall of pictures */
+.imgWallItem,
+.imgWallItem:hover {
+	border: 0 !important;
+	border-radius: var(--gr-radius-8);
+	background-color: var(--gr-surface) !important;
+}
+.imgWallItem.incompatible {
+	box-shadow: inset 0 0 0 1px #c69c5f;
+}
+.imgWallItem.banned {
+	box-shadow: inset 0 0 0 1px #e5484d;
+}
+.imgWallItemChecked {
+	box-shadow: inset 0 0 0 2px var(--gr-accent);
+}
+.imgWallHoverBottom {
+	opacity: 1 !important;
+}
+:is(.imgWallHoverDescription, .imgWallHoverCommentCount) {
+	box-sizing: border-box;
+	background-color: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-style: normal !important;
+}
+.imgWallHoverDescription {
+	padding: 0 10px !important;
+}
+.imgWallHoverDescription :is(q, span) {
+	padding-top: 6px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+:is(.imgWall_GetMoreContent, .imgWall_GetMoreContentWait) {
+	box-sizing: border-box;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.imgWall_ProgressBarBG {
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+.imgWall_ProgressBar {
+	background: var(--gr-accent) !important;
+}
+.imgWall_BackToTop {
+	box-shadow: none !important;
+}
+.imgWall_BackToTopButton {
+	border-radius: 999px;
+	background: var(--gr-surface-2) !important;
+}
+.imgWall_BackToTopButton:is(.leftcap, .rightcap) {
+	display: none !important;
+}
+.imgWall_BackToTopBody a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+.inventory_msg_content {
+	padding: 60px 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 14px !important;
+}
+.followStat {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 28px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em;
+	line-height: 32px !important;
+}
+.followStatName,
+.authorSection p {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+#image_wall {
+	border: 0 !important;
+	background: none !important;
+}
+.profile_media_item {
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}

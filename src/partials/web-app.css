@@ -27,6 +27,9 @@
 }
 
 /* --- Title ------------------------------------------------------------------------ */
+body.app .page_title_area.game_title_area:not(.browse) {
+	padding-top: 31px !important;
+}
 .game_title_area .blockbg,
 .game_title_area .blockbg a {
 	background: transparent !important;
@@ -40,10 +43,10 @@
 .apphub_HomeHeaderContent .apphub_AppName {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 30px !important;
+	font-size: 28px !important;
 	font-weight: 700 !important;
-	letter-spacing: -0.025em !important;
-	line-height: 1.15 !important;
+	letter-spacing: -0.02em !important;
+	line-height: 1.2 !important;
 }
 .game_title_area .apphub_OtherSiteInfo a {
 	display: inline-flex !important;
@@ -84,7 +87,7 @@
 .highlight_strip_item {
 	box-sizing: border-box;
 	border: 2px solid transparent !important;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	overflow: hidden;
 	opacity: 0.6;
 	transition: opacity var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
@@ -138,8 +141,9 @@
 .release_date .subtitle,
 .dev_row .subtitle {
 	color: var(--gr-text-3) !important;
-	font-size: 11px !important;
-	letter-spacing: 0.04em !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
 .glance_ctn .dev_row a,
 .glance_ctn .user_reviews_summary_row .game_review_summary {
@@ -374,10 +378,6 @@
 	letter-spacing: -0.01em !important;
 	text-transform: none !important;
 }
-.game_area_purchase_game .bundle_label {
-	color: var(--gr-accent) !important;
-	font-size: inherit !important;
-}
 .game_area_purchase_game p,
 .game_area_purchase_game .package_contents {
 	color: var(--gr-text-2) !important;
@@ -437,8 +437,8 @@
 	height: 26px !important;
 	padding: 0 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
-	background: #4c6b22 !important;
-	color: #beee11 !important;
+	background: var(--gr-sale-bg) !important;
+	color: var(--gr-sale) !important;
 	font-size: 14px !important;
 	font-weight: 600 !important;
 	line-height: 26px !important;
@@ -551,6 +551,17 @@
 	border-top: none !important;
 	border-radius: 0 0 var(--gr-radius-lg) var(--gr-radius-lg) !important;
 }
+/* (played, but not owned: the card has no head) */
+.queue_and_playtime > .game_area_play_stats:not(.game_area_already_owned ~ *) {
+	margin-top: 8px !important;
+	padding-top: 12px !important;
+	border-top: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+}
+.queue_and_playtime > .game_area_play_stats:not(.game_area_already_owned ~ *) #review_create h2 {
+	padding-top: 0 !important;
+	border-top: 0 !important;
+}
 .game_area_play_stats div,
 .game_area_play_stats .myactivity_block {
 	padding-left: 0 !important;
@@ -572,7 +583,7 @@
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-bg) !important;
 }
-.game_area_play_stats a[class*="btn_"] > span {
+.game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
 	padding: 0 16px !important;
 	background: transparent !important;
 	color: var(--gr-bg) !important;
@@ -663,11 +674,39 @@
 .game_area_description video {
 	border-radius: var(--gr-radius) !important;
 }
+/* titles: sections 18px, cards 15px, cards in the right column 13px */
 .game_area_description h2,
-.block_title,
-.game_area_purchase h2,
 #game_area_description h2,
-.page_content h2 {
+body.app .page_content h2 {
+	color: var(--gr-text) !important;
+	background: none !important;
+	border: none !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.35 !important;
+	text-transform: none !important;
+}
+.game_area_purchase h2,
+.steam_curators_block h2,
+body.app .page_content :is(.game_area_purchase, .steam_curators_block) h2 {
+	color: var(--gr-text) !important;
+	background: none !important;
+	border: none !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.block_title {
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+html:not(.gr-store, .gr-com, .gr-help) :is(.page_content h2, .block_title) {
 	color: var(--gr-text-3) !important;
 	background: none !important;
 	border: none !important;
@@ -693,6 +732,10 @@
 	font-weight: 500 !important;
 	letter-spacing: 0 !important;
 	text-transform: none !important;
+}
+.game_page_autocollapse_readmore.gr-caps {
+	display: block !important; /* the capital first letter needs a block */
+	text-align: center;
 }
 .game_page_autocollapse_readmore:hover {
 	color: var(--gr-text) !important;
@@ -730,7 +773,10 @@
 }
 .sysreq_contents strong {
 	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
 	font-weight: 500 !important;
+	text-transform: none !important;
 }
 
 /* --- Right column ---------------------------------------------------------------------- */
@@ -817,7 +863,7 @@
 #ReportAppBtn > span {
 	padding: 0 9px !important;
 }
-#ReportAppBtn img {
+#ReportAppBtn :is(img, .ico16) {
 	filter: grayscale(1) brightness(1.6);
 	opacity: 0.75;
 }
@@ -918,7 +964,9 @@
 }
 .details_block b {
 	color: var(--gr-text-3) !important;
-	font-weight: 500 !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	text-transform: none !important;
 }
 .details_block a:not(.linkbar) {
 	color: var(--gr-accent) !important;
@@ -929,7 +977,7 @@
 	padding-top: 8px !important;
 	border-top: 1px solid var(--gr-border);
 }
-.details_block a.linkbar {
+.details_block .linkbar {
 	box-sizing: border-box;
 	display: flex !important;
 	align-items: center;
@@ -1029,10 +1077,10 @@ a.communitylink_achievement_more,
 	align-items: center;
 	height: 26px !important;
 	padding: 0 8px !important;
-	background: #4c6b22 !important;
+	background: var(--gr-sale-bg) !important;
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: #beee11 !important;
+	color: var(--gr-sale) !important;
 	font-size: 14px !important;
 	font-weight: 600 !important;
 	line-height: 26px !important;
@@ -1131,13 +1179,30 @@ a.communitylink_achievement_more,
 }
 
 /* React widgets in the right column (Steam Deck, achievements) */
-.game_meta_data > div:not([class]):not([id]) [id*="«"] {
-	margin-bottom: 8px !important;
-	color: var(--gr-text-3) !important;
-	font-size: 12px !important;
+[data-featuretarget="deck-verified-results"] div[id],
+[data-featuretarget="achievements"] .gr-app-side a > div > span:first-child {
+	margin-bottom: 4px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+[data-featuretarget="deck-verified-results"] .gr-app-side a {
+	padding: 6px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+[data-featuretarget="deck-verified-results"] .gr-app-side a:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
 }
 .gr-app-side {
 	box-sizing: border-box;
@@ -1167,6 +1232,76 @@ a.communitylink_achievement_more,
 	box-shadow: none !important;
 	padding-left: 0 !important;
 	padding-right: 0 !important;
+}
+/* its head: the name (with the maker's logo), "Follow" and "See all" */
+.gr-shelf-head {
+	align-items: center !important;
+	margin: 0 0 12px !important;
+}
+.gr-shelf-name,
+.gr-shelf-name a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+/* (the logo again, large and blurred, behind the head) */
+.gr-shelf-head img[class]:not(a img) {
+	display: none !important;
+}
+.gr-shelf-head a > img {
+	border-radius: var(--gr-radius-8);
+}
+/* the scroll track under the row; the arrows at its sides are enough. And the
+   logo's colors, blurred over the whole shelf */
+.gr-app-shelf .carousel > .SliderBody + div,
+.gr-app-shelf > div:has(> canvas) {
+	display: none !important;
+}
+/* nothing else by this maker: "Follow ... and get notified of future releases" */
+.gr-shelf-follow {
+	box-sizing: border-box;
+	margin: 10px 0 10px 8px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-shelf-follow :is(div, span, a) {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-shelf-follow a {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.gr-shelf-empty {
+	box-sizing: border-box;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-shelf-empty > div,
+.gr-shelf-empty > div > div {
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.gr-shelf-empty a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.gr-shelf-empty .FollowButton {
+	margin: 10px 0 0 !important;
 }
 .gr-app-shelf [class*="CapsuleBottomBar"] {
 	background: var(--gr-surface) !important;
@@ -1198,22 +1333,20 @@ a.communitylink_achievement_more,
 	padding-bottom: 10px !important;
 	border-bottom: 1px solid var(--gr-border) !important;
 }
-.gr-rv-top h2 {
-	color: var(--gr-text-3) !important;
-	font-family: var(--gr-font) !important;
-	font-size: 11.5px !important;
-	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase !important;
+.gr-rv-top h2,
+[data-featuretarget="appreviews"] .Panel > h2 {
+	margin: 0 !important;
 }
-.gr-rv-top a {
+.gr-rv-top a,
+[data-featuretarget="appreviews"] .Panel > h2 + span a {
 	margin-left: 14px;
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 	border: 0 !important;
 }
-.gr-rv-top a:hover {
+.gr-rv-top a:hover,
+[data-featuretarget="appreviews"] .Panel > h2 + span a:hover {
 	color: var(--gr-text) !important;
 }
 /* summary: left-aligned, no lines through it; the main score as a card,
@@ -1233,6 +1366,13 @@ a.communitylink_achievement_more,
 	align-items: flex-start !important;
 	text-align: left !important;
 }
+.gr-rv-main > div > div:first-child {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
 .gr-rv-summary .gr-rv-sum:not(.gr-rv-main) {
 	height: 34px !important;
 	padding: 0 14px !important;
@@ -1248,7 +1388,7 @@ a.communitylink_achievement_more,
 }
 .gr-rv-bar > div > button {
 	border: 0 !important;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	outline: none !important;
 	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
@@ -1267,7 +1407,7 @@ a.communitylink_achievement_more,
 .gr-rv-bar > div > div {
 	box-sizing: border-box;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 0 12px 12px 12px !important;
+	border-radius: 0 var(--gr-radius-12) var(--gr-radius-12) var(--gr-radius-12) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: var(--gr-shadow) !important;
 	color: var(--gr-text-2) !important;
@@ -1312,7 +1452,7 @@ a.communitylink_achievement_more,
 .gr-rv-bar > div > div button {
 	padding: 4px 12px !important;
 	border: 0 !important;
-	border-radius: 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 600 !important;
@@ -1367,12 +1507,12 @@ a.communitylink_achievement_more,
 }
 .gr-rv-heading {
 	margin-bottom: 4px;
-	color: var(--gr-text-3) !important;
+	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 11.5px !important;
+	font-size: 15px !important;
 	font-weight: 600 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
 }
 
 /* review card: author on top, then the verdict and the review (Valve: a
@@ -1443,7 +1583,7 @@ a.communitylink_achievement_more,
 	flex: none;
 	width: 36px !important;
 	height: 36px !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 }
@@ -1463,7 +1603,7 @@ a.communitylink_achievement_more,
 .gr-rv-compact .gr-rv-verdict {
 	width: 28px !important;
 	height: 28px !important;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 }
 .gr-rv-compact .gr-rv-verdict svg {
 	width: 16px !important;
@@ -1505,11 +1645,38 @@ a.communitylink_achievement_more,
 	margin-top: 12px;
 	padding: 0 !important;
 }
+/* "Early Access Review", before it: a blue badge */
+.gr-rv-early {
+	display: inline-block;
+	box-sizing: border-box;
+	width: fit-content;
+	margin: 0 0 6px !important;
+	padding: 2px 9px !important;
+	border: 0 !important;
+	border-radius: 999px;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	line-height: 16px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.gr-rv-posted,
 .gr-rv-posted * {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 11.5px !important;
-	letter-spacing: 0.02em !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* number of comments */
+.gr-rv-card div.Focusable:has(> svg) {
+	color: var(--gr-text-3) !important;
+}
+.gr-rv-card div.Focusable > svg,
+.gr-rv-card div.Focusable > svg * {
+	fill: currentColor !important;
 }
 .gr-rv-text,
 .gr-rv-text * {
@@ -1577,7 +1744,7 @@ a.communitylink_achievement_more,
 	margin: 10px 0 0 !important;
 	padding: 10px 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-2) !important;
 }
 .gr-rv-specs > div {
@@ -1596,7 +1763,7 @@ a.communitylink_achievement_more,
 /* --- "Give an Award" dialog ---------------------------------------------------------- */
 .gr-award {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 16px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
@@ -1632,7 +1799,7 @@ a.communitylink_achievement_more,
 }
 .gr-award-grid > button {
 	border: 1px solid transparent !important;
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 	background: transparent !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
@@ -1760,7 +1927,7 @@ a.communitylink_achievement_more,
 .game_area_features_list_ctn details summary * {
 	background-color: transparent !important;
 }
-.game_area_play_stats a[class*="btn_"] * {
+.game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) * {
 	color: var(--gr-bg) !important;
 }
 /* "relevant to you" reasons: keep the icons inside the card */
@@ -1807,7 +1974,7 @@ a.communitylink_achievement_more,
 .recommendation_reasons a.similarapp img {
 	display: block;
 	margin-bottom: 4px;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 }
 .recommendation_reasons a.similarapp br {
 	display: none;
@@ -1836,7 +2003,7 @@ a.communitylink_achievement_more,
 	margin: 8px 0 0 !important;
 	padding: 10px 12px 10px 40px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	color: var(--gr-text-2) !important;
@@ -1910,7 +2077,7 @@ a.communitylink_achievement_more,
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 1px solid color-mix(in srgb, #66cc33 40%, transparent) !important;
-	border-radius: 13px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: color-mix(in srgb, #66cc33 16%, transparent) !important;
 	color: #8fe360 !important;
 	font-family: var(--gr-font) !important;
@@ -1932,6 +2099,13 @@ a.communitylink_achievement_more,
 #game_area_metascore .logo {
 	display: none !important;
 }
+/* fewer than four achievements: Valve fills up from the left with empty cells */
+[data-featuretarget="achievements"] .gr-app-side a > div > div:has(> div:empty) {
+	grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+[data-featuretarget="achievements"] .gr-app-side a > div > div > div:empty {
+	display: none !important;
+}
 #game_area_metascore .wordmark {
 	display: flex !important;
 	flex-direction: column;
@@ -1944,11 +2118,11 @@ a.communitylink_achievement_more,
 	height: auto !important;
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
 	line-height: 1.2 !important;
-	letter-spacing: 0.08em !important;
-	text-transform: uppercase;
+	letter-spacing: 0 !important;
+	text-transform: capitalize;
 }
 #game_area_metalink a {
 	display: inline-flex;
@@ -1992,7 +2166,7 @@ a.communitylink_achievement_more,
 }
 .package_contents_capsules_ctn img {
 	display: block;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 }
 .game_area_purchase_game_dropdown_selection {
 	display: inline-flex !important;
@@ -2066,7 +2240,7 @@ a.communitylink_achievement_more,
 }
 .game_area_purchase_game_dropdown_menu_item_text {
 	padding: 10px 12px !important;
-	border-radius: 8px 0 0 8px;
+	border-radius: var(--gr-radius-8) 0 0 var(--gr-radius-8);
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
@@ -2074,7 +2248,7 @@ a.communitylink_achievement_more,
 }
 .game_area_purchase_game_dropdown_menu_item_savings {
 	padding: 0 12px 0 8px !important;
-	border-radius: 0 8px 8px 0;
+	border-radius: 0 var(--gr-radius-8) var(--gr-radius-8) 0;
 	color: #a6dc4a !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -2086,7 +2260,7 @@ a.communitylink_achievement_more,
 /* --- Wishlist menu ("Manage", "Remove", categories) ------------------------------- */
 .queue_menu_flyout {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: var(--gr-shadow) !important;
 	overflow: hidden;
@@ -2097,7 +2271,7 @@ a.communitylink_achievement_more,
 }
 .queue_menu_flyout .queue_menu_option {
 	padding: 0 !important;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	background: transparent !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -2118,7 +2292,7 @@ a.communitylink_achievement_more,
    option */
 .queue_menu_flyout button.queue_menu_option {
 	/* (a global button rule made these 999px pills: the hover was a pill) */
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	display: flex !important;
 	align-items: flex-start !important;
 	gap: 10px;
@@ -2220,7 +2394,7 @@ a.communitylink_achievement_more,
 	height: 26px !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 7px !important;
+	border-radius: var(--gr-radius-8) !important;
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 	cursor: pointer;
@@ -2259,10 +2433,10 @@ a.communitylink_achievement_more,
    the agency next to it and content descriptors (when there are any) below
    the agency. (React with hashed classes; .ratings_title and .Agency are the
    readable anchors.) */
-.block:has(> .ratings_title) {
+:where(.gr-p-app) .block:has(> .ratings_title) {
 	padding: 12px 14px !important;
 }
-.block:has(> .ratings_title) > div:not(.ratings_title) {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) {
 	display: grid !important;
 	grid-template-columns: 44px minmax(0, 1fr);
 	align-items: center;
@@ -2270,23 +2444,23 @@ a.communitylink_achievement_more,
 	column-gap: 12px;
 	row-gap: 2px;
 }
-.block:has(> .ratings_title) > div:not(.ratings_title) > div {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div {
 	display: contents !important;
 }
-.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child {
 	grid-column: 1;
 	grid-row: 1 / span 2;
 	width: 44px;
 	height: 44px;
 }
-.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child img {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child img {
 	display: block;
 	width: 44px !important;
 	height: 44px !important;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	object-fit: contain;
 }
-.block:has(> .ratings_title) .Agency {
+:where(.gr-p-app) .block:has(> .ratings_title) .Agency {
 	grid-column: 2;
 	grid-row: 1;
 	align-self: end;
@@ -2295,7 +2469,7 @@ a.communitylink_achievement_more,
 	font-size: 13.5px !important;
 	font-weight: 500 !important;
 }
-.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:nth-child(2) {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:nth-child(2) {
 	grid-column: 2;
 	grid-row: 2;
 	align-self: start;
@@ -2309,7 +2483,7 @@ a.communitylink_achievement_more,
 	box-sizing: border-box;
 	padding: 12px 14px 12px 42px !important;
 	border: 1px solid color-mix(in srgb, #e0a64a 35%, transparent) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: color-mix(in srgb, #e0a64a 8%, transparent) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -2336,7 +2510,7 @@ a.communitylink_achievement_more,
 	position: relative;
 	display: block;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	overflow: hidden;
@@ -2384,14 +2558,14 @@ a.communitylink_achievement_more,
    A rounded stage, rounded thumbnails (the selected one with an accent
    frame, the others dimmed until hovered) and a slim scroll bar. */
 .gr-gal-stage {
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 }
 .gr-gal-strip {
 	gap: 8px !important;
 }
 .gr-gal-thumb {
 	flex: none;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	overflow: hidden;
 	opacity: 0.55;
 	cursor: pointer;
@@ -2402,13 +2576,13 @@ a.communitylink_achievement_more,
 	opacity: 1;
 }
 .gr-gal-thumb img {
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 }
 /* Valve's frame: a 3px light border 3px outside the thumbnail */
 .gr-gal-thumb::after {
 	inset: 0 !important;
 	border: 2px solid var(--gr-accent) !important;
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 }
 .gr-gal-scroll {
 	align-items: center !important;
@@ -2423,7 +2597,7 @@ a.communitylink_achievement_more,
 	width: 28px !important;
 	height: 24px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 7px !important;
+	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-2) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
@@ -2468,7 +2642,7 @@ a.communitylink_achievement_more,
 	left: 18px !important;
 	height: 20px !important;
 	padding: 0 8px !important;
-	border-radius: 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
 	background-image: none !important;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
@@ -2505,13 +2679,13 @@ a.communitylink_achievement_more,
 	color: var(--gr-text-2) !important;
 }
 #review_create .avatar_block img {
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 }
 #game_recommendation {
 	box-sizing: border-box;
 	padding: 12px 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 	background: var(--gr-bg) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -2598,7 +2772,7 @@ a.communitylink_achievement_more,
 }
 
 /* age rating given as text instead of a picture ("All Ages") */
-.block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child:not(:has(img)) > div {
+:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child:not(:has(img)) > div {
 	box-sizing: border-box;
 	display: grid !important;
 	place-items: center;
@@ -2606,7 +2780,7 @@ a.communitylink_achievement_more,
 	height: 44px !important;
 	padding: 2px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 10px !important;
@@ -2617,35 +2791,1362 @@ a.communitylink_achievement_more,
 }
 
 /* --- Small labels and buttons Valve still paints blue ----------------------------- */
-/* "Follow" on developer / publisher shelves ("More from ...") */
-.FollowButton {
-	background: var(--gr-surface-3) !important;
-	background-image: none !important;
-	border-color: var(--gr-border) !important;
-	color: var(--gr-text) !important;
+/* "Follow" and "See all" on the shelves ("More from ...", "More like ...") */
+.FollowButton,
+.gr-shelf-head a.gr-shelf-all {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	height: 32px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	min-height: 0 !important;
 }
-.FollowButton:hover {
-	background: color-mix(in srgb, var(--gr-text) 10%, var(--gr-surface-3)) !important;
+.FollowButton,
+.FollowButton.FollowButton.FollowButton .FollowBtnText,
+.gr-shelf-head a.gr-shelf-all {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.FollowButton:hover,
+.gr-shelf-head a.gr-shelf-all:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
 }
 /* the reason above a DLC ("Recommended") */
 .dlc_highlight_reason {
+	padding: 2px 8px !important;
 	background: color-mix(in srgb, var(--gr-accent) 18%, var(--gr-surface-3)) !important;
 	color: var(--gr-accent) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
-/* Steam Awards banner ("Winner", the award's name) */
-[class*="steamawards"][class*="_app_banner_winner"] {
-	background: color-mix(in srgb, var(--gr-accent) 22%, var(--gr-surface-3)) !important;
+
+/* --- Banners between the blocks: no pictures, no colors of their own -------------------------- */
+/* "Downloadable content", "Demo", "Soundtrack", "This is a mod" (violet, green, blue) */
+.game_area_bubble {
+	margin: 0 0 12px !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.game_area_bubble h1,
+.game_area_bubble h2 {
+	margin: 0 0 2px !important;
+	padding: 0 !important;
 	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.game_area_bubble .content {
+	padding: 0 !important;
+}
+.game_area_bubble p {
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	line-height: 1.5 !important;
+}
+.game_area_bubble a {
+	color: var(--gr-text) !important;
+}
+/* "Check out the entire ... franchise" */
+.franchise_notice .background_image {
+	display: none !important;
+}
+/* Steam Awards the game has won: every year another picture and type face */
+[class*="steamawards"][class*="_app_square_ctn"],
+a[class*="steamawards"][class*="_app_banner_ctn"] {
+	box-sizing: border-box !important;
+	display: block !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 0 12px !important;
+	padding: 14px 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	text-align: left !important;
+}
+[class*="steamawards"][class*="_app_"] {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+[class*="steamawards"][class*="_app_banner_event"] {
+	justify-content: flex-start !important;
+	gap: 5px;
+	margin: 0 0 2px !important;
+}
+[class*="steamawards"]:is([class*="_app_banner_awardstitle"], [class*="_app_banner_year"], [class*="_app_banner_event"]),
+.steamawards_app_banner_event.steamawards_app_banner_event * {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+[class*="steamawards"][class*="_app_banner_contents"] {
+	display: block !important;
+	height: auto !important;
+}
+[class*="steamawards"][class*="_app_banner_left"] {
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: left !important;
+}
+[class*="steamawards"]:is([class*="_app_banner_right"], [class*="_app_banner_trophy"], [class*="_app_banner_image"]) {
+	display: none !important;
 }
 [class*="steamawards"][class*="_app_banner_header"] {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+.steamawards_app_banner_contents .award_title span {
+	color: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+}
+.steamawards_app_banner_contents .award_title br {
+	display: none;
+}
+[class*="steamawards"][class*="_app_banner_winner"] {
+	display: inline-block;
+	margin: 0 0 6px !important;
+	padding: 2px 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+}
+/* "Steam Deck top played": a picture banner with an orange box */
+[data-featuretarget="deck-topplayed-banner"] > div > div > div {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+[data-featuretarget="deck-topplayed-banner"] a {
+	box-sizing: border-box !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+[data-featuretarget="deck-topplayed-banner"] a > div {
+	flex: 1 1 auto;
+	align-items: flex-start !important;
+}
+[data-featuretarget="deck-topplayed-banner"] a :is(div, span) {
+	width: auto !important;
+	max-width: none !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	text-align: left !important;
+}
+[data-featuretarget="deck-topplayed-banner"] a > div > div:first-child,
+[data-featuretarget="deck-topplayed-banner"] a span {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+/* "Your controller is supported": green */
+[data-featuretarget="store-sidebar-controller-support-info"] a div,
+[data-featuretarget="store-sidebar-controller-support-info"] > div > div > div > div {
+	color: var(--gr-text-2) !important;
+}
+/* colored rings around avatars; the dot and the name say who is online */
+[class*="avatar_block_status"],
+:is(.avatar_block_status_in-game, .avatar_block_status_online, .avatar_block_status_offline, .avatar_block_status_golden) img,
+:is(.friend_block_holder, .friend_activity) .friend_block_avatar,
+:is(.friend_block_holder, .friend_activity) .friend_block_avatar img {
+	background: none !important;
+}
+
+/* --- Bundles and packages ------------------------------------------------------------------------ */
+.gr-p-bundle .page_title_area.game_title_area,
+.gr-p-sub .page_title_area.game_title_area {
+	padding-top: 32px !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) .page_title_area h2.pageheader.pageheader.pageheader {
+	margin: 4px 0 0 !important;
+	padding: 0 !important;
+	font-size: 28px !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) body .page_content .game_description_column h2:is(.no_margin, #game_area_description h2) {
+	margin: 32px 0 12px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) body .page_content .game_area_purchase_game h1 {
+	font-size: 15px !important;
+}
+:is(.bundle_package_item, .package_contents, #package_contents) .tab_item {
+	margin-bottom: 8px !important;
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+}
+:is(.bundle_package_item, .package_contents, #package_contents) .tab_item .tab_item_overlay img {
+	border: 0 !important;
+}
+.package_totals_area {
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	font-family: var(--gr-font) !important;
+}
+.package_totals_row,
+.package_totals_row * {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.package_totals_row .bundle_discount {
+	color: var(--gr-sale) !important;
+}
+.package_totals_row:last-of-type,
+.package_totals_row:last-of-type * {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+/* "Here's what you save by buying this bundle" */
+#package_savings_bar {
+	border-top: 1px solid var(--gr-border);
+	background: none !important;
+}
+#package_savings_bar .savings,
+#package_savings_bar .message {
+	background: none !important;
+	color: var(--gr-sale) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+#package_savings_bar .message {
+	color: var(--gr-text-2) !important;
+	font-weight: 400 !important;
+}
+.package_contents,
+#package_header_container {
+	background: none !important;
+}
+#package_header_container {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+}
+#package_header_container img {
+	width: 100% !important;
+	max-width: 100%;
+	height: auto !important;
+	border-radius: var(--gr-radius-lg);
+}
+/* right column: "Bundle details" with the age rating */
+:is(.gr-p-bundle, .gr-p-sub) .rightcol .block_header h4 {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) .rightcol :is(.details_block, .details_block p, .details_block span) {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) .shared_game_rating {
+	margin: 12px 0 !important;
+	padding: 0 !important;
+	background: none !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:not(:has(*)) {
+	margin-bottom: 4px;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	gap: 6px !important;
+}
+:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:not(:has(*))::before {
+	content: "Metascore:";
+	color: var(--gr-text-3);
+}
+/* "Read related news", QQ groups: a filled bar */
+.details_block .linkbar,
+.block .linkbar {
+	background: none !important;
+	color: var(--gr-text-2) !important;
+}
+.details_block a.linkbar:hover,
+.block a.linkbar:hover {
 	color: var(--gr-text) !important;
 }
-[class*="steamawards"][class*="_app_square_ctn"] {
+
+/* --- Rows and links between the blocks ----------------------------------------------------------- */
+/* DLC list: "in library" and the "..." button stand in the row, before the price (Valve lays them
+   over the name and the price) */
+.gameDlcBlocks .game_area_dlc_row .ds_flag.ds_flag.ds_flag {
+	position: static !important;
+	order: 1;
+	width: auto !important;
+	max-width: none !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.game_area_dlc_row .ds_options {
+	position: static !important;
+	order: 2;
+	flex: none;
+	width: 30px !important;
+	height: 22px !important;
+	padding: 0 !important;
+}
+.game_area_dlc_row .ds_options > div {
+	position: static !important;
+	margin: 0 !important;
+}
+.game_area_dlc_row .game_area_dlc_price {
+	order: 3;
+	margin-left: 0 !important;
+}
+/* "See all updates" under the news */
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child:has(> [role="button"]) {
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+	color: var(--gr-text-3) !important;
+}
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child > div:has(> svg) {
+	width: 14px !important;
+	height: 14px !important;
+	margin: 0 !important;
+}
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child > [role="button"] {
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	background: none !important;
+}
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child > [role="button"]:hover {
+	color: var(--gr-text) !important;
+}
+/* "... is part of an event": a card without the event's art behind it */
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS {
+	box-sizing: border-box;
+	max-width: none !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:first-child:not(:has(a)) {
+	display: none !important;
+}
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > div:first-child a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+}
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > div:first-child > div:last-child {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+}
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > a {
+	padding: 7px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > a:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+/* review graph: two plain panels in one frame */
+.gr-rv-graph {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+	background: var(--gr-surface) !important;
+}
+.gr-rv-graph > div {
+	box-shadow: none !important;
+}
+/* the note about off-topic reviews above it */
+.gr-rv-note {
+	box-sizing: border-box;
+	margin-top: 16px !important;
+	padding: 10px 16px 10px 8px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.gr-rv-author :is(img, div) {
+	background-image: none !important;
+}
+/* "Accessibility features" lines up with the features above it */
+[data-featuretarget="store-sidebar-accessibility-info"] summary > div:first-child {
+	box-sizing: border-box;
+	justify-content: center;
+	width: 20px !important;
+	padding: 0 !important;
+}
+[data-featuretarget="store-sidebar-accessibility-info"] summary > span > span {
+	padding-left: 0 !important;
+}
+[data-featuretarget="store-sidebar-accessibility-info"] ul :is(a, span[id]) {
+	padding-left: 30px !important;
+}
+/* covers of a bundle: no black strip under them */
+.game_area_purchase_game div.package_contents_capsules_ctn,
+.game_area_purchase_game div.bundle_contents_preview {
+	margin: 8px 0 4px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.game_area_purchase_game :is(.bundle_contents_preview_img, .package_contents_capsule a) {
+	border-radius: var(--gr-radius-sm);
+}
+/* the second button of the demo box ("Add to library") is not the main one */
+.game_purchase_action span.btn_blue_steamui {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	height: 36px !important;
+	border: 1px solid var(--gr-border) !important;
+	background: var(--gr-surface-2) !important;
+	cursor: pointer;
+}
+.game_purchase_action span.btn_blue_steamui > span {
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	line-height: 34px !important;
+}
+.game_purchase_action span.btn_blue_steamui:hover {
+	background: var(--gr-surface-3) !important;
+}
+.demo_above_purchase h1 {
+	font-size: 15px !important;
+}
+/* "showing 1 - 5 of 196", "See all" under the DLC list */
+.dlc_footer_element,
+.dlc_footer_element .pulldown {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.dlc_footer_element::first-letter {
+	text-transform: uppercase;
+}
+.dlc_footer_element .pulldown {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5px;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	line-height: inherit !important;
+}
+.dlc_footer_element .pulldown::after {
+	content: "";
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 12px 12px no-repeat;
+}
+.dlc_footer_element:hover .pulldown {
+	color: var(--gr-text) !important;
+}
+.game_area_purchase_game div.package_contents_capsules.package_contents_collapsed::after {
+	background: linear-gradient(to right, transparent 90%, var(--gr-surface)) !important;
+}
+/* links and quotes in reviews */
+.gr-rv-text :is(a, blockquote, div) {
 	border-color: var(--gr-border) !important;
 }
-/* corner flag "On wishlist" on capsules */
-.ds_flag.ds_wishlist_flag {
-	background-color: var(--gr-accent) !important;
+
+/* --- Notices: one neutral card for all of them ----------------------------------------------------
+   Valve paints them red, orange, gold, violet or blue: removed games, VR only, early access, playtest,
+   advanced access, mature content, 3rd-party DRM, the Steam Awards vote. */
+.application_top_info_message,
+.dlc_dependency_callout,
+.notice_box_content,
+.release_notice,
+.mature_content_notice,
+.queue_controls_description,
+:is(.DRM_notice, .VR_warning):not(.game_meta_data *),
+.game_area_purchase_game_wrapper.playtest,
+.early_access_header.early_access_header,
+.early_access_banner.early_access_banner,
+[data-featuretarget="game-notice-vr-required"] > div > div,
+[data-featuretarget="parentappwidget"] > div > div,
+#steam_awards_app_banner a > div {
+	box-sizing: border-box !important;
+	margin: 0 0 12px !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	line-height: 1.5 !important;
+	text-align: left;
+	text-shadow: none !important;
+}
+:is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) :is(b, strong, .title, .notice_box_warning_text) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+:is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice) a {
+	color: var(--gr-text) !important;
+	text-decoration: underline;
+}
+/* the purchase box inside a playtest is the card itself */
+.game_area_purchase_game_wrapper.playtest {
+	padding: 0 !important;
+}
+.game_area_purchase_game_wrapper.playtest > .game_area_purchase_game {
+	margin: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+/* "Advanced access", "Limited launch" above a purchase box */
+.purchase_type_header_wrapper :is(.advanced_access_header, .advanced_access_header_start, .limited_launch_header) {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+}
+.advanced_access_start_desc,
+.advanced_access_start_desc a,
+.game_area_purchase_custom_cart_credit,
+.game_area_purchase_asterisk {
+	color: var(--gr-text-2) !important;
+}
+
+/* early access: title, note, what the developers say */
+.early_access_header.early_access_header .heading {
+	padding: 0 !important;
+	background: none !important;
+}
+.early_access_header.early_access_header .heading h2 {
+	margin: 0 0 2px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.early_access_header.early_access_header .heading p,
+.early_access_header.early_access_header .heading p span {
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+.early_access_header.early_access_header .heading p:not(.subtitle) {
+	margin-top: 4px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.early_access_header.early_access_header .heading p:not(.subtitle) span {
+	color: inherit !important;
+	font-size: inherit !important;
+}
+.early_access_header.early_access_header .heading p a {
+	color: var(--gr-text-2) !important;
+}
+.early_access_header.early_access_header .devnotes {
+	margin-top: 14px;
+	padding: 0 !important;
+	border-top: 1px solid var(--gr-border);
+}
+.early_access_header .devs_say {
+	margin: 12px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-transform: none !important;
+}
+.early_access_header #devnotes_expander,
+.early_access_header #devnotes_expander i {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-style: normal !important;
+	line-height: 1.55 !important;
+}
+.early_access_header #devnotes_expander h3 {
+	margin: 10px 0 2px !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-style: normal !important;
+	font-weight: 600 !important;
+}
+.early_access_header.early_access_header .devnotes .morebutton {
+	right: 0 !important;
+	bottom: 0 !important;
+	box-sizing: border-box;
+	width: auto !important;
+	height: 24px !important;
+	padding: 0 0 0 48px !important;
+	background: linear-gradient(to right, transparent, var(--gr-surface) 40px) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 24px !important;
+	text-transform: none !important;
+}
+.early_access_header.early_access_header .devnotes .morebutton:hover {
+	color: var(--gr-text) !important;
+}
+.early_access_header .leaving_early_access,
+.early_access_header .likely_stale {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+}
+/* "Report bugs and leave feedback": without the big blue bug */
+.early_access_banner.early_access_banner {
+	align-items: center !important;
+	justify-content: space-between;
+	margin: 16px 0 40px !important;
+}
+.early_access_banner .img {
+	display: none !important;
+}
+.early_access_banner p {
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.early_access_banner a {
+	flex: none;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-2) !important;
+}
+.early_access_banner a > span {
+	padding: 0 14px !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.early_access_banner a:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* "This game requires a VR headset": the yellow VR sign becomes a small grey one */
+[data-featuretarget="game-notice-vr-required"] > div > div {
+	align-items: center !important;
+	gap: 14px;
+}
+[data-featuretarget="game-notice-vr-required"] > div > div > div {
+	padding: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+[data-featuretarget="game-notice-vr-required"] > div > div > div:has(> svg) {
+	flex: none;
+	width: 40px !important;
+	height: 40px !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+[data-featuretarget="game-notice-vr-required"] svg {
+	width: 22px !important;
+	color: var(--gr-text) !important;
+}
+[data-featuretarget="game-notice-vr-required"] svg * {
+	fill: currentColor !important;
+}
+
+/* a demo's "Check out the full game" */
+[data-featuretarget="parentappwidget"] > div > div {
+	padding: 14px !important;
+}
+[data-featuretarget="parentappwidget"] img {
+	border-radius: var(--gr-radius-8);
+}
+[data-featuretarget="parentappwidget"] > div > div > div:last-child > a {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+[data-featuretarget="parentappwidget"] > div > div > div:last-child > div {
+	align-items: center !important;
+	gap: 12px;
+}
+[data-featuretarget="parentappwidget"] .tool-tip-source > div {
+	box-sizing: border-box;
+	height: 36px !important;
+	padding: 0 14px 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+[data-featuretarget="parentappwidget"] .tool-tip-source > div:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* "Vote for ... in the Steam Awards" */
+.steam_awards_app_banner_reserved {
+	height: auto !important;
+	min-height: 0 !important;
+}
+#steam_awards_app_banner a {
+	height: auto !important;
+	margin: 0 !important;
+}
+#steam_awards_app_banner a > div::before,
+#steam_awards_app_banner a > div::after {
+	display: none !important;
+}
+#steam_awards_app_banner a > div {
+	align-items: center !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+#steam_awards_app_banner a > div > div:first-child:not(:has(*)),
+#steam_awards_app_banner a > div > div:has(> img) {
+	display: none !important;
+}
+#steam_awards_app_banner a > div > div:has(> div) {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+#steam_awards_app_banner a > div > div:has(> div) > div,
+#steam_awards_app_banner a > div > div:has(> div) > div span {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.5 !important;
+	opacity: 1 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+#steam_awards_app_banner a > div > div:has(> div) > div:nth-child(2),
+#steam_awards_app_banner a > div > div:has(> div) > div:nth-child(2) span {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	white-space: normal;
+}
+#steam_awards_app_banner a > div > div:not(:first-child, :has(*)) {
+	box-sizing: border-box;
+	flex: none;
+	height: 36px !important;
+	padding: 0 18px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 34px !important;
+	text-transform: none !important;
+}
+#steam_awards_app_banner a:hover > div > div:not(:first-child, :has(*)) {
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Live broadcast on top of the page: a card; the maker's pictures left and right of the video stay
+   away ---------------------------------------------------------------------------------------------- */
+.broadcast_brd_ctn_trgt {
+	box-sizing: border-box !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+.embeddable_ctn_trgt > div:not(:has(.video_placeholder_trgt), .viewer_bar) > div > img {
+	display: none !important;
+}
+.embeddable_ctn_trgt {
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+}
+.embeddable_ctn_trgt .viewer_bar {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.embeddable_ctn_trgt .viewer_bar :is(a, .viewer_count) {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.embeddable_ctn_trgt .viewer_bar a:hover {
+	color: var(--gr-text) !important;
+}
+.bordered_title_trgt {
+	margin-bottom: 10px !important;
+	color: var(--gr-text) !important;
+}
+.bordered_title_trgt > div {
+	font-family: var(--gr-font) !important;
+	letter-spacing: 0 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+}
+.bordered_title_trgt > div:first-child {
+	box-sizing: border-box !important;
+	height: 22px !important;
+	padding: 0 9px 0 20px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: radial-gradient(circle, #e5484d 3px, transparent 3.7px) 7px center / 8px 8px no-repeat, var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 22px !important;
+}
+.bordered_title_trgt > div:first-child + div {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+}
+.bordered_title_trgt .tool-tip-source > div {
+	filter: grayscale(1) brightness(1.6);
+}
+
+/* --- Rare states of the older blocks ---------------------------------------------------------------- */
+.game_area_purchase_game b,
+.game_area_offsite_purchase b,
+.game_purchase_masterdiscount_description b {
+	color: var(--gr-text) !important;
+}
+.game_area_purchase_game_dropdown_menu_item_savings,
+.package_totals_area .price.bundle_discount {
+	color: var(--gr-sale) !important;
+}
+.game_area_purchase_game_dropdown_menu_items_container tr:hover {
+	background: var(--gr-surface-3) !important;
+}
+/* table with a game's prices of the last weeks */
+.game_purchase_price_history td {
+	border-bottom: 1px solid var(--gr-border);
+	background: none !important;
+}
+.game_purchase_price_history tbody {
+	color: var(--gr-text-2) !important;
+}
+.game_area_already_owned .master_sub {
+	background: var(--gr-surface-3) !important;
+}
+.discselect_tabs {
+	display: flex !important;
+	gap: 4px;
+	background: none !important;
+}
+.discselect_tab {
+	margin: 0 !important;
+	padding: 5px 12px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.discselect_tab:hover {
+	color: var(--gr-text) !important;
+}
+.discselect_tab.active {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+.app_tag_adjust {
+	color: var(--gr-text-3) !important;
+}
+.app_tag_adjust:hover {
+	color: var(--gr-text) !important;
+}
+.app_tag_modal_beta_callout,
+.app_tag_modal_beta_callout a {
+	color: var(--gr-text-2) !important;
+}
+:is(.app_report_dialog_reason, .app_embed_dialog_description) {
+	box-shadow: none !important;
+}
+.dq_customize_new {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.steam_curator_followed_text.not_recommended,
+.steam_curator_followed_text.not_recommended * {
+	color: #e08a6a !important;
+}
+.steam_curator_followed_text.informational,
+.steam_curator_followed_text.informational * {
+	color: #cdb35c !important;
+}
+.friend_blocks_twoxtwo .friend_block_holder:hover {
+	border-radius: var(--gr-radius-8);
+	background: var(--gr-hover) !important;
+}
+.glance_details img:hover,
+.item_store_overlay_link:hover {
+	border-color: var(--gr-text-3) !important;
+}
+/* Valve's blue buttons and links keep their quiet color while hovered */
+.glance_ctn .more_btn,
+.glance_ctn .more_btn:hover,
+.game_description_column .block .block_header .right a,
+.game_description_column .block .block_header .right a:hover,
+.communitylink_achievement.communitylink_achivement_plusmore,
+.communitylink_achievement.communitylink_achivement_plusmore:hover,
+.rightcol.game_meta_data .action_btn,
+.rightcol.game_meta_data .action_btn:hover,
+.game_area_demo_btn,
+.game_area_demo_btn:hover,
+.game_area_wishlist_btn,
+.game_area_wishlist_btn:hover,
+.series_seasons .season_name .tab_content:hover {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+}
+:is(.glance_ctn .more_btn, .block_header .right a, .communitylink_achivement_plusmore, .action_btn, .game_area_demo_btn, .game_area_wishlist_btn, .series_seasons .season_name .tab_content):hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.dlc_footer_element.dlc_footer_element,
+.dlc_footer_element.dlc_footer_element:hover,
+.game_area_details_specs a.name:hover {
+	background: none !important;
+}
+
+/* discovery queue: "Next in queue" (gold) */
+.btn_next_in_queue {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent) !important;
+	overflow: hidden;
+}
+.btn_next_in_queue .next_in_queue_content,
+.btn_next_in_queue:hover .next_in_queue_content {
+	background: none !important;
+}
+.btn_next_in_queue:hover {
+	filter: brightness(1.08);
+}
+.btn_next_in_queue span {
 	color: var(--gr-bg) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 600 !important;
+	text-shadow: none !important;
+}
+.btn_next_in_queue span .queue_sub_text {
+	color: color-mix(in srgb, var(--gr-bg) 75%, transparent) !important;
+	font-weight: 400 !important;
+}
+
+/* --- Age check and content warning before a game's page ----------------------------------------------- */
+#app_agegate,
+#agegate_box {
+	box-sizing: border-box !important;
+	max-width: 620px;
+	margin: 56px auto 96px !important;
+	padding: 28px 32px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 400 !important;
+	text-align: center;
+}
+#app_agegate .agegate_text_container,
+#app_agegate .agegate_text_container.btns {
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+#app_agegate .agegate_text_container.btns {
+	margin-top: 22px !important;
+}
+#app_agegate .img_ctn {
+	margin: 0 0 20px !important;
+}
+#app_agegate .agegate_text_container .img_ctn img {
+	width: 100% !important;
+	max-width: 340px !important;
+	height: auto !important;
+	border-radius: var(--gr-radius);
+	background: none !important;
+	box-shadow: none !important;
+}
+html body #app_agegate h2,
+html body #agegate_box h2 {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.45 !important;
+}
+#app_agegate :is(p, .note, .preferences, .agegate_content_descriptors, .agegate_content_descriptors_notes, .agegate_birthday_desc),
+#agegate_disclaim {
+	margin: 10px 0 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+#app_agegate :is(.note, .preferences),
+#app_agegate > .agegate_text_container > p:last-child,
+#agegate_disclaim {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+#app_agegate :is(.preferences, p) a {
+	color: var(--gr-text-2) !important;
+}
+#app_agegate :is(.preferences, p) a:hover {
+	color: var(--gr-text) !important;
+}
+#app_agegate .agegate_tags {
+	width: auto !important;
+	margin: 12px 0 0 !important;
+}
+#app_agegate :is(span.content_descriptor, .app_tag) {
+	margin: 4px 2px 0 !important;
+	padding: 3px 10px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+}
+#app_agegate .agegate_birthday_selector,
+#app_agegate .agegate_age_validation {
+	max-width: none !important;
+	margin: 18px 0 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.main_content_ctn:has(> #app_agegate) {
+	border: 0 !important;
+	background: none !important;
+}
+#app_agegate select,
+#agegate_box select {
+	display: inline-block !important;
+	width: auto !important;
+	height: 34px !important;
+	margin: 10px 2px 0 !important;
+	padding: 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+#app_agegate select option,
+#agegate_box select option {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+}
+#agegate_box input[type="submit"] {
+	height: 34px !important;
+	padding: 0 16px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+	font-family: var(--gr-font) !important;
+	font-weight: 600 !important;
+}
+#app_agegate .agegate_btn_ctn {
+	gap: 8px !important;
+	justify-content: center !important;
+}
+#app_agegate .agegate_btn_ctn .button_spacer {
+	display: none !important;
+}
+#app_agegate #view_product_page_btn {
+	background: var(--gr-accent) !important;
+}
+#app_agegate #view_product_page_btn > span {
+	background: none !important;
+	color: var(--gr-bg) !important;
+}
+/* its questions ("Always show products with ...?") */
+.agegate_wizard {
+	max-width: none !important;
+	margin: 20px 0 0 !important;
+	padding: 16px 0 0 !important;
+	border-top: 1px solid var(--gr-border);
+	border-radius: 0 !important;
+	background: none !important;
+}
+.agegate_wizard::after {
+	display: none !important;
+}
+.agegate_wizard_preference_option {
+	padding: 12px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+.agegate_wizard_preference_option .question span {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+#agegate_wizard_done {
+	border-radius: var(--gr-radius);
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Soundtracks and videos --------------------------------------------------------------------------- */
+.music_album_track_listing_table {
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px !important;
+}
+.music_album_track_ctn {
+	padding: 8px 6px !important;
+	border-bottom: 1px solid var(--gr-border);
+	background: none !important;
+}
+.music_album_track_ctn:hover {
+	background: var(--gr-hover) !important;
+}
+.music_album_track_name {
+	color: var(--gr-text) !important;
+}
+.music_album_track_number,
+.music_album_track_duration,
+.music_album_track_name_other_language {
+	color: var(--gr-text-3) !important;
+	font-variant-numeric: tabular-nums;
+}
+.album_metadata_chunk_name,
+.widestore .album_metadata_chunk_name {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	text-transform: none !important;
+}
+.album_metadata_chunk_contents {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+}
+/* products without any features leave an empty card */
+#category_block:not(:has(.game_area_details_specs_ctn, .label, summary, img, svg, .DRM_notice, .anticheat_section)) {
+	display: none !important;
+}
+
+/* --- Narrow windows ------------------------------------------------------------------------------------- */
+@media (max-width: 910px) {
+	.glance_ctn {
+		padding: 0 !important;
+	}
+	.glance_ctn .glance_tags_ctn {
+		margin-bottom: 18px !important;
+	}
+	/* "- 93% of the 13,451 user reviews ...": one line, not three with a gap */
+	.user_reviews_summary_row .summary {
+		max-height: 18px;
+		overflow: hidden;
+	}
+	.user_reviews_summary_row .responsive_reviewdesc {
+		color: var(--gr-text-3) !important;
+	}
+}
+/* hidden achievements: a "?" on blue-grey */
+.gr-app-side [style*="--icon-size"] > .gr-app-noicon {
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 22px !important;
+}
+/* lines in the table of languages, and above the reviews */
+#languageTable :is(tr, td, th) {
+	border-color: var(--gr-border) !important;
+}
+.review_ctn {
+	border: 0 !important;
+}
+/* "Major update", "News" on event cards; "Recent reviews" */
+.OtherEvents_EventCtn *,
+.gr-rv-sum * {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* "Bundle" after the name of a bundle */
+.game_area_purchase_game .bundle_label,
+.bundle_label {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+/* accessibility features, once they are opened */
+.game_area_features_list_ctn span[class$="-"] {
+	background-color: transparent !important;
+}
+/* the wide card in "More from ...": what stands next to its picture */
+.TwoWidthSideInfo {
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+}
+.TwoWidthSideInfo :is(div, span) {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.TwoWidthSideInfo > div:first-child:not(.WidgetTag) {
+	padding: 2px 9px !important;
+	border-radius: 999px;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+}
+/* Steam's banner "Includes Steam Workshop" */
+.game_page_autocollapse > div > a[href*="/workshop"] > img {
+	border-radius: var(--gr-radius-12);
+	filter: grayscale(1) brightness(0.7);
+}
+/* inside of a review: quotes, links to videos; the star before the note about them */
+.gr-rv-content blockquote {
+	border-color: var(--gr-border) !important;
+}
+.gr-rv-content [class$="-"] {
+	border-bottom-style: none;
+	font-weight: 400;
+}
+.gr-rv-note > div:not(:has(*)):first-child:not(:last-child) {
+	color: var(--gr-text-3) !important;
+	font-size: 34px !important;
+}
+/* (882px wide, which leaves it indented in windows of a middle width) */
+[data-featuretarget="store-sale-crosspromo"] > div > div > div > div {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+/* narrow windows: "Explore event" once more under the event */
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:last-child:not(:nth-child(-n + 2)) > a:only-child {
+	display: none !important;
+}
+/* narrow windows: Steam centers the scores of the reviews under each other */
+@media (max-width: 910px) {
+	.gr-rv-top {
+		gap: 6px;
+	}
+	.gr-rv-top > span {
+		flex-wrap: wrap;
+		gap: 4px 18px !important;
+	}
+	.gr-rv-top > span > a {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.gr-rv-summary {
+		align-items: stretch !important;
+		gap: 8px !important;
+	}
+	.gr-rv-summary > .gr-rv-main {
+		align-items: flex-start !important;
+		padding: 14px !important;
+	}
+	.gr-rv-summary > div:not(.gr-rv-main) {
+		width: auto !important;
+	}
 }

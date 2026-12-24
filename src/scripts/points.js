@@ -1,11 +1,11 @@
 /*
  * Points shop (store.steampowered.com/points): a Graphite page on top of
- * Valve's React shop (Graphite 2.0, included into shell.js).
+ * Valve's React shop (included into web-recolor.js).
  *
- * - Steam's comic banner becomes a banner of its own: title, balance with the
- *   points coin, links, and a slanted mosaic of the items currently in the shop.
+ * - Steam's comic banner becomes a plain page header: title, balance with the
+ *   points coin, links.
  * - The shop's left menu column becomes a row of category chips under the
- *   banner (they click the original links, so the shop's own routing stays),
+ *   header (they click the original links, so the shop's own routing stays),
  *   and the content gets the full width.
  * - Item cards, rows and featured sections get Graphite surfaces.
  *
@@ -20,48 +20,30 @@
 	// Steam's label next to the balance (menu column and item dialog)
 	const BALANCE = /^(ihre punkte|ihr guthaben|your points|your balance|tus puntos|tu saldo|vos points|votre solde|point\(s\) restant\(s\)|ваши очки|ваш баланс)$/i;
 	const css = `
-		html:not(.gr-ps-off) [data-gr-ps="banner"], html:not(.gr-ps-off):has(.gr-ps-cats) [data-gr-ps="nav"] { display: none !important; }
+		html:not(.gr-ps-off) [data-gr-ps="banner"], html.gr-ps-on:not(.gr-ps-off) [data-gr-ps="nav"] { display: none !important; }
 		html.gr-ps-off .gr-ps-hero, html.gr-ps-off .gr-ps-cats { display: none !important; }
 		/* one wide, centred column instead of menu + 1070px column */
 		[data-gr-ps="layout"] { justify-content: center !important; position: relative; z-index: 0; background: var(--gr-bg) !important; }
 		/* banner and chips as wide as Steam's sections (fixed width, measured) */
-		.gr-ps-hero, .gr-ps-cats { width: var(--gr-ps-w, 100%); max-width: 100%; box-sizing: border-box; flex: none; }
+		.gr-ps-hero, .gr-ps-cats { width: var(--gr-ps-w, 100%); max-width: 100%; margin-inline: auto !important; box-sizing: border-box; flex: none; }
 		[data-gr-ps="main"], [data-gr-ps="main"] > div { box-sizing: border-box; width: 100% !important; max-width: 1240px !important; }
 		[data-gr-ps="main"] { flex: 1 1 auto !important; margin: 0 auto !important; padding: 0 24px !important; }
 
-		/* banner */
-		.gr-ps-hero { position: relative; box-sizing: border-box; height: 300px; margin: 24px 0 18px; border: 1px solid var(--gr-border); border-radius: 16px; overflow: hidden; font-family: var(--gr-font); color: var(--gr-text);
-			background: radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--gr-accent) 26%, transparent) 0%, transparent 60%), radial-gradient(60% 90% at 0% 100%, color-mix(in srgb, var(--gr-accent) 10%, transparent) 0%, transparent 70%), var(--gr-surface-2); }
-		.gr-ps-mosaic { position: absolute; top: -70px; right: -60px; width: 70%; height: 460px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; transform: rotate(-10deg); pointer-events: none;
-			-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%); mask-image: linear-gradient(to right, transparent 0%, #000 38%); }
-		.gr-ps-mosaic span { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.04); box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
-		.gr-ps-mosaic span:nth-child(5n+2), .gr-ps-mosaic span:nth-child(5n+4) { transform: translateY(46px); }
-		.gr-ps-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-		.gr-ps-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--gr-surface-2) 96%, transparent) 0%, color-mix(in srgb, var(--gr-surface-2) 70%, transparent) 42%, transparent 70%); }
-		.gr-ps-hero-text { position: relative; z-index: 1; box-sizing: border-box; height: 100%; max-width: 560px; padding: 34px 36px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
-		.gr-ps-kicker { color: var(--gr-accent); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-		.gr-ps-hero h1 { margin: 0; color: var(--gr-text); font-size: 34px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; text-transform: none; }
-		.gr-ps-hero p { margin: 0 0 6px; color: var(--gr-text-2); font-size: 14px; line-height: 1.5; }
-		.gr-ps-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-		.gr-ps-balance { height: 40px; box-sizing: border-box; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(11,11,13,.55); border: 1px solid rgba(255,255,255,.1); }
-		/* (narrow windows: Steam doesn't have the balance on every page there) */
+		/* page header: title and lead on the left, balance and links on the right */
+		.gr-ps-hero { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px 32px; margin: 12px 0 22px; font-family: var(--gr-font); color: var(--gr-text); }
+		.gr-ps-hero-text { flex: 1 1 380px; min-width: 0; }
+		.gr-ps-hero h1 { margin: 0; color: var(--gr-text); font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-transform: none; }
+		.gr-ps-hero p { max-width: 620px; margin: 6px 0 0; color: var(--gr-text-2); font-size: 14px; line-height: 1.5; }
+		.gr-ps-actions { flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+		.gr-ps-balance { height: 36px; box-sizing: border-box; padding: 0 14px 0 7px; display: flex; align-items: center; gap: 7px; border-radius: 999px; background: var(--gr-surface); border: 1px solid var(--gr-border); }
 		.gr-ps-balance:not(.gr-known) { display: none; }
-		.gr-ps-balance svg { width: 26px; height: 26px; flex: none; }
-		.gr-ps-balance b { color: var(--gr-text); font-size: 17px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+		.gr-ps-balance svg { width: 22px; height: 22px; flex: none; }
+		.gr-ps-balance b { color: var(--gr-text); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 		.gr-ps-balance span { color: var(--gr-text-3); font-size: 12.5px; }
-		.gr-ps-hero a.gr-ps-btn { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: var(--gr-text) !important; font-size: 13px; font-weight: 500; text-decoration: none; transition: background .15s ease; }
-		.gr-ps-hero a.gr-ps-btn:hover { background: rgba(255,255,255,.14); }
-		/* category pages: compact, the category as title */
-		.gr-ps-hero.gr-ps-compact { height: 210px; }
-		.gr-ps-compact .gr-ps-hero-text { padding: 26px 32px; }
-		.gr-ps-compact h1 { font-size: 28px; }
+		.gr-ps-hero a.gr-ps-btn { height: 36px; box-sizing: border-box; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--gr-surface-2); border: 1px solid var(--gr-border); color: var(--gr-text-2) !important; font-size: 12.5px; font-weight: 500; text-decoration: none; transition: background .15s ease, color .15s ease; }
+		.gr-ps-hero a.gr-ps-btn:hover { background: var(--gr-surface-3); color: var(--gr-text) !important; }
+		/* category pages: the category as title, no lead */
 		.gr-ps-compact p { display: none; }
-		.gr-ps-compact .gr-ps-mosaic { top: -110px; }
-		/* narrow windows: the items stay clear of the text */
-		@media (max-width: 910px) {
-			.gr-ps-mosaic { -webkit-mask-image: linear-gradient(to right, transparent 52%, #000 90%); mask-image: linear-gradient(to right, transparent 52%, #000 90%); }
-			.gr-ps-hero p { max-width: 400px; }
-		}
 
 		/* category chips (the shop's menu) */
 		.gr-ps-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 26px; font-family: var(--gr-font); }
@@ -70,22 +52,33 @@
 		.gr-ps-cats input { box-sizing: border-box; width: 240px; height: 32px; margin-left: auto; padding: 0 13px; border: 1px solid var(--gr-border); border-radius: 999px; outline: none; background: var(--gr-surface-2); color: var(--gr-text); font: inherit; font-size: 12.5px; }
 		.gr-ps-cats input:focus { border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent); }
 		.gr-ps-cats button:hover { background: var(--gr-surface-3, #1c1c22); color: var(--gr-text); }
-		.gr-ps-cats button.gr-on { border-color: transparent; background: var(--gr-text); color: var(--gr-bg); font-weight: 600; }
+		.gr-ps-cats button.gr-on { border-color: transparent; background: var(--gr-accent-soft); color: var(--gr-accent); font-weight: 500; }
 
-		/* featured sections: dark cards instead of blue-tinted banners */
+		/* featured sections: a title and the items, like the rows; no artwork behind them */
 		[data-gr-ps="feature"] > * { align-self: flex-start !important; }
-		[data-gr-ps="feature"] { flex-direction: column !important; align-items: stretch !important; gap: 14px; border: 1px solid var(--gr-border) !important; border-radius: 16px !important; overflow: hidden; box-shadow: none !important; }
-		[data-gr-ps="featuretitle"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.02em !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+		[data-gr-ps="feature"] { flex-direction: column !important; align-items: stretch !important; gap: 8px; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+		[data-gr-ps="feature"] > div:empty { display: none !important; }
+		[data-gr-ps="feature"] > .Panel:first-of-type, [data-gr-ps="feature"] > .Panel:not(:last-child) { margin-bottom: 0 !important; }
 
-		/* rows: title, "show all", line, arrows */
-		[data-gr-ps="rowtitle"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: -.01em !important; text-transform: none !important; }
+		/* titles and "see all" of sections and rows */
+		[data-gr-ps-in] { position: relative !important; left: -5px !important; }
+		[data-gr-ps="featuretitle"], [data-gr-ps="rowtitle"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 18px !important; font-weight: 650 !important; letter-spacing: -.01em !important; line-height: 26px !important; text-transform: none !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
 		[data-gr-ps="pill"] { height: 26px; padding: 0 10px !important; border: 0 !important; border-radius: 999px !important; background: var(--gr-surface-2) !important; background-image: none !important; color: var(--gr-text-2) !important; font-family: var(--gr-font) !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
 		[data-gr-ps="pill"]:hover { background: var(--gr-surface-3, #1c1c22) !important; color: var(--gr-text) !important; }
-		[data-gr-ps="rowline"] { background: var(--gr-border) !important; opacity: 1 !important; }
+		[data-gr-ps="rowline"] { background: none !important; }
 
 		/* item cards */
-		[data-gr-ps="card"] { border: 1px solid var(--gr-border) !important; border-radius: 12px !important; overflow: hidden; background: var(--gr-surface-2) !important; box-shadow: none !important; transition: transform .18s ease, border-color .18s ease, background .18s ease !important; }
-		[data-gr-ps="card"]:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important; background: var(--gr-surface-3, #1c1c22) !important; }
+		[data-gr-ps="card"] { border: 1px solid var(--gr-border) !important; border-radius: var(--gr-radius-12) !important; overflow: hidden; background: var(--gr-surface) !important; box-shadow: none !important; transition: border-color .18s ease, background .18s ease !important; }
+		[data-gr-ps="card"]:hover { border-color: color-mix(in srgb, var(--gr-text) 18%, transparent) !important; background: var(--gr-surface-2) !important; }
+		/* (the picture stands on the card, without a blue or golden glow, and no
+		   sheen runs over it) */
+		[data-gr-ps="card"] > div { background-image: none !important; }
+		[data-gr-ps="card"] img { background-color: transparent !important; }
+		[data-gr-ps="card"] > div:last-child:empty { display: none !important; }
+		[data-gr-ps="cardinfo"] div { letter-spacing: 0 !important; }
+		/* titles and cards on one line: cards have a margin of 5px, rows shift their title by it */
+		[data-gr-ps="feature"] > .Panel:last-child { margin-left: -5px !important; }
+		[data-gr-ps-row] { max-width: 1080px !important; }
 		[data-gr-ps="cardinfo"] { background: transparent !important; background-image: none !important; }
 		[data-gr-ps="cardname"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
 		[data-gr-ps="price"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
@@ -93,7 +86,7 @@
 		/* item dialog (click on an item) */
 		.gr-ps-modal { font-family: var(--gr-font) !important; }
 		.gr-ps-modal .ModalPosition_TopBar { display: none !important; }
-		[data-gr-ps="mcard"] { border: 1px solid var(--gr-border) !important; border-radius: 16px !important; overflow: hidden; background: var(--gr-surface-2) !important; background-image: none !important; box-shadow: 0 24px 64px rgba(0,0,0,.55) !important; }
+		[data-gr-ps="mcard"] { border: 1px solid var(--gr-border) !important; border-radius: var(--gr-radius-lg) !important; overflow: hidden; background: var(--gr-surface-2) !important; background-image: none !important; box-shadow: 0 24px 64px rgba(0,0,0,.55) !important; }
 		[data-gr-ps="mtitle"], [data-gr-ps="mtitle"] * { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.02em !important; text-transform: none !important; }
 		[data-gr-ps="mtype"] { margin-top: 2px; color: var(--gr-text-2) !important; font-size: 14px !important; }
 		[data-gr-ps="mgame"], [data-gr-ps="mgame"] * { color: var(--gr-text-3) !important; font-size: 13px !important; }
@@ -104,16 +97,16 @@
 		[data-gr-ps="mbal"] > div > div:first-child { display: none !important; }
 		[data-gr-ps="mbal"] > div > div:last-child { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 17px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -.01em !important; font-variant-numeric: tabular-nums; }
 		[data-gr-ps="mbal"] > div::after { content: '${T.points}'; color: var(--gr-text-3); font-size: 12.5px; }
-		[data-gr-ps="mprev"] { margin: 4px 0 0 !important; border: 1px solid var(--gr-border) !important; border-radius: 12px !important; overflow: hidden !important; background: var(--gr-bg) !important; }
+		[data-gr-ps="mprev"] { margin: 4px 0 0 !important; border: 1px solid var(--gr-border) !important; border-radius: var(--gr-radius-12) !important; overflow: hidden !important; background: var(--gr-bg) !important; }
 		[data-gr-ps="mprev"] iframe { display: block; width: 200% !important; border: 0 !important; }
 		[data-gr-ps="mlink"] { display: flex; justify-content: flex-end; height: auto !important; margin: 8px 0 14px !important; }
 		[data-gr-ps="mlink"] a { color: var(--gr-text-3) !important; font-size: 12.5px !important; text-decoration: none !important; }
 		[data-gr-ps="mlink"] a:hover { color: var(--gr-accent) !important; }
-		[data-gr-ps="mlist"] { border: 1px solid var(--gr-border) !important; border-radius: 12px !important; overflow: hidden; }
+		[data-gr-ps="mlist"] { border: 1px solid var(--gr-border) !important; border-radius: var(--gr-radius-12) !important; overflow: hidden; }
 		[data-gr-ps="mhead"], [data-gr-ps="mitem"] { margin: 0 !important; padding: 10px 12px !important; background: transparent !important; border-top: 1px solid var(--gr-border) !important; }
 		[data-gr-ps="mhead"] { border-top: 0 !important; background: rgba(255,255,255,.025) !important; }
 		[data-gr-ps="mitem"] { padding-left: 28px !important; }
-		[data-gr-ps="mhead"] > div:first-child, [data-gr-ps="mitem"] > div:first-child { border-radius: 10px !important; border: 0 !important; background: var(--gr-bg) !important; overflow: hidden; }
+		[data-gr-ps="mhead"] > div:first-child, [data-gr-ps="mitem"] > div:first-child { border-radius: var(--gr-radius) !important; border: 0 !important; background: var(--gr-bg) !important; overflow: hidden; }
 		[data-gr-ps="mhead"] > div:first-child img, [data-gr-ps="mitem"] > div:first-child img { object-fit: cover; }
 		[data-gr-ps="mhead"] > div:last-child > div:first-child, [data-gr-ps="mitem"] > div:last-child > div:first-child { color: var(--gr-text) !important; font-size: 13.5px !important; font-weight: 600 !important; }
 		[data-gr-ps="mhead"] > div:last-child > div:last-child, [data-gr-ps="mitem"] > div:last-child > div:last-child { color: var(--gr-text-3) !important; font-size: 12px !important; }
@@ -121,9 +114,9 @@
 		[data-gr-ps="mdesc"] { margin: 0 !important; color: var(--gr-text-2) !important; font-size: 14px !important; line-height: 1.55 !important; }
 		[data-gr-ps="mnote"] { margin: 8px 0 0 !important; color: var(--gr-text-3) !important; font-size: 12.5px !important; }
 		[data-gr-ps="mbtns"] { display: flex !important; flex-direction: row-reverse !important; justify-content: flex-start !important; gap: 8px; margin: 22px 0 0 !important; }
-		[data-gr-ps="mcancel"] { height: 40px !important; margin: 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: 10px !important; background: var(--gr-surface-3, #222227) !important; background-image: none !important; color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
+		[data-gr-ps="mcancel"] { height: 40px !important; margin: 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: var(--gr-radius) !important; background: var(--gr-surface-3, #222227) !important; background-image: none !important; color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
 		[data-gr-ps="mcancel"]:hover { background: color-mix(in srgb, var(--gr-text) 10%, var(--gr-surface-3, #222227)) !important; }
-		[data-gr-ps="mbuy"] { margin: 0 !important; border-radius: 10px !important; overflow: hidden; box-shadow: none !important; }
+		[data-gr-ps="mbuy"] { margin: 0 !important; border-radius: var(--gr-radius) !important; overflow: hidden; box-shadow: none !important; }
 		[data-gr-ps="mbuy"] > div { display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 18px !important; background: var(--gr-accent) !important; background-image: none !important; color: var(--gr-bg) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 700 !important; transition: filter var(--gr-fast) var(--gr-ease); }
 		[data-gr-ps="mbuy"]:hover > div { filter: brightness(1.08); }
 		[data-gr-ps="mbuy"] div { color: var(--gr-bg) !important; font-size: 14px !important; letter-spacing: 0 !important; }
@@ -155,7 +148,6 @@
 	let hero = null;
 	let cats = null;
 	let navBox = null;
-	let narrow = false;
 
 	const menu = (e) => e.querySelectorAll('a[href^="/points/shop"]').length > 5;
 	const items = (e) => [...e.querySelectorAll('[role="button"].Panel')].some((c) => c.querySelector('img'));
@@ -176,20 +168,20 @@
 	};
 	let subtitle = '';
 
-	// "How points work": Steam's explanation stays, framed like the shop (compact
-	// banner with the balance and a way back, the category chips)
+	const HEAD = '<div class="gr-ps-hero-text"><h1></h1><p>' + T.lead + '</p></div>' +
+		'<div class="gr-ps-actions"><div class="gr-ps-balance"><b>–</b><span>' + T.points + '</span></div>' +
+		'<a class="gr-ps-btn" data-gr-how href="/points/howitworks">' + T.how + '</a>' +
+		'<a class="gr-ps-btn" data-gr-history href="/pointssummary/">' + T.history + '</a></div>';
+
+	// "How points work": Steam's explanation stays (web-points.css), framed like
+	// the shop: header with the balance and a way back, the category chips
 	function howBanner() {
 		const main = document.querySelector('[data-gr-ps="main"]');
 		if (!main) return;
 		if (!hero || !hero.isConnected) {
 			hero = document.createElement('section');
 			hero.className = 'gr-ps-hero';
-			hero.innerHTML =
-				'<div class="gr-ps-mosaic" aria-hidden="true"></div>' +
-				'<div class="gr-ps-hero-text"><span class="gr-ps-kicker">' + T.kicker + '</span><h1></h1><p></p>' +
-				'<div class="gr-ps-actions"><div class="gr-ps-balance"><b>–</b><span>' + T.points + '</span></div>' +
-				'<a class="gr-ps-btn" data-gr-how href="/points/howitworks">' + T.how + '</a>' +
-				'<a class="gr-ps-btn" data-gr-history href="/pointssummary/">' + T.history + '</a></div></div>';
+			hero.innerHTML = HEAD;
 			const col = [...main.children].find((c) => c.dataset.grPs !== 'nav') || main;
 			col.prepend(hero);
 		}
@@ -206,7 +198,7 @@
 		const main = document.querySelector('[data-gr-ps="main"]') || document.body;
 		const howBtn = hero && hero.querySelector('[data-gr-how]');
 		if (howBtn) { say(howBtn, T.how); howBtn.setAttribute('href', '/points/howitworks'); }
-		// (near the top: right below our own banner and chips once they are there)
+		// (near the top: right below our own header and chips once they are there)
 		const top = [hero, cats].reduce((y, e) => (e && main.contains(e) ? Math.max(y, e.getBoundingClientRect().bottom) : y), main.getBoundingClientRect().top);
 		const near = (e) => { const r = e.getBoundingClientRect(); return !r.height || r.top < top + 320; };
 		const how = [...main.querySelectorAll('a[href*="howitworks"]')].find((a) => !inBanner(a) && !a.closest('[data-gr-ps="nav"]') && a.getBoundingClientRect().width > 0 && near(a));
@@ -228,43 +220,16 @@
 		if (!hero || !hero.isConnected) {
 			hero = document.createElement('section');
 			hero.className = 'gr-ps-hero';
-			hero.innerHTML =
-				'<div class="gr-ps-mosaic" aria-hidden="true"></div>' +
-				'<div class="gr-ps-hero-text"><span class="gr-ps-kicker">' + T.kicker + '</span><h1></h1><p>' + T.lead + '</p>' +
-				'<div class="gr-ps-actions"><div class="gr-ps-balance"><b>–</b><span>' + T.points + '</span></div>' +
-				'<a class="gr-ps-btn" data-gr-how href="/points/howitworks">' + T.how + '</a>' +
-				'<a class="gr-ps-btn" data-gr-history href="/pointssummary/">' + T.history + '</a></div></div>';
+			hero.innerHTML = HEAD;
 			(old || main.firstElementChild).before(hero);
 		} else if (old && old.previousElementSibling !== hero && old.previousElementSibling !== cats) old.before(hero);
-		// start page: the full banner; a category: compact, its name as the title
+		// start page: the shop's name; a category: its own
 		let path = location.pathname;
 		while (path.endsWith('/')) path = path.slice(0, -1);
 		const home = path === '/points' || path === '/points/shop';
 		const compact = !home && !!subtitle;
 		hero.classList.toggle('gr-ps-compact', compact);
 		say(hero.querySelector('h1'), compact ? subtitle : T.title);
-	}
-
-	// the items on the page, for the banner mosaic (rebuilt per page)
-	let mosaicFor = '';
-	function mosaic() {
-		if (!hero) return;
-		const box = hero.querySelector('.gr-ps-mosaic');
-		if (mosaicFor !== location.pathname) { mosaicFor = location.pathname; box.innerHTML = ''; }
-		if (box.childElementCount >= 15) return;
-		const seen = new Set();
-		const srcs = [];
-		for (const c of document.querySelectorAll('[data-gr-ps="card"]')) {
-			const img = [...c.querySelectorAll('img')].sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
-			if (!img || !img.src || seen.has(img.src) || img.getBoundingClientRect().width < 60) continue;
-			seen.add(img.src);
-			srcs.push(img.src);
-			if (srcs.length >= 15) break;
-		}
-		if (srcs.length < 6 || srcs.length <= box.childElementCount) return;
-		const list = [];
-		while (list.length < 15) list.push(...srcs);
-		box.innerHTML = list.slice(0, 15).map((s) => '<span><img src="' + s.replace(/\x22/g, '&quot;') + '" alt="" loading="lazy"></span>').join('');
 	}
 
 	function nav() {
@@ -288,7 +253,6 @@
 		while (col.parentElement && col.parentElement.getBoundingClientRect().width < 320) col = col.parentElement;
 		// (in narrow windows some pages have the balance, but no menu around it)
 		if (!menu(col) || items(col)) { navBox = null; tabs(); return; }
-		narrow = false;
 		markOnly(col, 'nav');
 		const row = col.parentElement;
 		if (row) {
@@ -313,7 +277,6 @@
 		while (bar.parentElement && bar.parentElement.childElementCount === 1) bar = bar.parentElement;
 		const main = bar.parentElement;
 		if (!main || main.id === 'points_shop_root') return;
-		narrow = true;
 		markOnly(bar, 'nav');
 		markOnly(main, 'main');
 		markOnly(main.parentElement, 'layout');
@@ -393,7 +356,7 @@
 	}
 
 	function rows() {
-		for (const btn of document.querySelectorAll('a[href*="/points/shop/c/"] > button')) {
+		for (const btn of document.querySelectorAll('a[href*="/points/shop/"] > button')) {
 			if (inBanner(btn)) continue;
 			mark(btn, 'pill');
 			// next to it the title and a line, in an order that depends on the width
@@ -404,11 +367,34 @@
 				else if (parseFloat(getComputedStyle(c).fontSize) < 24) mark(c, 'rowtitle');
 			}
 		}
-		// narrow windows also have titles without a line, in capitals
-		for (const t of narrow ? document.querySelectorAll('[data-gr-ps="main"] :is(.padding-bottom-xlarge, .padding-bottom-medium) div:not([data-gr-ps])') : []) {
+		// (narrow windows: titles without a line, in capitals)
+		for (const t of document.querySelectorAll('[data-gr-ps="main"] :is(.padding-bottom-xlarge, .padding-bottom-medium) div:not([data-gr-ps])')) {
 			if (t.children.length || !t.textContent.trim() || inBanner(t) || t.closest('[data-gr-ps="card"]')) continue;
 			const cs = getComputedStyle(t);
 			if (cs.textTransform === 'uppercase' && parseFloat(cs.letterSpacing) > 1 && +cs.fontWeight >= 600) mark(t, 'rowtitle');
+		}
+		// rows without "see all": the title is what stands before the line
+		for (const line of document.querySelectorAll('[data-gr-ps="main"] :is(.padding-bottom-xlarge, .padding-bottom-medium) div')) {
+			if (line.children.length || line.textContent.trim() || line.dataset.grPs || inBanner(line)) continue;
+			const title = line.parentElement.firstElementChild, r = line.getBoundingClientRect();
+			if (title === line || r.height > 2 || r.width < 200 || title.children.length || !title.textContent.trim()) continue;
+			mark(title, 'rowtitle');
+			mark(line, 'rowline');
+		}
+		for (const t of document.querySelectorAll('[data-gr-ps="rowtitle"]')) {
+			const row = t.closest('[data-gr-ps="main"] .padding-bottom-xlarge > div');
+			if (row) row.dataset.grPsRow = '';
+		}
+		// in narrower windows some rows start 5px later than everything else
+		const left = hero && hero.isConnected ? hero.getBoundingClientRect().left : null;
+		for (const t of left === null ? [] : document.querySelectorAll('[data-gr-ps="rowtitle"]')) {
+			let head = t.parentElement;
+			for (let n = 0; head && n < 4 && getComputedStyle(head).marginLeft !== '5px'; n++) head = head.parentElement;
+			if (!head || getComputedStyle(head).marginLeft !== '5px') continue;
+			const off = Math.round(t.getBoundingClientRect().left - left), row = head.parentElement;
+			// (moved, not made wider: the column is centered)
+			if (off === 5) row.dataset.grPsIn = '';
+			else if (off === -5) delete row.dataset.grPsIn;
 		}
 	}
 
@@ -416,8 +402,10 @@
 	function features() {
 		const main = document.querySelector('[data-gr-ps="main"]') || document.body;
 		for (const t of main.querySelectorAll('div')) {
-			if (t.children.length || t.dataset.grPs || inBanner(t)) continue;
-			if (!t.textContent.trim() || parseFloat(getComputedStyle(t).fontSize) < 24) continue;
+			// (again and again until its section is as high as it gets)
+			const known = t.dataset.grPs === 'featuretitle';
+			if (t.children.length || (t.dataset.grPs && !known) || inBanner(t) || (known && t.closest('[data-gr-ps="feature"]'))) continue;
+			if (!t.textContent.trim() || (!known && parseFloat(getComputedStyle(t).fontSize) < 24)) continue;
 			mark(t, 'featuretitle');
 			let sec = t;
 			for (let i = 0; i < 8 && sec.parentElement && sec.parentElement !== main; i++) {
@@ -492,8 +480,8 @@
 			if (!price) continue;
 			mark(c, 'card');
 			mark(price, 'price');
-			const info = c.lastElementChild;
-			if (info && info.contains(price)) mark(info, 'cardinfo');
+			const info = [...c.children].find((k) => k.contains(price));
+			if (info) mark(info, 'cardinfo');
 			const name = [...c.querySelectorAll('div')].find((e) => e.children.length === 0 && e.textContent.trim() && e !== price && !/^\d/.test(e.textContent.trim()));
 			if (name) mark(name, 'cardname');
 		}
@@ -515,7 +503,8 @@
 			}
 		}
 		const fit = ws.filter((w) => w > 600 && w < full - 40);
-		col.style.setProperty('--gr-ps-w', fit.length ? Math.round(Math.max(...fit)) + 'px' : '100%');
+		// (rows are 10px wider, see the margin of their cards)
+		col.style.setProperty('--gr-ps-w', fit.length ? Math.min(1070, Math.round(Math.max(...fit))) + 'px' : 'min(1070px, 100%)');
 	}
 
 	let queued = false;
@@ -527,9 +516,12 @@
 		const how = location.pathname.startsWith('/points/howitworks');
 		document.documentElement.classList.toggle('gr-ps-off', !shop && !how);
 		if (!shop && !how) return;
-		for (const step of shop ? [heal, nav, banner, nav, rows, features, cards, mosaic, widths, modal] : [nav, howBanner, nav, widths]) {
+		for (const step of shop ? [heal, nav, banner, nav, rows, features, cards, widths, modal] : [nav, howBanner, nav, widths]) {
 			try { step(); } catch (e) { /* this part is still being built */ }
 		}
+		// Steam's menu goes when ours is there. (Not with :has() in the CSS: the marks
+		// above are hundreds of changes, and Chromium would check it on each.)
+		document.documentElement.classList.toggle('gr-ps-on', !!cats && cats.isConnected);
 	};
 	const start = () => {
 		const st = document.createElement('style');
