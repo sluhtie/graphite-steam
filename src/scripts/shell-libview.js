@@ -10,7 +10,8 @@
 	 * - Steam: Steam's own library view.
 	 * All three share search, filters (all, installed, every collection, games in
 	 * no collection, tools) and the sort order, remembered across restarts, and a
-	 * "+" to add a game (add-game.js).
+	 * "+" to add a game (add-game.js). The filters are behind one button; the one
+	 * that is set stands next to the number of games, a click on it removes it.
 	 * Clicking a game opens Steam's real game page, which then takes the full
 	 * width (Steam's game list is hidden).
 	 * Collection links (/library/collection/<id>) open the view filtered.
@@ -56,7 +57,11 @@
 			: s === 'playtime' ? (a, b) => (b.minutes_playtime_forever || 0) - (a.minutes_playtime_forever || 0) || byName(a, b)
 				: s === 'size' ? (a, b) => sizeOf(b) - sizeOf(a) || byName(a, b)
 					: (a, b) => (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0) || byName(a, b));
-	const libFilter = () => libRouteFilter || libState.filter;
+	// (a collection that has been deleted since then counts as "all")
+	const libFilter = () => {
+		const f = libRouteFilter || libState.filter;
+		return !f.startsWith('c:') || f === 'c:hidden' || userColls().some(c => 'c:' + c.m_strId === f) ? f : 'all';
+	};
 	// the games a filter shows; tools only on their own or in a collection
 	const gamesIn = f => {
 		if (f === 'installed') return games().filter(a => a.installed);
@@ -131,19 +136,25 @@
 	const DL_SVG = svg(I.downloads, 2);
 	const playBtn = (a, cls) => `<button type="button" class="${cls}" data-act="play" data-id="${a.appid}">${a.installed ? PLAY_SVG : DL_SVG}${esc(a.installed ? T.play : LS.install)}</button>`;
 	const tools = () => `<div class="gr-lib-tools">
-		<div class="gr-lib-top"><label class="gr-lib-search">${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(LS.search)}" placeholder="${esc(LS.search)}"></label><button type="button" class="gr-add">${svg(I.plus, 2)}</button></div>
-		<div class="gr-lib-chips"></div>
-		<div class="gr-lib-sortrow"><span class="gr-lib-count"></span><div class="gr-lib-sortwrap"><button type="button" class="gr-lib-sort" data-act="sortmenu" aria-haspopup="menu"></button><div class="gr-lib-menu" role="menu" hidden></div></div></div>
+		<div class="gr-lib-top"><label class="gr-lib-search">${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(LS.search)}" placeholder="${esc(LS.search)}"></label>
+			<div class="gr-lib-drop"><button type="button" class="gr-lib-filter" data-act="filtermenu" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(LS.filters)}" title="${esc(LS.filters)}">${svg(I.filter, 2)}<span>${esc(LS.filters)}</span></button><div class="gr-lib-menu gr-lib-filters" role="menu" hidden></div></div>
+			<button type="button" class="gr-add">${svg(I.plus, 2)}</button></div>
+		<div class="gr-lib-sortrow"><div class="gr-lib-state"><button type="button" class="gr-lib-chip gr-lib-set gr-on" data-act="filter" data-f="all" title="${esc(LS.clearFilter)}" hidden></button><span class="gr-lib-count"></span></div>
+			<div class="gr-lib-drop"><button type="button" class="gr-lib-sort" data-act="sortmenu" aria-haspopup="menu" aria-expanded="false"></button><div class="gr-lib-menu" role="menu" hidden></div></div></div>
 	</div>`;
-	const chipsHtml = () => {
+	const menuRow = (on, attrs, inner) => `<button type="button" role="menuitemradio" aria-checked="${on}"${on ? ' class="gr-on"' : ''} ${attrs}>${inner}</button>`;
+	const filtersHtml = () => {
 		const f = libFilter();
 		const total = games().length;
 		// all and installed always, the rest only with something in it (or while
 		// it is open), "uncategorized" only next to games that are in a collection
-		const chips = ['all', 'installed', ...userColls().map(c => 'c:' + c.m_strId), 'uncategorized', 'tools', ...(f === 'c:hidden' ? [f] : [])].map(k => [k, filterLabel(k), gamesIn(k).length])
-			.filter(([k, , n]) => k === 'all' || k === 'installed' || k === f || (n && !(k === 'uncategorized' && n === total)));
-		return chips.map(([k, label, n]) => `<button type="button" class="gr-lib-chip${k === f ? ' gr-on' : ''}" data-act="filter" data-f="${esc(k)}">${esc(label)}<small>${n}</small></button>`).join('');
+		const rows = keys => keys.map(k => [k, filterLabel(k), gamesIn(k).length])
+			.filter(([k, , n]) => k === 'all' || k === 'installed' || k === f || (n && !(k === 'uncategorized' && n === total)))
+			.map(([k, label, n]) => menuRow(k === f, `data-act="filter" data-f="${esc(k)}"`, `<span>${esc(label)}</span><small>${n.toLocaleString(locale)}</small>`)).join('');
+		const colls = rows(userColls().map(c => 'c:' + c.m_strId));
+		return [rows(['all', 'installed']), colls && `<b>${esc(LS.collections)}</b>${colls}`, rows(['uncategorized', 'tools', ...(f === 'c:hidden' ? [f] : [])])].filter(Boolean).join('<hr>');
 	};
+	const sortsHtml = () => SORTS.map(([k, label]) => menuRow(k === libState.sort, `data-act="sort" data-s="${k}"`, esc(label))).join('');
 	const rowHtml = a => `<button type="button" class="gr-lib-row${a.appid === libSel ? ' gr-on' : ''}${a.installed ? '' : ' gr-off'}" data-act="select" data-id="${a.appid}" role="option" aria-selected="${a.appid === libSel}">`
 		+ `<img alt="" loading="lazy" ${iconAttrs(a)}><span><b>${esc(a.display_name)}</b><small>${esc(metaOf(a))}</small></span></button>`;
 	// the cover opens the game page, the button on it (shown on hover) plays
@@ -247,11 +258,22 @@
 		input.value = libQuery;
 		input.addEventListener('input', () => { libQuery = input.value; paintLib(); });
 	};
+	// the button (accent while a filter is set), the filter itself, an open list of them
+	const paintFilter = () => {
+		const f = libFilter(), btn = qs('.gr-lib-filter', lib), set = qs('.gr-lib-set', lib), m = btn.nextElementSibling;
+		btn.classList.toggle('gr-on', f !== 'all');
+		set.hidden = f === 'all';
+		set.innerHTML = f === 'all' ? '' : `<span>${esc(filterLabel(f))}</span>${svg(I.close, 2)}`;
+		if (m.hidden) return;
+		const at = m.contains(document.activeElement) && document.activeElement.dataset.f;
+		m.innerHTML = filtersHtml();
+		if (at) { const row = [...m.querySelectorAll('button')].find(b => b.dataset.f === at); if (row) row.focus(); }
+	};
 	const paintLib = () => {
 		const list = libList();
 		if (!list.some(a => a.appid === libSel)) libSel = list.length ? list[0].appid : 0;
 		const chipKey = [libFilter(), games().length, gamesIn('installed').length, toolApps().length, userColls().map(c => [c.m_strId, collName(c), c.m_setApps ? c.m_setApps.size : ''].join(':')).join(',')].join('|');
-		if (chipKey !== keys.chips) { keys.chips = chipKey; qs('.gr-lib-chips', lib).innerHTML = chipsHtml(); }
+		if (chipKey !== keys.chips) { keys.chips = chipKey; paintFilter(); }
 		qs('.gr-lib-count', lib).textContent = libFilter() === 'tools' ? list.length.toLocaleString(locale) : countText(LS.games, list.length, locale);
 		const sb = qs('.gr-lib-sort', lib);
 		const sl = (SORTS.find(s => s[0] === libState.sort) || SORTS[0])[1];
@@ -292,25 +314,48 @@
 		paintLib();
 		try { update(); } catch (e) { /* crumb follows with the next update */ }
 	};
-	const menu = () => qs('.gr-lib-menu', lib);
-	const closeMenu = () => { const m = menu(); if (m) m.hidden = true; };
+	// the lists under "Filters" and the sort order, one at a time
+	const openMenu = () => qs('.gr-lib-menu:not([hidden])', lib);
+	const closeMenu = back => {
+		const m = openMenu();
+		if (!m) return;
+		m.hidden = true;
+		m.previousElementSibling.setAttribute('aria-expanded', 'false');
+		if (back) m.previousElementSibling.focus();
+	};
+	const toggleMenu = (btn, html, byKey) => {
+		const m = btn.nextElementSibling, was = !m.hidden;
+		closeMenu();
+		if (was) return;
+		m.innerHTML = html;
+		m.hidden = false;
+		btn.setAttribute('aria-expanded', 'true');
+		// in a narrow window it moves to the left as far as it has to
+		m.style.left = '';
+		const over = m.getBoundingClientRect().right + 12 - lib.getBoundingClientRect().right;
+		if (over > 0) m.style.left = -over + 'px';
+		const on = qs('.gr-on', m);
+		if (on) on.scrollIntoView({ block: 'nearest' });
+		if (byKey) (on || qs('button', m)).focus();
+	};
+	const onLibPointer = e => { if (!(e.target.closest && e.target.closest('.gr-lib-drop'))) closeMenu(); };
+	window.addEventListener('pointerdown', onLibPointer, true);
+	cleanup.push(() => window.removeEventListener('pointerdown', onLibPointer, true));
 	lib.addEventListener('click', e => {
 		const t = e.target.closest('[data-act]');
-		if (!t || !lib.contains(t)) { if (!e.target.closest('.gr-lib-sortwrap')) closeMenu(); return; }
+		if (!t || !lib.contains(t)) return;
 		const id = Number(t.dataset.id);
 		const act = t.dataset.act;
-		if (act !== 'sortmenu' && act !== 'sort') closeMenu();
+		if (act === 'filtermenu' || act === 'sortmenu') { toggleMenu(t, act === 'filtermenu' ? filtersHtml() : sortsHtml(), !e.detail); return; }
+		// (picked with the keyboard: that goes back to the button)
+		closeMenu(!e.detail && !!t.closest('.gr-lib-menu'));
 		if (act === 'select') { libSel = id; paintLib(); }
 		else if (act === 'app') go('/library/app/' + id);
 		else if (act === 'play') playApp(id);
 		else if (act === 'store') openWeb('https://store.steampowered.com/app/' + id + '/');
 		else if (act === 'chat') { if (dockMode === 'mini') setDock('open'); openChat(id); }
 		else if (act === 'filter') setFilter(t.dataset.f);
-		else if (act === 'sortmenu') {
-			const m = menu();
-			m.innerHTML = SORTS.map(([k, label]) => `<button type="button" role="menuitemradio" aria-checked="${k === libState.sort}" class="${k === libState.sort ? 'gr-on' : ''}" data-act="sort" data-s="${k}">${esc(label)}</button>`).join('');
-			m.hidden = !m.hidden;
-		} else if (act === 'sort') { libState.sort = t.dataset.s; saveLib(); closeMenu(); paintLib(); }
+		else if (act === 'sort') { libState.sort = t.dataset.s; saveLib(); paintLib(); }
 		else if (act === 'scroll') {
 			const strip = t.closest('.gr-lib-shelf').querySelector('.gr-lib-strip');
 			strip.scrollBy({ left: Number(t.dataset.dir) * strip.clientWidth * 0.85, behavior: 'smooth' });
@@ -326,9 +371,19 @@
 		const row = e.target.closest('.gr-lib-row');
 		if (row) go('/library/app/' + row.dataset.id);
 	});
-	// Split: arrow keys move through the list, Enter opens the game, Escape clears the search
+	// Split: arrow keys move through the list, Enter opens the game, Escape clears the search.
+	// In an open menu they move through that, Escape and Tab close it.
 	const onLibKey = e => {
 		if (lib.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+		const m = openMenu();
+		if (m && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); return; }
+		if (m && m.parentElement.contains(e.target)) {
+			if (e.key === 'Tab') { closeMenu(true); return; } // goes on from the button
+			const rows = [...m.querySelectorAll('button')], i = rows.indexOf(e.target);
+			const n = { ArrowDown: i + 1, ArrowUp: i < 0 ? -1 : i - 1, Home: 0, End: -1 }[e.key];
+			if (n !== undefined) { e.preventDefault(); rows.at(n % rows.length).focus(); }
+			return;
+		}
 		const inSearch = e.target && e.target.closest && e.target.closest('.gr-lib-search');
 		if (e.key === 'Escape' && inSearch && libQuery) { e.target.value = ''; libQuery = ''; paintLib(); return; }
 		const cover = e.key === 'Enter' && e.target && e.target.closest && e.target.closest('.gr-lib-coverart');

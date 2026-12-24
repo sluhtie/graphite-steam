@@ -237,6 +237,8 @@
   "library": {
     "search": "Rechercher dans la bibliothèque",
     "all": "Tous",
+    "filters": "Filtres",
+    "clearFilter": "Retirer le filtre",
     "installed": "Installés",
     "isInstalled": "Installé",
     "notInstalled": "Non installé",

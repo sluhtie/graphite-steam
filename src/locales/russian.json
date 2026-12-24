@@ -239,6 +239,8 @@
   "library": {
     "search": "Поиск по библиотеке",
     "all": "Все",
+    "filters": "Фильтры",
+    "clearFilter": "Убрать фильтр",
     "installed": "Установлено",
     "isInstalled": "Установлена",
     "notInstalled": "Не установлено",

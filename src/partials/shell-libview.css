@@ -36,7 +36,8 @@
 	padding: 24px 8px;
 }
 
-/* tools: search and "+" (add a game), filters, sort */
+/* tools: search, "Filters" and "+" (add a game); the filter that is set, the number of
+   games, sort */
 .gr-lib-tools {
 	display: flex;
 	flex-direction: column;
@@ -98,7 +99,44 @@
 .gr-lib-search input::placeholder {
 	color: var(--gr-text-3);
 }
-.gr-lib-chips,
+.gr-lib-filter {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 13px 0 11px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	white-space: nowrap;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+.gr-lib-filter:hover,
+.gr-lib-filter[aria-expanded="true"] {
+	background: var(--gr-surface-3);
+	color: var(--gr-text) !important;
+}
+.gr-lib-filter.gr-on {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent);
+	color: var(--gr-accent) !important;
+}
+.gr-lib-filter svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+/* the list on the left of Split is narrow: only the icon */
+.gr-lib-side .gr-lib-filter {
+	width: 36px;
+	padding: 0;
+}
+.gr-lib-side .gr-lib-filter span {
+	display: none;
+}
 .gr-lib-tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -134,13 +172,50 @@
 .gr-lib-sortrow {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
+	gap: 10px;
+	min-width: 0;
 	color: var(--gr-text-3);
 	font-size: 12px;
 }
-.gr-lib-sortwrap {
+/* the filter that is set and the number of games; where both don't fit, the number
+   goes to a second line, which isn't seen */
+.gr-lib-state {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 10px;
+	height: 28px;
+	overflow: hidden;
+}
+.gr-lib-count {
+	line-height: 28px;
+	white-space: nowrap;
+}
+.gr-lib-set {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+.gr-lib-set[hidden] {
+	display: none;
+}
+.gr-lib-set span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.gr-lib-set svg {
+	flex: none;
+	width: 12px;
+	height: 12px;
+	color: var(--gr-text-2);
+}
+.gr-lib-set:hover svg {
+	color: var(--gr-text);
+}
+.gr-lib-drop {
 	position: relative;
+	flex: none;
 }
 .gr-lib-sort {
 	display: inline-flex;
@@ -180,6 +255,7 @@
 	display: none;
 }
 .gr-lib-menu button {
+	flex: none;
 	height: 32px;
 	padding: 0 10px;
 	border: 0;
@@ -188,12 +264,56 @@
 	color: var(--gr-text-2) !important;
 	font-size: 13px !important;
 }
-.gr-lib-menu button:hover {
+.gr-lib-menu button:hover,
+.gr-lib-menu button:focus-visible {
+	outline: none;
 	background: var(--gr-hover);
 	color: var(--gr-text) !important;
 }
 .gr-lib-menu button.gr-on {
 	color: var(--gr-accent) !important;
+}
+/* the filters: name and number of games, the collections between two lines */
+.gr-lib-filters {
+	left: 0;
+	right: auto;
+	box-sizing: border-box;
+	width: 248px;
+	max-height: min(460px, 100vh - 190px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.gr-lib-filters button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+.gr-lib-filters span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.gr-lib-filters small {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.gr-lib-filters b {
+	flex: none;
+	padding: 6px 10px 4px;
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-weight: 500;
+}
+.gr-lib-filters hr {
+	flex: none;
+	width: auto;
+	height: 1px;
+	margin: 4px 10px;
+	border: 0;
+	background: var(--gr-border);
 }
 
 /* Split: list + preview; the list's edge can be dragged (--gr-w-split, shell.css
@@ -451,10 +571,14 @@
 	padding: 18px 24px 14px;
 }
 .gr-lib-in .gr-lib-top {
-	flex: 0 1 364px;
+	flex: 0 1 480px;
 }
-.gr-lib-in .gr-lib-chips {
+.gr-lib-in .gr-lib-sortrow {
 	flex: 1 1 320px;
+}
+/* the filter that is set next to its button, number and sort on the right */
+.gr-lib-in .gr-lib-count {
+	margin-left: auto;
 }
 .gr-lib-body {
 	flex: 1;

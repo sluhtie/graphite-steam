@@ -234,6 +234,8 @@
   "library": {
     "search": "Search your library",
     "all": "All",
+    "filters": "Filters",
+    "clearFilter": "Remove the filter",
     "installed": "Installed",
     "isInstalled": "Installed",
     "notInstalled": "Not installed",
