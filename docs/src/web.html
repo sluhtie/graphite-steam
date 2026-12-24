@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  Source for docs/web.jpg (1800x1060), rendered by tools/render-docs.mjs: six
+  store and community pages, cut out of the window captures in shots/ (the page
+  is at 338,53 and 1409x946 in them).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graphite web pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+	:root { --bg: #0b0b0d; --border: #2c2c33; --text: #ececf0; --w: 540px; }
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--bg); }
+	body { position: relative; font-family: "Inter", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+	.glow {
+		position: absolute; inset: 0;
+		background:
+			radial-gradient(1100px 520px at 50% 0%, rgba(143, 168, 255, .13), transparent 70%),
+			radial-gradient(900px 400px at 50% 110%, rgba(143, 168, 255, .06), transparent 70%);
+	}
+	.pages { position: absolute; left: 60px; top: 100px; display: grid; grid-template-columns: repeat(3, var(--w)); gap: 34px 30px; }
+	.page {
+		height: calc(var(--w) * 946 / 1409); border-radius: 14px; border: 1px solid var(--border); background: #0b0b0d no-repeat;
+		background-size: calc(var(--w) * 1813 / 1409) auto;
+		background-position: calc(var(--w) * -338 / 1409) calc(var(--w) * -53 / 1409);
+		box-shadow: 0 30px 70px rgba(0, 0, 0, .5);
+	}
+	p { margin-top: 16px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; text-align: center; }
+</style>
+</head>
+<body>
+	<div class="glow"></div>
+	<div class="pages">
+		<div><div class="page" style="background-image:url(shots/store.jpg)"></div><p>Store</p></div>
+		<div><div class="page" style="background-image:url(shots/news.jpg)"></div><p>News</p></div>
+		<div><div class="page" style="background-image:url(shots/charts.jpg)"></div><p>Charts</p></div>
+		<div><div class="page" style="background-image:url(shots/hub.jpg)"></div><p>Community hubs</p></div>
+		<div><div class="page" style="background-image:url(shots/workshop.jpg)"></div><p>Workshop</p></div>
+		<div><div class="page" style="background-image:url(shots/market.jpg)"></div><p>Market</p></div>
+	</div>
+</body>
+</html>
