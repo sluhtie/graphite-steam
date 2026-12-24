@@ -132,12 +132,16 @@
 	justify-content: center;
 	width: 32px;
 	height: 24px;
+	padding: 0;
+	border: 0;
 	border-radius: var(--gr-radius-sm);
+	background: transparent;
 	color: var(--gr-text-2);
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-.gr-qbtn:hover {
+.gr-qbtn:hover,
+.gr-qbtn[aria-expanded="true"] {
 	background: var(--gr-hover);
 	color: var(--gr-text);
 }

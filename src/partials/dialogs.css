@@ -27,6 +27,14 @@ body .PopupFullWindow {
 	color: var(--gr-text) !important;
 	box-shadow: none !important;
 }
+/* a picture from the chat in its own window */
+.ModalPosition_Content > div:has(> img:only-child) {
+	border: 0 !important;
+	background: var(--gr-bg) !important;
+}
+.ModalPosition_Content > div > img:only-child {
+	border-radius: var(--gr-radius-sm);
+}
 .FullModalOverlay .ModalPosition_Content {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;

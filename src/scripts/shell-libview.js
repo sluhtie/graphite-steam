@@ -9,7 +9,8 @@
 	 *   turns it into one grid of results.
 	 * - Steam: Steam's own library view.
 	 * All three share search, filters (all, installed, every collection, games in
-	 * no collection, tools) and the sort order, remembered across restarts.
+	 * no collection, tools) and the sort order, remembered across restarts, and a
+	 * "+" to add a game (add-game.js).
 	 * Clicking a game opens Steam's real game page, which then takes the full
 	 * width (Steam's game list is hidden).
 	 * Collection links (/library/collection/<id>) open the view filtered.
@@ -130,7 +131,7 @@
 	const DL_SVG = svg(I.downloads, 2);
 	const playBtn = (a, cls) => `<button type="button" class="${cls}" data-act="play" data-id="${a.appid}">${a.installed ? PLAY_SVG : DL_SVG}${esc(a.installed ? T.play : LS.install)}</button>`;
 	const tools = () => `<div class="gr-lib-tools">
-		<label class="gr-lib-search">${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(LS.search)}" placeholder="${esc(LS.search)}"></label>
+		<div class="gr-lib-top"><label class="gr-lib-search">${svg(I.search)}<input type="text" spellcheck="false" autocomplete="off" aria-label="${esc(LS.search)}" placeholder="${esc(LS.search)}"></label><button type="button" class="gr-add">${svg(I.plus, 2)}</button></div>
 		<div class="gr-lib-chips"></div>
 		<div class="gr-lib-sortrow"><span class="gr-lib-count"></span><div class="gr-lib-sortwrap"><button type="button" class="gr-lib-sort" data-act="sortmenu" aria-haspopup="menu"></button><div class="gr-lib-menu" role="menu" hidden></div></div></div>
 	</div>`;
@@ -241,6 +242,7 @@
 			? `<aside class="gr-lib-side">${tools()}<div class="gr-lib-list" role="listbox"></div></aside><section class="gr-lib-preview"></section>`
 			: `<div class="gr-lib-in">${tools()}<div class="gr-lib-body"></div></div>`;
 		if (libStyle === 'Split') qs('.gr-lib-side', lib).append(splitBar);
+		bindAddGame(qs('.gr-add', lib));
 		const input = qs('.gr-lib-search input', lib);
 		input.value = libQuery;
 		input.addEventListener('input', () => { libQuery = input.value; paintLib(); });

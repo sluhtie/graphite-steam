@@ -10,6 +10,7 @@
  *   The bottom bar is hidden too: Downloads and Friends & Chat become two
  *   icon buttons next to the notifications. They simply click Steam's own
  *   (hidden) buttons, and the download icon mirrors the download progress.
+ *   A "+" next to them holds what was behind "Add a Game" (add-game.js).
  * - steamcommunity.com: the community has no navigation of its own inside
  *   the client (it lived in those dropdowns), so a slim sub-navigation is
  *   added on top of every community page: Home, Discussions, Workshop,
@@ -28,6 +29,10 @@
 	const host = location.hostname;
 	if (host === 'help.steampowered.com') return;
 	const ready = fn => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
+
+	/* --- Labels ------------------------------------------------------------ */
+/* @include locale.js */
+	const catalogs = /* @locales navigation */ {};
 
 	/* --- Main window: no hover dropdowns on the tabs ------------------------ */
 	if (host !== 'steamcommunity.com' && host !== 'store.steampowered.com') {
@@ -59,13 +64,21 @@
 			window.addEventListener(type, stop, true);
 		}
 
-		// Downloads / Friends & Chat in the title bar
+		// Add a game / Downloads / Friends & Chat in the title bar
+		const W = window.opener;
+		const steamUrl = url => { try { W.SteamClient.URL.ExecuteSteamURL(url); } catch (e) { /* ignore */ } };
+		const steamLang = (() => {
+			try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
+		})();
+		const T = texts(catalogs, clientLanguage(steamLang), 'navigation');
+/* @include add-game.js */
 		const CTRL = '.$(TitleBarControls@AnnouncementsButton)';
 		const DL = '.$(DownloadStatus@BottomBarContainer)';
 		const FR = '.$(FriendsButton)';
 		const PB = '.$(ProgressBar@BottomBarContainer)';
 		const PCT = '.$(Percentage@BottomBarContainer)';
 		const icon = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+		const ICON_ADD = icon('<path d="M12 5v14"/><path d="M5 12h14"/>');
 		const ICON_DL = icon('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>');
 		const ICON_FR = icon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14a6.5 6.5 0 0 1 3 6"/>');
 		// click the innermost first element so the event bubbles through every
@@ -81,7 +94,8 @@
 			if (!ctrl || ctrl.querySelector('.gr-quick')) return;
 			const wrap = document.createElement('div');
 			wrap.className = 'gr-quick';
-			wrap.innerHTML = `<div class="gr-qbtn gr-q-dl">${ICON_DL}<span class="gr-q-bar"><i></i></span></div><div class="gr-qbtn gr-q-fr">${ICON_FR}</div>`;
+			wrap.innerHTML = `<button type="button" class="gr-qbtn gr-q-add">${ICON_ADD}</button><div class="gr-qbtn gr-q-dl">${ICON_DL}<span class="gr-q-bar"><i></i></span></div><div class="gr-qbtn gr-q-fr">${ICON_FR}</div>`;
+			bindAddGame(wrap.querySelector('.gr-q-add'), true);
 			wrap.querySelector('.gr-q-dl').addEventListener('click', () => press(document.querySelector(DL)));
 			wrap.querySelector('.gr-q-fr').addEventListener('click', () => { const f = document.querySelector(FR); if (f) f.click(); });
 			ctrl.prepend(wrap);
@@ -120,9 +134,7 @@
 	// navigation, so no sub-navigation or extra links inside the page
 	if (window.__graphiteShellPage) return;
 
-	/* --- Labels ------------------------------------------------------------ */
-/* @include locale.js */
-	const T = texts(/* @locales navigation */ {}, pageLanguage(), 'navigation');
+	const T = texts(catalogs, pageLanguage(), 'navigation');
 
 	const css = `
 		.gr-subnav {

@@ -73,6 +73,7 @@ body.ContextMenuPopupBody .$(contextMenu@ContextMenuMouseOverlay) {
 .contextMenuItem:not(.disabled):hover,
 .contextMenuItem.active,
 .contextMenuItem.gpfocus,
+.contextMenuItem:focus-visible,
 .contextMenuItem.$(active@ContextMenuMouseOverlay),
 .$(DialogDropDownMenu_Item):hover,
 .$(DialogDropDownMenu_Item).gpfocus,
@@ -80,6 +81,10 @@ body.ContextMenuPopupBody .$(contextMenu@ContextMenuMouseOverlay) {
 .$(contextMenu@ContextMenuMouseOverlay) .DialogCheckbox_Container:hover {
 	background: var(--gr-active) !important;
 	color: var(--gr-text) !important;
+}
+/* the entry the keyboard is on reads as hovered (add-game.js) */
+.contextMenuItem:focus-visible {
+	outline: none;
 }
 /* tray menu: Steam darkens running and updating games on its light hover row */
 .contextMenuItem:hover .$(JumpListGameName) {

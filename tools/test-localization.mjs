@@ -96,7 +96,7 @@ test('every text a script reads exists', () => {
   const store = shell.indexOf('/* @locales store');
   const main = shell.indexOf('/* @locales navigation');
   assert.ok(store >= 0 && main > store);
-  const parts = src('shell-home.js') + src('shell-libview.js');
+  const parts = src('shell-home.js') + src('shell-libview.js') + src('add-game.js');
   const reads = {
     navigation: [/\bT\.(\w+)/g, shell.slice(main) + parts + nav],
     settings: [/\bG\.(\w+)/g, src('shell-theme.js')],

@@ -375,6 +375,14 @@ body .PopupFullWindow {
 	color: var(--gr-text) !important;
 	box-shadow: none !important;
 }
+/* a picture from the chat in its own window */
+.ModalPosition_Content > div:has(> img:only-child) {
+	border: 0 !important;
+	background: var(--gr-bg) !important;
+}
+.ModalPosition_Content > div > img:only-child {
+	border-radius: var(--gr-radius-sm);
+}
 .FullModalOverlay .ModalPosition_Content {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
@@ -851,6 +859,7 @@ body.ContextMenuPopupBody .PP7LM0Ow1K5qkR8WElLpt {
 .contextMenuItem:not(.disabled):hover,
 .contextMenuItem.active,
 .contextMenuItem.gpfocus,
+.contextMenuItem:focus-visible,
 .contextMenuItem._18z-3vkWndCBO5WJgFldRK,
 ._2oAiZidGyUxL-hfupFDQ2m:hover,
 ._2oAiZidGyUxL-hfupFDQ2m.gpfocus,
@@ -858,6 +867,10 @@ body.ContextMenuPopupBody .PP7LM0Ow1K5qkR8WElLpt {
 .PP7LM0Ow1K5qkR8WElLpt .DialogCheckbox_Container:hover {
 	background: var(--gr-active) !important;
 	color: var(--gr-text) !important;
+}
+/* the entry the keyboard is on reads as hovered (add-game.js) */
+.contextMenuItem:focus-visible {
+	outline: none;
 }
 /* tray menu: Steam darkens running and updating games on its light hover row */
 .contextMenuItem:hover ._2QcdrheE9WasLLyJYHymUv {

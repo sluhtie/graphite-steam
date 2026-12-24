@@ -141,12 +141,16 @@
 	justify-content: center;
 	width: 32px;
 	height: 24px;
+	padding: 0;
+	border: 0;
 	border-radius: var(--gr-radius-sm);
+	background: transparent;
 	color: var(--gr-text-2);
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-.gr-qbtn:hover {
+.gr-qbtn:hover,
+.gr-qbtn[aria-expanded="true"] {
 	background: var(--gr-hover);
 	color: var(--gr-text);
 }
@@ -1075,15 +1079,33 @@
 	padding: 24px 8px;
 }
 
-/* tools: search, filters, sort */
+/* tools: search and "+" (add a game), filters, sort */
 .gr-lib-tools {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 	padding: 16px 16px 10px;
 }
+.gr-lib-top {
+	display: flex;
+	gap: 8px;
+}
+.gr-lib-top .gr-add {
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+.gr-lib-top .gr-add:hover,
+.gr-lib-top .gr-add[aria-expanded="true"] {
+	background: var(--gr-surface-3);
+}
 .gr-lib-search {
 	position: relative;
+	flex: 1;
+	min-width: 0;
 	display: flex;
 	align-items: center;
 	height: 36px;
@@ -1108,6 +1130,7 @@
 	min-width: 0;
 	height: 100%;
 	padding: 0 0 0 10px;
+	text-overflow: ellipsis;
 	border: 0;
 	outline: 0;
 	background: transparent;
@@ -1470,8 +1493,8 @@
 	gap: 10px 14px;
 	padding: 18px 24px 14px;
 }
-.gr-lib-in .gr-lib-search {
-	flex: 0 1 320px;
+.gr-lib-in .gr-lib-top {
+	flex: 0 1 364px;
 }
 .gr-lib-in .gr-lib-chips {
 	flex: 1 1 320px;
@@ -2023,8 +2046,8 @@
 	color: var(--gr-text-3);
 }
 
-/* right: friends, notifications, account. Downloads moved to the rail,
-   announcements and Big Picture stay in the Steam menu. */
+/* right: friends, notifications, account. Downloads moved to the rail, adding a
+   game to the library, announcements and Big Picture stay in the Steam menu. */
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._3cykd-VfN_xBxf3Qxriccm {
 	order: 3;
 	flex: none !important;
@@ -2033,6 +2056,7 @@
 	align-items: center !important;
 }
 ._3cykd-VfN_xBxf3Qxriccm .gr-q-dl,
+._3cykd-VfN_xBxf3Qxriccm .gr-q-add,
 ._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:has(._5wILZhsLODVwGfcJ0hKmJ),
 ._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:has(._3LKQ3S_yqrebeNLF6aeiog) {
 	display: none !important;
@@ -2333,7 +2357,8 @@
 	min-width: 200px !important;
 	max-width: min(50%, 100% - 400px) !important;
 }
-/* header row: "Library  226" + collections button; Home is in the rail */
+/* header row: "Library  226", "+" (add a game) and the collections button; Home is
+   in the rail */
 ._2TKEazUUS3TlniZfpc8OOe {
 	display: flex !important;
 	align-items: center !important;
@@ -2360,6 +2385,35 @@
 .gr-libhead span {
 	color: var(--gr-text-3);
 	font-size: 12px;
+}
+/* "+": also next to the search of the library views (shell-libview.css) */
+.gr-add {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--gr-radius-sm);
+	background: transparent;
+	color: var(--gr-text-2);
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-add:hover,
+.gr-add[aria-expanded="true"] {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.gr-add svg {
+	width: 16px;
+	height: 16px;
+}
+.gr-libhead .gr-add {
+	align-self: center;
+	margin-left: auto;
 }
 :is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc) {
 	position: relative;
@@ -2953,6 +3007,7 @@
 
 /* --- Chat inside the dock ------------------------------------------------------------ */
 .gr-chat {
+	position: relative;
 	display: none;
 	flex: 1;
 	min-height: 0;
@@ -3114,12 +3169,38 @@
 	height: 18px;
 	vertical-align: -4px;
 }
+/* a picture opens Steam's picture window; its box has the picture's size before it
+   has loaded (shell.js) */
+.gr-chat-pic {
+	display: block;
+	max-width: 100%;
+	margin: 2px 0;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: var(--gr-surface-3);
+	overflow: hidden;
+	cursor: pointer;
+}
 .gr-chat-img {
 	display: block;
 	max-width: 100%;
 	max-height: 220px;
-	margin: 2px 0;
-	border-radius: 10px;
+	color: var(--gr-text-3); /* the text in place of one that doesn't load */
+	font-size: 12px;
+}
+.gr-chat-pic:hover .gr-chat-img {
+	filter: brightness(1.08);
+}
+.gr-chat-video {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.gr-chat-video svg {
+	flex: none;
+	width: 14px;
+	height: 14px;
 }
 .gr-chat-tag {
 	display: inline-block;
@@ -3139,6 +3220,12 @@
 	background: transparent;
 	color: inherit;
 }
+.gr-spoiler:not(.gr-shown) .gr-chat-pic {
+	background: var(--gr-text-3);
+}
+.gr-spoiler:not(.gr-shown) .gr-chat-img {
+	visibility: hidden;
+}
 .gr-chat-typing {
 	flex: none;
 	min-height: 18px;
@@ -3149,6 +3236,7 @@
 .gr-chat-compose {
 	flex: none;
 	display: flex;
+	flex-wrap: wrap; /* a picked picture stands above the text field */
 	align-items: flex-end;
 	gap: 6px;
 	margin: 0 8px 8px;
@@ -3160,6 +3248,12 @@
 }
 .gr-chat-compose:focus-within {
 	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent);
+}
+.gr-chat-compose:has(.gr-chat-attach:not([hidden])) {
+	padding-left: 5px;
+}
+.gr-chat-compose [hidden] {
+	display: none;
 }
 .gr-chat-compose textarea {
 	flex: 1;
@@ -3196,13 +3290,140 @@
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-.gr-chat-compose:has(textarea:not(:placeholder-shown)) .gr-chat-send {
+.gr-chat-compose:has(textarea:not(:placeholder-shown)) .gr-chat-send,
+.gr-chat-compose.gr-has-pic .gr-chat-send {
 	background: var(--gr-accent);
 	color: var(--gr-bg);
 }
 .gr-chat-send svg {
 	width: 16px;
 	height: 16px;
+}
+.gr-chat-attach {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--gr-text-3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.gr-chat-attach:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.gr-chat-attach:disabled {
+	opacity: 0.4;
+	pointer-events: none;
+}
+.gr-chat-attach svg {
+	width: 18px;
+	height: 18px;
+}
+/* the picked picture: preview, name, then its size, the progress or an error */
+.gr-chat-file {
+	flex: 1 0 100%;
+	min-width: 0; /* a long name is cut, not the dock's edge crossed */
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 5px 3px 7px 5px;
+	box-sizing: border-box;
+	border-bottom: 1px solid var(--gr-border);
+}
+.gr-chat-file > img,
+.gr-chat-file > svg {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	background: var(--gr-surface-3);
+}
+.gr-chat-file > img {
+	object-fit: cover;
+}
+.gr-chat-file > svg {
+	padding: 11px;
+	color: var(--gr-text-2);
+}
+.gr-chat-fileinfo {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+.gr-chat-fileinfo b {
+	max-width: 100%;
+	color: var(--gr-text);
+	font-size: 12.5px;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.gr-chat-fileinfo small {
+	color: var(--gr-text-3);
+	font-size: 11.5px;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+.gr-chat-fileinfo .gr-chat-fileerror {
+	color: #ff8a8f;
+}
+.gr-chat-resend {
+	margin-top: 2px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--gr-accent);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+.gr-chat-resend:hover {
+	text-decoration: underline;
+}
+.gr-chat-bar {
+	align-self: stretch;
+	height: 4px;
+	margin: 5px 0 3px;
+	border-radius: 4px;
+	background: var(--gr-surface-3);
+	overflow: hidden;
+}
+.gr-chat-bar i {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--gr-accent);
+	transition: width 0.2s var(--gr-ease);
+}
+/* a file is dragged over the chat */
+.gr-chat.gr-drop::after {
+	content: attr(data-drop);
+	position: absolute;
+	inset: 6px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px dashed color-mix(in srgb, var(--gr-accent) 70%, transparent);
+	border-radius: 11px;
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent);
+	color: var(--gr-text);
+	font-size: 13px;
+	font-weight: 500;
+	pointer-events: none;
 }
 
 /* --- Narrow windows ---------------------------------------------------------------- */

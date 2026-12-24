@@ -713,6 +713,9 @@
 		deck: 'M6 6.5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 12h.01M16 12h.01M10 12h4',
 		broadcast: 'M5.5 8.5a8 8 0 0 0 0 7M18.5 8.5a8 8 0 0 1 0 7M8.5 10.5a3.5 3.5 0 0 0 0 3M15.5 10.5a3.5 3.5 0 0 1 0 3M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
 		lifebuoy: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18',
+		plus: 'M12 5v14M5 12h14',
+		close: 'M6 6l12 12M18 6 6 18',
+		alert: 'M12 8v5M12 16.5h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
 	};
 
 	const qs = (sel, root = document) => root.querySelector(sel);
@@ -1504,6 +1507,9 @@
 		}
 		if (t.dataset.act === 'back') { closeChat(); return; }
 		if (t.dataset.act === 'popout') { const f = friendById(chatId); if (f && f.OpenChatDialog) f.OpenChatDialog(); return; }
+		if (t.dataset.act === 'attach') { chatPick.click(); return; }
+		if (t.dataset.act === 'unpick') { dropPic(); chatInput.focus(); return; }
+		if (t.dataset.act === 'resend') { sendPic(pic, chatId); chatInput.focus(); return; }
 		if (t.classList.contains('gr-chat-more')) { const c = chatOf(chatId); if (c && c.LoadMoreHistory) c.LoadMoreHistory(); return; }
 		if (t.dataset.id) {
 			if (dockMode === 'mini') setDock('open');
@@ -1516,6 +1522,7 @@
 	 * history, chat_messages holds it, SendChatMessage() sends (with Steam's
 	 * local echo and retries), OnTyping() / is_friend_typing drive the typing
 	 * note and AckChatMsg() marks messages as read while the chat is open.
+	 * Pictures go through Steam's own upload manager, see "Pictures" below.
 	 */
 	const fmtTime = new Intl.DateTimeFormat({ italian: 'it-IT', polish: 'pl-PL' }[steamLang] || locale, { hour: '2-digit', minute: '2-digit' });
 	const fmtDay = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1524,13 +1531,21 @@
 	const chatPanel = el('div', 'gr-chat');
 	chatPanel.innerHTML = `<div class="gr-chat-head"><button type="button" class="gr-dock-btn" data-act="back" aria-label="${esc(T.back)}" title="${esc(T.back)}">${svg(I.chevL)}</button><div class="gr-chat-who"></div><button type="button" class="gr-dock-btn" data-act="popout" aria-label="${esc(T.popout)}" title="${esc(T.popout)}">${svg(I.popout)}</button></div>`
 		+ '<div class="gr-chat-log"></div><div class="gr-chat-typing"></div>'
-		+ `<form class="gr-chat-compose"><textarea rows="1" spellcheck="true"></textarea><button type="submit" class="gr-chat-send" aria-label="${esc(T.send)}" title="${esc(T.send)}">${svg(I.send, 2)}</button></form>`;
+		+ '<form class="gr-chat-compose"><div class="gr-chat-file" aria-live="polite" hidden></div>'
+		+ `<button type="button" class="gr-chat-attach" data-act="attach" aria-label="${esc(T.attach)}" title="${esc(T.attach)}" hidden>${svg(I.image)}</button>`
+		// what Steam's upload takes; anything else gets its error text
+		+ '<input type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.webm,.mp4,.mpg,.mpeg,.ogv" hidden>'
+		+ `<textarea rows="1" spellcheck="true"></textarea><button type="submit" class="gr-chat-send" aria-label="${esc(T.send)}" title="${esc(T.send)}">${svg(I.send, 2)}</button></form>`;
+	chatPanel.dataset.drop = T.picDrop;
 	qs('.gr-dock-full', dock).append(chatPanel);
 	const chatWho = qs('.gr-chat-who', chatPanel);
 	const chatLog = qs('.gr-chat-log', chatPanel);
 	const chatTyping = qs('.gr-chat-typing', chatPanel);
 	const chatForm = qs('.gr-chat-compose', chatPanel);
 	const chatInput = qs('textarea', chatPanel);
+	const chatFile = qs('.gr-chat-file', chatPanel);
+	const chatAttach = qs('.gr-chat-attach', chatPanel);
+	const chatPick = qs('input[type="file"]', chatPanel);
 	const chatOf = id => { try { return id ? chatStore().GetFriendChat(id) : null; } catch (e) { return null; } };
 	const sameDay = (a, b) => a.toDateString() === b.toDateString();
 	const dayLabel = ts => {
@@ -1539,13 +1554,30 @@
 		const yday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
 		return sameDay(d, now) ? T.today : sameDay(d, yday) ? T.yesterday : fmtDay.format(d);
 	};
+	// name="value" pairs of a tag (its text is escaped already, see bb)
+	const bbArgs = s => Object.fromEntries([...s.matchAll(/([\w-]+)=(?:&quot;([\s\S]*?)&quot;|(\S+))/g)].map(m => [m[1], m[2] ?? m[3]]));
+	// What Steam's servers make of an upload, or of a link to a picture:
+	// [img src="…" thumbnail_src="…" width="…" height="…"]. The small one is shown,
+	// at its final size (so nothing jumps when it has loaded), a click opens the
+	// full one. For Giphy, Imgur and such src is a web page: the small one, then.
+	const isWeb = url => /^https?:/.test(url || '');
+	const bbPicture = p => {
+		const small = p.thumbnail_src || p.src;
+		if (!isWeb(small)) return '';
+		const page = p.giphy_search != null || p.proxied != null || /^https:\/\/imgur\.com\//.test(p.src);
+		const [w, h] = [Number(p.width) || 0, Number(p.height) || 0];
+		const size = w && h ? ` style="width:${Math.max(1, Math.round(Math.min(w, 220 * w / h)))}px;aspect-ratio:${w}/${h}"` : '';
+		return `<button type="button" class="gr-chat-pic" data-pic="${isWeb(p.src) && !page ? p.src : small}" data-w="${w}" data-h="${h}" title="${esc(T.picOpen)}"><img class="gr-chat-img" src="${small}" alt="${esc(T.picture)}" draggable="false"${size}></button>`;
+	};
+	const bbVideo = p => (isWeb(p.src) ? `<a href="#" class="gr-chat-video" data-url="${p.src}">${PLAY_SVG}${p.title || esc(T.video)}</a>` : '');
 	// Steam's chat BBCode -> small, safe HTML (everything escaped first)
 	const bb = raw => {
-		let s = esc(raw || '');
+		// "\[" and "\\" are a plain bracket and backslash: put aside until the tags are done
+		let s = esc(raw || '').replace(/\\([[\\])/g, (_, c) => (c === '[' ? '\uE001' : '\uE000'));
 		s = s.replace(/\[emoticon\]([\w-]+)\[\/emoticon\]/g, (_, n) => `<img class="gr-emo" src="https://community.fastly.steamstatic.com/economy/emoticon/${n}" alt=":${n}:" title=":${n}:">`);
 		s = s.replace(/\[sticker[^\]]*\](?:\[\/sticker\])?/g, `<span class="gr-chat-tag">${esc(T.sticker)}</span>`);
 		s = s.replace(/\[url=(?:&quot;)?([^\]]+?)(?:&quot;)?\]([\s\S]*?)\[\/url\]/g, (_, u, t) => `<a href="#" data-url="${u}">${t}</a>`);
-		s = s.replace(/\[img src=&quot;(https?:[^&]+?)&quot;[^\]]*\](?:[\s\S]*?\[\/img\])?/g, (_, u) => `<img class="gr-chat-img" src="${u}" alt="">`);
+		s = s.replace(/\[(img|video) ((?:\\.|[^\]\\])*)\](?:[\s\S]*?\[\/\1\])?/g, (all, tag, a) => (tag === 'img' ? bbPicture : bbVideo)(bbArgs(a)) || all);
 		s = s.replace(/\[mention=\d+\]([\s\S]*?)\[\/mention\]/g, '<b>$1</b>');
 		s = s.replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/g, '<span class="gr-spoiler">$1</span>');
 		s = s.replace(/\[code\]([\s\S]*?)\[\/code\]/g, '<code>$1</code>');
@@ -1553,7 +1585,7 @@
 		s = s.replace(/\[gameinvite[^\]]*\](?:[\s\S]*?\[\/gameinvite\])?/g, `<span class="gr-chat-tag">${esc(T.gameInvite)}</span>`);
 		s = s.replace(/\[\/?[a-z][^\]]*\]/gi, '');
 		s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, (_, p, u) => `${p}<a href="#" data-url="${u}">${u}</a>`);
-		return s.replace(/\n/g, '<br>');
+		return s.replace(/\n/g, '<br>').replace(/\uE000/g, '\\').replace(/\uE001/g, '[');
 	};
 	const autosize = () => { chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px'; };
 	// another width wraps the messages anew: stay at the newest one
@@ -1562,6 +1594,8 @@
 	const logSize = new ResizeObserver(() => { if (atEnd) chatLog.scrollTop = chatLog.scrollHeight; });
 	logSize.observe(chatLog);
 	cleanup.push(() => logSize.disconnect());
+	// so does a picture that only shows its size when it has loaded
+	chatLog.addEventListener('load', () => { if (atEnd) chatLog.scrollTop = chatLog.scrollHeight; }, true);
 	function renderChat(force) {
 		if (!chatId) return;
 		const f = friendById(chatId);
@@ -1605,9 +1639,14 @@
 		if (lastMsg && c.unread_message_count && document.hasFocus()) { try { c.AckChatMsg(lastMsg.rtTimestamp); } catch (e) { /* ignore */ } }
 	}
 	function openChat(id) {
+		leavePic();
 		chatId = id;
 		lastChatKey = '';
 		const c = chatOf(id);
+		pic = onItsWay.get(id) || null;
+		onItsWay.delete(id);
+		canAttach = !!c && !!newUpload(c);
+		paintPic();
 		if (c && c.LoadChatLogs) { try { c.LoadChatLogs(); } catch (e) { /* ignore */ } }
 		dock.classList.add('gr-chatting');
 		chatInput.value = '';
@@ -1616,6 +1655,7 @@
 		setTimeout(() => chatInput.focus(), 30);
 	}
 	function closeChat() {
+		leavePic();
 		chatId = null;
 		dock.classList.remove('gr-chatting');
 		lastDock = '';
@@ -1624,16 +1664,19 @@
 	const sendChat = () => {
 		const text = chatInput.value.trim();
 		const c = chatOf(chatId);
+		// as in Steam's chat: the upload starts, the text goes out right away (and
+		// so stands above the picture, which arrives when it is up)
+		if (pic) sendPic(pic, chatId);
 		if (!text || !c || !c.SendChatMessage) return;
 		chatInput.value = '';
 		autosize();
-		c.SendChatMessage(text);
+		c.SendChatMessage(text.replace(/[[\\]/g, '\\$&')); // as Steam's chat does, or "C:\Users" arrives as "C:Users"
 		setTimeout(() => renderChat(true), 30);
 	};
 	chatForm.addEventListener('submit', e => { e.preventDefault(); sendChat(); });
 	chatInput.addEventListener('keydown', e => {
 		if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(); }
-		else if (e.key === 'Escape') closeChat();
+		else if (e.key === 'Escape') { if (pic && !pic.busy) dropPic(); else closeChat(); }
 	});
 	chatInput.addEventListener('input', () => {
 		autosize();
@@ -1642,10 +1685,190 @@
 	});
 	chatLog.addEventListener('click', e => {
 		const a = e.target.closest('a[data-url]');
-		if (a) { e.preventDefault(); openWeb(a.dataset.url); return; }
-		const sp = e.target.closest('.gr-spoiler');
-		if (sp) sp.classList.add('gr-shown');
+		if (a) e.preventDefault();
+		const sp = e.target.closest('.gr-spoiler:not(.gr-shown)');
+		if (sp) { sp.classList.add('gr-shown'); return; }
+		if (a) { openWeb(a.dataset.url); return; }
+		const p = e.target.closest('.gr-chat-pic');
+		if (p) openPicture(p.dataset.pic, Number(p.dataset.w) || p.firstElementChild.naturalWidth, Number(p.dataset.h) || p.firstElementChild.naturalHeight);
 	});
+
+	/* Pictures: Steam's own upload manager does the work (what it takes and how
+	 * large, its error texts in the client's language, the upload itself). Steam's
+	 * chat windows get one with every tab. The dock has none, so it asks Steam for
+	 * a tab in no window: that is only an object, registered nowhere. When all is
+	 * up, Steam's servers post the picture into the chat, for both sides.
+	 * Its states: 1 ready, 2 on its way, 3 failed (can be sent again), 4 too large,
+	 * 5 a type Steam doesn't take, 6 done.
+	 */
+	let UploadManager;
+	const newUpload = c => {
+		const works = m => (m && m.file_upload_props && ['SetImageFileToUpload', 'BeginFileUpload', 'SetUploadFileError', 'Reset'].every(k => typeof m[k] === 'function') ? m : null);
+		try {
+			const m = works(FA().CreateNewTabFromUniqueID(null, c.unique_id).file_upload_manager);
+			if (m) return m;
+		} catch (e) { /* named differently: then the class itself */ }
+		try {
+			if (UploadManager === undefined) UploadManager = millennium().findModuleExport(v => typeof v === 'function' && !!v.prototype && 'SetImageFileToUpload' in v.prototype && 'BeginFileUpload' in v.prototype) || null;
+			return UploadManager ? works(new UploadManager(c)) : null;
+		} catch (e) { return null; }
+	};
+	let canAttach = false;
+	let pic = null; // the picture in the composer: { m: its upload manager, name, size, ready, busy, gone }
+	const onItsWay = new Map(); // chat id -> the picture still being sent when its chat was left
+	// Steam makes object URLs for the preview and keeps them until it is closed
+	const forget = p => {
+		p.gone = true;
+		const url = p.m.file_upload_props.dataURL;
+		p.m.Reset();
+		if (url) W.URL.revokeObjectURL(url);
+	};
+	const dropPic = () => { if (pic) forget(pic); pic = null; paintPic(); };
+	// Leaving the chat drops a picture that was not sent. One on its way goes on, and
+	// is there again (or why it failed) when the chat is opened again.
+	const leavePic = () => {
+		if (pic && pic.busy) { onItsWay.set(chatId, pic); pic = null; } else dropPic();
+	};
+	// Steam waits forever for a file it cannot read (gone, or no picture inside):
+	// this comes back then, and only then
+	const unreadable = file => new Promise(done => {
+		file.slice(0, 1).arrayBuffer().catch(() => done(true));
+		if (!/^image\//.test(file.type)) return;
+		const url = URL.createObjectURL(file);
+		const img = new Image();
+		img.onload = img.onerror = e => { URL.revokeObjectURL(url); if (e.type === 'error') done(true); };
+		img.src = url;
+	});
+	const pickFile = file => {
+		if (!file || !canAttach || (pic && pic.busy)) return;
+		dropPic();
+		const m = newUpload(chatOf(chatId));
+		if (!m) return;
+		const p = pic = { m, name: file.name, size: file.size, busy: false, gone: false };
+		p.ready = (async () => {
+			try {
+				if (file.size < 2) throw new Error('empty');
+				const read = m.SetImageFileToUpload(file, { info: {} });
+				// it has said no already, or it reads the file now
+				if (!m.file_upload_props.eUploadState && await Promise.race([read, unreadable(file)])) m.SetUploadFileError(5, T.picUnreadable);
+			} catch (e) { m.SetUploadFileError(5, T.picUnreadable); }
+			if (p.gone) forget(p); // dropped while it was read
+			paintPic();
+		})();
+		paintPic();
+		chatInput.focus();
+	};
+	// Steam takes every answer to the last step for a yes, so a refusal (rate limit,
+	// limited account ...) would go unnoticed: this is its text, or nothing
+	const refusal = async res => {
+		if (!res || typeof res.json !== 'function') return '';
+		const body = await res.json().catch(() => null);
+		const no = r => !!r && r.success != null && Number(r.success) !== 1;
+		return res.ok !== false && !no(body) && !no(body && body.result) ? '' : (body && body.message) || T.picFailed;
+	};
+	const sendPic = async (p, id) => {
+		await p.ready;
+		const state = p.m.file_upload_props.eUploadState;
+		if (p.gone || p.busy || !p.m.file || (state !== 1 && state !== 3)) return;
+		p.busy = true;
+		paintPic();
+		const timer = setInterval(paintPic, 150);
+		let error = '';
+		try {
+			error = await refusal(await p.m.BeginFileUpload({ bSpoiler: false }));
+		} catch (e) {
+			// Steam's text, unless it is the browser's own ("TypeError: Failed to fetch")
+			const said = p.m.file_upload_props.strErrorDescription;
+			error = said && !/TypeError|Failed to commit/.test(said) ? said : T.picFailed;
+		}
+		clearInterval(timer);
+		p.busy = false;
+		if (error) p.m.SetUploadFileError(3, error);
+		if (!error || p.gone) {
+			forget(p);
+			if (pic === p) pic = null;
+			else if (onItsWay.get(id) === p) onItsWay.delete(id);
+		}
+		paintPic();
+	};
+	// the strip above the text field: the picture, its name, how far it is or why not
+	let picKey = '';
+	const paintPic = () => {
+		const busy = !!pic && pic.busy;
+		const up = pic ? pic.m.file_upload_props : {};
+		const failed = !busy && up.eUploadState > 2;
+		chatAttach.hidden = !canAttach;
+		chatAttach.disabled = busy;
+		chatFile.hidden = !pic;
+		chatForm.classList.toggle('gr-has-pic', !!pic && !busy && !!pic.m.file);
+		const key = pic ? [pic.name, pic.size, busy, up.eUploadState, up.dataURL, up.strErrorDescription].join('|') : '';
+		if (key !== picKey) {
+			picKey = key;
+			const file = pic && pic.m.file;
+			chatFile.innerHTML = !pic ? '' : (file && up.dataURL && /^image\//.test(file.type) ? `<img src="${esc(up.dataURL)}" alt="">` : svg(failed ? I.alert : I.image))
+				+ `<span class="gr-chat-fileinfo"><b title="${esc(pic.name)}">${esc(pic.name)}</b>`
+				+ (busy ? `<i class="gr-chat-bar" role="progressbar" aria-label="${esc(T.picSending)}" aria-valuemin="0" aria-valuemax="100"><i></i></i>`
+					: failed ? `<small class="gr-chat-fileerror" role="alert">${esc(up.strErrorDescription || T.picFailed)}</small>` : `<small>${esc(bytes(pic.size))}</small>`)
+				+ (failed && file ? `<button type="button" class="gr-chat-resend" data-act="resend">${esc(T.retry)}</button>` : '') + '</span>'
+				+ (busy ? '' : `<button type="button" class="gr-dock-btn" data-act="unpick" aria-label="${esc(T.picRemove)}" title="${esc(T.picRemove)}">${svg(I.close)}</button>`);
+		}
+		const bar = busy && qs('.gr-chat-bar', chatFile);
+		if (bar) {
+			const done = up.eUploadState === 6 ? 100 : Math.round(Math.max(0, Math.min(100, up.uploadProgress || 0)));
+			bar.setAttribute('aria-valuenow', done);
+			bar.firstElementChild.style.width = done + '%';
+		}
+	};
+	cleanup.push(() => {
+		for (const p of [pic, ...onItsWay.values()]) if (p) { if (p.busy) p.gone = true; else forget(p); }
+		pic = null;
+	});
+	chatPick.addEventListener('change', () => { pickFile(chatPick.files[0]); chatPick.value = ''; });
+	// as in Steam's chat: copied text counts, even if the clipboard has a picture of it too
+	chatInput.addEventListener('paste', e => {
+		const d = e.clipboardData;
+		if (!canAttach || !d.files.length || d.types.some(t => t.startsWith('text/') && t !== 'text/html')) return;
+		e.preventDefault();
+		pickFile(d.files[0]);
+	});
+	// Dropping a file onto the chat. These events must not get out of it: Steam's
+	// windows turn down every file that is dragged over them.
+	const dragsFile = e => canAttach && e.dataTransfer.types.includes('Files');
+	const onDrag = e => {
+		if (!dragsFile(e)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const free = !(pic && pic.busy);
+		e.dataTransfer.dropEffect = free ? 'copy' : 'none';
+		chatPanel.classList.toggle('gr-drop', free);
+	};
+	chatPanel.addEventListener('dragenter', onDrag);
+	chatPanel.addEventListener('dragover', onDrag);
+	chatPanel.addEventListener('dragleave', e => { if (!chatPanel.contains(e.relatedTarget)) chatPanel.classList.remove('gr-drop'); });
+	chatPanel.addEventListener('drop', e => {
+		chatPanel.classList.remove('gr-drop');
+		if (!dragsFile(e)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		pickFile(e.dataTransfer.files[0]);
+	});
+	// A picture in the chat opens in Steam's own picture window, as from its chat: as
+	// large as the picture, up to 85% of the screen. Without it, as a web page.
+	let PictureWindow;
+	const openPicture = (url, w, h) => {
+		try {
+			const A = millennium();
+			if (PictureWindow === undefined) {
+				const src = v => (typeof v === 'function' ? String(v) : '');
+				PictureWindow = A.findModuleExport(v => { const s = src(v); return s.length < 1500 && ['imageUrl', 'fullImageUrl', 'closeModal'].every(k => s.includes(k)); }) || null;
+			}
+			if (!PictureWindow || !A.showModal) throw new Error('not found');
+			const k = Math.min(1, screen.availWidth * 0.85 / w, screen.availHeight * 0.85 / h);
+			A.showModal(W.SP_REACT.createElement(PictureWindow, { imageUrl: url, fullImageUrl: url, ownerWin: window }), window,
+				{ strTitle: T.picture, popupWidth: Math.max(480, Math.round(w * k) + 50), popupHeight: Math.max(360, Math.round(h * k) + 50) });
+		} catch (e) { openWeb(url); }
+	};
+
 	// the title bar's friends button shows / hides the dock
 	const onFriendsBtn = e => {
 		if (!e.target.closest || !e.target.closest('.gr-q-fr')) return;
@@ -1728,21 +1951,25 @@
 		if (cont.parentElement !== parent || parent.firstElementChild !== cont) parent.prepend(cont);
 	};
 
+/* @include add-game.js */
+
 /* @include shell-home.js */
 
 /* @include shell-libview.js */
 
 /* @include library-search.js */
 
-	/* --- Library list header: title + number of games (Home lives in the rail) ------------ */
-	const libHead = el('div', 'gr-libhead');
+	/* --- Library list header: title, number of games, "+" (Home lives in the rail) --------- */
+	const libHead = el('div', 'gr-libhead', `<b></b><span></span><button type="button" class="gr-add">${svg(I.plus, 2)}</button>`);
+	bindAddGame(qs('.gr-add', libHead));
 	const gameCount = () => games().length;
 	let lastCount = -1;
 	const updateLibHead = () => {
 		const n = gameCount();
 		if (n === lastCount && libHead.isConnected) return;
 		lastCount = n;
-		libHead.innerHTML = `<b>${esc(tabLabel(1) || T.library)}</b><span>${n || ''}</span>`;
+		qs('b', libHead).textContent = tabLabel(1) || T.library;
+		qs('span', libHead).textContent = n || '';
 	};
 
 	/* --- Mount + keep in sync ------------------------------------------------------------- */

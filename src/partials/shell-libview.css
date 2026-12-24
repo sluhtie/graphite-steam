@@ -36,15 +36,33 @@
 	padding: 24px 8px;
 }
 
-/* tools: search, filters, sort */
+/* tools: search and "+" (add a game), filters, sort */
 .gr-lib-tools {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 	padding: 16px 16px 10px;
 }
+.gr-lib-top {
+	display: flex;
+	gap: 8px;
+}
+.gr-lib-top .gr-add {
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+.gr-lib-top .gr-add:hover,
+.gr-lib-top .gr-add[aria-expanded="true"] {
+	background: var(--gr-surface-3);
+}
 .gr-lib-search {
 	position: relative;
+	flex: 1;
+	min-width: 0;
 	display: flex;
 	align-items: center;
 	height: 36px;
@@ -69,6 +87,7 @@
 	min-width: 0;
 	height: 100%;
 	padding: 0 0 0 10px;
+	text-overflow: ellipsis;
 	border: 0;
 	outline: 0;
 	background: transparent;
@@ -431,8 +450,8 @@
 	gap: 10px 14px;
 	padding: 18px 24px 14px;
 }
-.gr-lib-in .gr-lib-search {
-	flex: 0 1 320px;
+.gr-lib-in .gr-lib-top {
+	flex: 0 1 364px;
 }
 .gr-lib-in .gr-lib-chips {
 	flex: 1 1 320px;
