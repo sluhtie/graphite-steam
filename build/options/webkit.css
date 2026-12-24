@@ -8000,6 +8000,7 @@ a.communitylink_achievement_more,
 	gap: 8px !important;
 }
 .gr-gal-thumb {
+	flex: none;
 	border-radius: 8px !important;
 	overflow: hidden;
 	opacity: 0.55;
