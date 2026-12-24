@@ -40,6 +40,7 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 
 **Since 2.2.0**
 
+- **2.2.8**: fixes for the store: category pages, the front page and game pages no longer keep the processor busy, the thumbnails of games with many pictures have their size back, and the points shop works in narrow windows and after resizing.
 - **2.2.7**: drag the edge of the friends dock or of the library's list to make it wider or narrower; a new option **Game icons for friends**, which shows the game's icon on a playing friend's avatar; a "Last added" row on the Cockpit and Bento start pages by [skonuksal](https://github.com/skonuksal); in narrow windows the store no longer covers the friends dock.
 - **2.2.6**: the friends list and chat windows: group chats have their header with notifications, invites and settings back, "leave voice chat" can be clicked again, Steam's chat font size and compact view work, favorites and unread tabs look right, and links and invites are calm cards.
 - **2.2.5**: French and Russian; a compact **title bar**, and the window moves by its search box; the library views list games and software like Steam does, with new filters for tools and for games in no collection, and leave out games you've hidden; the Steam overlay is see-through again with game recording on; View / Friends / Games / Help are back behind the logo.
