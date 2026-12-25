@@ -80,7 +80,7 @@
 		[data-gr-ps="feature"] > .Panel:last-child { margin-left: -5px !important; }
 		[data-gr-ps-row] { max-width: 1080px !important; }
 		[data-gr-ps="cardinfo"] { background: transparent !important; background-image: none !important; }
-		[data-gr-ps="cardname"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+		[data-gr-ps="cardname"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-overflow: ellipsis !important; }
 		[data-gr-ps="price"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
 
 		/* item dialog (click on an item) */
@@ -472,10 +472,10 @@
 	}
 
 	function cards() {
-		for (const c of document.querySelectorAll('[role="button"].Panel')) {
-			if (c.dataset.grPs === 'card' || inBanner(c)) continue;
-			const r = c.getBoundingClientRect();
-			if (r.width < 100 || r.width > 320 || !c.querySelector('img')) continue;
+		// (all sizes first: after a mark, Chromium would compute the page's styles anew for the next one)
+		const found = [...document.querySelectorAll('[role="button"].Panel')].filter((c) => c.dataset.grPs !== 'card' && !inBanner(c)).map((c) => [c, c.getBoundingClientRect().width]);
+		for (const [c, width] of found) {
+			if (width < 100 || width > 320 || !c.querySelector('img')) continue;
 			const price = leafText(c, /^\d{1,3}([.,\s]\d{3})*$/);
 			if (!price) continue;
 			mark(c, 'card');

@@ -28,6 +28,12 @@
 	// Valve's newer pages change the address without loading a page.
 	const root = document.documentElement;
 	let pageAt = null;
+	// (only what is different: the whole page gets its styles anew with every class of <html>)
+	const setNames = (prefix, names) => {
+		const old = [...root.classList].filter(c => c.startsWith(prefix) && !names.includes(c)), add = names.filter(c => !root.classList.contains(c));
+		if (old.length) root.classList.remove(...old);
+		if (add.length) root.classList.add(...add);
+	};
 	const pageName = () => {
 		if (location.hostname === 'help.steampowered.com') {
 			if (!root.classList.contains('gr-help')) root.classList.add('gr-help');
@@ -39,15 +45,13 @@
 			pageAt = location.pathname;
 			const p = pageAt.toLowerCase().split('/').filter(Boolean), kind = /^(?:id|profiles|my)$/.test(p[0]) ? 'profile' : (p[0] || 'home').replace(/[^a-z]/g, '');
 			const sub = (kind === 'profile' && p[0] === 'my' ? p[1] : p[/^(?:profile|app|groups)$/.test(kind) ? 2 : 1]) || '';
-			root.classList.remove(...[...root.classList].filter(c => c.startsWith('gr-c-')));
-			root.classList.add('gr-com', 'gr-c-' + kind, ...(/^[a-z]+$/.test(sub) ? [`gr-c-${kind}-${sub}`] : []));
+			setNames('gr-c-', ['gr-com', 'gr-c-' + kind, ...(/^[a-z]+$/.test(sub) ? [`gr-c-${kind}-${sub}`] : [])]);
 			return;
 		}
 		if (location.hostname !== 'store.steampowered.com' || (pageAt === location.pathname && /\bgr-p-/.test(root.className))) return;
 		pageAt = location.pathname;
 		const seg = pageAt.toLowerCase().split('/').filter(s => /^[a-z][a-z_-]*$/.test(s)).slice(0, 2);
-		root.classList.remove(...[...root.classList].filter(c => c.startsWith('gr-p-')));
-		root.classList.add('gr-store', 'gr-p-' + (seg[0] || 'home'), ...(seg[1] ? ['gr-p-' + seg.join('-')] : []));
+		setNames('gr-p-', ['gr-store', 'gr-p-' + (seg[0] || 'home'), ...(seg[1] ? ['gr-p-' + seg.join('-')] : [])]);
 	};
 	pageName();
 	// What a page holds, also on <html>. (Not body:has(#...) in the CSS: one such rule
@@ -108,10 +112,10 @@
 	// discount chips ("-40%", also two in one: "-10%" "-29%") that only have a
 	// hashed class: the element with the fill, or else the text itself
 	const PCT = /^(?:[-\u2212]\d{1,3}\s?%\s*){1,2}$/;
-	function tagPct(el, cs) {
-		if (el.childElementCount > 2 || !PCT.test(el.textContent.trim()) || el.closest('.gr-pct, .discount_pct, .StoreSaleDiscountBox, .bundle_base_discount')) return;
+	function isPct(el, cs) {
+		if (el.childElementCount > 2 || !PCT.test(el.textContent.trim()) || el.closest('.gr-pct, .discount_pct, .StoreSaleDiscountBox, .bundle_base_discount') || insideMarked(el, 'gr-pct')) return false;
 		const c = parse(cs.backgroundColor);
-		if ((c && c.a > 0.1) || !el.childElementCount) el.classList.add('gr-pct');
+		return (!!c && c.a > 0.1) || !el.childElementCount;
 	}
 
 	// tooltips of the React pages: light grey, brighter towards the bottom
@@ -121,6 +125,8 @@
 	// written later, together with that of its neighbours (step, at the end). Writing
 	// it here would make Chromium compute the page's styles anew for the next element.
 	let fresh = new Map(); // element -> the color it has until its part of the plan is written
+	const marks = new Map(); // element -> the class it gets then
+	const insideMarked = (el, c) => { if (marks.size) for (let p = el; p; p = p.parentElement) if (marks.get(p) === c) return true; return false; };
 	const note = (plan, el, cs, set) => {
 		if (el.dataset) el.dataset[DONE] = '1';
 		if (!set.length) return;
@@ -134,9 +140,13 @@
 		// look again when that is written
 		if (later && fresh.get(el.parentElement) === cs.color) { fresh.set(el, cs.color); later.push(el); return; }
 		const set = [];
-		if (el.classList && isTip(cs)) el.classList.add('gr-tip');
-		if (el.closest && el.closest('.gr-tip')) { el.dataset[DONE] = '1'; return; }
-		if (el.classList) tagPct(el, cs);
+		if (el.classList && isTip(cs)) marks.set(el, 'gr-tip');
+		if (el.closest && (el.closest('.gr-tip') || insideMarked(el, 'gr-tip'))) { el.dataset[DONE] = '1'; return; }
+		if (el.classList && isPct(el, cs)) {
+			// (its colors are others with the class)
+			marks.set(el, 'gr-pct');
+			if (later) { fresh.set(el, cs.color); later.push(el); return; }
+		}
 		if (el.closest && (el.dataset.grRp || el.closest(QUIET))) { if (el.dataset) el.dataset[DONE] = '1'; return; }
 		if (el.closest && el.closest(OWN)) {
 			textColor(el, cs, set);
@@ -376,6 +386,21 @@
 
 	// (adding a class an element already has would wake the observer below, over and over)
 	const addCls = (el, c) => { if (el && !el.classList.contains(c)) el.classList.add(c); };
+	// Takes elements through `work` side by side, up to each "yield": all of them look something up
+	// (getComputedStyle, getBoundingClientRect), then all of them get their classes. One after the
+	// other, every class would make Chromium compute the page's styles again for the next look. One
+	// that is inside of another waits for that one's classes, they may change how it looks.
+	function together(elements, work) {
+		const level = new Map();
+		for (const el of elements) {
+			let p = el.parentElement;
+			while (p && !level.has(p)) p = p.parentElement;
+			level.set(el, p ? level.get(p) + 1 : 0);
+		}
+		for (let n = 0, all; (all = [...level].filter(([, l]) => l === n)).length; n++) {
+			for (let runs = all.map(([el]) => work(el)); runs.length;) runs = runs.filter(run => !run.next().done);
+		}
+	}
 	// texts written in capitals (not by CSS): web-base.css shows them in sentence case.
 	// Where that takes more than lower case the text comes from an attribute:
 	// "... FOR YOUR TV" keeps its abbreviation,
@@ -688,47 +713,51 @@
 			bar.nextElementSibling.querySelectorAll('button').forEach(b => addCls(b, 'gr-rv-chip'));
 			addCls(bar.nextElementSibling.nextElementSibling, 'gr-rv-count');
 		}
-		for (const { card, body, content, helpful } of found) {
+		together(found, function* ({ card, body, content, helpful }) {
 			hook(card, 'gr-rv-card');
+			yield;
 			// "Recently posted" cards: the author column is hidden (or missing),
 			// the name sits in the head
 			const first = card.firstElementChild;
 			const compact = first === body || (first.classList.contains('gr-rv-author') ? first.dataset.grHidden === '1' : getComputedStyle(first).display === 'none');
+			yield;
 			if (compact && first !== body) first.dataset.grHidden = '1';
 			card.classList.toggle('gr-rv-compact', compact);
 			if (!compact) addCls(card.firstElementChild, 'gr-rv-author');
 			addCls(body, 'gr-rv-body');
 			// head: verdict icon, "Recommended" (or the name), hours
-			const head = body.querySelector(':scope > a > div');
+			const head = body.querySelector(':scope > a > div'), verdict = head && head.firstElementChild;
 			if (head) {
 				addCls(head, 'gr-rv-head');
-				const verdict = head.firstElementChild;
 				addCls(verdict, 'gr-rv-verdict');
-				// not recommended: the text says so, or (compact cards, no text)
-				// Valve's verdict icon is red instead of blue
-				const vc = verdict && parse(getComputedStyle(verdict).backgroundColor);
-				const red = !!vc && !verdict.classList.contains('gr-rv-verdict-seen') && vc.r > vc.b + 20;
-				if (verdict) {
-					if (red) verdict.dataset.grNeg = '1';
-					addCls(verdict, 'gr-rv-verdict-seen');
-				}
-				card.classList.toggle('gr-rv-neg', NEG.test(head.textContent) || (verdict && verdict.dataset.grNeg === '1'));
 			}
 			addCls(content, 'gr-rv-content');
+			yield;
+			// not recommended: the text says so, or (compact cards, no text)
+			// Valve's verdict icon is red instead of blue
+			const vc = verdict && !verdict.classList.contains('gr-rv-verdict-seen') && parse(getComputedStyle(verdict).backgroundColor);
 			const parts = [...content.children];
 			// "Early Access Review", a blue badge before the date
-			if (parts[0] && !parts[0].children.length && (parts[0].classList.contains('gr-rv-early') || getComputedStyle(parts[0]).backgroundColor !== 'rgba(0, 0, 0, 0)')) addCls(parts.shift(), 'gr-rv-early');
+			const early = parts[0] && !parts[0].children.length && (parts[0].classList.contains('gr-rv-early') || getComputedStyle(parts[0]).backgroundColor !== 'rgba(0, 0, 0, 0)');
+			yield;
+			if (verdict) {
+				if (vc && vc.r > vc.b + 20) verdict.dataset.grNeg = '1';
+				addCls(verdict, 'gr-rv-verdict-seen');
+			}
+			if (head) card.classList.toggle('gr-rv-neg', NEG.test(head.textContent) || (verdict && verdict.dataset.grNeg === '1'));
+			if (early) addCls(parts.shift(), 'gr-rv-early');
 			addCls(parts[0], 'gr-rv-posted');
 			addCls(parts[1], 'gr-rv-text');
 			addCls(helpful, 'gr-rv-helpful');
 			const last = parts[parts.length - 1];
 			if (last && last !== helpful && !last.querySelector('button')) addCls(last, 'gr-rv-found');
+			yield;
 			// "Reviewer's PC Specs" (a blue block between the text and the divider)
-			for (const p of parts.slice(2)) {
-				if (p === helpful || p.tagName === 'HR' || p.querySelector('button') || p.classList.contains('gr-rv-found')) continue;
-				if (p.classList.contains('gr-rv-specs') || getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)') ownTree(p, 'gr-rv-specs');
-			}
-		}
+			const specs = parts.slice(2).filter(p => p !== helpful && p.tagName !== 'HR' && !p.querySelector('button') && !p.classList.contains('gr-rv-found')
+				&& (p.classList.contains('gr-rv-specs') || getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)'));
+			yield;
+			specs.forEach(p => ownTree(p, 'gr-rv-specs'));
+		});
 		// lists ("Most helpful", "Recently posted"): the first box around a card
 		// that holds more than one; its heading sits right before it
 		for (const { card } of found) {
@@ -1198,63 +1227,64 @@
 		if (main.childElementCount > 1 && main.firstElementChild.querySelector('img')) addCls(main.firstElementChild, 'gr-nh-top');
 		// "Follow some of these Steam Curators ...", between the days
 		for (const b of main.querySelectorAll(':scope > div:not(.gr-nh-top) > div > div:not(.Panel)')) if (b.querySelector('.FollowButton')) addCls(b, 'gr-nh-curators');
-		for (const el of side.querySelectorAll('div')) {
-			const cs = getComputedStyle(el);
-			const r = el.getBoundingClientRect();
-			if (el.classList.contains('gr-nh-title')) continue;
-			if (parseFloat(cs.fontSize) >= 28 && el.textContent.trim()) addCls(el, 'gr-nh-title');
+		together(side.querySelectorAll('div:not(.gr-nh-title)'), function* (el) {
+			const size = parseFloat(getComputedStyle(el).fontSize), r = el.getBoundingClientRect();
+			yield;
+			if (size >= 28 && el.textContent.trim()) addCls(el, 'gr-nh-title');
 			else if (r.width >= 380 && r.height >= 380) addCls(el, 'gr-nh-mark');
 			// section labels: text right before a list of links (not the collapse
 			// button or the search block, which also sit before link lists)
 			else if (!el.querySelector('a, svg, input') && el.nextElementSibling && el.nextElementSibling.querySelector('a')) addCls(el, 'gr-nh-label');
-		}
+		});
 		side.querySelectorAll('a').forEach(a => addCls(a, 'gr-nh-link'));
 		const opts = side.querySelector('.SVGIcon_Settings');
 		if (opts && opts.parentElement) addCls(opts.parentElement.parentElement, 'gr-nh-opts');
 		const search = side.querySelector('input');
 		if (search) addCls(search.closest('.gr-nh-side > div > div > div') || search.parentElement, 'gr-nh-search');
 		// date sections: a 24px uppercase heading followed by entries
-		for (const head of main.querySelectorAll('div')) {
-			if (head.classList.contains('gr-nh-sechead') || head.closest('.gr-nh-top')) continue;
-			const cs = getComputedStyle(head);
+		together([...main.querySelectorAll('div:not(.gr-nh-sechead)')].filter(d => !d.closest('.gr-nh-top')), function* (head) {
+			const { backgroundImage, textTransform, fontSize } = getComputedStyle(head);
 			// several news of one game, tinted in its color
-			if (cs.backgroundImage.includes('gradient') && (head.getBoundingClientRect().width > 700 || head.querySelector('.EventTileCarouselCtn'))) hook(head, 'gr-nh-group');
-			if (cs.textTransform !== 'uppercase' || parseFloat(cs.fontSize) < 20 || !head.parentElement) continue;
-			if (head.parentElement.firstElementChild !== head) continue;
+			const group = backgroundImage.includes('gradient') && (head.getBoundingClientRect().width > 700 || head.querySelector('.EventTileCarouselCtn'));
+			yield;
+			if (group) hook(head, 'gr-nh-group');
+			if (textTransform !== 'uppercase' || parseFloat(fontSize) < 20 || !head.parentElement) return;
+			if (head.parentElement.firstElementChild !== head) return;
 			addCls(head, 'gr-nh-sechead');
 			hook(head.parentElement, 'gr-nh-section');
-		}
+		});
 		// the same headings in narrow windows: smaller, and only their text in capitals
-		for (const t of main.querySelectorAll('div:only-child > span:first-child')) {
-			const cs = getComputedStyle(t), head = t.parentElement.parentElement;
-			if (cs.textTransform !== 'uppercase' || parseFloat(cs.fontSize) < 17 || head.parentElement.firstElementChild !== head) continue;
+		together(main.querySelectorAll('div:only-child > span:first-child'), function* (t) {
+			const { textTransform, fontSize } = getComputedStyle(t), head = t.parentElement.parentElement;
+			yield;
+			if (textTransform !== 'uppercase' || parseFloat(fontSize) < 17 || head.parentElement.firstElementChild !== head) return;
 			addCls(head, 'gr-nh-sechead');
 			hook(head.parentElement, 'gr-nh-section');
-		}
-		for (const sec of main.querySelectorAll('.gr-nh-section')) {
-			for (const item of sec.children) {
-				if (item.classList.contains('gr-nh-sechead')) continue;
-				addCls(item, 'gr-nh-item');
-				// "Major update": its picture once more behind the card, blurred
-				// (the pictures themselves are too, until they have loaded)
-				for (const d of item.querySelectorAll('div:empty[style*="url("]')) {
-					const ds = getComputedStyle(d);
-					if (ds.position === 'absolute' && ds.filter.includes('blur')) addCls(d, 'gr-nh-blur');
-				}
-				for (const card of item.querySelectorAll('a')) if (card.querySelector('div') && card.getBoundingClientRect().height > 45) addCls(card, 'gr-nh-card');
-				for (const d of item.querySelectorAll('div')) {
-					if (d.children.length > 1 || !d.textContent.trim()) continue;
-					if (d.matches('.gr-nh-live, .gr-nh-onair')) continue;
-					const ds = getComputedStyle(d), fill = parse(ds.backgroundColor);
-					// "Live", a broadcast, on black with a red glow
-					if (fill && fill.a > 0.5 && lum(fill) < 0.02 && ds.boxShadow !== 'none' && d.textContent.trim().length < 16) { d.classList.remove('gr-nh-kind'); addCls(d, 'gr-nh-onair'); continue; }
-					// "Live now", on lime
-					if (fill && fill.a > 0.5 && fill.g > 150 && fill.b < 60) { d.classList.remove('gr-nh-kind'); addCls(d, 'gr-nh-live'); continue; }
-					if (ds.textTransform === 'uppercase') addCls(d, 'gr-nh-kind');
-					if (parseFloat(ds.fontSize) >= 20) addCls(d, 'gr-nh-headline');
-				}
-			}
-		}
+		});
+		const items = [...main.querySelectorAll('.gr-nh-section > :not(.gr-nh-sechead)')], inItems = sel => new Set(items.flatMap(item => [...item.querySelectorAll(sel)]));
+		items.forEach(item => addCls(item, 'gr-nh-item'));
+		// "Major update": its picture once more behind the card, blurred
+		// (the pictures themselves are too, until they have loaded)
+		together(inItems('div:empty[style*="url("]'), function* (d) {
+			const { position, filter } = getComputedStyle(d);
+			yield;
+			if (position === 'absolute' && filter.includes('blur')) addCls(d, 'gr-nh-blur');
+		});
+		together(inItems('a'), function* (card) {
+			const box = card.querySelector('div') && card.getBoundingClientRect();
+			yield;
+			if (box && box.height > 45) addCls(card, 'gr-nh-card');
+		});
+		together([...inItems('div:not(.gr-nh-live, .gr-nh-onair)')].filter(d => d.children.length < 2 && d.textContent.trim()), function* (d) {
+			const { backgroundColor, boxShadow, textTransform, fontSize } = getComputedStyle(d), fill = parse(backgroundColor);
+			yield;
+			// "Live", a broadcast, on black with a red glow
+			if (fill && fill.a > 0.5 && lum(fill) < 0.02 && boxShadow !== 'none' && d.textContent.trim().length < 16) { d.classList.remove('gr-nh-kind'); addCls(d, 'gr-nh-onair'); return; }
+			// "Live now", on lime
+			if (fill && fill.a > 0.5 && fill.g > 150 && fill.b < 60) { d.classList.remove('gr-nh-kind'); addCls(d, 'gr-nh-live'); return; }
+			if (textTransform === 'uppercase') addCls(d, 'gr-nh-kind');
+			if (parseFloat(fontSize) >= 20) addCls(d, 'gr-nh-headline');
+		});
 	}
 
 	// event detail overlay (news / patch notes) on store and community pages
@@ -1730,6 +1760,8 @@
 		return !runs.length;
 	};
 	const write = plan => {
+		for (const [el, c] of marks) el.classList.add(c);
+		marks.clear();
 		for (const [el, set] of plan.filter(settled)) {
 			for (const [p, v] of set) el.style.setProperty(p, v, 'important');
 			applied.set(el, set.map(([p]) => p));
@@ -1935,7 +1967,7 @@
 		[data-gr-ps="feature"] > .Panel:last-child { margin-left: -5px !important; }
 		[data-gr-ps-row] { max-width: 1080px !important; }
 		[data-gr-ps="cardinfo"] { background: transparent !important; background-image: none !important; }
-		[data-gr-ps="cardname"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+		[data-gr-ps="cardname"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-overflow: ellipsis !important; }
 		[data-gr-ps="price"] { color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
 
 		/* item dialog (click on an item) */
@@ -2327,10 +2359,10 @@
 	}
 
 	function cards() {
-		for (const c of document.querySelectorAll('[role="button"].Panel')) {
-			if (c.dataset.grPs === 'card' || inBanner(c)) continue;
-			const r = c.getBoundingClientRect();
-			if (r.width < 100 || r.width > 320 || !c.querySelector('img')) continue;
+		// (all sizes first: after a mark, Chromium would compute the page's styles anew for the next one)
+		const found = [...document.querySelectorAll('[role="button"].Panel')].filter((c) => c.dataset.grPs !== 'card' && !inBanner(c)).map((c) => [c, c.getBoundingClientRect().width]);
+		for (const [c, width] of found) {
+			if (width < 100 || width > 320 || !c.querySelector('img')) continue;
 			const price = leafText(c, /^\d{1,3}([.,\s]\d{3})*$/);
 			if (!price) continue;
 			mark(c, 'card');
