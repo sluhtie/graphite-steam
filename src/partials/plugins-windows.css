@@ -1,23 +1,25 @@
 /* Windows that plugins open for themselves: they get dialogs.css, so this is only loaded there.
-   Most have no class of their own and are told by what is in them, with "div:has(...)". In the
-   big main window the browser would try that on every element, whenever something changes. */
+   Most have no class of their own. What tells them apart stands in the last part of a selector
+   (an attribute, an inline style) or behind the plugin's name on <html>: "div:has(...)" for
+   everyone would make every other window slow, tools/test-selectors.mjs has the reason. */
 
 /* --- Easy SteamGrid ---
    The pictures to choose from get a line that lights up, they don't grow with a
    light blue ring */
-div:has(+ .easygrid-status) {
-	cursor: pointer;
-}
-div:has(+ .easygrid-status) > :is(img, video) {
+img[data-imageindex],
+video[style*="transform 0.1s"] {
 	border-radius: var(--gr-radius-8) !important;
 	box-shadow: 0 0 0 1px var(--gr-border) !important;
 	transform: none !important;
 	transition: box-shadow var(--gr-fast) var(--gr-ease) !important;
+	cursor: pointer;
 }
-div:has(+ .easygrid-status):hover > :is(img, video) {
+.Focusable:hover > img[data-imageindex],
+.Focusable:hover > video[style*="transform 0.1s"] {
 	box-shadow: 0 0 0 1px color-mix(in srgb, var(--gr-text) 36%, transparent) !important;
 }
-div:has(+ .easygrid-status):focus > :is(img, video) {
+.Focusable:focus > img[data-imageindex],
+.Focusable:focus > video[style*="transform 0.1s"] {
 	box-shadow: 0 0 0 2px var(--gr-accent) !important;
 }
 /* "DOWNLOADING", "DONE", "FAILED" over a picture: a small label, its colors calmer */
@@ -46,8 +48,8 @@ div:has(+ .easygrid-status):focus > :is(img, video) {
 }
 
 /* --- Collections+ ---
-   Its windows ("Collections", "Folder Management", "Bulk operations"): no classes of their own, so
-   by its checkboxes and the list box. The browser's plain checkboxes become Graphite's. */
+   Its windows ("Collections", "Folder Management", "Bulk operations") have no classes of their own.
+   The browser's plain checkboxes become Graphite's. */
 input[data-collectionid] {
 	appearance: none;
 	box-sizing: border-box;
@@ -87,64 +89,62 @@ input[data-collectionid]:checked + label,
 input[data-collectionid] + label:hover {
 	color: var(--gr-text);
 }
-form:has(input[data-collectionid]),
-form:has(> div[style*="monospace"]) {
+/* all three start with the game's, folder's or collection's name and a line break. The plugin writes
+   the name in capitals. */
+:root.steam-collections-plus form:has(> span:first-child + br) {
 	color: var(--gr-text-3);
 	font-size: 13px;
 	font-weight: 400;
 	line-height: 1.5;
 }
-/* the game's, folder's or collection's name on top: the plugin writes it in capitals */
-form:has(input[data-collectionid]) > span:first-child,
-form:has(> div[style*="monospace"]) > span:first-child {
+:root.steam-collections-plus form:has(> span:first-child + br) > span:first-child {
 	color: var(--gr-text);
 	font-size: 16px;
 	letter-spacing: -0.01em;
 	text-transform: none !important;
 }
-form:has(input[data-collectionid]) > span:first-child b,
-form:has(> div[style*="monospace"]) > span:first-child b {
+:root.steam-collections-plus form:has(> span:first-child + br) > span:first-child b {
 	font-weight: 600;
 }
-form:has(input[data-collectionid]) > hr {
+:root.steam-collections-plus form:has(> span:first-child + br) > hr {
 	height: 1px;
 	margin: 16px 0;
 	border: 0;
 	background: var(--gr-border);
 }
-form:has(input[data-collectionid]) > .DialogButton {
+:root.steam-collections-plus form:has(> span:first-child + br) > .DialogButton {
 	margin-top: 12px;
 }
 /* folders as a tree, its first level in line with the rest (the plugin's own variables) */
-form:has(input[data-collectionid]) > ul {
+:root.steam-collections-plus form:has(> span:first-child + br) > ul {
 	margin: 6px 0 4px calc(var(--radius) + 2px - 2 * var(--spacing));
 	padding: 0;
 }
-form:has(input[data-collectionid]) summary {
+:root.steam-collections-plus form:has(> span:first-child + br) summary {
 	padding: 3px 0;
 	color: var(--gr-text);
 	font-weight: 500;
 	cursor: pointer;
 }
-form:has(input[data-collectionid]) summary::marker {
+:root.steam-collections-plus form:has(> span:first-child + br) summary::marker {
 	color: var(--gr-text-3);
 }
 /* bulk operations: labels like those of Steam's fields, the button in line with them, the games in a
    quiet box */
-form > div[style*="flex-wrap"]:has(~ div[style*="monospace"]) {
+:root.steam-collections-plus form:has(> span:first-child + br) > div[style*="flex-wrap"] {
 	gap: 10px !important;
 }
-form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) {
+:root.steam-collections-plus form:has(> span:first-child + br) > div[style*="flex-wrap"]:nth-child(4) {
 	align-items: flex-end !important;
 }
-form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) > div > span {
+:root.steam-collections-plus form:has(> span:first-child + br) > div:nth-child(4) > div > span {
 	display: block;
 	margin-bottom: 5px;
 }
-form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) > div > .DialogButton {
+:root.steam-collections-plus form:has(> span:first-child + br) > div:nth-child(4) > div > .DialogButton {
 	margin-bottom: 5px;
 }
-form > div[style*="monospace"] {
+:root.steam-collections-plus form:has(> span:first-child + br) > div[style*="monospace"] {
 	box-sizing: border-box;
 	width: 100% !important;
 	margin-top: 14px;
@@ -156,109 +156,120 @@ form > div[style*="monospace"] {
 }
 
 /* --- Game Theme Song ---
-   No class in it, only inline styles. The row of tabs is the one thing to tell it
-   by, buttons with "z-index: 2": everything below hangs on it. */
-:root:is(.com\.bamboofury\.game-theme-song, .game-theme-song) div:has(> div > .DialogButton[style*="z-index: 2"]) {
+   No class in it either. Its outermost box is told by its inline style and sets a variable that
+   everything inside asks for. */
+:root.com\.bamboofury\.game-theme-song div[style="display: flex; flex-direction: column; height: 100%; min-height: 0px;"],
+:root.game-theme-song div[style="display: flex; flex-direction: column; height: 100%; min-height: 0px;"] {
+	--gr-song: 1;
 	/* the variables it leaves to themes */
 	--main-text-color: var(--gr-text);
 	--secondary-text-color: var(--gr-text-3);
 	--color-online: var(--gr-accent);
 	--color-offline: #e08a8a;
 }
+@container style(--gr-song: 1) {
+	/* tabs: quiet, all four fit */
+	div[style*="padding: 8px 16px 0px"] {
+		gap: 2px !important;
+		padding-bottom: 10px !important;
+		border-bottom: 1px solid var(--gr-border);
+	}
+	.DialogButton[style*="z-index: 2"] {
+		--gr-song: 3;
+		flex: none;
+		width: auto;
+		min-width: 0 !important;
+		padding: 0 12px !important;
+		background: transparent !important;
+		color: var(--gr-text) !important;
+		font-size: 13px !important;
+		font-weight: 500 !important;
+		line-height: 32px;
+	}
+	.DialogButton[style*="z-index: 2"]:hover {
+		background: var(--gr-hover) !important;
+		opacity: 1 !important;
+	}
+	.DialogButton[style*="z-index: 2"][style*="opacity: 1"] {
+		background: var(--gr-surface-3) !important;
+	}
 
-/* tabs: quiet, all four fit */
-div:has(> .DialogButton[style*="z-index: 2"]) {
-	gap: 2px !important;
-	padding-bottom: 10px !important;
-	border-bottom: 1px solid var(--gr-border);
+	/* the page below the tabs */
+	.DialogHeader.DialogHeader {
+		font-size: 17px !important;
+		line-height: 24px !important;
+	}
+	.DialogBodyText.DialogBodyText {
+		margin-bottom: 8px !important;
+		font-size: 13px !important;
+		line-height: 19px !important;
+	}
+	/* buttons are as wide as their text, not one row each */
+	.DialogButton:not([style*="z-index: 2"]) {
+		flex: none;
+		width: auto;
+		min-width: 0 !important;
+		padding: 0 14px !important;
+		line-height: 32px;
+		white-space: nowrap;
+	}
+	.DialogButton > svg {
+		vertical-align: -3px;
+	}
+	/* the round icon above "No game open", "Searching ...", "No games match" */
+	div[style*="border-radius: 50%"] {
+		--gr-song: 2;
+		border-color: var(--gr-border) !important;
+		background: var(--gr-surface-2) !important;
+	}
+	/* progress of the song */
+	div[style*="height: 4px"] {
+		border-radius: var(--gr-radius-bar) !important;
+		background: var(--gr-surface-3) !important;
+		overflow: hidden;
+	}
+	/* lists of games: the switch and the buttons of a game in one row (they stood on top of each other
+	   and out of the card) */
+	.$(FieldChildrenInner@FieldLabelRow+ToggleRail) > div:not([class]) {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.Field .DialogCheckbox {
+		margin: 0;
+	}
+	.Field .DialogButton {
+		min-height: 34px;
+		padding: 0 12px !important;
+	}
+	.DialogToggle_Label {
+		font-size: 13px !important;
+	}
+	.Field img {
+		border-radius: var(--gr-radius-sm) !important;
+	}
+	.FieldLabel {
+		font-size: 14px;
+	}
+	/* error in the list, a fixed red */
+	div[style*="rgb(224, 82, 82)"] {
+		color: #e08a8a !important;
+	}
 }
-.DialogButton[style*="z-index: 2"] {
-	flex: none;
-	width: auto;
-	min-width: 0 !important;
-	padding: 0 12px !important;
-	background: transparent !important;
-	color: var(--gr-text) !important;
-	font-size: 13px !important;
-	font-weight: 500 !important;
-	line-height: 32px;
+@container style(--gr-song: 2) {
+	svg {
+		color: var(--gr-text-2) !important;
+		opacity: 1 !important;
+	}
 }
-.DialogButton[style*="z-index: 2"]:hover {
-	background: var(--gr-hover) !important;
-	opacity: 1 !important;
-}
-.DialogButton[style*="z-index: 2"][style*="opacity: 1"] {
-	background: var(--gr-surface-3) !important;
-}
-.DialogButton[style*="z-index: 2"] > span {
-	color: var(--gr-text-3);
-	font-size: 12px;
-	font-variant-numeric: tabular-nums;
-}
-
-/* the page below the tabs */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogHeader {
-	font-size: 17px !important;
-	line-height: 24px !important;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogBodyText {
-	margin-bottom: 8px !important;
-	font-size: 13px !important;
-	line-height: 19px !important;
-}
-/* buttons in a row are as wide as their text, not one row each */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="flex"] > .DialogButton,
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field .DialogButton {
-	flex: none;
-	width: auto;
-	min-width: 0 !important;
-	padding: 0 14px !important;
-	line-height: 32px;
-	white-space: nowrap;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogButton > svg {
-	vertical-align: -3px;
-}
-/* the round icon above "No game open", "Searching ...", "No games match" */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="border-radius: 50%"] {
-	border-color: var(--gr-border) !important;
-	background: var(--gr-surface-2) !important;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="border-radius: 50%"] svg {
-	color: var(--gr-text-2) !important;
-	opacity: 1 !important;
-}
-/* progress of the song */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="height: 4px"] {
-	background: var(--gr-surface-3) !important;
-	border-radius: var(--gr-radius-bar) !important;
-	overflow: hidden;
-}
-/* lists of games: the switch and the buttons of a game in one row (they stood on top of each other
-   and out of the card) */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div:has(> div[title] > .DialogCheckbox) {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div[title] > .DialogCheckbox {
-	margin: 0;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field .DialogCheckbox ~ .DialogButton,
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div[title] ~ .DialogButton {
-	min-height: 34px;
-	padding: 0 12px !important;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogToggle_Label {
-	font-size: 13px !important;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field img {
-	border-radius: var(--gr-radius-sm) !important;
-}
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div .FieldLabel {
-	font-size: 14px;
-}
-/* error in the list, a fixed red */
-div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="rgb(224, 82, 82)"] {
-	color: #e08a8a !important;
+/* how many, on a tab */
+@container style(--gr-song: 3) {
+	span {
+		color: var(--gr-text-3);
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+	}
+	svg {
+		vertical-align: -3px;
+	}
 }

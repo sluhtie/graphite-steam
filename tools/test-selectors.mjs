@@ -100,25 +100,28 @@ test('no "[style...] > div" or "[class...] *"', () => {
 });
 
 /*
- * The client's main window is a single page of some 3000 elements, and Steam opens a game in about
- * 180 small steps, each with its own style run. What a plugin draws often has no class at all:
- * "div:has(...)" for those made that a fifth slower, for everyone, with or without the plugin.
- * (dialogs.css may have them, its windows are small: that is what plugins-windows.css is for.)
+ * The client's main window is a single page of 2000 to 3000 elements, and Steam opens a game in 60 to
+ * 140 small steps, each with its own style run. What a plugin draws often has no class at all, but
+ * "div:has(...)" for those is tried on every div. Chromium remembers that on each of them for as long
+ * as the window is open: from then on every change inside has the boxes around it computed anew. It
+ * took 650 ms of style work to open a game instead of 20. ":root.<plugin> div:has(...)" only spares
+ * that to the people who don't have the plugin.
  */
-const client = ['main', 'friends', 'menus', 'toasts', 'options/shell', 'options/nav-clean', 'options/hide-url-bar'].flatMap(f => [...new Set(selectors(bare(read(`build/${f}.css`))))]);
+const client = ['main', 'dialogs', 'friends', 'menus', 'toasts', 'options/shell', 'options/nav-clean', 'options/hide-url-bar'].flatMap(f => [...new Set(selectors(bare(read(`build/${f}.css`))))]);
 
 test('client: ":has()" on a bare tag stands behind a class', () => {
-  // the browser only tries it below an element with that class, ":root.<plugin>" will do:
-  // Millennium puts the names of active plugins on <html>
-  const named = c => /[.#[]/.test(c.replace(/:(?:has|not)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, ''));
+  // one on <html> doesn't count, it is above everything. (A dialog has only one <form>.)
+  const named = c => /[.#]|^form\b/.test(c.replace(/:(?:has|not)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, '')) && !/^(?::root|html)/.test(c);
   const bad = client.filter(s => compounds(s).some(([c], i, all) => c.includes(':has(') && !named(c) && !all.slice(0, i).some(([x]) => named(x))));
   assert.ok(client.some(s => s.includes(':has(')));
-  assert.deepEqual(bad, [], 'put ":root.<plugin>" or a class in front, or move it to plugins-windows.css');
+  assert.deepEqual(bad, [], 'put a class of the place in front, or go by an attribute or the inline style');
 });
 
-test('client: no "[style...] > div"', () => {
-  const bad = client.filter(s => { const c = compounds(s); return c.slice(0, -1).some(([x, next]) => next !== '+' && /\[(?:style|class|id)\b/.test(x)) && !/[.#]/.test(plain(c.at(-1)[0])); });
-  assert.deepEqual(bad, [], 'let only the last part of the selector look at the style');
+test('client: only the last part of a selector looks at the inline style', () => {
+  // Steam changes it all the time, on large boxes too: with "[style...] .x" the browser then looks
+  // for every .x below
+  const bad = client.filter(s => compounds(s).slice(0, -1).some(([x]) => /\[(?:style|class|id)\b/.test(x)));
+  assert.deepEqual(bad, []);
 });
 
 test('lists at the end of a selector are written out (tools/unfold.mjs)', () => {

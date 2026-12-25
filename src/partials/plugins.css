@@ -676,8 +676,7 @@
    this one, and has long selectors.) */
 
 /* "Show Steam view": the row above the page, it has no class of its own */
-:root.achievement-groups div:has(+ .steam-hunters-achievements-page),
-:root.achievement-groups div:has(+ .steam-hunters-error-message) {
+.$(AchievementsPage) div[style*="margin-left: auto"][style*="height: 0px"] {
 	color: var(--gr-text-3);
 	font-size: 12.5px;
 }
@@ -1221,10 +1220,10 @@
 	color: var(--gr-text-3) !important;
 	text-transform: none !important;
 }
-:root.steam-collections-plus div:has(> .steam-collections-plus-path) {
+.$(Header@ScrollContainer+EventContainer):has(> .steam-collections-plus-path) {
 	align-items: center;
 }
-:root.steam-collections-plus div:has(> .steam-collections-plus-path) > :nth-child(-n + 2) {
+.$(Header@ScrollContainer+EventContainer):has(> .steam-collections-plus-path) > .$(Label@ScrollContainer+EventContainer):nth-child(-n + 2) {
 	margin-right: 6px;
 	padding: 3px 9px;
 	border: 1px solid var(--gr-border);
@@ -1238,7 +1237,7 @@
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-:root.steam-collections-plus div:has(> .steam-collections-plus-path) > :nth-child(-n + 2):hover {
+.$(Header@ScrollContainer+EventContainer):has(> .steam-collections-plus-path) > .$(Label@ScrollContainer+EventContainer):nth-child(-n + 2):hover {
 	background: var(--gr-surface-3);
 	color: var(--gr-text);
 }
@@ -1283,12 +1282,12 @@
 	gap: 2px !important;
 	padding: 4px !important;
 }
-.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton {
+.giver-modal-editor-container .DialogButton[style*="display: grid"] {
 	background: transparent !important;
 	line-height: 18px !important;
 }
-.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton:hover,
-.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton.gpfocus {
+.giver-modal-editor-container .DialogButton[style*="display: grid"]:hover,
+.giver-modal-editor-container .DialogButton[style*="display: grid"].gpfocus {
 	background: var(--gr-active) !important;
 }
 
@@ -1306,7 +1305,7 @@
 	font-weight: 500 !important;
 	opacity: 1 !important;
 }
-:root.gratitude .GenericConfirmDialog div[style*="opacity: 0.82"] + div {
+:root.gratitude .GenericConfirmDialog div[style^="display: grid; gap:"] {
 	color: var(--gr-text);
 }
 :root.gratitude .GenericConfirmDialog div[style="display: grid; gap: 4px;"] {
@@ -1532,10 +1531,10 @@ input[id^="launch-options-input-"]:focus {
 	text-overflow: clip;
 }
 /* the label above it opens the game's properties */
-:root.launch\.options\.shortcut div:has(> .DialogInput_Wrapper > input[id^="launch-options-input-"]) {
+.$(GameStatRight@PlayBarLabel) > div[style*="gap: 4px"] {
 	gap: 0 !important;
 }
-:root.launch\.options\.shortcut div:has(+ .DialogInput_Wrapper > input[id^="launch-options-input-"]):hover {
+.$(PlayBarLabel)[style*="cursor: pointer"]:hover {
 	color: var(--gr-text) !important;
 }
 
@@ -1592,27 +1591,29 @@ input[id^="launch-options-input-"]:focus {
 }
 
 /* its column in the filter pane: chips like the filters of Graphite's library, excluded ones red */
-:root.sortium span:has(> span[role="button"][title^="Remove "]) {
+:root.sortium span[style*="rgb(30, 144, 255)"],
+:root.sortium span[style*="rgb(143, 54, 54)"] {
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background-color: color-mix(in srgb, var(--gr-accent) 20%, var(--gr-surface-3)) !important;
 	color: var(--gr-text) !important;
 }
-:root.sortium span[style*="rgb(143, 54, 54)"]:has(> span[role="button"][title^="Remove "]) {
+:root.sortium span[style*="rgb(143, 54, 54)"] {
 	background-color: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
 }
 :root.sortium span[style*="rgb(143, 152, 160)"] {
 	color: var(--gr-text-3) !important;
 }
 /* operator, number and "Add" in one line and of one height */
-:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogInput,
-:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogButton {
+:root.sortium .DialogInput[style*="height: 26px"],
+:root.sortium .DialogButton[style*="height: 26px"] {
 	height: 32px !important;
 	margin: 0 !important;
 	line-height: 30px !important;
 }
-:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogInput_Wrapper {
-	margin: 0;
+/* (its wrapper starts 6px lower) */
+:root.sortium .DialogInput[style*="height: 26px"] {
+	margin-top: -6px !important;
 }
 
 /* --- Game Renamer ---
@@ -1638,11 +1639,11 @@ input[id^="launch-options-input-"]:focus {
 	opacity: 1 !important;
 }
 /* one card per name: Steam's name on top, the own name and the button below */
-:root.steam-game-renamer [data-gr-ignore] > div:has(> div .DialogInput) {
+.MillenniumDesktopSidebar [data-gr-ignore] > div:has(> div .DialogInput) {
 	flex-wrap: wrap;
 	gap: 8px;
 }
-:root.steam-game-renamer [data-gr-ignore] > div:has(> div .DialogInput) > div {
+.MillenniumDesktopSidebar [data-gr-ignore] > div:has(> div .DialogInput) > div {
 	flex: 1 0 100% !important;
 	max-width: 100% !important;
 }
