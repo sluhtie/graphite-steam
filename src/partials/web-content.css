@@ -28,14 +28,14 @@
 }
 .profile_xp_block_remaining_bar {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
 .profile_xp_block_remaining_bar_progress {
 	height: 6px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 }
 
@@ -76,7 +76,7 @@
 	margin: 0 !important;
 	padding: 0 11px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
@@ -97,7 +97,7 @@
 .badge_details_set_favorite :is(.btn_small_thin, .btn_small_thin > span),
 .badge_title_playgame :is(.btn_small, .btn_small > span, .btn_small_thin, .btn_small_thin > span),
 .gamecards_inventorylink :is(.btn_medium, .btn_medium > span, .btn_grey_grey, .btn_grey_grey > span) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 }
 .badge_row,
@@ -208,7 +208,7 @@
 .badge_craft_button,
 .badge_craft_block {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
 	color: var(--gr-bg) !important;
@@ -287,7 +287,7 @@
 }
 .card_drop_info_progress_bar_ctn {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	overflow: hidden;
@@ -295,7 +295,7 @@
 .card_drop_info_progress_bar {
 	height: 6px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 }
 

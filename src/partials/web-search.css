@@ -136,7 +136,7 @@
 	margin: 0 6px 0 0 !important;
 	padding: 6px 10px 6px 12px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .searchtag .label {
@@ -391,7 +391,7 @@
 	width: 16px !important;
 	height: 16px !important;
 	border: 1px solid #34343c !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	background: var(--gr-surface-3, #1c1c22) !important;
 	background-image: none !important;
 }

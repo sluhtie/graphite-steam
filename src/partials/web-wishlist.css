@@ -306,7 +306,7 @@
 	padding: 0 9px !important;
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -327,7 +327,7 @@
 	box-sizing: border-box;
 	height: 22px !important;
 	padding: 0 9px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -344,7 +344,7 @@
 .gr-wishlist .gr-wl-cats button {
 	background: transparent !important;
 	border: 1px dashed var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-3) !important;
 	transition: color var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
 }

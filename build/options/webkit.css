@@ -28,11 +28,18 @@
 
 /* Derived design tokens. Colors come from colors.css (editable in Millennium). */
 :where(:root) {
+	/* corners: every one in the theme comes from here, options/corners-sharp.css sets
+	   them for "Sharp". pill: buttons, tabs, fields, pictures of people, round buttons;
+	   bar: progress bars, sliders, scroll handles. Dots stay round (50%). */
+	--gr-radius-xs: 4px;
 	--gr-radius-sm: 6px;
 	--gr-radius-8: 8px;
 	--gr-radius: 10px;
 	--gr-radius-12: 12px;
 	--gr-radius-lg: 14px;
+	--gr-radius-xl: 16px;
+	--gr-radius-pill: 999px;
+	--gr-radius-bar: 999px;
 
 	--gr-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 	--gr-font-size: 13px;
@@ -112,7 +119,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background-color: color-mix(in srgb, var(--gr-text) 14%, transparent) !important;
 	background-clip: padding-box !important;
 	border: 3px solid transparent !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	min-height: 40px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -222,7 +229,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .DialogCheckbox {
 	background: var(--gr-surface-3) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	box-shadow: none !important;
 }
 .DialogCheckbox_Container.Active .DialogCheckbox,
@@ -778,7 +785,7 @@ input[type="image"][src*="search"] {
 }
 #global_hover .hover_tag_row .app_tag {
 	padding: 2px 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3, #1c1c22) !important;
 	color: var(--gr-text-2) !important;
 	box-shadow: none !important;
@@ -931,7 +938,7 @@ footer {
 	background-color: var(--gr-accent) !important;
 }
 #language_dropdown .language_beta {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 }
@@ -944,7 +951,7 @@ a.pagelink:hover {
 .searchedForTerm,
 .searchedForTerm:hover {
 	border-color: transparent !important;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 }
@@ -1401,7 +1408,7 @@ blockquote.bb_blockquote {
 .carousel_thumbs > div,
 .carousel_container .carousel_thumbs div {
 	background: var(--gr-surface-3) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 .carousel_thumbs > div.focus,
 .carousel_container .carousel_thumbs div.focus {
@@ -1605,7 +1612,7 @@ body .page_header_ctn .page_content h2.pageheader.pageheader {
 	background: rgba(11, 11, 13, 0.72) !important;
 	background-image: none !important;
 	border: 1px solid rgba(255, 255, 255, 0.14);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 	backdrop-filter: blur(14px);
 	transform: none !important;
@@ -1773,11 +1780,11 @@ form[role="search"] button::before {
 }
 .slider_ctn.store_autoslider .slider {
 	background: var(--gr-surface-2) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 .slider_ctn.store_autoslider .handle {
 	background: var(--gr-surface-3, #2a2a31) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 
 /* --- Category / sale pages (React "SaleSection" blocks) ----------------------------- */
@@ -1970,7 +1977,7 @@ form[role="search"] button::before {
 	height: 34px !important;
 	border: 1px solid var(--gr-border);
 	border-right: 0;
-	border-radius: 999px 0 0 999px !important;
+	border-radius: var(--gr-radius-pill) 0 0 var(--gr-radius-pill) !important;
 	background:
 		var(--line) 13px 11px / 14px 1.5px no-repeat,
 		var(--line) 15px 15.5px / 10px 1.5px no-repeat,
@@ -2148,7 +2155,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	margin: 0 6px 0 0 !important;
 	padding: 6px 10px 6px 12px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .searchtag .label {
@@ -2403,7 +2410,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	width: 16px !important;
 	height: 16px !important;
 	border: 1px solid #34343c !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	background: var(--gr-surface-3, #1c1c22) !important;
 	background-image: none !important;
 }
@@ -3495,7 +3502,7 @@ a:hover .gr-nt-card {
 	background: var(--gr-surface) !important;
 }
 .gr-nt-side .DialogButton {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-weight: 500 !important;
@@ -3598,7 +3605,7 @@ a:hover .gr-nt-card {
 .apphub_Guides .btn_small:not(:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade)),
 .apphub_Guides .btn_small_thin:not(:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade)) {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -3607,7 +3614,7 @@ a:hover .gr-nt-card {
 .apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin) > span,
 .apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin) > span {
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -3652,7 +3659,7 @@ a.apphub_sectionTab,
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -3973,13 +3980,13 @@ a.apphub_more_friends_who_play:hover {
 .community_home_sort_buttons a {
 	margin: 0 0 0 2px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 }
 .community_home_sort_buttons a > span {
 	padding: 0 12px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -4035,7 +4042,7 @@ div.filterselect {
 	height: 32px !important;
 	padding: 0 30px 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -4131,7 +4138,7 @@ div.statsselect_options,
 	height: 32px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
@@ -4254,7 +4261,7 @@ div.statsselect_options,
 .apphub_CardContentType:not(.guide) {
 	margin: 10px !important;
 	padding: 4px 10px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: rgba(11, 11, 13, 0.72) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -4604,7 +4611,7 @@ div.statsselect_options,
 	height: 34px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
@@ -4669,7 +4676,7 @@ div.statsselect_options,
 	height: 30px !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 }
 .searchedTermsContainer button > span {
@@ -4688,7 +4695,7 @@ div.statsselect_options,
 }
 /* hidden words in reviews and posts: grey instead of black */
 span.bb_spoiler {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-surface-3) !important;
 	color: transparent !important;
 }
@@ -4710,7 +4717,7 @@ span.bb_spoiler:hover {
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
 	border-image: none !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
@@ -4832,7 +4839,7 @@ span.bb_spoiler:hover {
 }
 .profile_header_actions .btn_profile_action {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .profile_header_actions .btn_profile_action > span {
@@ -5125,7 +5132,7 @@ span.bb_spoiler:hover {
 	zoom: 0.6875;
 }
 .profile_small_header_avatar > div:not(.playerAvatar) img {
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 }
 /* (the frame some players put around their picture) */
 :is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium .profile_avatar_frame:not(gr-0),
@@ -5277,7 +5284,7 @@ span.bb_spoiler:hover {
 }
 #leftContents .review_box .control_block .btn_small_thin,
 #leftContents .review_box .control_block .btn_small_thin > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -5503,7 +5510,7 @@ span.bb_spoiler:hover {
 }
 .review_page_content .review_rate_bar .btn_small_thin:not(gr-0),
 .review_page_content .review_rate_bar :is(.btn_small_thin > span) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background-color: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -5582,7 +5589,7 @@ span.bb_spoiler:hover {
 	display: inline-block;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-size: 12.5px !important;
@@ -5657,7 +5664,7 @@ span.bb_spoiler:hover {
 	letter-spacing: 0 !important;
 }
 .gr-ed-form .ProfilePrivacyHeader .DialogDropDown {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	text-decoration: none !important;
 }
 .gr-ed-form .ProfilePrivacyHR {
@@ -5665,7 +5672,7 @@ span.bb_spoiler:hover {
 }
 .gr-ed-form button.DialogButton {
 	height: 34px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;
@@ -5936,7 +5943,7 @@ a.games_list_tab {
 }
 a.item_action,
 .item_market_action_button {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .fraud_warning_box {
 	border-color: var(--gr-border) !important;
@@ -5971,7 +5978,7 @@ a.item_action,
 }
 .filter_tag_button {
 	height: 32px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .filter_tag_button > span {
 	align-items: center;
@@ -5986,7 +5993,7 @@ input.filter_search_box {
 	height: 32px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text) !important;
@@ -6056,14 +6063,14 @@ html:not(.GamepadMode) #contextselect_trigger {
 	font-weight: 600 !important;
 }
 .welcome_dismiss {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background-color: transparent !important;
 	opacity: 0.7;
 }
 .listed_item_caption,
 .provisional_item_caption {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -6140,7 +6147,7 @@ html:not(.GamepadMode) #contextselect_trigger {
 }
 #pending_gift_link {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -6176,7 +6183,7 @@ html:not(.GamepadMode) #contextselect_trigger {
 .inventory_rightnav :where(.new_trade_offer_btn):not(#gr-0),
 .inventory_rightnav :where(.new_trade_offer_btn > span):not(#gr-0),
 .inventory_rightnav #inventory_more_trigger {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
@@ -6342,7 +6349,7 @@ html:not(.GamepadMode) #contextselect_trigger {
 }
 .tradeoffer_privacy_box .btn_medium:not(gr-0),
 .tradeoffer_privacy_box :is(.btn_medium > span) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 /* column: new offer, incoming, sent ... */
 .rightcol_controls {
@@ -6366,7 +6373,7 @@ html:not(.GamepadMode) #contextselect_trigger {
 }
 .rightcol_controls .new_trade_offer_btn,
 .rightcol_controls .new_trade_offer_btn > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
@@ -6469,7 +6476,7 @@ a.right_controls_large_block {
 	min-width: 0 !important;
 	height: auto !important;
 	padding: 9px 18px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	letter-spacing: 0 !important;
@@ -6482,7 +6489,7 @@ a.right_controls_large_block {
 .inventory_history_active_filter {
 	padding: 4px 10px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -6605,7 +6612,7 @@ a.right_controls_large_block {
 }
 #stats .infoBar .pageLink {
 	padding: 5px 9px;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -6679,7 +6686,7 @@ a.right_controls_large_block {
 	height: 32px;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -6715,7 +6722,7 @@ a.playerName {
 }
 .tabOff,
 .tabOn {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -6736,7 +6743,7 @@ a.playerName {
 	visibility: hidden;
 }
 .achievementProgressBar {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
@@ -6845,7 +6852,7 @@ div#headerSearch.friend_activity_header_search {
 	height: 34px !important;
 	margin-top: 26px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
@@ -6901,7 +6908,7 @@ div#headerSearch.friend_activity_header_search {
 .blotter_appselect,
 .blotter_appselect .option {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -6915,7 +6922,7 @@ div#headerSearch.friend_activity_header_search {
 }
 #blotter_statuspost_submit,
 #blotter_statuspost_submit > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .blotter_appselect_options,
 #blotter_appselect_app_filterable {
@@ -7145,11 +7152,11 @@ div#headerSearch.friend_activity_header_search {
 	padding: 0 16px 12px !important;
 }
 .blotter_control_container .btn_grey_grey {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .blotter_control_container .btn_grey_grey > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -7185,11 +7192,11 @@ div#headerSearch.friend_activity_header_search {
 	background: var(--gr-surface-3) !important;
 }
 #blotter_page div.slider {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-2) !important;
 }
 #blotter_page div.slider div.handle {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-3) !important;
 }
 
@@ -7238,7 +7245,7 @@ div#headerSearch.friend_activity_header_search {
 	margin: 10px 0 0 !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
@@ -7346,7 +7353,7 @@ input#profileFriendSearchInputBox {
 .badge_progress_bar,
 .progress_bar_ctn {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
@@ -7378,7 +7385,7 @@ input#profileFriendSearchInputBox {
 	margin: 0 1px !important;
 	padding: 0 8px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -7650,7 +7657,7 @@ input#profileFriendSearchInputBox {
 .forum_topic_label.sticky_label {
 	margin-right: 7px;
 	padding: 1px 7px;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	background: var(--gr-accent-soft);
 	color: var(--gr-accent) !important;
 	font-size: 11.5px !important;
@@ -7890,7 +7897,7 @@ input#profileFriendSearchInputBox {
 	margin: 0 !important;
 	padding: 0 12px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -7985,7 +7992,7 @@ input#profileFriendSearchInputBox {
 .searchmatch_highlight,
 .searchresult_highlight {
 	padding: 0 3px;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 }
@@ -8024,7 +8031,7 @@ input#profileFriendSearchInputBox {
 	border-top: 1px solid var(--gr-border);
 }
 .community_award {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 }
 .community_award_count {
@@ -8046,7 +8053,7 @@ input#profileFriendSearchInputBox {
 	height: 36px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease);
@@ -8133,7 +8140,7 @@ input#profileFriendSearchInputBox {
 	display: flex !important;
 	width: 100% !important;
 	margin: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .rightcol .forum_subscribe_button {
 	width: 100% !important;
@@ -8251,7 +8258,7 @@ input#profileFriendSearchInputBox {
 .forum_responsive_newtopic_action .btn_medium > span,
 .sidebar .panel .btn_medium,
 .sidebar .panel .btn_medium > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
@@ -8327,7 +8334,7 @@ textarea.forumtopic_reply_textarea {
 .forum_newtopic_area .btn_medium,
 .forum_newtopic_area .btn_small_thin,
 .forum_newtopic_area :is(.btn_medium, .btn_small_thin) > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 }
 .forum_newtopic_area .btn_medium > span {
@@ -8354,7 +8361,7 @@ textarea.forumtopic_reply_textarea {
 	height: 15px !important;
 	margin-inline-end: 5px !important;
 	border: 1.5px solid color-mix(in srgb, var(--gr-text-3) 80%, transparent) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	background: none !important;
 	vertical-align: -3px;
 }
@@ -8362,7 +8369,7 @@ textarea.forumtopic_reply_textarea {
 	inset: -1.5px !important;
 	width: auto !important;
 	height: auto !important;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent) !important;
 }
 .commentthread_subscribe_check::after {
@@ -8455,11 +8462,11 @@ textarea.forumtopic_reply_textarea {
 }
 .grouppage_join_area .btn_medium,
 .grouppage_join_area .btn_green_white_innerfade {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) > span {
 	padding: 0 16px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	line-height: 32px !important;
@@ -8486,7 +8493,7 @@ a.group_tab.active,
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -8769,7 +8776,7 @@ a.readmore_link {
 .joinchat_bg .btn_blue_white_innerfade,
 .joinchat_bg .btn_medium {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) > span {
@@ -8824,7 +8831,7 @@ a.readmore_link {
 	height: 36px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 }
 .gr-com .gray_bevel.for_text_input input {
@@ -8912,7 +8919,7 @@ input.community_search_text_box {
 	margin: 0 0 20px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -9328,7 +9335,7 @@ h1.market_header,
 	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
 }
 .game_button_game_icon img {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 }
 
 /* Search results page */
@@ -9505,7 +9512,7 @@ h1.market_header,
 }
 .gr-ct-quiet {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -9525,7 +9532,7 @@ h2 > .gr-ct-quiet {
    which; its 8 is the fill, 9 the one under the mouse. */
 #CommunityTemplate a[data-accent-color],
 #CommunityTemplate button[data-accent-color] {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 500 !important;
 }
@@ -9540,7 +9547,7 @@ h2 > .gr-ct-quiet {
 #CommunityTemplate div[role="combobox"],
 #CommunityTemplate .gr-ct-field {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	box-shadow: none !important;
 	transition: border-color var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
@@ -9590,7 +9597,7 @@ h2 > .gr-ct-quiet {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .gr-ct-tab a {
@@ -9681,7 +9688,7 @@ a.gr-ct-tab.gr-on {
 	height: 34px !important;
 	padding: 0 38px 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -9695,7 +9702,7 @@ a.gr-ct-tab.gr-on {
 	margin: 0 !important;
 	padding: 0 11px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -9714,7 +9721,7 @@ a.gr-ct-tab.gr-on {
 }
 .gr-pl-btn {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 }
@@ -9866,7 +9873,7 @@ a.gr-ct-tab.gr-on {
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -9904,7 +9911,7 @@ a.gr-ct-tab.gr-on {
 	box-sizing: border-box;
 	width: 42px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text-2) !important;
 	cursor: pointer;
@@ -10154,7 +10161,7 @@ a.gr-ct-tab.gr-on {
 }
 .friends_nav .em_count {
 	padding: 0 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	color: var(--gr-bg) !important;
 	font-weight: 600 !important;
@@ -10235,7 +10242,7 @@ a.gr-ct-tab.gr-on {
 .title_bar button:is([class*="btn"]),
 .title_bar a:is([class*="btn"]),
 .title_bar :is(button, a):is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -10252,7 +10259,7 @@ a.gr-ct-tab.gr-on {
 	margin-block: 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -10569,7 +10576,7 @@ a.gr-ct-tab.gr-on {
 	height: 48px !important;
 	padding: 0 8px 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .gr-fa-row > :first-child {
@@ -10587,7 +10594,7 @@ a.gr-ct-tab.gr-on {
 .gr-fa-card button.DialogButton.Primary {
 	height: 32px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -10602,7 +10609,7 @@ a.gr-ct-tab.gr-on {
 	height: 40px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -10640,14 +10647,14 @@ a.gr-ct-tab.gr-on {
 }
 .profile_xp_block_remaining_bar {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
 .profile_xp_block_remaining_bar_progress {
 	height: 6px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 }
 
@@ -10688,7 +10695,7 @@ a.gr-ct-tab.gr-on {
 	margin: 0 !important;
 	padding: 0 11px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
@@ -10716,7 +10723,7 @@ a.gr-ct-tab.gr-on {
 .gamecards_inventorylink :is(.btn_medium > span),
 .gamecards_inventorylink .btn_grey_grey:not(gr-0),
 .gamecards_inventorylink :is(.btn_grey_grey > span) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 }
 .badge_row,
@@ -10849,7 +10856,7 @@ a.gr-ct-tab.gr-on {
 .badge_craft_button,
 .badge_craft_block {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
 	color: var(--gr-bg) !important;
@@ -10932,7 +10939,7 @@ a.gr-ct-tab.gr-on {
 }
 .card_drop_info_progress_bar_ctn {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	overflow: hidden;
@@ -10940,7 +10947,7 @@ a.gr-ct-tab.gr-on {
 .card_drop_info_progress_bar {
 	height: 6px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 }
 
@@ -11249,7 +11256,7 @@ a.general_btn {
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -11356,7 +11363,7 @@ a.general_btn:hover {
 	height: 26px !important;
 	margin: 0 !important;
 	padding: 0 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .review_award .review_award_icon {
@@ -11436,7 +11443,7 @@ a.general_btn:hover {
 }
 #SubscribeItemBtn {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 #SubscribeItemBtn .subscribeOption,
 :is(.workshopItemSubscriptionControls, .subscriptionControls) .subscribeOption {
@@ -11860,7 +11867,7 @@ input.inputTagsFilter:checked + label {
 	margin: 0 0 12px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease);
@@ -12302,7 +12309,7 @@ input.inputTagsFilter:checked + label {
 	box-sizing: border-box;
 	height: 32px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
@@ -12598,7 +12605,7 @@ a.workshop_announcement_title {
 	margin: 12px 0 !important;
 	padding: 8px 14px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -12619,7 +12626,7 @@ a.workshop_announcement_title {
 }
 .ps-scrollbar-x,
 .ps-scrollbar-y {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
 }
 
@@ -12784,7 +12791,7 @@ a.workshop_announcement_title {
 	margin: 0 8px 0 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -12802,7 +12809,7 @@ a.workshop_announcement_title {
 .ScreenshotManagementButton .leftcap,
 .ScreenshotManagementButton .rightcap,
 .ScreenshotManagementButton :where(span):not(.gr-0) {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background-image: none !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -12864,7 +12871,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 .imgWall_ProgressBarBG {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
@@ -12875,7 +12882,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	box-shadow: none !important;
 }
 .imgWall_BackToTopButton {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 }
 .imgWall_BackToTopButton:is(.leftcap, .rightcap) {
@@ -12993,7 +13000,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -13031,7 +13038,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 }
 .workshop_browse_search input.search_text {
@@ -13327,7 +13334,7 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-c-tradingcards .navigation_link a {
 	display: block;
 	padding: 0 13px !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
@@ -13366,7 +13373,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 .gr-c-broadcast .DialogButton.Secondary {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 /* the game's picture once more, blurred, behind its price */
@@ -13698,7 +13705,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 9px !important;
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -13719,7 +13726,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	box-sizing: border-box;
 	height: 22px !important;
 	padding: 0 9px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -13736,7 +13743,7 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-wishlist .gr-wl-cats button {
 	background: transparent !important;
 	border: 1px dashed var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-3) !important;
 	transition: color var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
 }
@@ -14297,7 +14304,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	height: 32px;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 }
 .gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) .tool-tip-source > div:hover {
@@ -14364,7 +14371,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 }
@@ -14412,7 +14419,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	height: 32px;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -14566,7 +14573,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	align-items: center;
 	height: 20px !important;
 	padding: 0 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-size: 12px !important;
@@ -15007,7 +15014,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
@@ -15036,7 +15043,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .gr-ev-navbtn:first-child {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-ev-navbtn:hover {
 	background: var(--gr-surface-3) !important;
@@ -15124,7 +15131,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	height: 32px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	color: var(--gr-text) !important;
@@ -15209,7 +15216,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	background: transparent !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
@@ -15573,7 +15580,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: var(--gr-shadow) !important;
 	color: var(--gr-text-2);
 	opacity: 1 !important;
@@ -15638,7 +15645,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	width: 6px !important;
 	height: 6px !important;
 	margin: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	transition: width var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
 }
@@ -15724,7 +15731,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 14px !important;
 	border: 0 !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	opacity: 1 !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -15900,7 +15907,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
@@ -15963,7 +15970,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	justify-content: center !important;
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: var(--gr-shadow) !important;
 	color: var(--gr-text-2) !important;
 	z-index: 5;
@@ -16010,7 +16017,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 .carousel__dot::before,
 .carousel__dot > * {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 /* "see more" buttons of the React modules (light grey blocks) */
 .home_pagecontent_ctn .Panel > div:first-child > div:last-child > a:only-child {
@@ -16020,7 +16027,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 12px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -16049,7 +16056,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 .gr-cal-day > a:last-child {
 	background: var(--gr-surface-2) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 }
 
@@ -16291,7 +16298,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 	height: 30px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -16344,7 +16351,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 	align-items: center;
 	height: 36px !important;
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
@@ -16382,7 +16389,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 	align-items: center;
 	height: 30px !important;
 	padding: 0 12px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
@@ -16474,7 +16481,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: auto !important;
 	margin: 0 0 0 8px !important;
 	padding: 3px 10px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	opacity: 1 !important;
 }
@@ -16494,7 +16501,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin: 0 8px 0 0 !important;
 	padding: 0 14px 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 }
@@ -16550,7 +16557,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin-bottom: 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -16785,7 +16792,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 30px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -16834,7 +16841,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 32px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	color: var(--gr-text) !important;
@@ -16882,7 +16889,7 @@ a:has(> .CapsuleBottomBar):hover {
 	align-self: center !important;
 	height: 20px !important;
 	padding: 0 8px !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -16941,7 +16948,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 36px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
 	color: var(--gr-text) !important;
@@ -16989,7 +16996,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 36px !important;
 	margin: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: color-mix(in srgb, var(--gr-surface-2) 94%, transparent) !important;
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
 	color: var(--gr-text) !important;
@@ -17144,7 +17151,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin: 0 !important;
 	padding: 0 12px !important;
 	border: 0 !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
@@ -17175,7 +17182,7 @@ a:has(> .CapsuleBottomBar):hover {
 	text-transform: none !important;
 }
 .dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) img {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 }
 
 /* --- "Browse all": tabs, filter column, the big rows ----------------------------- */
@@ -17205,7 +17212,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 32px !important;
 	padding: 0 12px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
@@ -17232,7 +17239,7 @@ a:has(> .CapsuleBottomBar):hover {
 	height: 32px !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 }
@@ -17255,7 +17262,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin: 0 4px 4px 0 !important;
 	padding: 3px 10px 3px 8px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12px !important;
@@ -17286,7 +17293,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin: 0 0 12px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2);
 	color: var(--gr-text-2);
 }
@@ -17415,7 +17422,7 @@ a:has(> .CapsuleBottomBar):hover {
 .WidgetTag {
 	height: 18px !important;
 	padding: 0 7px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: rgba(255, 255, 255, 0.07) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -17629,7 +17636,7 @@ html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSect
 	width: auto !important;
 	height: 40px !important;
 	padding: 0 22px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	font-size: 14px !important;
 	font-weight: 600 !important;
@@ -17847,7 +17854,7 @@ html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSect
 	margin: 0 !important;
 	padding: 0 14px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -17897,7 +17904,7 @@ html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSect
 	margin: 0 0 0 auto !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 }
@@ -18259,7 +18266,7 @@ a.curator_page_button {
 	margin: 0 0 0 auto !important;
 	padding: 0 20px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
@@ -18807,7 +18814,7 @@ html.gr-store .page_content h2 .header_inline {
 	height: 22px;
 	margin: 0 !important;
 	padding: 0 9px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -18862,7 +18869,7 @@ html.gr-store .page_content h2 .header_inline {
 .gr-p-recommended .recommendation_section h2.pageheader > a {
 	padding: 0 12px;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -18913,7 +18920,7 @@ html.gr-store .page_content h2 .header_inline {
 }
 .game_purchase_action .btn_addtocart.btn_clickfordetails a.btn_addtocart_content {
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -19036,14 +19043,14 @@ html.gr-store .page_content h2 .header_inline {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 }
 :is(.gr-p-recommended, .gr-p-tag) .tabbar .tab > div {
 	height: 34px !important;
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -19075,7 +19082,7 @@ html.gr-store .page_content h2 .header_inline {
 .friendactivity_togglebtns .view_active,
 .friendactivity_togglebtns .view_inactive {
 	padding: 4px 10px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -19222,7 +19229,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	& #ShowAdvancedControls,
 	& .bottomControls .btn_blue_steamui {
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 	}
 	& .bottomControls .btn_blue_steamui > span {
@@ -19276,7 +19283,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 		background: linear-gradient(to bottom, transparent, var(--gr-surface)) !important;
 	}
 	& .reviewed_app .view_more a {
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		padding: 5px 12px !important;
 		font-family: var(--gr-font) !important;
 	}
@@ -19347,7 +19354,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	}
 	& .browse_tag_games h3 .btnv6_blue_hoverfade {
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: none !important;
 	}
 	& .browse_tag_games h3 .btnv6_blue_hoverfade > span {
@@ -19400,7 +19407,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	height: 34px;
 	padding: 0 16px;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2);
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -19500,7 +19507,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	background: none !important;
 }
 .paging_thumbs .arrow {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 }
@@ -19598,7 +19605,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	height: auto !important;
 	margin: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .itemstore_tab .tab_content {
@@ -19889,7 +19896,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	padding: 0 14px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 }
@@ -19940,7 +19947,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 .slider_ctn {
 	height: 14px !important;
 	background: transparent !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 }
 .highlight_ctn .slider_left,
 .highlight_ctn .slider_right,
@@ -19954,7 +19961,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	height: 4px !important;
 	margin-top: 5px;
 	background: var(--gr-surface-3) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 .highlight_ctn .slider,
 .slider {
@@ -20011,7 +20018,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	border: none !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12px !important;
@@ -20479,7 +20486,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	background: transparent !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 }
 .btnv6_white_transparent:hover {
@@ -20882,7 +20889,7 @@ a.communitylink_achievement_more,
 	padding: 0 12px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12px !important;
 }
@@ -20928,7 +20935,7 @@ a.communitylink_achievement_more,
 	padding: 0 10px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12px !important;
 	font-weight: 500 !important;
@@ -21002,7 +21009,7 @@ a.communitylink_achievement_more,
 	padding: 0 10px !important;
 	background: transparent !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12px !important;
 	font-weight: 500 !important;
@@ -21028,7 +21035,7 @@ a.communitylink_achievement_more,
 [data-featuretarget="deck-verified-results"] .gr-app-side a {
 	padding: 6px 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -21312,7 +21319,7 @@ a.communitylink_achievement_more,
 	height: 26px !important;
 	padding: 0 10px 0 12px !important;
 	border: 1px solid color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
@@ -21491,7 +21498,7 @@ a.communitylink_achievement_more,
 	margin: 0 0 6px !important;
 	padding: 2px 9px !important;
 	border: 0 !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -21541,7 +21548,7 @@ a.communitylink_achievement_more,
 	height: 28px !important;
 	padding: 0 10px 0 8px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
@@ -21721,7 +21728,7 @@ a.communitylink_achievement_more,
 }
 #app_reviews_hash a[href*="/profiles/"] img,
 #app_reviews_hash a[href*="/id/"] img {
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 }
 
 /* bundle: Valve crosses out the base bundle discount when an extra sale applies */
@@ -22249,7 +22256,7 @@ a.communitylink_achievement_more,
 	height: 26px !important;
 	padding: 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -22454,12 +22461,12 @@ a.communitylink_achievement_more,
 .gr-gal-track {
 	align-self: center;
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-2) !important;
 }
 .gr-gal-handle {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-text-3) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -22638,7 +22645,7 @@ a.communitylink_achievement_more,
 	height: 32px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	min-height: 0 !important;
@@ -23039,7 +23046,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 [data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > a {
 	padding: 7px 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -23336,7 +23343,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 .early_access_banner a {
 	flex: none;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .early_access_banner a > span {
@@ -23760,7 +23767,7 @@ html body #agegate_box h2 {
 	margin: 4px 2px 0 !important;
 	padding: 3px 10px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -23962,7 +23969,7 @@ html body #agegate_box h2 {
 }
 .TwoWidthSideInfo > div:first-child:not(.WidgetTag) {
 	padding: 2px 9px !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-size: 11.5px !important;
@@ -24703,7 +24710,7 @@ html body #agegate_box h2 {
 	max-width: 760px;
 	height: 42px;
 	padding: 0 18px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-help #help_search_support_form {
 	margin-top: 24px;
@@ -24735,7 +24742,7 @@ html body #agegate_box h2 {
 	height: 34px;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -24759,11 +24766,11 @@ html body #agegate_box h2 {
 .gr-help #page_content .btn_small,
 .gr-help #page_content .btn_small_thin,
 .gr-help #page_content .btn_large {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-help #page_content :is(.btn_medium, .btn_large) > span {
 	padding: 0 16px;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;
@@ -25264,7 +25271,7 @@ html body #agegate_box h2 {
 	margin: 12px 0 0 !important;
 	padding: 6px 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-size: 13px !important;
@@ -25712,7 +25719,7 @@ html body #agegate_box h2 {
 	flex: none;
 	width: 26px;
 	height: 26px;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat,
 		var(--gr-accent-soft);
@@ -25834,14 +25841,14 @@ html body #agegate_box h2 {
 }
 .gr-cart .gr-cart-track {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	overflow: hidden;
 }
 .gr-cart .gr-cart-track > div {
 	height: 100% !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
 }
@@ -25943,7 +25950,7 @@ body.checkout .cart_tab_inactive {
 	box-sizing: border-box;
 	height: 34px !important;
 	padding: 0 16px 0 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background-image: none !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -25963,7 +25970,7 @@ body.checkout .cart_tab_inactive::before {
 	width: 20px;
 	height: 20px;
 	margin-right: 9px;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	font-size: 11px;
 	font-weight: 700;
 }
@@ -27125,7 +27132,7 @@ body.checkout .receipt_confirmation_data {
 	height: 34px !important;
 	padding: 0 18px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -27267,7 +27274,7 @@ div.gr-ch-arrow > div {
 	height: 32px !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-size: 13px !important;
@@ -27363,7 +27370,7 @@ div.gr-ch-arrow > div {
 	margin: 0 0 0 6px !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -27703,7 +27710,7 @@ div.gr-ch-arrow > div {
 	}
 	& > div > div:last-child > div:first-child button {
 		padding: 0 10px !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-3) !important;
 		color: var(--gr-text-2) !important;
 		font-size: 11.5px !important;
@@ -27737,13 +27744,13 @@ div.gr-ch-arrow > div {
 		-webkit-appearance: none;
 		height: 4px !important;
 		margin: 6px 0 !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-bar) !important;
 		background: var(--gr-surface-3) !important;
 		cursor: pointer;
 	}
 	& input::-webkit-slider-runnable-track {
 		height: 4px !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-bar) !important;
 		background: none !important;
 	}
 	& input::-webkit-slider-thumb {
@@ -27752,7 +27759,7 @@ div.gr-ch-arrow > div {
 		width: 16px !important;
 		height: 16px !important;
 		border: 0 !important;
-		border-radius: 50% !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-accent) !important;
 		box-shadow: 0 0 0 3px var(--gr-bg) !important;
 	}
@@ -27774,7 +27781,7 @@ div.gr-ch-arrow > div {
 		margin: 6px 0 0 !important;
 		padding: 0 12px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 		color: var(--gr-text) !important;
 		font-size: 13px !important;
@@ -27823,7 +27830,7 @@ div.gr-ch-arrow > div {
 		box-sizing: border-box;
 		margin: 2px 0 0 !important;
 		padding: 0 8px !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: rgba(255, 255, 255, 0.07) !important;
 		color: var(--gr-text-2) !important;
 		font-size: 11px !important;
@@ -27836,7 +27843,7 @@ div.gr-ch-arrow > div {
 	/* how popular */
 	& > div > div:last-child > div:last-child > div:last-child > a > div > div:last-child > div:last-child > div:first-child > div:nth-child(2) > div {
 		height: 4px !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-bar) !important;
 		background: color-mix(in srgb, var(--gr-accent) 45%, var(--gr-surface-3)) !important;
 	}
 	/* the trailer's sound button */
@@ -28017,7 +28024,7 @@ div.gr-ch-arrow > div {
 	height: 36px !important;
 	padding: 0 18px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	color: var(--gr-bg) !important;
 	font-family: var(--gr-font) !important;
@@ -28318,7 +28325,7 @@ div.gr-ch-arrow > div {
 	height: 38px !important;
 	margin: 8px 0 0 !important;
 	padding: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-p-remoteplay .remote_play_btn > span {
 	display: flex !important;
@@ -28663,7 +28670,7 @@ div.gr-ch-arrow > div {
 		margin: 12px 0 0 !important;
 		padding: 0 18px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 		color: var(--gr-text) !important;
 		font-size: 13px !important;
@@ -28817,7 +28824,7 @@ div.gr-ch-arrow > div {
 	margin: 0 !important;
 	padding: 6px 22px 6px 12px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background-color: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
@@ -29099,7 +29106,7 @@ div.gr-ch-arrow > div {
 	}
 	& [data-gr-rp~="btn"] {
 		border-color: var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-3) !important;
 		color: var(--gr-text) !important;
 	}
@@ -29369,7 +29376,7 @@ body.eula_body .block {
 	margin-left: 4px;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -29552,7 +29559,7 @@ body.eula_body .block {
 		margin: 0 0 14px !important;
 		padding: 0 14px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 		box-shadow: none !important;
 		color: var(--gr-text-2) !important;
@@ -29741,7 +29748,7 @@ body.eula_body .block {
 		text-transform: none !important;
 	}
 	& .about_install_steam_link {
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-accent) !important;
 		color: var(--gr-bg) !important;
 		font-family: var(--gr-font) !important;
@@ -29978,7 +29985,7 @@ body.eula_body .block {
 		margin: 0 !important;
 		padding: 0 16px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 	}
 	& .mobile_pill_link:hover {
@@ -30279,7 +30286,7 @@ body.eula_body .block {
 	font-size: 13px !important;
 }
 .cart_tabs_ctn .cart_tab_on {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 }
@@ -30503,7 +30510,7 @@ body.eula_body .block {
 		margin: 0 6px 0 0 !important;
 		padding: 0 16px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-3) !important;
 		box-shadow: none !important;
 		color: var(--gr-text) !important;
@@ -30540,7 +30547,7 @@ body.eula_body .block {
 		display: block;
 		margin: 0 !important;
 		padding: 0 14px !important;
-		border-radius: 999px;
+		border-radius: var(--gr-radius-pill);
 		background: none !important;
 		color: var(--gr-text-2) !important;
 		font-size: 13.5px !important;
@@ -30923,7 +30930,7 @@ input[type="date"] {
 }
 #app_reviews_playtime_slider .ui-slider-handle {
 	border: 0 !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-text) !important;
 }
 
@@ -30976,7 +30983,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:focus {
 }
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button {
 	border-color: var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button:has(> span) {
 	border-radius: var(--gr-radius-8) !important;

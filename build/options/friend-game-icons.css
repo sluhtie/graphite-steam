@@ -9,7 +9,7 @@
 	display: block;
 	width: 17px;
 	height: 17px;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	box-shadow: 0 0 0 2px var(--gr-av-ring, var(--gr-bg));
 }
 /* the same icon at the end of the row in the open dock */

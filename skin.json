@@ -93,7 +93,7 @@
 			}
 		},
 		"Corners": {
-			"description": "Corner style of cards, buttons and the content panel.",
+			"description": "Corner style of cards, buttons, tabs, fields and pictures, in every window and on the store and community pages.",
 			"tab": "Appearance",
 			"default": "Rounded",
 			"values": {

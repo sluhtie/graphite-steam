@@ -96,7 +96,7 @@
 }
 #stats .infoBar .pageLink {
 	padding: 5px 9px;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -159,7 +159,7 @@
 	height: 32px;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -192,7 +192,7 @@ a.playerName {
 	color: var(--gr-text-2) !important;
 }
 :is(.tabOff, .tabOn) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -210,7 +210,7 @@ a.playerName {
 	visibility: hidden;
 }
 .achievementProgressBar {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }

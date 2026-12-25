@@ -1335,5 +1335,220 @@
  ],
  "retryButton@RemotePlayInviteLinkSection": [
   "hL2FPh5NpOjzuylSWv4GY"
+ ],
+ "HeaderBackgroundImage": [
+  "_1IX7FPSY9Jb82KhBVBSkZa"
+ ],
+ "TitleSection@TopCapsule": [
+  "_30acA_E0q_GuOxBqxgDJj4"
+ ],
+ "LibraryItemBoxSubscript": [
+  "_1LJqx_qFOC8199RBQO5kU8"
+ ],
+ "SteamReviewPositive@LibraryItemBoxSubscript": [
+  "YMFWNw7ysEz2lagC8pW5N"
+ ],
+ "SteamReviewMixed@LibraryItemBoxSubscript": [
+  "_2DHhHuQVbivzEpsIvhaAys"
+ ],
+ "SteamReviewNegative@LibraryItemBoxSubscript": [
+  "_2-196-NjaMB6Mbhh7xGpXB"
+ ],
+ "AllAchieved@LibraryItemBoxSubscript": [
+  "_1fddiVOLgn9nNxAEDjyV4k"
+ ],
+ "CompletedGroups@LibraryItemBoxSubscript": [
+  "_1Z1AifHmEdIUbvNWXmJ1hK"
+ ],
+ "LinkInner@LinksSectionBody": [
+  "_7k4qmaN8SUMvv6u-L81uk"
+ ],
+ "Anchor@LinksSectionBody": [
+  "DY4_wSF8h9T5o46hO5I9V"
+ ],
+ "AppDetailsButton": [
+  "_3Cdin80d-hVsakHUZboheb"
+ ],
+ "AdvancedSearchContainer": [
+  "vCCmYvn9yQ_V8CpKupllU"
+ ],
+ "Container@ContainerHide": [
+  "_20QAC4WMXm8qFE8waUT5oo"
+ ],
+ "TextToolTip": [
+  "_2FxbHJzYoH024ko7zqcJOf"
+ ],
+ "ToolTipCustom": [
+  "_3XGRklQrZMakU2xaYB0cLD"
+ ],
+ "MCGreen@LibraryItemBoxSubscript": [
+  "_1KR40mXc7Z4Dss99aBDbyN"
+ ],
+ "MCOrange@LibraryItemBoxSubscript": [
+  "_1H3NRDhuiZh5xH5jZsiI38"
+ ],
+ "MCRed@LibraryItemBoxSubscript": [
+  "_3lWVD8RYypVvbk60T5Vqcs"
+ ],
+ "AppPortraitBanner": [
+  "N8aJrSpxQ6II4CY_aFdYI"
+ ],
+ "ScrollToTop": [
+  "uE7Pj4tb2n3_Bx4vjEX0a"
+ ],
+ "Collapser": [
+  "_3sz4Ldugm_cV_JaHOErVR8"
+ ],
+ "BlueHighlight@BuildInfo": [
+  "_1KmR8MOpvgQ9OO2AmwOCca"
+ ],
+ "PatchNotes@DownloadsPage": [
+  "_3kXEpnxa2qb5znYMSbKT0p"
+ ],
+ "Text@DownloadsPage+PatchNotes": [
+  "_1nCT-M7nZcoNzedbVzbXha"
+ ],
+ "Icon@DownloadsPage+PatchNotes": [
+  "-OgRzXqfwOvAWFZS3Rk_N"
+ ],
+ "BoxSizer@TopCapsule": [
+  "_2Eh7Soh97QONu_grMi2m66"
+ ],
+ "GameStatsSection@GameStat": [
+  "_1mDAVT4sTzFRwJtlKCw2Ws"
+ ],
+ "GameStat@PlayBarLabel": [
+  "_1kiZKVbDe-9Ikootk57kpA"
+ ],
+ "CollectionOptions": [
+  "BpxCzVzPf5Y8EFlz5bZrP"
+ ],
+ "DownloadStatusContent": [
+  "ip-YZhijAMZcuRoXBGiye"
+ ],
+ "Disabled@WithBottomSeparatorStandard": [
+  "Disabled"
+ ],
+ "AchievementsOverlayContainer": [
+  "HruWVPwIDh2FFOOH7OiSs"
+ ],
+ "AchievementsPage": [
+  "_3wZikWklEMl4xapKRF27D_"
+ ],
+ "Background@AchievementsPage": [
+  "ODpLjkbgMnhnQTcm8ZCMO"
+ ],
+ "CloseButton@AchievementsOverlayContainer": [
+  "iYW5hWQwg14WYT4PV3xe_"
+ ],
+ "SummaryHeading": [
+  "_2Cap9kDsIiQhd0jROKcZh1"
+ ],
+ "FriendCompareBox": [
+  "_3yQg8ImDrqj78xIoWem3m5"
+ ],
+ "FriendCompareBoxOpen": [
+  "_2lSMTrlRCO3dEI-pM3uZt6"
+ ],
+ "FilterBucketLabel": [
+  "_3iV2vMTw_vwWJ_gmiz1Q1k"
+ ],
+ "FilterTag": [
+  "_3gzh_NvTKey56JeHY7Q1WW"
+ ],
+ "Error@FilterTag": [
+  "_2cpSBApqycTLpwhqkkTLNf"
+ ],
+ "DemoBanner": [
+  "_3EXklzsbt_QeypOM4_vp1K",
+  "_2Rdc6pUgmVdZQzQidmrXuh"
+ ],
+ "BrowserTabs": [
+  "aqvbkhC1ejt4s8QvWA-c5"
+ ],
+ "BrowserTab@BrowserTabIcon": [
+  "TSlxCkeUMGwzmg21_WU8-"
+ ],
+ "TabTitle@BrowserTabIcon": [
+  "_2RI6oQrDKUNzBqhIk4zI"
+ ],
+ "CloseTabButton@BrowserTabIcon": [
+  "_2DQbopwR5aguhf6fXQO8dQ"
+ ],
+ "AddTabButton@BrowserTabIcon": [
+  "_3j1xDQwp3Lvcn7_5RTTBYk"
+ ],
+ "URLBar@BrowserTabIcon": [
+  "_26Gmfe09NRsnF7eprTZYdY"
+ ],
+ "URLBarText@BrowserTabIcon": [
+  "_1d2NZ4Jt0wrdapfvDFhpVS"
+ ],
+ "URL@BrowserTabIcon": [
+  "_1W55urU2WazGofFzN0_jHB"
+ ],
+ "StatusIcon@BrowserTabIcon": [
+  "_2UTNf-Ec4o5_3LPJtc2u7M"
+ ],
+ "NavigationButton@BrowserTabIcon": [
+  "_1oXr_GpvIgjHasLyU3tBn"
+ ],
+ "Toggled@BrowserTabIcon": [
+  "WIb1FyHC1Tm7gOvbbiI2k"
+ ],
+ "CertError@BrowserTabIcon": [
+  "_38aijOBfijxeyZNU-2Uz5E"
+ ],
+ "Active@BrowserTabIcon": [
+  "QuIYZbR9gWI-"
+ ],
+ "Disabled@BrowserTabIcon": [
+  "ILN1PeHz4vU-"
+ ],
+ "BrowserViewHost@BrowserTabIcon": [
+  "_22LPPg9PMLlPRAP1u7N5mb"
+ ],
+ "Text@LinksSectionBody": [
+  "_2sNDjgK9EWiPLdNGkjun-w"
+ ],
+ "LabelText@ShowBoxed": [
+  "_3i0kopAostOz2IDi9HqmeN"
+ ],
+ "AppDetailsMain@AchievementsOverlayContainer": [
+  "_2Nq6ov7A1hGcHXVOXNt_OE"
+ ],
+ "LinksSectionBody": [
+  "_25f0fX6qbgdB7O_lMrbhCN"
+ ],
+ "ProgressBar@ProgressBarFieldStatus": [
+  "_1-nHjRywUoX7Mpyc6JOPaQ"
+ ],
+ "Percent@ProgressBarFieldStatus": [
+  "_2_0JonK7eKEvh8IoOvq0-B"
+ ],
+ "HiddenLabel@AchievementIconWrapper": [
+  "_1ABm6sfuqiZZDSL9z8mW1a",
+  "_1smYxH70zcX0D3CUQDwF3o"
+ ],
+ "CenteredPill": [
+  "L2J24Sa_dQql2exoKoBMi"
+ ],
+ "Collection@ScrollContainer": [
+  "_3IWn-2rn7x98o5fDd0rAxb"
+ ],
+ "CollectionImage@ScrollContainer": [
+  "_2ERAQD94mxjbyV0G5P9ic5"
+ ],
+ "CollectionBG@ScrollContainer": [
+  "akZKnBQkmOCFmiD2JWwfo"
+ ],
+ "CapsuleImage@ScrollContainer": [
+  "_2zbkblS0wKex2zlrf1kmkQ"
+ ],
+ "CollectionLabel@ScrollContainer": [
+  "_1J1LQ0vGtpM3n0xw7XwQM6"
+ ],
+ "CollectionLabelCount": [
+  "_36QQLBgXFUVTOhU9jMkCWD"
  ]
 }

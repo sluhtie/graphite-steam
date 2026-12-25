@@ -83,7 +83,7 @@ div.$(InLibraryView@EventDetailsPageContainer) {
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .$(CloseButton@AppPartnerEventsPage) {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .$(ScrollButton@AppPartnerEventsPage) {
 	border-radius: var(--gr-radius-sm) !important;

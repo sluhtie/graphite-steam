@@ -178,7 +178,7 @@
    row above a bar is not part of it. */
 .$(SectionItemStatus) .$(ProgressBar@DownloadsPage) {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	overflow: hidden;
 	background: color-mix(in srgb, var(--gr-text) 9%, transparent) !important;
 	--color-progress-bar-background: transparent;

@@ -176,6 +176,6 @@
 	color: var(--gr-text-3) !important;
 }
 .$(GameIcon@GameListEntryContainer) {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	overflow: hidden;
 }

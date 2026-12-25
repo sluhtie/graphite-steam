@@ -311,7 +311,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .friendlist .groupName .groupIcon {
 	margin: 0 !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 }
 .friendlist .groupName::before {
 	content: "";
@@ -412,7 +412,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .friendlist .quickAccessFriend .FavoriteFriend_GameIcon {
 	overflow: hidden;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	box-shadow: 0 0 0 2px var(--gr-bg);
 }
 .friendlist .quickAccessFriend .FavoriteFriend_GameIcon img {

@@ -38,7 +38,7 @@
 	margin-bottom: 14px;
 	padding: 7px 16px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: color-mix(in srgb, var(--gr-surface-3) 92%, transparent) !important;
 	background-image: none !important;
 	color: var(--gr-text-2) !important;

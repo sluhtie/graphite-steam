@@ -282,7 +282,7 @@ input[type="image"][src*="search"] {
 }
 #global_hover .hover_tag_row .app_tag {
 	padding: 2px 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3, #1c1c22) !important;
 	color: var(--gr-text-2) !important;
 	box-shadow: none !important;
@@ -435,7 +435,7 @@ footer {
 	background-color: var(--gr-accent) !important;
 }
 #language_dropdown .language_beta {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 }
@@ -448,7 +448,7 @@ a.pagelink:hover {
 .searchedForTerm,
 .searchedForTerm:hover {
 	border-color: transparent !important;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 }

@@ -75,7 +75,7 @@ a:hover .gr-nt-card {
 	background: var(--gr-surface) !important;
 }
 .gr-nt-side .DialogButton {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-weight: 500 !important;

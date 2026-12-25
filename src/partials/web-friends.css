@@ -104,7 +104,7 @@
 }
 .friends_nav .em_count {
 	padding: 0 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	color: var(--gr-bg) !important;
 	font-weight: 600 !important;
@@ -178,7 +178,7 @@
 }
 .title_bar :is(button, a):is([class*="btn"]),
 .title_bar :is(button, a):is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -194,7 +194,7 @@
 	margin-block: 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -493,7 +493,7 @@
 	height: 48px !important;
 	padding: 0 8px 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .gr-fa-row > :first-child {
@@ -511,7 +511,7 @@
 .gr-fa-card button.DialogButton.Primary {
 	height: 32px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -526,7 +526,7 @@
 	height: 40px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;

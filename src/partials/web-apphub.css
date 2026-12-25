@@ -42,7 +42,7 @@
 .apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin),
 .apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin):not(:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade)) {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -51,7 +51,7 @@
 .apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin) > span,
 .apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin) > span {
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -88,7 +88,7 @@ a.apphub_sectionTab,
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -402,13 +402,13 @@ a.apphub_more_friends_who_play:hover {
 .community_home_sort_buttons a {
 	margin: 0 0 0 2px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 }
 .community_home_sort_buttons a > span {
 	padding: 0 12px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -464,7 +464,7 @@ div.filterselect {
 	height: 32px !important;
 	padding: 0 30px 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -558,7 +558,7 @@ div.statsselect_options,
 	height: 32px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
@@ -675,7 +675,7 @@ div.statsselect_options,
 .apphub_CardContentType:not(.guide) {
 	margin: 10px !important;
 	padding: 4px 10px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: rgba(11, 11, 13, 0.72) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -1016,7 +1016,7 @@ div.statsselect_options,
 	height: 34px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
@@ -1078,7 +1078,7 @@ div.statsselect_options,
 	height: 30px !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
 }
 .searchedTermsContainer button > span {
@@ -1097,7 +1097,7 @@ div.statsselect_options,
 }
 /* hidden words in reviews and posts: grey instead of black */
 span.bb_spoiler {
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 	background: var(--gr-surface-3) !important;
 	color: transparent !important;
 }
@@ -1119,7 +1119,7 @@ span.bb_spoiler:hover {
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
 	border-image: none !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }

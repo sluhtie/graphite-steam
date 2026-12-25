@@ -11,14 +11,14 @@
 		[data-gr-mm="root"] { background: var(--gr-bg) !important; }
 		/* the blurred copy behind the image: a soft glow instead of a smear */
 		[data-gr-mm="glow"] { opacity: .28 !important; filter: blur(48px) saturate(1.2) !important; }
-		[data-gr-mm="art"] { border-radius: 14px !important; overflow: hidden !important; box-shadow: 0 24px 60px rgba(0,0,0,.55) !important; }
+		[data-gr-mm="art"] { border-radius: var(--gr-radius-lg, 14px) !important; overflow: hidden !important; box-shadow: 0 24px 60px rgba(0,0,0,.55) !important; }
 		[data-gr-mm="cta"] { border-radius: var(--gr-radius) !important; background: var(--gr-surface-2) !important; border: 1px solid var(--gr-border) !important; }
 		[data-gr-mm="nav"] { border-top: 0 !important; }
-		[data-gr-mm="arrow"] { border-radius: 50% !important; transition: background .15s ease, opacity .15s ease !important; }
+		[data-gr-mm="arrow"] { border-radius: var(--gr-radius-pill, 999px) !important; transition: background .15s ease, opacity .15s ease !important; }
 		[data-gr-mm="arrow"]:hover { background: var(--gr-hover) !important; }
 		[data-gr-mm="arrow"] svg path, [data-gr-mm="arrow"] svg polyline { stroke: var(--gr-text-2) !important; fill: none; }
 		[data-gr-mm="arrow"] svg polygon { fill: var(--gr-text-2) !important; }
-		[data-gr-mm="dot"] { border-radius: 3px !important; background: var(--gr-text-3) !important; transition: width .2s ease, background .2s ease !important; }
+		[data-gr-mm="dot"] { border-radius: var(--gr-radius-bar, 999px) !important; background: var(--gr-text-3) !important; transition: width .2s ease, background .2s ease !important; }
 		[data-gr-mm="dot"].gr-on { background: var(--gr-text) !important; }
 	`;
 	const mark = (el, v) => { if (el && el.dataset.grMm !== v) el.dataset.grMm = v; };

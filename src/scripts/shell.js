@@ -20,7 +20,7 @@
 	const frame = `
 		html::after {
 			content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-			z-index: 2147483647; pointer-events: none; border-radius: 15px;
+			z-index: 2147483647; pointer-events: none; border-radius: calc(var(--gr-radius-xl, 16px) - 1px);
 			box-shadow: 0 0 0 1px var(--gr-border, #232328), 0 0 0 40px var(--gr-bg, #0b0b0d);
 		}
 		/* Chromium styles the window's scrollbar from <body> (else <html>) */
@@ -32,7 +32,7 @@
 		}
 		#gr-sb[hidden] { display: none; }
 		#gr-sb::before {
-			content: ''; width: 4px; height: 100%; border-radius: 4px;
+			content: ''; width: 4px; height: 100%; border-radius: var(--gr-radius-bar, 999px);
 			background: color-mix(in srgb, var(--gr-text, #ececf0) 30%, transparent);
 			box-shadow: 0 0 0 1px rgba(0, 0, 0, .2);
 			transition: width .15s ease, background .15s ease;
@@ -46,7 +46,7 @@
 		:where(:root) { --gr-fast: 120ms; --gr-ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
 		/* with the address bar shown (option "Hide URL bar: no") it sits on top of the
 		   page inside the frame, so only the page's bottom corners are the frame's */
-		html.gr-urlbar::after { border-radius: 0 0 15px 15px; }
+		html.gr-urlbar::after { border-radius: 0 0 calc(var(--gr-radius-xl, 16px) - 1px) calc(var(--gr-radius-xl, 16px) - 1px); }
 		/* the store's top bar (React, hashed classes: found by its mount point, or by its
 		   search form, which it only has on wide pages) and the legacy header */
 		[data-featuretarget="store-menu-v7"],
@@ -222,7 +222,7 @@
 		html.gr-shero-on .contenthubmaincarousel > :not(.gr-shero-wrap) { display: none !important; }
 		.gr-shero-wrap { box-sizing: border-box; max-width: 1200px; margin: 24px auto 0; padding: 0; font-family: var(--gr-font); color: var(--gr-text); }
 		.gr-shero-wrap.gr-hub { width: 100%; margin: 0 auto 30px; }
-		.gr-shero { position: relative; height: 400px; border-radius: 14px; overflow: hidden; border: 1px solid var(--gr-border); background: var(--gr-bg); cursor: pointer; }
+		.gr-shero { position: relative; height: 400px; border-radius: var(--gr-radius-lg, 14px); overflow: hidden; border: 1px solid var(--gr-border); background: var(--gr-bg); cursor: pointer; }
 		.gr-shero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: opacity .35s ease; }
 		.gr-shero-img.gr-fade { opacity: 0; }
 		.gr-shero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,11,13,.94) 0%, rgba(11,11,13,.62) 44%, rgba(11,11,13,0) 76%); }
@@ -234,20 +234,20 @@
 		.gr-shero-name { color: #fff; font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 		.gr-shero-blurb { margin: 0; color: #d4d4da; font-size: 13.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
 		.gr-shero-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-		.gr-shero-tags span { padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.1); color: #ececf0; font-size: 12px; }
+		.gr-shero-tags span { padding: 3px 9px; border-radius: var(--gr-radius-pill, 999px); background: rgba(255,255,255,.1); color: #ececf0; font-size: 12px; }
 		.gr-shero-buy { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-		.gr-shero-price { height: 40px; padding: 0 14px; box-sizing: border-box; border-radius: 10px; background: rgba(11,11,13,.6); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+		.gr-shero-price { height: 40px; padding: 0 14px; box-sizing: border-box; border-radius: var(--gr-radius, 10px); background: rgba(11,11,13,.6); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
 		.gr-shero-price:empty { display: none; }
-		.gr-shero-price b { padding: 1px 6px; border-radius: 5px; background: var(--gr-sale-bg, #2f3a2a); color: var(--gr-sale, #a9d672); font-size: 13px; }
+		.gr-shero-price b { padding: 1px 6px; border-radius: calc(var(--gr-radius-xs, 4px) + 1px); background: var(--gr-sale-bg, #2f3a2a); color: var(--gr-sale, #a9d672); font-size: 13px; }
 		.gr-shero-price s { color: #9a9aa4; font-size: 13px; font-weight: 400; }
 		.gr-shero button { font-family: inherit; cursor: pointer; }
 		.gr-shero button:focus { outline: none; }
 		.gr-shero button:focus-visible { outline: 2px solid var(--gr-accent); outline-offset: 2px; }
-		.gr-shero-cart { height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--gr-accent); color: var(--gr-bg); font-size: 14px; font-weight: 600; white-space: nowrap; transition: filter .15s ease; }
+		.gr-shero-cart { height: 40px; padding: 0 18px; border: 0; border-radius: var(--gr-radius, 10px); background: var(--gr-accent); color: var(--gr-bg); font-size: 14px; font-weight: 600; white-space: nowrap; transition: filter .15s ease; }
 		.gr-shero-cart:hover { filter: brightness(1.08); }
 		.gr-shero-cart.gr-quiet { background: rgba(28,28,34,.9); color: var(--gr-text); border: 1px solid rgba(255,255,255,.12); }
 		.gr-shero-icon, .gr-shero-nav button { display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.14); color: #ececf0; transition: background .15s ease; }
-		.gr-shero-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); }
+		.gr-shero-icon { width: 40px; height: 40px; border-radius: var(--gr-radius, 10px); background: rgba(255,255,255,.08); }
 		.gr-shero-icon:hover, .gr-shero-nav button:hover { background: rgba(255,255,255,.16); }
 		.gr-shero-icon svg { width: 18px; height: 18px; }
 		.gr-shero-icon.gr-on { color: #ff7a90; }
@@ -255,14 +255,14 @@
 		.gr-shero-icon[hidden] { display: none; }
 		.gr-shero-nav { position: absolute; z-index: 1; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 10px; }
 		.gr-shero-dots { display: flex; gap: 6px; }
-		.gr-shero-dots button { width: 6px; height: 6px; padding: 0; border: 0 !important; border-radius: 3px; background: rgba(255,255,255,.35) !important; transition: width .2s ease, background .2s ease; }
+		.gr-shero-dots button { width: 6px; height: 6px; padding: 0; border: 0 !important; border-radius: var(--gr-radius-bar, 999px); background: rgba(255,255,255,.35) !important; transition: width .2s ease, background .2s ease; }
 		.gr-shero-dots button.gr-on { width: 22px; background: #ececf0 !important; }
-		.gr-shero-nav > button { width: 36px; height: 36px; border-radius: 50%; background: rgba(11,11,13,.5); }
+		.gr-shero-nav > button { width: 36px; height: 36px; border-radius: var(--gr-radius-pill, 999px); background: rgba(11,11,13,.5); }
 		.gr-shero-nav > button svg { width: 16px; height: 16px; }
 		.gr-shero-cats { margin-top: 28px; }
 		.gr-shero-cats h2 { margin: 0 0 12px !important; padding: 0 !important; color: var(--gr-text); font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
 		.gr-shero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-		.gr-shero-chips a { height: 34px; padding: 0 14px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1px solid var(--gr-border); border-radius: 999px; background: var(--gr-surface-2); color: var(--gr-text-2) !important; font-size: 13px; text-decoration: none; transition: background .15s ease, color .15s ease; }
+		.gr-shero-chips a { height: 34px; padding: 0 14px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1px solid var(--gr-border); border-radius: var(--gr-radius-pill, 999px); background: var(--gr-surface-2); color: var(--gr-text-2) !important; font-size: 13px; text-decoration: none; transition: background .15s ease, color .15s ease; }
 		.gr-shero-chips a:hover { background: var(--gr-surface-3, #1c1c22); color: var(--gr-text) !important; }
 	`;
 	const esc = (s) => String(s ?? '').replace(/[&<>\x22]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

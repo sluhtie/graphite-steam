@@ -89,7 +89,7 @@
 }
 .profile_header_actions .btn_profile_action {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .profile_header_actions .btn_profile_action > span {
@@ -355,7 +355,7 @@
 	zoom: 0.6875;
 }
 .profile_small_header_avatar > div:not(.playerAvatar) img {
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 }
 /* (the frame some players put around their picture) */
 :is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(.profile_avatar_frame, .profile_avatar_frame picture, .profile_avatar_frame img) {
@@ -494,7 +494,7 @@
 }
 #leftContents .review_box .control_block .btn_small_thin,
 #leftContents .review_box .control_block .btn_small_thin > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -714,7 +714,7 @@
 	display: none;
 }
 .review_page_content .review_rate_bar :is(.btn_small_thin, .btn_small_thin > span) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background-color: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -792,7 +792,7 @@
 	display: inline-block;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-size: 12.5px !important;
@@ -860,7 +860,7 @@
 	letter-spacing: 0 !important;
 }
 .gr-ed-form .ProfilePrivacyHeader .DialogDropDown {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	text-decoration: none !important;
 }
 .gr-ed-form .ProfilePrivacyHR {
@@ -868,7 +868,7 @@
 }
 .gr-ed-form button.DialogButton {
 	height: 34px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;

@@ -11,7 +11,7 @@
 	container-type: inline-size;
 	overflow: auto;
 	border: 1px solid var(--gr-border);
-	border-radius: 16px;
+	border-radius: var(--gr-radius-xl);
 	background: var(--gr-surface);
 	box-shadow: 0 0 0 8px var(--gr-bg);
 	clip-path: inset(0 -8px -8px); /* that ring, but not over the title bar */
@@ -64,7 +64,7 @@
 .gr-hm-hero {
 	position: relative;
 	min-height: 300px;
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	overflow: hidden;
 	border: 1px solid var(--gr-border);
 	background: var(--gr-bg);
@@ -105,7 +105,7 @@
 	min-height: 0;
 	padding: 16px 18px;
 	border: 1px solid var(--gr-border);
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	background: var(--gr-surface-2);
 	--gr-av-ring: var(--gr-surface-2);
 	display: flex;
@@ -211,7 +211,7 @@
 .gr-hm-mini img {
 	width: 20px;
 	height: 20px;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-xs);
 }
 .gr-hm-mini span {
 	overflow: hidden;
@@ -252,7 +252,7 @@
 .gr-hm-bar {
 	display: block;
 	height: 4px;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-3);
 	overflow: hidden;
 }
@@ -260,7 +260,7 @@
 	display: block;
 	width: 0;
 	height: 100%;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-accent);
 	transition: width 600ms var(--gr-ease);
 }
@@ -314,7 +314,7 @@
 .gr-hm-tile-art {
 	position: relative;
 	display: block;
-	border-radius: 10px;
+	border-radius: var(--gr-radius);
 	overflow: hidden;
 	border: 1px solid var(--gr-border);
 	background: var(--gr-surface-2);
@@ -474,7 +474,7 @@
 	height: 34px;
 	padding: 0 14px;
 	border: 1px solid rgba(255, 255, 255, 0.14) !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: rgba(255, 255, 255, 0.08) !important;
 	color: #ececf0 !important;
 	font-size: 13px !important;

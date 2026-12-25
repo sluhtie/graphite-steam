@@ -198,7 +198,7 @@ a.general_btn {
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -300,7 +300,7 @@ a.general_btn:hover {
 	height: 26px !important;
 	margin: 0 !important;
 	padding: 0 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .review_award .review_award_icon {
@@ -380,7 +380,7 @@ a.general_btn:hover {
 }
 #SubscribeItemBtn {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 #SubscribeItemBtn .subscribeOption,
 :is(.workshopItemSubscriptionControls, .subscriptionControls) .subscribeOption {
@@ -779,7 +779,7 @@ input.inputTagsFilter:checked + label {
 	margin: 0 0 12px !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease);
@@ -1203,7 +1203,7 @@ input.inputTagsFilter:checked + label {
 	box-sizing: border-box;
 	height: 32px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
@@ -1492,7 +1492,7 @@ a.workshop_announcement_title {
 	margin: 12px 0 !important;
 	padding: 8px 14px !important;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -1512,7 +1512,7 @@ a.workshop_announcement_title {
 	font-size: 12.5px !important;
 }
 :is(.ps-scrollbar-x, .ps-scrollbar-y) {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
 }
 
@@ -1663,7 +1663,7 @@ a.workshop_announcement_title {
 	margin: 0 8px 0 0 !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -1677,7 +1677,7 @@ a.workshop_announcement_title {
 }
 .ScreenshotManagementButton,
 .ScreenshotManagementButton :is(.leftcap, .rightcap, span) {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background-image: none !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -1736,7 +1736,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 .imgWall_ProgressBarBG {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }
@@ -1747,7 +1747,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	box-shadow: none !important;
 }
 .imgWall_BackToTopButton {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2) !important;
 }
 .imgWall_BackToTopButton:is(.leftcap, .rightcap) {

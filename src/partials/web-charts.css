@@ -643,7 +643,7 @@
 	height: 34px !important;
 	padding: 0 18px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -785,7 +785,7 @@ div.gr-ch-arrow > div {
 	height: 32px !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-size: 13px !important;
@@ -881,7 +881,7 @@ div.gr-ch-arrow > div {
 	margin: 0 0 0 6px !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;

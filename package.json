@@ -9,7 +9,7 @@
 		"build:strict": "node tools/build.mjs --strict",
 		"live": "node tools/build.mjs && node tools/live.mjs",
 		"live:remove": "node tools/live.mjs --remove",
-		"test": "node tools/build.mjs && node --test tools/test-localization.mjs tools/test-selectors.mjs"
+		"test": "node tools/build.mjs && node --test tools/test-localization.mjs tools/test-selectors.mjs tools/test-corners.mjs"
 	},
 	"engines": {
 		"node": ">=18"

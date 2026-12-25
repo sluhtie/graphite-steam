@@ -109,7 +109,7 @@
 .carousel_thumbs > div,
 .carousel_container .carousel_thumbs div {
 	background: var(--gr-surface-3) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 .carousel_thumbs > div.focus,
 .carousel_container .carousel_thumbs div.focus {
@@ -313,7 +313,7 @@ body .page_header_ctn .page_content h2.pageheader.pageheader {
 	background: rgba(11, 11, 13, 0.72) !important;
 	background-image: none !important;
 	border: 1px solid rgba(255, 255, 255, 0.14);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 	backdrop-filter: blur(14px);
 	transform: none !important;
@@ -481,11 +481,11 @@ form[role="search"] button::before {
 }
 .slider_ctn.store_autoslider .slider {
 	background: var(--gr-surface-2) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 .slider_ctn.store_autoslider .handle {
 	background: var(--gr-surface-3, #2a2a31) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 }
 
 /* --- Category / sale pages (React "SaleSection" blocks) ----------------------------- */
@@ -668,7 +668,7 @@ form[role="search"] button::before {
 	height: 34px !important;
 	border: 1px solid var(--gr-border);
 	border-right: 0;
-	border-radius: 999px 0 0 999px !important;
+	border-radius: var(--gr-radius-pill) 0 0 var(--gr-radius-pill) !important;
 	background:
 		var(--line) 13px 11px / 14px 1.5px no-repeat,
 		var(--line) 15px 15.5px / 10px 1.5px no-repeat,

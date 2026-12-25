@@ -121,7 +121,7 @@
     "font": "Font",
     "fontHint": "Inter loads from Google Fonts, System uses Segoe UI.",
     "corners": "Corners",
-    "cornersHint": "Cards, buttons and the content panel.",
+    "cornersHint": "Cards, buttons, tabs, fields and pictures, in every window and on web pages.",
     "scrollbars": "Hide scrollbars",
     "scrollbarsHint": "Everywhere, the store and community pages too. Scrolling with the wheel, touchpad and keys still works.",
     "gameIcons": "Game icons for friends",

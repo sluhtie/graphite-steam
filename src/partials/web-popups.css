@@ -270,7 +270,7 @@ input[type="date"] {
 }
 #app_reviews_playtime_slider .ui-slider-handle {
 	border: 0 !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-text) !important;
 }
 
@@ -322,7 +322,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:focus {
 }
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button {
 	border-color: var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button:has(> span) {
 	border-radius: var(--gr-radius-8) !important;

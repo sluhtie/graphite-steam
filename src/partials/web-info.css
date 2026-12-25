@@ -210,7 +210,7 @@ body.eula_body .block {
 	margin-left: 4px;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -387,7 +387,7 @@ body.eula_body .block {
 		margin: 0 0 14px !important;
 		padding: 0 14px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 		box-shadow: none !important;
 		color: var(--gr-text-2) !important;
@@ -558,7 +558,7 @@ body.eula_body .block {
 		text-transform: none !important;
 	}
 	& .about_install_steam_link {
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-accent) !important;
 		color: var(--gr-bg) !important;
 		font-family: var(--gr-font) !important;
@@ -790,7 +790,7 @@ body.eula_body .block {
 		margin: 0 !important;
 		padding: 0 16px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 	}
 	& .mobile_pill_link:hover {
@@ -1074,7 +1074,7 @@ body.eula_body .block {
 	font-size: 13px !important;
 }
 .cart_tabs_ctn .cart_tab_on {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 }
@@ -1294,7 +1294,7 @@ body.eula_body .block {
 		margin: 0 6px 0 0 !important;
 		padding: 0 16px !important;
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-3) !important;
 		box-shadow: none !important;
 		color: var(--gr-text) !important;
@@ -1331,7 +1331,7 @@ body.eula_body .block {
 		display: block;
 		margin: 0 !important;
 		padding: 0 14px !important;
-		border-radius: 999px;
+		border-radius: var(--gr-radius-pill);
 		background: none !important;
 		color: var(--gr-text-2) !important;
 		font-size: 13.5px !important;

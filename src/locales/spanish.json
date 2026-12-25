@@ -121,7 +121,7 @@
     "font": "Tipografía",
     "fontHint": "Inter se carga desde Google Fonts; Sistema usa Segoe UI.",
     "corners": "Esquinas",
-    "cornersHint": "Tarjetas, botones y área de contenido.",
+    "cornersHint": "Tarjetas, botones, pestañas, campos e imágenes, en todas las ventanas y en las páginas web.",
     "scrollbars": "Ocultar barras de desplazamiento",
     "scrollbarsHint": "En todas partes, incluida la tienda y la comunidad. Puedes seguir desplazándote con la rueda, el panel táctil y el teclado.",
     "gameIcons": "Iconos de juego en los amigos",

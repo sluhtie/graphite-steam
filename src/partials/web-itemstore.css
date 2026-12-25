@@ -82,7 +82,7 @@
 	height: auto !important;
 	margin: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .itemstore_tab .tab_content {

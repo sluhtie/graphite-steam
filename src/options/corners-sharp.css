@@ -1,7 +1,15 @@
 :root:root {
+	--gr-radius-xs: 2px;
 	--gr-radius-sm: 2px;
 	--gr-radius-8: 2px;
 	--gr-radius: 3px;
 	--gr-radius-12: 3px;
 	--gr-radius-lg: 4px;
+	--gr-radius-xl: 4px;
+	--gr-radius-pill: 3px;
+	--gr-radius-bar: 1px;
+	/* Valve's newer parts in the client (web pages get these from web-tokens.css) */
+	--radius-sm: 2px;
+	--radius-md: 2px;
+	--radius-lg: 3px;
 }

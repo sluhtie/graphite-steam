@@ -107,7 +107,7 @@
 }
 .$(DetailsProgressContainer) {
 	background: var(--gr-surface-3) !important;
-	border-radius: 4px;
+	border-radius: var(--gr-radius-bar);
 	overflow: hidden;
 }
 .$(DetailsProgressBar) {
@@ -320,7 +320,7 @@
 .$(Event@AppActivityDate) {
 	margin: 0 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 12px !important;
+	border-radius: var(--gr-radius-12) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	overflow: hidden;
@@ -361,7 +361,7 @@
 	font-weight: 500 !important;
 }
 .$(EventActorAvatar@AppActivityDate) {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	overflow: hidden;
 }
 /* unlocked achievements: an inset band, even on both sides */
@@ -369,7 +369,7 @@
 	margin: 0 14px 14px !important;
 }
 .$(ActivityAchievementUnlocked@AppActivityDate) {
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
 }
 /* rate / comment buttons of an entry (they show on hover): while the thread
@@ -395,7 +395,7 @@
 }
 .$(MediumImageContainer@AppActivityDate) img,
 .$(PartnerEventMediumImage_Image@AppActivityDate) {
-	border-radius: 8px !important;
+	border-radius: var(--gr-radius-8) !important;
 }
 .$(PartnerEventMediumImage_TextColumn@AppActivityDate) {
 	padding: 2px 0 0 !important;
@@ -418,7 +418,7 @@
 	display: none !important;
 }
 .$(PartnerEventLargeImage_Contents@AppActivityDate) .$(ImageContainer@AppActivityDate) {
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	overflow: hidden;
 }
 .$(PartnerEventLargeImage_TextColumn@AppActivityDate) {

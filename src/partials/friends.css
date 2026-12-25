@@ -79,7 +79,7 @@ body,
 .quickAccessFriendsMessageDismiss {
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 }
 
 /* Tabs / section titles */
@@ -178,7 +178,7 @@ body,
 }
 .avatarHolder img,
 .avatarHolder .avatar {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .avatarHolder .avatarStatus {
 	display: none !important;

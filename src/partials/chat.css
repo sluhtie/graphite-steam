@@ -64,7 +64,7 @@
 .chatTabSetContainer .ChatTab .avatarHolder img {
 	width: 22px !important;
 	height: 22px !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .chatTabSetContainer .ChatTab .SnoozeContainer {
 	display: none !important;
@@ -75,7 +75,7 @@
 	justify-content: center;
 	width: 20px !important;
 	height: 20px !important;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	color: var(--gr-text-3);
 	opacity: 0;
 	transition: opacity var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
@@ -381,7 +381,7 @@
 	background: var(--gr-surface-3) !important;
 }
 .chatWindow .ChatMessageBlock .avatarHolder img {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 
 /* invite button (top right of the history) */
@@ -486,7 +486,7 @@
 	padding: 4px 12px !important;
 	background: var(--gr-surface-3) !important;
 	background-image: none !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: var(--gr-shadow) !important;
 	color: var(--gr-text) !important;
 	font-size: 12px !important;
@@ -685,7 +685,7 @@
 .chatWindow .mentionAvatar {
 	position: static !important;
 	margin: 5px 8px 5px 0 !important;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 }
 .chatWindow .SlashCommandSuggestion {
 	margin: 0 !important;
@@ -733,7 +733,7 @@
 }
 .chatWindow .speakerHoverArea .avatarHolder,
 .chatWindow .speakerHoverArea .avatarHolder img {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .chatWindow .speakerHoverArea .speakerName {
 	margin-left: 8px !important;
@@ -999,7 +999,7 @@
 	margin: 0 !important;
 	padding: 4px 12px !important;
 	text-align: center !important;
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	background: var(--gr-surface-2);
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;

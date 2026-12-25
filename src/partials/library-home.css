@@ -196,7 +196,7 @@
 .$(LibraryItemActionButton) {
 	background: var(--gr-play) !important;
 	color: var(--gr-play-text) !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: var(--gr-shadow) !important;
 }
 .$(LibraryItemActionButton) svg {

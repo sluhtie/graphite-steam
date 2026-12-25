@@ -72,11 +72,11 @@
 	background: none !important;
 }
 .grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) > span {
 	padding: 0 16px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	line-height: 32px !important;
@@ -103,7 +103,7 @@ a.group_tab.active,
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -370,7 +370,7 @@ a.readmore_link {
 }
 .joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) > span {
@@ -425,7 +425,7 @@ a.readmore_link {
 	height: 36px !important;
 	padding: 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 }
 .gr-com .gray_bevel.for_text_input input {
@@ -511,7 +511,7 @@ input.community_search_text_box {
 	margin: 0 0 20px !important;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;

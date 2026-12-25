@@ -95,7 +95,7 @@ body.checkout .cart_tab_inactive {
 	box-sizing: border-box;
 	height: 34px !important;
 	padding: 0 16px 0 8px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background-image: none !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -115,7 +115,7 @@ body.checkout .cart_tab_inactive::before {
 	width: 20px;
 	height: 20px;
 	margin-right: 9px;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	font-size: 11px;
 	font-weight: 700;
 }

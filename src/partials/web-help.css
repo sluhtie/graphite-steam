@@ -547,7 +547,7 @@
 	max-width: 760px;
 	height: 42px;
 	padding: 0 18px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-help #help_search_support_form {
 	margin-top: 24px;
@@ -572,7 +572,7 @@
 	height: 34px;
 	padding: 0 16px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	box-shadow: none !important;
@@ -588,11 +588,11 @@
 	background: var(--gr-surface-3) !important;
 }
 .gr-help #page_content :is(.btn_medium, .btn_small, .btn_small_thin, .btn_large) {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .gr-help #page_content :is(.btn_medium, .btn_large) > span {
 	padding: 0 16px;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;
@@ -1039,7 +1039,7 @@
 	margin: 12px 0 0 !important;
 	padding: 6px 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-size: 13px !important;

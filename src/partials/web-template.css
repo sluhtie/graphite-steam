@@ -72,7 +72,7 @@
 }
 .gr-ct-quiet {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -91,7 +91,7 @@ h2 > .gr-ct-quiet {
 /* buttons: pills, quiet ones in the grey of the store's. Valve's tokens say which are
    which; its 8 is the fill, 9 the one under the mouse. */
 #CommunityTemplate :is(a, button)[data-accent-color] {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 500 !important;
 }
@@ -105,7 +105,7 @@ h2 > .gr-ct-quiet {
 #CommunityTemplate div[role="combobox"],
 #CommunityTemplate .gr-ct-field {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	box-shadow: none !important;
 	transition: border-color var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
@@ -155,7 +155,7 @@ h2 > .gr-ct-quiet {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .gr-ct-tab a {
@@ -245,7 +245,7 @@ a.gr-ct-tab.gr-on {
 	height: 34px !important;
 	padding: 0 38px 0 14px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -259,7 +259,7 @@ a.gr-ct-tab.gr-on {
 	margin: 0 !important;
 	padding: 0 11px !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -278,7 +278,7 @@ a.gr-ct-tab.gr-on {
 }
 .gr-pl-btn {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 }
@@ -428,7 +428,7 @@ a.gr-ct-tab.gr-on {
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -466,7 +466,7 @@ a.gr-ct-tab.gr-on {
 	box-sizing: border-box;
 	width: 42px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	color: var(--gr-text-2) !important;
 	cursor: pointer;

@@ -63,7 +63,7 @@
 .$(StandardTemplateContainer@StandardTemplate) .$(StandardLogoDimensions@StandardTemplateContainer) img,
 .$(DesktopToastTemplate@StandardTemplateContainer) .$(StandardLogoDimensions@StandardTemplateContainer),
 .$(DesktopToastTemplate@StandardTemplateContainer) .$(StandardLogoDimensions@StandardTemplateContainer) img {
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	overflow: hidden;
 }
 .$(StandardTemplateContainer@StandardTemplate) .$(Title@StandardTemplateContainer),

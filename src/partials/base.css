@@ -30,7 +30,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background-color: color-mix(in srgb, var(--gr-text) 14%, transparent) !important;
 	background-clip: padding-box !important;
 	border: 3px solid transparent !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	min-height: 40px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -140,7 +140,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .DialogCheckbox {
 	background: var(--gr-surface-3) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	box-shadow: none !important;
 }
 .DialogCheckbox_Container.Active .DialogCheckbox,

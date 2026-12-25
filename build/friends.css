@@ -2,11 +2,18 @@
 /* Friends list & chat windows. */
 /* Derived design tokens. Colors come from colors.css (editable in Millennium). */
 :where(:root) {
+	/* corners: every one in the theme comes from here, options/corners-sharp.css sets
+	   them for "Sharp". pill: buttons, tabs, fields, pictures of people, round buttons;
+	   bar: progress bars, sliders, scroll handles. Dots stay round (50%). */
+	--gr-radius-xs: 4px;
 	--gr-radius-sm: 6px;
 	--gr-radius-8: 8px;
 	--gr-radius: 10px;
 	--gr-radius-12: 12px;
 	--gr-radius-lg: 14px;
+	--gr-radius-xl: 16px;
+	--gr-radius-pill: 999px;
+	--gr-radius-bar: 999px;
 
 	--gr-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 	--gr-font-size: 13px;
@@ -142,7 +149,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background-color: color-mix(in srgb, var(--gr-text) 14%, transparent) !important;
 	background-clip: padding-box !important;
 	border: 3px solid transparent !important;
-	border-radius: 10px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	min-height: 40px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -252,7 +259,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .DialogCheckbox {
 	background: var(--gr-surface-3) !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 	box-shadow: none !important;
 }
 .DialogCheckbox_Container.Active .DialogCheckbox,
@@ -439,7 +446,7 @@ body,
 .quickAccessFriendsMessageDismiss {
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 }
 
 /* Tabs / section titles */
@@ -538,7 +545,7 @@ body,
 }
 .avatarHolder img,
 .avatarHolder .avatar {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .avatarHolder .avatarStatus {
 	display: none !important;
@@ -948,7 +955,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .friendlist .groupName .groupIcon {
 	margin: 0 !important;
-	border-radius: 4px !important;
+	border-radius: var(--gr-radius-xs) !important;
 }
 .friendlist .groupName::before {
 	content: "";
@@ -1049,7 +1056,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .friendlist .quickAccessFriend .FavoriteFriend_GameIcon {
 	overflow: hidden;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	box-shadow: 0 0 0 2px var(--gr-bg);
 }
 .friendlist .quickAccessFriend .FavoriteFriend_GameIcon img {
@@ -1304,7 +1311,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 .chatTabSetContainer .ChatTab .avatarHolder img {
 	width: 22px !important;
 	height: 22px !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .chatTabSetContainer .ChatTab .SnoozeContainer {
 	display: none !important;
@@ -1315,7 +1322,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	justify-content: center;
 	width: 20px !important;
 	height: 20px !important;
-	border-radius: 5px;
+	border-radius: calc(var(--gr-radius-xs) + 1px);
 	color: var(--gr-text-3);
 	opacity: 0;
 	transition: opacity var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
@@ -1621,7 +1628,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	background: var(--gr-surface-3) !important;
 }
 .chatWindow .ChatMessageBlock .avatarHolder img {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 
 /* invite button (top right of the history) */
@@ -1726,7 +1733,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	padding: 4px 12px !important;
 	background: var(--gr-surface-3) !important;
 	background-image: none !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	box-shadow: var(--gr-shadow) !important;
 	color: var(--gr-text) !important;
 	font-size: 12px !important;
@@ -1925,7 +1932,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 .chatWindow .mentionAvatar {
 	position: static !important;
 	margin: 5px 8px 5px 0 !important;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 }
 .chatWindow .SlashCommandSuggestion {
 	margin: 0 !important;
@@ -1973,7 +1980,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .chatWindow .speakerHoverArea .avatarHolder,
 .chatWindow .speakerHoverArea .avatarHolder img {
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .chatWindow .speakerHoverArea .speakerName {
 	margin-left: 8px !important;
@@ -2239,7 +2246,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	margin: 0 !important;
 	padding: 4px 12px !important;
 	text-align: center !important;
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	background: var(--gr-surface-2);
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
@@ -2572,7 +2579,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ),
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img {
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	overflow: hidden;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._18PwvOcpWfW3M8j2-bEPPJ,._2MGSmn9lIFnmLVIX49POSx,._2x6qMHeQndH78e6sL2XHk_,._3qzN6IWtviRjB1kzFOzHMF),

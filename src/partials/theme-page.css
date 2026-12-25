@@ -11,7 +11,7 @@
 	z-index: 60;
 	overflow: auto;
 	border: 1px solid var(--gr-border);
-	border-radius: 16px;
+	border-radius: var(--gr-radius-xl);
 	background: var(--gr-surface);
 	/* covers the 8px gutter around it, where the page underneath peeked through */
 	box-shadow: 0 0 0 8px var(--gr-bg);
@@ -90,7 +90,7 @@
 .gr-gs-card {
 	padding: 20px 22px;
 	border: 1px solid var(--gr-border);
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	background: var(--gr-surface-2);
 }
 .gr-gs-card h2 {
@@ -124,7 +124,7 @@
 	height: 34px;
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background: var(--sw);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 	cursor: pointer;
@@ -195,7 +195,7 @@
 	display: flex;
 	gap: 2px;
 	padding: 3px;
-	border-radius: 10px;
+	border-radius: var(--gr-radius);
 	background: var(--gr-bg);
 	border: 1px solid var(--gr-border);
 }
@@ -203,7 +203,7 @@
 	height: 28px;
 	padding: 0 12px;
 	border: 0;
-	border-radius: 7px;
+	border-radius: calc(var(--gr-radius-sm) + 1px);
 	background: transparent;
 	color: var(--gr-text-2);
 	font: inherit;
@@ -227,7 +227,7 @@
 	height: 24px;
 	padding: 0;
 	border: 0;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-3);
 	box-shadow: inset 0 0 0 1px var(--gr-border);
 	cursor: pointer;
@@ -239,7 +239,7 @@
 	left: 3px;
 	width: 18px;
 	height: 18px;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-text-2);
 	transition: transform var(--gr-fast) var(--gr-ease), background var(--gr-fast) var(--gr-ease);
 }
@@ -275,7 +275,7 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 .gr-gs-color input[type="text"] {
@@ -327,7 +327,7 @@
 	margin: 0 0 16px;
 	padding: 12px 12px 12px 18px;
 	border: 1px solid var(--gr-border);
-	border-radius: 12px;
+	border-radius: var(--gr-radius-12);
 	background: color-mix(in srgb, var(--gr-surface-3) 92%, transparent);
 	backdrop-filter: blur(16px);
 	box-shadow: var(--gr-shadow);

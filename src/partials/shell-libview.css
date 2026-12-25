@@ -15,7 +15,7 @@
 	z-index: 50;
 	overflow: hidden;
 	border: 1px solid var(--gr-border);
-	border-radius: 16px;
+	border-radius: var(--gr-radius-xl);
 	background: var(--gr-surface);
 	box-shadow: 0 0 0 8px var(--gr-bg);
 	clip-path: inset(0 -8px -8px); /* that ring, but not over the title bar */
@@ -149,7 +149,7 @@
 	height: 28px;
 	padding: 0 11px;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: transparent;
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
@@ -245,7 +245,7 @@
 	min-width: 180px;
 	padding: 4px;
 	border: 1px solid var(--gr-border);
-	border-radius: 10px;
+	border-radius: var(--gr-radius);
 	background: var(--gr-surface-2);
 	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 	display: flex;
@@ -349,7 +349,7 @@
 	padding: 6px 8px;
 	box-sizing: border-box;
 	border: 0;
-	border-radius: 8px;
+	border-radius: var(--gr-radius-8);
 	background: transparent;
 	content-visibility: auto;
 	contain-intrinsic-size: auto 46px;
@@ -365,7 +365,7 @@
 .gr-lib-row img {
 	width: 32px;
 	height: 32px;
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 }
 .gr-lib-row span {
 	display: flex;
@@ -408,7 +408,7 @@
 	position: relative;
 	flex: none;
 	height: clamp(300px, 50vh, 500px);
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	overflow: hidden;
 	border: 1px solid var(--gr-border);
 	background: var(--gr-bg);
@@ -516,7 +516,7 @@
 .gr-lib-next img {
 	width: 36px;
 	height: 36px;
-	border-radius: 6px;
+	border-radius: var(--gr-radius-sm);
 	box-shadow: 0 0 0 1px var(--gr-border);
 }
 .gr-lib-next {
@@ -603,7 +603,7 @@
 .gr-lib-coverart {
 	position: relative;
 	cursor: pointer;
-	border-radius: 10px;
+	border-radius: var(--gr-radius);
 	outline: none;
 }
 .gr-lib-coverart:hover .gr-hm-cap-art,
@@ -619,7 +619,7 @@
 	height: 40px;
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-play);
 	color: var(--gr-play-text) !important;
 	display: flex;
@@ -709,7 +709,7 @@
 	padding: 6px;
 	box-sizing: border-box;
 	border: 0;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background: transparent;
 	color: var(--gr-text-2) !important;
 }

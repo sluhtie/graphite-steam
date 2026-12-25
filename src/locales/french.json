@@ -121,7 +121,7 @@
     "font": "Police",
     "fontHint": "Inter est chargée depuis Google Fonts, Système utilise Segoe UI.",
     "corners": "Coins",
-    "cornersHint": "Cartes, boutons et zone de contenu.",
+    "cornersHint": "Cartes, boutons, onglets, champs et images, dans toutes les fenêtres et sur les pages web.",
     "scrollbars": "Masquer les barres de défilement",
     "scrollbarsHint": "Partout, y compris sur les pages du magasin et de la communauté. Le défilement à la molette, au pavé tactile et au clavier reste possible.",
     "gameIcons": "Icônes de jeu des contacts",

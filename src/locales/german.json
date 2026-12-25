@@ -121,7 +121,7 @@
     "font": "Schrift",
     "fontHint": "Inter lädt von Google Fonts, System nutzt Segoe UI.",
     "corners": "Ecken",
-    "cornersHint": "Karten, Buttons und der Inhaltsbereich.",
+    "cornersHint": "Karten, Buttons, Reiter, Felder und Bilder, in allen Fenstern und auf Webseiten.",
     "scrollbars": "Scrollleisten ausblenden",
     "scrollbarsHint": "Überall, auch auf Shop- und Community-Seiten. Scrollen per Mausrad, Touchpad und Tasten geht weiter.",
     "gameIcons": "Spiel-Icons bei Freunden",

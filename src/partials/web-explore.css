@@ -195,7 +195,7 @@ html.gr-store .page_content h2 .header_inline {
 	height: 22px;
 	margin: 0 !important;
 	padding: 0 9px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -248,7 +248,7 @@ html.gr-store .page_content h2 .header_inline {
 .gr-p-recommended .recommendation_section h2.pageheader > a {
 	padding: 0 12px;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -299,7 +299,7 @@ html.gr-store .page_content h2 .header_inline {
 }
 .game_purchase_action .btn_addtocart.btn_clickfordetails a.btn_addtocart_content {
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -422,14 +422,14 @@ html.gr-store .page_content h2 .header_inline {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 }
 :is(.gr-p-recommended, .gr-p-tag) .tabbar .tab > div {
 	height: 34px !important;
 	padding: 0 14px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -460,7 +460,7 @@ html.gr-store .page_content h2 .header_inline {
 }
 .friendactivity_togglebtns :is(.view_active, .view_inactive) {
 	padding: 4px 10px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -606,7 +606,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	& #ShowAdvancedControls,
 	& .bottomControls .btn_blue_steamui {
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-surface-2) !important;
 	}
 	& .bottomControls .btn_blue_steamui > span {
@@ -659,7 +659,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 		background: linear-gradient(to bottom, transparent, var(--gr-surface)) !important;
 	}
 	& .reviewed_app .view_more a {
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		padding: 5px 12px !important;
 		font-family: var(--gr-font) !important;
 	}
@@ -729,7 +729,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	}
 	& .browse_tag_games h3 .btnv6_blue_hoverfade {
 		border: 1px solid var(--gr-border) !important;
-		border-radius: 999px !important;
+		border-radius: var(--gr-radius-pill) !important;
 		background: none !important;
 	}
 	& .browse_tag_games h3 .btnv6_blue_hoverfade > span {
@@ -782,7 +782,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	height: 34px;
 	padding: 0 16px;
 	border: 1px solid var(--gr-border);
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	background: var(--gr-surface-2);
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -879,7 +879,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	background: none !important;
 }
 .paging_thumbs .arrow {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 }

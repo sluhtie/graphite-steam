@@ -392,7 +392,7 @@
 	flex: none;
 	width: 26px;
 	height: 26px;
-	border-radius: 50%;
+	border-radius: var(--gr-radius-pill);
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat,
 		var(--gr-accent-soft);
@@ -514,14 +514,14 @@
 }
 .gr-cart .gr-cart-track {
 	height: 6px !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	overflow: hidden;
 }
 .gr-cart .gr-cart-track > div {
 	height: 100% !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
 }

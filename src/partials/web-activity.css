@@ -31,7 +31,7 @@ div#headerSearch.friend_activity_header_search {
 	height: 34px !important;
 	margin-top: 26px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 	overflow: hidden;
 }
@@ -87,7 +87,7 @@ div#headerSearch.friend_activity_header_search {
 .blotter_appselect,
 .blotter_appselect .option {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
@@ -101,7 +101,7 @@ div#headerSearch.friend_activity_header_search {
 }
 #blotter_statuspost_submit,
 #blotter_statuspost_submit > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .blotter_appselect_options,
 #blotter_appselect_app_filterable {
@@ -312,11 +312,11 @@ div#headerSearch.friend_activity_header_search {
 	padding: 0 16px 12px !important;
 }
 .blotter_control_container .btn_grey_grey {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 .blotter_control_container .btn_grey_grey > span {
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -349,11 +349,11 @@ div#headerSearch.friend_activity_header_search {
 	background: var(--gr-surface-3) !important;
 }
 #blotter_page div.slider {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-2) !important;
 }
 #blotter_page div.slider div.handle {
-	border-radius: 999px;
+	border-radius: var(--gr-radius-bar);
 	background: var(--gr-surface-3) !important;
 }
 
@@ -400,7 +400,7 @@ div#headerSearch.friend_activity_header_search {
 	margin: 10px 0 0 !important;
 	padding: 0 !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	overflow: hidden;
 }
@@ -508,7 +508,7 @@ input#profileFriendSearchInputBox {
 .badge_progress_bar,
 .progress_bar_ctn {
 	border: 0 !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-bar) !important;
 	background: var(--gr-surface-3) !important;
 	overflow: hidden;
 }

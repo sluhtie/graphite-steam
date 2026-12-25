@@ -21,7 +21,7 @@
 	width: auto !important;
 }
 .$(InPage) .$(PlayBar@StatusAndStats) {
-	border-radius: 14px !important;
+	border-radius: var(--gr-radius-lg) !important;
 	background: color-mix(in srgb, var(--gr-surface-2) 84%, transparent) !important;
 	border: 1px solid var(--gr-border) !important;
 	backdrop-filter: blur(18px);
@@ -91,7 +91,7 @@
 .$(PlayBar@StatusAndStats) .$(SharedLibrary) img.avatar {
 	width: 28px !important;
 	height: 28px !important;
-	border-radius: 50% !important;
+	border-radius: var(--gr-radius-pill) !important;
 }
 .$(PlayBar@StatusAndStats) .$(SharedLibrary) .LabelHolder {
 	grid-column: 2;
@@ -172,7 +172,7 @@
 	position: relative;
 	height: 280px;
 	margin: 20px 24px 8px;
-	border-radius: 14px;
+	border-radius: var(--gr-radius-lg);
 	overflow: hidden;
 	border: 1px solid var(--gr-border);
 	background: var(--gr-bg);

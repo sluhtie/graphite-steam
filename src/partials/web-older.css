@@ -70,7 +70,7 @@
 	margin: 0 !important;
 	padding: 0 13px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
@@ -108,7 +108,7 @@
 	margin: 0 !important;
 	padding: 0 12px !important;
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface) !important;
 }
 .workshop_browse_search input.search_text {
@@ -390,7 +390,7 @@
 .gr-c-tradingcards .navigation_link a {
 	display: block;
 	padding: 0 13px !important;
-	border-radius: 999px;
+	border-radius: var(--gr-radius-pill);
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
@@ -429,7 +429,7 @@
 }
 .gr-c-broadcast .DialogButton.Secondary {
 	border: 1px solid var(--gr-border) !important;
-	border-radius: 999px !important;
+	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
 /* the game's picture once more, blurred, behind its price */

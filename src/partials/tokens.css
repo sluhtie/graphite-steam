@@ -1,10 +1,17 @@
 /* Derived design tokens. Colors come from colors.css (editable in Millennium). */
 :where(:root) {
+	/* corners: every one in the theme comes from here, options/corners-sharp.css sets
+	   them for "Sharp". pill: buttons, tabs, fields, pictures of people, round buttons;
+	   bar: progress bars, sliders, scroll handles. Dots stay round (50%). */
+	--gr-radius-xs: 4px;
 	--gr-radius-sm: 6px;
 	--gr-radius-8: 8px;
 	--gr-radius: 10px;
 	--gr-radius-12: 12px;
 	--gr-radius-lg: 14px;
+	--gr-radius-xl: 16px;
+	--gr-radius-pill: 999px;
+	--gr-radius-bar: 999px;
 
 	--gr-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 	--gr-font-size: 13px;
