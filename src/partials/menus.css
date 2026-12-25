@@ -26,6 +26,12 @@
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 }
+/* Steam paints two of the library's lists itself (sort order, what a shelf shows), with !important and up
+   to four classes */
+.$(DialogDropDownMenu):not(#gr) {
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
 .$(contextMenu@ContextMenuMouseOverlay) .contextMenuContents {
 	background: transparent !important;
 	border: 0 !important;
@@ -76,6 +82,7 @@ body.ContextMenuPopupBody .$(contextMenu@ContextMenuMouseOverlay) {
 .contextMenuItem:focus-visible,
 .contextMenuItem.$(active@ContextMenuMouseOverlay),
 .$(DialogDropDownMenu_Item):hover,
+.$(DialogDropDownMenu_Item):focus, /* (the current one when the list opens, then the one under the mouse or the arrow keys) */
 .$(DialogDropDownMenu_Item).gpfocus,
 .$(MenuItem@MenuWrapper).$(Item@MenuWrapper):not(.$(Disabled@MenuWrapper)):hover,
 .$(contextMenu@ContextMenuMouseOverlay) .DialogCheckbox_Container:hover {

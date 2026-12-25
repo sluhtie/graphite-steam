@@ -274,6 +274,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 }
+/* Steam paints two of the library's lists itself (sort order, what a shelf shows), with !important and up
+   to four classes */
+._30wJO3MC4x-I1OWpy1TAeE:not(#gr) {
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
 .PP7LM0Ow1K5qkR8WElLpt .contextMenuContents {
 	background: transparent !important;
 	border: 0 !important;
@@ -324,6 +330,7 @@ body.ContextMenuPopupBody .PP7LM0Ow1K5qkR8WElLpt {
 .contextMenuItem:focus-visible,
 .contextMenuItem._18z-3vkWndCBO5WJgFldRK,
 ._2oAiZidGyUxL-hfupFDQ2m:hover,
+._2oAiZidGyUxL-hfupFDQ2m:focus, /* (the current one when the list opens, then the one under the mouse or the arrow keys) */
 ._2oAiZidGyUxL-hfupFDQ2m.gpfocus,
 ._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:not(.d8GPmAyQdRQwoHiPbc8Js):hover,
 .PP7LM0Ow1K5qkR8WElLpt .DialogCheckbox_Container:hover {
