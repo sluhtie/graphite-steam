@@ -1068,8 +1068,10 @@
    Library as a page of its own over the content area (Split, Grid, Rows), in
    the same frame as the start pages. With one of them, Steam's game list is
    hidden and game pages take the full width. */
-:root.gr-lib-new :is(._298_NBin_2wV9a3P1Smj5i,._9sPoVBFyE_vE87mnZJ5aB),
-:root.gr-lib-new :is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc) {
+:root.gr-lib-new ._298_NBin_2wV9a3P1Smj5i,
+:root.gr-lib-new ._9sPoVBFyE_vE87mnZJ5aB,
+:root.gr-lib-new ._2sl_ld4h49_4MhwbZsqG5Y,
+:root.gr-lib-new ._276E6ijBpjMA2_iTxNhhjc {
 	display: none !important;
 }
 .gr-lib {
@@ -2499,7 +2501,8 @@
 }
 /* library: the list as wide as the side column, or as dragged (--gr-w-list, see
    "Panel widths"); the page next to it keeps Steam's own minimum */
-:is(._298_NBin_2wV9a3P1Smj5i,._9sPoVBFyE_vE87mnZJ5aB) {
+._298_NBin_2wV9a3P1Smj5i,
+._9sPoVBFyE_vE87mnZJ5aB {
 	width: var(--gr-w-list, var(--gr-shell-side)) !important;
 	min-width: 200px !important;
 	max-width: min(50%, 100% - 400px) !important;
@@ -2562,15 +2565,18 @@
 	align-self: center;
 	margin-left: auto;
 }
-:is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc) {
+._2sl_ld4h49_4MhwbZsqG5Y,
+._276E6ijBpjMA2_iTxNhhjc {
 	position: relative;
 	width: 8px !important;
 	min-width: 8px !important;
 }
-:root :is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc):is(._1fn9cBVE8vtlKR4cGUNx2a,._2g5K_hJWc7jVo81zuejhk2):hover {
+:root ._2sl_ld4h49_4MhwbZsqG5Y:is(._1fn9cBVE8vtlKR4cGUNx2a,._2g5K_hJWc7jVo81zuejhk2):hover,
+:root ._276E6ijBpjMA2_iTxNhhjc:is(._1fn9cBVE8vtlKR4cGUNx2a,._2g5K_hJWc7jVo81zuejhk2):hover {
 	background: transparent !important; /* the line of our handle shows instead */
 }
-:is(._1iWOJQlrzyvbZvZo_x2KA3,._3BFcmjAaMyP6GTPwc0VyWi) {
+._1iWOJQlrzyvbZvZo_x2KA3,
+._3BFcmjAaMyP6GTPwc0VyWi {
 	margin: 0 8px 8px 0 !important;
 	border-radius: var(--gr-radius-xl) !important;
 }

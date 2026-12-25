@@ -21,7 +21,8 @@ import { unfold } from './unfold.mjs';
 const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const inScripts = ['points', 'marketing', 'nav', 'shell'].flatMap(f => [...read(`src/scripts/${f}.js`).matchAll(/const (?:css|frame) = `([\s\S]*?)`/g)].map(m => m[1].replace(/\$\{[^}]*\}/g, 'x')));
 // (brackets and commas in quotes would confuse the parser below)
-const css = [read('build/options/webkit.css'), ...inScripts].join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"\n]*"/g, q => q.replace(/[^\w"-]/g, '_'));
+const bare = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"\n]*"/g, q => q.replace(/[^\w"-]/g, '_'));
+const css = bare([read('build/options/webkit.css'), ...inScripts].join('\n'));
 
 // splits at the given characters, but not inside of brackets
 const split = (text, at) => {
@@ -98,12 +99,34 @@ test('no "[style...] > div" or "[class...] *"', () => {
   assert.deepEqual(bad, [], 'name the classes, or set one (BOXES in web-recolor.js)');
 });
 
+/*
+ * The client's main window is a single page of some 3000 elements, and Steam opens a game in about
+ * 180 small steps, each with its own style run. What a plugin draws often has no class at all:
+ * "div:has(...)" for those made that a fifth slower, for everyone, with or without the plugin.
+ * (dialogs.css may have them, its windows are small: that is what plugins-windows.css is for.)
+ */
+const client = ['main', 'friends', 'menus', 'toasts', 'options/shell', 'options/nav-clean', 'options/hide-url-bar'].flatMap(f => [...new Set(selectors(bare(read(`build/${f}.css`))))]);
+
+test('client: ":has()" on a bare tag stands behind a class', () => {
+  // the browser only tries it below an element with that class, ":root.<plugin>" will do:
+  // Millennium puts the names of active plugins on <html>
+  const named = c => /[.#[]/.test(c.replace(/:(?:has|not)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, ''));
+  const bad = client.filter(s => compounds(s).some(([c], i, all) => c.includes(':has(') && !named(c) && !all.slice(0, i).some(([x]) => named(x))));
+  assert.ok(client.some(s => s.includes(':has(')));
+  assert.deepEqual(bad, [], 'put ":root.<plugin>" or a class in front, or move it to plugins-windows.css');
+});
+
+test('client: no "[style...] > div"', () => {
+  const bad = client.filter(s => { const c = compounds(s); return c.slice(0, -1).some(([x, next]) => next !== '+' && /\[(?:style|class|id)\b/.test(x)) && !/[.#]/.test(plain(c.at(-1)[0])); });
+  assert.deepEqual(bad, [], 'let only the last part of the selector look at the style');
+});
+
 test('lists at the end of a selector are written out (tools/unfold.mjs)', () => {
   assert.deepEqual(unfold('.x > :is(.a, .b):hover'), ['.x > .a:hover', '.x > .b:hover']);
   assert.deepEqual(unfold(':is(#a, .b.c)::before'), ['#a::before', ':where(.b.c):not(#gr-0)::before']);
   assert.deepEqual(unfold('.x :is(a[href="/x, y"], a:not(.b, #c))'), ['.x :where(a[href="/x, y"]):not(#gr-0):not(gr-0)', '.x a:not(.b, #c)']);
   assert.deepEqual(unfold('.x :is(.a .b, .c)'), ['.x :is(.a .b)', '.x .c:not(.gr-0)']);
   for (const s of ['.x', ':is(.a, .b) .c', '.x:is(.a, .b)', '.x :is(.a)', '.x :is(.a::part(b), .c)']) assert.deepEqual(unfold(s), [s]);
-  const bad = selectors(css).filter(s => { const [c] = compounds(s).at(-1); return c.startsWith(':is(') && split(c.slice(4, c.indexOf(')')), ',').length > 1 && !plain(c).match(/[.#[]/); });
+  const bad = [...selectors(css), ...client].filter(s => { const [c] = compounds(s).at(-1); return c.startsWith(':is(') && split(c.slice(4, c.indexOf(')')), ',').length > 1 && !plain(c).match(/[.#[]/); });
   assert.deepEqual(bad.filter(s => unfold(s).length > 1), [], 'tried on every element of the page');
 });
