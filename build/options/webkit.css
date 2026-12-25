@@ -592,7 +592,14 @@ progress {
 	color: var(--gr-accent) !important;
 }
 .btnv6_blue_hoverfade.btn_active > span,
-:is(.btn_darkblue_white_innerfade, .btn_darkred_white_innerfade, .btn_teal, .btn_royal_blue, .btn_plum, .btn_grey_black, .btnv6_grey_black, .btn_black).btn_active > span {
+.btn_darkblue_white_innerfade.btn_active > span,
+.btn_darkred_white_innerfade.btn_active > span,
+.btn_teal.btn_active > span,
+.btn_royal_blue.btn_active > span,
+.btn_plum.btn_active > span,
+.btn_grey_black.btn_active > span,
+.btnv6_grey_black.btn_active > span,
+.btn_black.btn_active > span {
 	background: none !important;
 	color: var(--gr-accent) !important;
 }
@@ -1004,7 +1011,8 @@ blockquote.bb_blockquote {
 }
 /* colored rings around the avatars of a store page's friends */
 .playerAvatar:is(.in-game, .golden),
-.playerAvatar:is(.in-game, .golden) img {
+.playerAvatar.in-game img,
+.playerAvatar.golden img {
 	background: none !important;
 }
 /* shadows under small text on the store's older pages, made for its blue */
@@ -1025,7 +1033,20 @@ blockquote.bb_blockquote {
 :where(.TwoWidthSideInfo):not(#gr-0),
 :where(.page_content .stat_increase):not(#gr-0),
 :where(.page_content .stat_decrease):not(#gr-0),
-:is(.gr-rv-sum, .gr-rv-text, .game_area_bubble, #earlyAccessHeader, .game_description_column, #purchase_note, #header_curator_details, .cart_tab, .itemstore_tab, .join_form, .tag_browse_header_area, .PresenterDisclaimer, #client_filter, .TwoWidthSideInfo) * {
+:where(.gr-rv-sum):not(#gr-0) *,
+:where(.gr-rv-text):not(#gr-0) *,
+:where(.game_area_bubble):not(#gr-0) *,
+#earlyAccessHeader *,
+:where(.game_description_column):not(#gr-0) *,
+#purchase_note *,
+#header_curator_details *,
+:where(.cart_tab):not(#gr-0) *,
+:where(.itemstore_tab):not(#gr-0) *,
+:where(.join_form):not(#gr-0) *,
+:where(.tag_browse_header_area):not(#gr-0) *,
+:where(.PresenterDisclaimer):not(#gr-0) *,
+#client_filter *,
+:where(.TwoWidthSideInfo):not(#gr-0) * {
 	text-shadow: none !important;
 }
 
@@ -1075,13 +1096,17 @@ blockquote.bb_blockquote {
 	white-space: nowrap;
 }
 /* two discounts in one chip ("-10%" replaced by "-29%") */
-:is(.StoreSaleDiscountBox, .StoreSalePriceWidgetContainer.Discounted > span:first-child, .gr-pct) > * {
+.StoreSaleDiscountBox:not(.gr-0):not(.gr-0):not(gr-0) > *,
+.StoreSalePriceWidgetContainer.Discounted > span:first-child > *,
+.gr-pct:not(.gr-0):not(.gr-0):not(gr-0) > * {
 	color: inherit !important;
 	font-size: inherit !important;
 	font-weight: inherit !important;
 	line-height: inherit !important;
 }
-:is(.StoreSaleDiscountBox, .StoreSalePriceWidgetContainer.Discounted > span:first-child, .gr-pct) > :not(:last-child) {
+.StoreSaleDiscountBox:not(.gr-0):not(.gr-0):not(gr-0) > :not(:last-child),
+.StoreSalePriceWidgetContainer.Discounted > span:first-child > :not(:last-child),
+.gr-pct:not(.gr-0):not(.gr-0):not(gr-0) > :not(:last-child) {
 	opacity: 0.55;
 	font-size: 11px !important;
 	text-decoration: line-through;
@@ -1237,13 +1262,13 @@ blockquote.bb_blockquote {
 	line-height: 22px !important;
 }
 /* star button in the price bar, shown on hover */
-.CapsuleBottomBar > .tool-tip-source > div:has(> svg) {
+.CapsuleBottomBar > .tool-tip-source > div:where(.CapsuleBottomBar > .tool-tip-source > div):has(> svg) {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-surface-3) !important;
 	box-shadow: none !important;
 	color: var(--gr-text-2) !important;
 }
-.CapsuleBottomBar > .tool-tip-source > div:has(> svg):hover {
+.CapsuleBottomBar > .tool-tip-source > div:hover:where(.CapsuleBottomBar > .tool-tip-source > div):has(> svg) {
 	color: var(--gr-text) !important;
 }
 /* the "..." button of a capsule */
@@ -1969,7 +1994,8 @@ form[role="search"] button::before {
 /* arrows and tabs of the old lists keep their quiet look while hovered */
 .slider_ctn .slider_left:hover,
 .slider_ctn .slider_right:hover,
-:is(.tab_page_link_prev, .tab_page_link_next) a:hover,
+.tab_page_link_prev a:hover,
+.tab_page_link_next a:hover,
 .tabarea .tab .tab_browse_option_label:hover,
 .tabarea .tab .tab_content:hover,
 .friend_game_block .friend_activity:hover {
@@ -2130,12 +2156,15 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	font-weight: 500 !important;
 	letter-spacing: 0;
 }
-.search_page .page_content:not(:has(h2.pageheader.full)) .termcontainer .pagesubheader {
+
+@container style(--gr-has-webkit-1: 1) {
+.search_page .page_content .termcontainer .pagesubheader:not(.gr-0):not(.gr-0):not(gr-0) {
 	margin-top: 6px !important;
 	color: var(--gr-text) !important;
 	font-size: 28px !important;
 	font-weight: 700 !important;
 	letter-spacing: -0.02em;
+}
 }
 .search_results_filtered_warning,
 .search_results_filtered_warning * {
@@ -2230,7 +2259,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 		column-gap: 10px;
 	}
 }
-#search_resultsRows .search_discount_and_price:has(.prepurchase_tag) {
+#search_resultsRows .search_discount_and_price:where(#search_resultsRows .search_discount_and_price):has(.prepurchase_tag) {
 	flex-direction: column !important;
 	align-items: flex-end !important;
 	justify-content: center;
@@ -2473,16 +2502,25 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 #additional_search_options .tab_filter_control_not.checked::before {
 	background: #f2555a;
 }
-#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox {
+
+@container style(--gr-has-webkit-2: 1) {
+#additional_search_options .tab_filter_control_row.checked .tab_filter_control_checkbox:not(.gr-0):not(.gr-0) {
 	border-color: #f2555a !important;
 	background: #f2555a !important;
 }
-#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_checkbox::after {
+}
+
+@container style(--gr-has-webkit-2: 1) {
+#additional_search_options .tab_filter_control_row.checked .tab_filter_control_checkbox:not(.gr-0):not(.gr-0)::after {
 	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
 }
-#additional_search_options .tab_filter_control_row.checked:has(.tab_filter_control_not.checked) .tab_filter_control_label {
+}
+
+@container style(--gr-has-webkit-2: 1) {
+#additional_search_options .tab_filter_control_row.checked .tab_filter_control_label:not(.gr-0):not(.gr-0) {
 	color: var(--gr-text-3) !important;
 	text-decoration: line-through;
+}
 }
 #additional_search_options input[type="text"] {
 	box-sizing: border-box;
@@ -2733,7 +2771,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	margin-top: 0 !important;
 }
 /* the art: rows of icons across the page, the coin, stickers, a sample dialog */
-.gr-p-points-howitworks #Title .Panel:has(> svg:nth-child(6), > img:nth-child(6), > img:first-child + img),
+.gr-p-points-howitworks #Title .Panel:where(.gr-p-points-howitworks #Title .Panel):has(> svg:nth-child(6), > img:nth-child(6), > img:first-child + img),
 .gr-p-points-howitworks #Title > div > img,
 .gr-p-points-howitworks #CommunityAwards > img,
 .gr-p-points-howitworks #Title > div > .Panel > svg {
@@ -2770,17 +2808,17 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	background: var(--gr-surface) !important;
 }
 /* lists with a small icon */
-.gr-p-points-howitworks #Title .Panel:has(> .Panel + .Panel),
-.gr-p-points-howitworks #Title .Panel:has(> div > div > svg) {
+.gr-p-points-howitworks #Title .Panel:where(.gr-p-points-howitworks #Title .Panel):has(> .Panel + .Panel),
+.gr-p-points-howitworks #Title .Panel:where(.gr-p-points-howitworks #Title .Panel):has(> div > div > svg) {
 	margin-top: 10px !important;
 }
-.gr-p-points-howitworks #Title div:has(> div > svg) {
+.gr-p-points-howitworks #Title div:where(.gr-p-points-howitworks #Title div):has(> div > svg) {
 	display: flex !important;
 	align-items: flex-start !important;
 	gap: 12px;
 	margin-top: 8px !important;
 }
-.gr-p-points-howitworks #Title div:not(.Panel):has(> svg) {
+.gr-p-points-howitworks #Title div:not(.Panel):where(.gr-p-points-howitworks #Title div):has(> svg) {
 	flex: none;
 	justify-content: flex-start !important;
 	width: 20px !important;
@@ -2797,7 +2835,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	color: var(--gr-text-3) !important;
 	fill: currentColor;
 }
-.gr-p-points-howitworks #Title .Panel:has(> img:first-child + .Panel) {
+.gr-p-points-howitworks #Title .Panel:where(.gr-p-points-howitworks #Title .Panel):has(> img:first-child + .Panel) {
 	gap: 14px;
 	margin-top: 14px !important;
 }
@@ -3048,12 +3086,18 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	background: none !important;
 	font-family: var(--gr-font) !important;
 }
-:is(.account_table, .accountTable, .wallet_history_table) tr,
-:is(.account_table, .accountTable, .wallet_history_table) tr:nth-child(n) {
+.account_table tr,
+.accountTable tr,
+.wallet_history_table tr,
+.account_table tr:nth-child(n),
+.accountTable tr:nth-child(n),
+.wallet_history_table tr:nth-child(n) {
 	border: 0 !important;
 	background: none !important;
 }
-:is(.account_table, .accountTable, .wallet_history_table) th {
+.account_table th,
+.accountTable th,
+.wallet_history_table th {
 	padding-top: 6px !important;
 	padding-bottom: 8px !important;
 	border: 0 !important;
@@ -3065,7 +3109,9 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
-:is(.account_table, .accountTable, .wallet_history_table) td {
+.account_table td,
+.accountTable td,
+.wallet_history_table td {
 	padding-top: 10px !important;
 	padding-bottom: 10px !important;
 	border: 0 !important;
@@ -3076,12 +3122,15 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	font-size: 13px !important;
 	line-height: 1.4 !important;
 }
-:is(.account_table, .accountTable) tr > :first-child,
+.account_table tr > :first-child,
+.accountTable tr > :first-child,
 .wallet_history_table tr > .wht_date {
 	padding-left: 0 !important;
 	white-space: nowrap;
 }
-:is(.account_table, .accountTable, .wallet_history_table) tr:has(td):hover {
+.account_table tr:hover:where(.account_table tr):has(td),
+.accountTable tr:hover:where(.accountTable tr):has(td),
+.wallet_history_table tr:hover:where(.wallet_history_table tr):has(td) {
 	background: var(--gr-hover) !important;
 }
 .wallet_history_table td,
@@ -3196,11 +3245,13 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 
 /* --- React pages: family, devices, cookies --------------------------------------------------- */
 /* tabs over the family */
-.two_column.right .Panel:has(> .ActiveTab) {
+.two_column.right .Panel:where(.two_column.right .Panel):has(> .ActiveTab) {
 	gap: 4px !important;
 	border-bottom: 1px solid var(--gr-border) !important;
 }
-.two_column.right .Panel:has(> .ActiveTab) > div {
+
+@container style(--gr-has-webkit-3: 1) {
+.two_column.right .Panel > div:not(.gr-0) {
 	padding: 8px 12px !important;
 	border-bottom: 2px solid transparent !important;
 	color: var(--gr-text-2) !important;
@@ -3210,12 +3261,19 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
-.two_column.right .Panel:has(> .ActiveTab) > div:hover {
+}
+
+@container style(--gr-has-webkit-3: 1) {
+.two_column.right .Panel > div:hover:not(.gr-0) {
 	color: var(--gr-text) !important;
 }
-.two_column.right .Panel:has(> .ActiveTab) > .ActiveTab {
+}
+
+@container style(--gr-has-webkit-3: 1) {
+.two_column.right .Panel > .ActiveTab:not(.gr-0) {
 	border-bottom-color: var(--gr-accent) !important;
 	color: var(--gr-text) !important;
+}
 }
 /* its box, and the people in it */
 .gr-acc-family {
@@ -3224,12 +3282,12 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface) !important;
 }
-.gr-acc-family .Panel:has(> div:not(.Panel) .avatarHolder) {
+.gr-acc-family .Panel:where(.gr-acc-family .Panel):has(> div:not(.Panel) .avatarHolder) {
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-2) !important;
 }
-.gr-acc-family div:has(> button.DialogButton.Primary:only-child) {
+.gr-acc-family div:where(.gr-acc-family div):has(> button.DialogButton.Primary:only-child) {
 	padding: 8px 0 0 !important;
 	background: none !important;
 }
@@ -3244,12 +3302,14 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	height: 20px !important;
 }
 /* "You" next to one's own name */
-.gr-acc-family .Panel div:has(.avatarHolder) > span:last-child:not(:has(*)) {
+@container style(--gr-has-webkit-4: 1) {
+.gr-acc-family .Panel div > span:last-child:not(.gr-0):where(.gr-acc-family .Panel div > span):not(:has(*)) {
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	font-family: var(--gr-font) !important;
+}
 }
 /* yes / no switches */
 .DialogToggleField._DialogInputContainer {
@@ -3317,18 +3377,21 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 .gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable {
 	border-radius: var(--gr-radius);
 }
-.gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable:has(> svg) {
+.gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable:where(.gr-p-account-authorizeddevices .account_settings_container .Panel.Focusable):has(> svg) {
 	border: 1px solid var(--gr-border);
 	background: var(--gr-surface-2) !important;
 }
 /* Steam Guard: its state and the actions under it */
-.gr-p-account-authorizeddevices .account_settings_container > div:has(> div > img) {
+.gr-p-account-authorizeddevices .account_settings_container > div:where(.gr-p-account-authorizeddevices .account_settings_container > div):has(> div > img) {
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius);
 	overflow: hidden;
 }
-.gr-p-account-authorizeddevices .account_settings_container > div:has(> div > img) > div {
+
+@container style(--gr-has-webkit-5: 1) {
+.gr-p-account-authorizeddevices .account_settings_container > div > div:not(gr-0):not(gr-0) {
 	background: var(--gr-surface-2) !important;
+}
 }
 .gr-p-account-authorizeddevices .account_settings_container a[class*="-"]:not([href^="http"]),
 .gr-p-account-authorizeddevices .account_settings_container a.Focusable[class*=" "] {
@@ -3338,11 +3401,13 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	font-weight: 500 !important;
 }
 /* "This device" */
-.gr-p-account-authorizeddevices .Panel.Focusable:has(> svg) div:not(:has(*))[style*="accent"] {
+@container style(--gr-has-webkit-6: 1) {
+.gr-p-account-authorizeddevices .Panel.Focusable div[style*="accent"]:not(gr-0):where(.gr-p-account-authorizeddevices .Panel.Focusable div):not(:has(*)) {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
 	color: var(--gr-accent) !important;
 	text-transform: none !important;
+}
 }
 .gr-p-account-authorizeddevices .account_settings_container svg:first-child:not(.Panel > svg, button svg) {
 	color: var(--gr-accent);
@@ -3411,7 +3476,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 .gr-acc-main .gr-acc-group > .Panel > div:last-child .DialogDropDown,
 .gr-acc-main .gr-acc-group > .Panel > div:last-child :where(button):not(.gr-0),
 .gr-acc-main .gr-acc-group > .Panel > div:last-child [role="button"],
-.gr-acc-main .gr-acc-group > .Panel > div:last-child :where(div:has(> div > svg)):not(.gr-0) {
+.gr-acc-main .gr-acc-group > .Panel > div:last-child div:where(.gr-acc-main .gr-acc-group > .Panel > div:last-child div):has(> div > svg) {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-2) !important;
@@ -3621,10 +3686,18 @@ a:hover .gr-nt-card {
 	background: var(--gr-surface-2) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.apphub_HomeHeader :is(.btn_medium, .btn_small, .btn_small_thin) > span,
-.apphub_HeaderTop :is(.btn_medium, .btn_small, .btn_small_thin) > span,
-.apphub_SectionFilter :is(.btn_medium, .btn_small, .btn_small_thin) > span,
-.apphub_Guides :is(.btn_medium, .btn_small, .btn_small_thin) > span {
+.apphub_HomeHeader .btn_medium > span,
+.apphub_HomeHeader .btn_small > span,
+.apphub_HomeHeader .btn_small_thin > span,
+.apphub_HeaderTop .btn_medium > span,
+.apphub_HeaderTop .btn_small > span,
+.apphub_HeaderTop .btn_small_thin > span,
+.apphub_SectionFilter .btn_medium > span,
+.apphub_SectionFilter .btn_small > span,
+.apphub_SectionFilter .btn_small_thin > span,
+.apphub_Guides .btn_medium > span,
+.apphub_Guides .btn_small > span,
+.apphub_Guides .btn_small_thin > span {
 	padding: 0 14px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
@@ -3681,7 +3754,8 @@ a.apphub_sectionTab,
 	text-decoration: none !important;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-:is(.apphub_sectionTab, .sectionTab) > span {
+.apphub_sectionTab > span,
+.sectionTab > span {
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 0 !important;
@@ -3909,7 +3983,8 @@ a.apphub_more_friends_who_play:hover {
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 }
-:is(.community_home_app_shortcuts, .community_home_search_box) :where(h3):not(.gr-0),
+.community_home_app_shortcuts :where(h3):not(.gr-0),
+.community_home_search_box :where(h3):not(.gr-0),
 :is(.community_home_app_shortcuts, .community_home_search_box) .community_home_app_shortcuts_list_header,
 :is(.community_home_app_shortcuts, .community_home_search_box) .community_home_search_title {
 	margin: 0 0 10px !important;
@@ -4136,7 +4211,9 @@ div.statsselect_options,
 	background: var(--gr-active) !important;
 	color: var(--gr-text) !important;
 }
-:is(.filterselect_options, div.statsselect_options, #statsselect_options) .option * {
+:where(.filterselect_options):not(#gr-0) .option *,
+:where(div.statsselect_options):not(#gr-0) .option *,
+#statsselect_options .option * {
 	color: inherit !important;
 	text-transform: none !important;
 }
@@ -4389,10 +4466,10 @@ div.statsselect_options,
 	-webkit-mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
 	mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
 }
-.apphub_UserReviewCardContent .vote_header .thumb:has(> img[src*="Down"]) {
+.apphub_UserReviewCardContent .vote_header .thumb:where(.apphub_UserReviewCardContent .vote_header .thumb):has(> img[src*="Down"]) {
 	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
 }
-.apphub_UserReviewCardContent .vote_header .thumb:has(> img[src*="Down"])::after {
+.apphub_UserReviewCardContent .vote_header .thumb:where(.apphub_UserReviewCardContent .vote_header .thumb):has(> img[src*="Down"])::after {
 	background: var(--gr-text-2);
 	transform: scaleY(-1);
 }
@@ -4517,7 +4594,9 @@ div.statsselect_options,
 .apphub_CardRatingButtons .btn_small:hover {
 	background: var(--gr-surface-3) !important;
 }
-.apphub_CardRatingButtons :is(.btn_grey_black, .btn_small_thin, .btn_small) > span {
+.apphub_CardRatingButtons .btn_grey_black > span,
+.apphub_CardRatingButtons .btn_small_thin > span,
+.apphub_CardRatingButtons .btn_small > span {
 	padding: 0 6px !important;
 	background: none !important;
 	color: var(--gr-text-2) !important;
@@ -4548,14 +4627,18 @@ div.statsselect_options,
 }
 .appHubIconHolder,
 .appHubNewsIconHolder,
-:is(.appHubIconHolder, .appHubNewsIconHolder) img {
+.appHubIconHolder img,
+.appHubNewsIconHolder img {
 	border-radius: var(--gr-radius-sm);
 	background: none !important;
 }
 .apphub_CardContentAuthorName,
 .apphub_CardContentAuthorName a,
 .apphub_Card.interactable:hover .apphub_CardContentAuthorName,
-.apphub_Card.interactable:hover .apphub_CardContentAuthorName:is(.online, .offline, .in-game, .ignored) a {
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName.online a,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName.offline a,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName.in-game a,
+.apphub_Card.interactable:hover .apphub_CardContentAuthorName.ignored a {
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -4956,7 +5039,10 @@ span.bb_spoiler:hover {
 	border-radius: var(--gr-radius-8);
 	background: var(--gr-surface-2) !important;
 }
-:is(.favoritegroup_avatar, .showcase_gamecapsule, .game_info_cap, .screenshot_showcase_screenshot) img {
+.favoritegroup_avatar img,
+.showcase_gamecapsule img,
+.game_info_cap img,
+.screenshot_showcase_screenshot img {
 	border: 0 !important;
 	border-radius: var(--gr-radius-8);
 }
@@ -5127,16 +5213,22 @@ span.bb_spoiler:hover {
 	inset-inline-start: 15px !important;
 }
 :is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium,
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium a,
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium picture,
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium img {
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium a,
+#HeaderUserAvatar .playerAvatar.medium a,
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium picture,
+#HeaderUserAvatar .playerAvatar.medium picture,
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium img,
+#HeaderUserAvatar .playerAvatar.medium img {
 	width: 44px !important;
 	height: 44px !important;
 	padding: 0 !important;
 }
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium a,
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium picture,
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium img {
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium a,
+#HeaderUserAvatar .playerAvatar.medium a,
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium picture,
+#HeaderUserAvatar .playerAvatar.medium picture,
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium img,
+#HeaderUserAvatar .playerAvatar.medium img {
 	display: block;
 }
 /* ("Edit profile" draws its own, 64px, in place of Valve's) */
@@ -5148,8 +5240,10 @@ span.bb_spoiler:hover {
 }
 /* (the frame some players put around their picture) */
 :is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium .profile_avatar_frame:not(gr-0),
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(.profile_avatar_frame picture),
-:is(.profile_small_header_avatar, #HeaderUserAvatar) .playerAvatar.medium :is(.profile_avatar_frame img) {
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium :is(.profile_avatar_frame picture),
+#HeaderUserAvatar .playerAvatar.medium :is(.profile_avatar_frame picture),
+:where(.profile_small_header_avatar):not(#gr-0) .playerAvatar.medium :is(.profile_avatar_frame img),
+#HeaderUserAvatar .playerAvatar.medium :is(.profile_avatar_frame img) {
 	width: 54px !important;
 	height: 54px !important;
 	transform: none !important;
@@ -5350,10 +5444,10 @@ span.bb_spoiler:hover {
 	mask: var(--gr-icon-thumb-up) center / 20px no-repeat;
 	pointer-events: none;
 }
-#leftContents .review_box .vote_header .thumb:has(img[src*="Down"]) {
+#leftContents .review_box .vote_header .thumb:where(#leftContents .review_box .vote_header .thumb):has(img[src*="Down"]) {
 	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent) !important;
 }
-#leftContents .review_box .vote_header .thumb:has(img[src*="Down"])::after {
+#leftContents .review_box .vote_header .thumb:where(#leftContents .review_box .vote_header .thumb):has(img[src*="Down"])::after {
 	background: var(--gr-text-2);
 	transform: scaleY(-1);
 }
@@ -5484,10 +5578,10 @@ span.bb_spoiler:hover {
 	-webkit-mask: var(--gr-icon-thumb-up) center / 21px no-repeat;
 	mask: var(--gr-icon-thumb-up) center / 21px no-repeat;
 }
-.review_page_content .ratingSummaryHeader:has(> img[src*="Down"])::before {
+.review_page_content .ratingSummaryHeader:where(.review_page_content .ratingSummaryHeader):has(> img[src*="Down"])::before {
 	background: color-mix(in srgb, var(--gr-text-3) 18%, transparent);
 }
-.review_page_content .ratingSummaryHeader:has(> img[src*="Down"])::after {
+.review_page_content .ratingSummaryHeader:where(.review_page_content .ratingSummaryHeader):has(> img[src*="Down"])::after {
 	background: var(--gr-text-2);
 	transform: scaleY(-1);
 }
@@ -5630,7 +5724,8 @@ span.bb_spoiler:hover {
 	font-weight: 400 !important;
 	line-height: 1.55 !important;
 }
-.gr-ed-form :is(.DialogBodyText, .ProfilePrivacyDesc) a {
+.gr-ed-form .DialogBodyText a,
+.gr-ed-form .ProfilePrivacyDesc a {
 	color: var(--gr-accent) !important;
 }
 .gr-ed-sec {
@@ -5908,21 +6003,25 @@ a.games_list_tab {
 	background: none !important;
 }
 /* (the newer one, React, has the item's color on a thick frame and a light behind) */
-:is(#iteminfo0, #iteminfo1) > div > div {
+#iteminfo0 > div > div,
+#iteminfo1 > div > div {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius) !important;
 	background: color-mix(in srgb, var(--gr-surface) 50%, var(--gr-surface-2)) !important;
 	overflow: hidden;
 }
-:is(#iteminfo0, #iteminfo1) h1,
-:is(#iteminfo0, #iteminfo1) h1 span {
+#iteminfo0 h1,
+#iteminfo1 h1,
+#iteminfo0 h1 span,
+#iteminfo1 h1 span {
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 	line-height: 24px !important;
 }
-:is(#iteminfo0, #iteminfo1) > div > div > div:last-child:not(:first-child) {
+#iteminfo0 > div > div > div:last-child:not(:first-child),
+#iteminfo1 > div > div > div:last-child:not(:first-child) {
 	border-top: 1px solid var(--gr-border);
 	background: none !important;
 }
@@ -6423,7 +6522,8 @@ a.right_controls_large_block {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
 }
 :is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) ~ .title,
-:is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) ~ :where(a):not(.gr-0) {
+.right_controls_large_block_active_bg ~ :where(a):not(.gr-0),
+.right_controls_secondary_active_bg ~ :where(a):not(.gr-0) {
 	color: var(--gr-accent) !important;
 }
 /* "Trade protection" */
@@ -6679,7 +6779,8 @@ a.right_controls_large_block {
 	font-size: 14px !important;
 }
 :is(.lbentry, .lbentrySelf) .friendBlockIcon,
-:is(.lbentry, .lbentrySelf) .friendBlockIcon div {
+.lbentry .friendBlockIcon div,
+.lbentrySelf .friendBlockIcon div {
 	display: flex;
 	align-items: center;
 	height: 32px !important;
@@ -6709,7 +6810,8 @@ a.right_controls_large_block {
 #showButton:hover {
 	background: var(--gr-surface-3) !important;
 }
-:is(.lbentry, .lbentrySelf) .friendBlockIcon img {
+.lbentry .friendBlockIcon img,
+.lbentrySelf .friendBlockIcon img {
 	display: block;
 	border-radius: var(--gr-radius-sm);
 }
@@ -7033,7 +7135,8 @@ div#headerSearch.friend_activity_header_search {
 	font-size: 13.5px !important;
 	line-height: 1.45;
 }
-:is(.blotter_daily_rollup_line, .blotter_userstatus_content) a {
+.blotter_daily_rollup_line a,
+.blotter_userstatus_content a {
 	color: var(--gr-text) !important;
 	font-weight: 500 !important;
 	text-decoration: none !important;
@@ -7110,8 +7213,10 @@ div#headerSearch.friend_activity_header_search {
 .blotter_screenshot_gallery_image_selected {
 	border-color: var(--gr-accent) !important;
 }
-:is(.blotter_workshopitem_preview, .blotter_workshopitem_collection_preview) img,
-:is(.blotter_workshopitem_preview, .blotter_workshopitem_collection_preview) img:hover,
+.blotter_workshopitem_preview img,
+.blotter_workshopitem_collection_preview img,
+.blotter_workshopitem_preview img:hover,
+.blotter_workshopitem_collection_preview img:hover,
 .blotter_userstatus_game {
 	border: 0 !important;
 	border-radius: var(--gr-radius-8);
@@ -7349,14 +7454,16 @@ input#profileFriendSearchInputBox {
 #friendactivity_right_column .friendBlock:hover {
 	background: var(--gr-hover) !important;
 }
-:is(.profile_friends_ingame_viewall, .blotter_eventsblock_sublinks) a,
+.profile_friends_ingame_viewall a,
+.blotter_eventsblock_sublinks a,
 .blotter_eventsblock_content .eventSubLinks {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 }
-:is(.profile_friends_ingame_viewall, .blotter_eventsblock_sublinks) a:hover {
+.profile_friends_ingame_viewall a:hover,
+.blotter_eventsblock_sublinks a:hover {
 	color: var(--gr-text) !important;
 }
 
@@ -7531,7 +7638,8 @@ input#profileFriendSearchInputBox {
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 }
-:is(.group_breadcrumbs, .forum_breadcrumbs) a:hover {
+.group_breadcrumbs a:hover,
+.forum_breadcrumbs a:hover {
 	color: var(--gr-text) !important;
 }
 .discussions_header {
@@ -8345,7 +8453,8 @@ textarea.forumtopic_reply_textarea {
 }
 .forum_newtopic_area .btn_medium,
 .forum_newtopic_area .btn_small_thin,
-.forum_newtopic_area :is(.btn_medium, .btn_small_thin) > span {
+.forum_newtopic_area .btn_medium > span,
+.forum_newtopic_area .btn_small_thin > span {
 	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 }
@@ -8476,7 +8585,8 @@ textarea.forumtopic_reply_textarea {
 .grouppage_join_area .btn_green_white_innerfade {
 	border-radius: var(--gr-radius-pill) !important;
 }
-.grouppage_join_area :is(.btn_medium, .btn_green_white_innerfade) > span {
+.grouppage_join_area .btn_medium > span,
+.grouppage_join_area .btn_green_white_innerfade > span {
 	padding: 0 16px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
@@ -8791,7 +8901,8 @@ a.readmore_link {
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-surface-2) !important;
 }
-.joinchat_bg :is(.btn_blue_white_innerfade, .btn_medium) > span {
+.joinchat_bg .btn_blue_white_innerfade > span,
+.joinchat_bg .btn_medium > span {
 	color: var(--gr-text) !important;
 	font-weight: 500 !important;
 }
@@ -8824,7 +8935,9 @@ a.readmore_link {
 }
 .member_block_content,
 .member_block_content a,
-.member_block_content:is(.online, .in-game, .offline) a {
+.member_block_content.online a,
+.member_block_content.in-game a,
+.member_block_content.offline a {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
@@ -9823,7 +9936,9 @@ a.gr-ct-tab.gr-on {
 	letter-spacing: 0 !important;
 }
 /* the list: rows on the page, no grey boxes */
-:is(.gr-c-stats, .gr-c-achievements, .gr-c-profile-achievements) #CommunityTemplate [style*="--background: var(--color-greyneutral"] {
+.gr-c-stats #CommunityTemplate [style*="--background: var(--color-greyneutral"],
+.gr-c-achievements #CommunityTemplate [style*="--background: var(--color-greyneutral"],
+.gr-c-profile-achievements #CommunityTemplate [style*="--background: var(--color-greyneutral"] {
 	--background: transparent !important;
 }
 
@@ -10222,7 +10337,8 @@ a.gr-ct-tab.gr-on {
 	line-height: 26px !important;
 	text-transform: none !important;
 }
-:is(.profile_friends, .profile_groups).title span {
+.profile_friends.title span,
+.profile_groups.title span {
 	color: var(--gr-text-3) !important;
 	font-size: 13px !important;
 	font-weight: 400 !important;
@@ -10254,7 +10370,26 @@ a.gr-ct-tab.gr-on {
 }
 .title_bar button:is([class*="btn"]),
 .title_bar a:is([class*="btn"]),
-.title_bar :is(button, a):is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
+.title_bar button.btn_tiny > span,
+.title_bar button.btn_small > span,
+.title_bar button.btn_small_thin > span,
+.title_bar button.btn_small_wide > span,
+.title_bar button.btn_small_tall > span,
+.title_bar button.btn_medium > span,
+.title_bar button.btn_medium_thin > span,
+.title_bar button.btn_medium_wide > span,
+.title_bar button.btn_medium_tall > span,
+.title_bar button.btn_large > span,
+.title_bar a.btn_tiny > span,
+.title_bar a.btn_small > span,
+.title_bar a.btn_small_thin > span,
+.title_bar a.btn_small_wide > span,
+.title_bar a.btn_small_tall > span,
+.title_bar a.btn_medium > span,
+.title_bar a.btn_medium_thin > span,
+.title_bar a.btn_medium_wide > span,
+.title_bar a.btn_medium_tall > span,
+.title_bar a.btn_large > span {
 	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -11084,10 +11219,14 @@ a.gr-ct-tab.gr-on {
 #BG_top_sharedfiles,
 #sharedfiles_content_ctn,
 :where(.sharedfiles_item_page_header):not(#gr-0),
-:is(#ig_bottom, #sharedfiles_content_ctn) input,
-:is(#ig_bottom, #sharedfiles_content_ctn) button,
-:is(#ig_bottom, #sharedfiles_content_ctn) select,
-:is(#ig_bottom, #sharedfiles_content_ctn) textarea {
+#ig_bottom input,
+#sharedfiles_content_ctn input,
+#ig_bottom button,
+#sharedfiles_content_ctn button,
+#ig_bottom select,
+#sharedfiles_content_ctn select,
+#ig_bottom textarea,
+#sharedfiles_content_ctn textarea {
 	font-family: var(--gr-font) !important;
 }
 #ig_bottom {
@@ -11566,7 +11705,9 @@ a.general_btn:hover {
 	font-size: 14.5px !important;
 	font-weight: 600 !important;
 }
-:is(#ig_bottom, .forum_op, .commentthread_comment_text) hr {
+#ig_bottom hr,
+:where(.forum_op):not(#gr-0) hr,
+:where(.commentthread_comment_text):not(#gr-0) hr {
 	height: 1px !important;
 	margin: 16px 0;
 	border: 0 !important;
@@ -12230,7 +12371,8 @@ input.inputTagsFilter:checked + label {
 	max-width: 760px;
 	margin-bottom: 6px !important;
 }
-.gr-c-workshop #mainContents > :is(.subtitle, .instructions) a {
+.gr-c-workshop #mainContents > .subtitle a,
+.gr-c-workshop #mainContents > .instructions a {
 	color: var(--gr-accent) !important;
 }
 @media (min-width: 911px) {
@@ -12533,7 +12675,8 @@ a.workshop_announcement_title {
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
-:is(.subscribeRSS, #viewAllAnnouncements) a:hover {
+:where(.subscribeRSS):not(#gr-0) a:hover,
+#viewAllAnnouncements a:hover {
 	color: var(--gr-text) !important;
 }
 .primary_panel_border,
@@ -13259,7 +13402,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 !important;
 }
 /* ("and more." under a picture) */
-.gr-c-tradingcards .section.rewards .info_text:has(> .super_title:only-child) {
+.gr-c-tradingcards .section.rewards .info_text:where(.gr-c-tradingcards .section.rewards .info_text):has(> .super_title:only-child) {
 	display: none !important;
 }
 .gr-c-tradingcards .positioned_image {
@@ -13390,7 +13533,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	background: var(--gr-surface-2) !important;
 }
 /* the game's picture once more, blurred, behind its price */
-.gr-c-broadcast .StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child > div:last-child:has(> .CapsuleImageCtn) {
+.gr-c-broadcast .StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child > div:last-child:where(.gr-c-broadcast .StoreSaleWidgetOuterContainer > .ImpressionTrackedElement > div > div:last-child > div):has(> .CapsuleImageCtn) {
 	display: none !important;
 }
 .gr-light {
@@ -13430,7 +13573,7 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-wishlist .gr-wl-head {
 	margin-top: 32px !important;
 }
-.gr-wishlist section > div:has(> .gr-wl-head) {
+.gr-wishlist section > div:where(.gr-wishlist section > div):has(> .gr-wl-head) {
 	box-sizing: border-box;
 	width: min(1200px, 100% - 48px) !important;
 	max-width: none !important;
@@ -13543,7 +13686,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 
 /* options panel (form with sections of radios / checkboxes and a price slider) */
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) {
+.gr-wishlist .gr-wl-toolbar > div > .Panel:where(.gr-wishlist .gr-wl-toolbar > div > .Panel):has(form) {
 	padding: 20px 22px !important;
 }
 .gr-wishlist .gr-wl-toolbar .Panel form h3 {
@@ -13589,8 +13732,10 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-wishlist .gr-wl-toolbar .Panel form section {
 	margin-bottom: 14px !important;
 }
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) button,
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) a {
+
+@container style(--gr-has-webkit-7: 1) {
+.gr-wishlist .gr-wl-toolbar > div > .Panel button:not(gr-0),
+.gr-wishlist .gr-wl-toolbar > div > .Panel a:not(gr-0) {
 	background: var(--gr-surface-3) !important;
 	background-image: none !important;
 	border: none !important;
@@ -13601,16 +13746,23 @@ a.ScreenshotManagementButtonInactive:hover {
 	font-size: 13px !important;
 	font-weight: 600 !important;
 }
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) button *,
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) a * {
+}
+
+@container style(--gr-has-webkit-7: 1) {
+.gr-wishlist .gr-wl-toolbar > div > .Panel button *:not(gr-0),
+.gr-wishlist .gr-wl-toolbar > div > .Panel a *:not(gr-0) {
 	background: transparent !important;
 	background-image: none !important;
 	color: inherit !important;
 	text-shadow: none !important;
 }
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) button:hover,
-.gr-wishlist .gr-wl-toolbar > div > .Panel:has(form) a:hover {
+}
+
+@container style(--gr-has-webkit-7: 1) {
+.gr-wishlist .gr-wl-toolbar > div > .Panel button:hover:not(gr-0),
+.gr-wishlist .gr-wl-toolbar > div > .Panel a:hover:not(gr-0) {
 	background: color-mix(in srgb, var(--gr-text) 14%, var(--gr-surface-2)) !important;
+}
 }
 
 .gr-wishlist .gr-wl-count,
@@ -13892,7 +14044,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 /* Steam's collapse button: does nothing useful next to the shell's own side
    navigation, so it goes */
-.gr-newshub .gr-nh-side div:has(> div > .SVGIcon_DoubleArrow) {
+.gr-newshub .gr-nh-side div:where(.gr-newshub .gr-nh-side div):has(> div > .SVGIcon_DoubleArrow) {
 	display: none !important;
 }
 /* "Steam-<br>News-Hub": one line now that the button is gone */
@@ -14046,7 +14198,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 
 /* "Options and filters" button */
-.gr-newshub .gr-nh-side div:has(> svg) {
+.gr-newshub .gr-nh-side div:where(.gr-newshub .gr-nh-side div):has(> svg) {
 	background: var(--gr-surface-2) !important;
 	background-image: none !important;
 	border: 1px solid var(--gr-border);
@@ -14099,7 +14251,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 
 /* footer: Steam's grey divider in the border color */
-.gr-newshub .gr-nh-side div:has(> img) {
+.gr-newshub .gr-nh-side div:where(.gr-newshub .gr-nh-side div):has(> img) {
 	border-top-color: var(--gr-border) !important;
 }
 
@@ -14115,7 +14267,7 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-newshub .gr-nh-top > div > div:empty {
 	display: none !important;
 }
-.gr-newshub .gr-nh-top > div > div:has(img) {
+.gr-newshub .gr-nh-top > div > div:where(.gr-newshub .gr-nh-top > div > div):has(img) {
 	align-items: center;
 	padding: 24px !important;
 	background: none !important;
@@ -14123,10 +14275,12 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-newshub .gr-nh-top img {
 	border-radius: var(--gr-radius);
 }
-.gr-newshub .gr-nh-top > div > div > div:has(img) {
+.gr-newshub .gr-nh-top > div > div > div:where(.gr-newshub .gr-nh-top > div > div > div):has(img) {
 	background: none !important;
 }
-.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+
+@container style(--gr-has-webkit-8: 1) {
+.gr-newshub .gr-nh-top > div > div > div:nth-child(2):not(gr-0) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 28px !important;
@@ -14134,13 +14288,16 @@ a.ScreenshotManagementButtonInactive:hover {
 	letter-spacing: -0.02em !important;
 	line-height: 1.25 !important;
 }
+}
 /* ("News Hub") */
-.gr-newshub .gr-nh-top > div > div > div:has(img) + div > div {
+@container style(--gr-has-webkit-8: 1) {
+.gr-newshub .gr-nh-top > div > div > div:nth-child(2) > div:not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-size: 14px !important;
 	font-weight: 400 !important;
 	letter-spacing: 0 !important;
 	text-transform: none !important;
+}
 }
 /* several news of one game in one row: Valve tints the row in the game's color */
 .gr-newshub .gr-nh-group {
@@ -14286,24 +14443,36 @@ a.ScreenshotManagementButtonInactive:hover {
 	font-family: var(--gr-font) !important;
 	text-transform: none !important;
 }
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)),
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div,
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div,
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div > div,
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div > span,
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div > div > span {
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:where(.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div):not(:has(img, .CapsuleImageCtn)) {
 	color: var(--gr-text-2) !important;
 	font-size: 13.5px !important;
 	font-weight: 400 !important;
 }
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div:first-child:not(:has(*)),
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:not(:has(img, .CapsuleImageCtn)) > div > div:first-child:not(:has(*)) {
+@container style(--gr-has-webkit-9: 1) {
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div:not(.gr-0),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div:not(.gr-0),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div > div:not(.gr-0),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div > span:not(.gr-0),
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div > div > span:not(.gr-0) {
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+}
+}
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div:first-child:where(.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div):not(:has(*)) {
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
 	font-weight: 400 !important;
 }
+@container style(--gr-has-webkit-9: 1) {
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div:first-child:not(.gr-0):where(.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div > div > div):not(:has(*)) {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+}
 /* the star (wishlist) under the game: on black */
-.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) div:has(> .tool-tip-source) {
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) div:where(.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) div):has(> .tool-tip-source) {
 	display: flex;
 	gap: 6px;
 	background: none !important;
@@ -14521,7 +14690,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	border-radius: var(--gr-radius);
 	box-shadow: none !important;
 }
-.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div a:not(:has(img)) {
+.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div a:where(.gr-p-news #responsive_page_template_content div.gr-art-app + div > .Panel > div a):not(:has(img)) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 17px !important;
@@ -14530,7 +14699,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 
 /* narrow windows: the game above the article, without its art behind it */
-.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner:has(+ div + div .EventDetail, + div .EventDetail) {
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner:where(.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner):has(+ div + div .EventDetail, + div .EventDetail) {
 	border-bottom: 1px solid var(--gr-border);
 	background: none !important;
 	box-shadow: none !important;
@@ -14538,27 +14707,31 @@ a.ScreenshotManagementButtonInactive:hover {
 .gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:empty {
 	display: none !important;
 }
-.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:has(img) {
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:where(.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div):has(img) {
 	align-items: center;
 	padding: 14px 24px !important;
 }
 .gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div img {
 	border-radius: var(--gr-radius-sm);
 }
-.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div > div:has(img) + div {
+
+@container style(--gr-has-webkit-10: 1) {
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div > div:nth-child(2):not(gr-0) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
+}
 /* thin type in the entries */
-.gr-newshub :is(.gr-nh-card, .gr-nh-group) div:not(.gr-nh-headline, .gr-nh-headline *, .gr-nh-live) {
+.gr-newshub .gr-nh-card div:not(.gr-nh-headline, .gr-nh-headline *, .gr-nh-live),
+.gr-newshub .gr-nh-group div:not(.gr-nh-headline, .gr-nh-headline *, .gr-nh-live) {
 	font-weight: 400 !important;
 }
 /* "No more older posts found" */
-.gr-newshub .gr-nh-main > div > div > div:last-child:not(:has(*)),
-.gr-newshub .gr-nh-main > div > div > div:last-child > div:not(:has(*)) {
+.gr-newshub .gr-nh-main > div > div > div:last-child:where(.gr-newshub .gr-nh-main > div > div > div):not(:has(*)),
+.gr-newshub .gr-nh-main > div > div > div:last-child > div:where(.gr-newshub .gr-nh-main > div > div > div:last-child > div):not(:has(*)) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
@@ -14661,14 +14834,14 @@ a.ScreenshotManagementButtonInactive:hover {
 	line-height: 1.4 !important;
 }
 /* (its close button) */
-.gr-newshub .gr-nh-curators > div > div:has(> svg) {
+.gr-newshub .gr-nh-curators > div > div:where(.gr-newshub .gr-nh-curators > div > div):has(> svg) {
 	position: absolute;
 	top: 20px;
 	right: 20px;
 	margin: 0 !important;
 }
 /* "Browse more sources" */
-.gr-newshub .gr-nh-curators .Panel > div:last-child:not(:has(img)) {
+.gr-newshub .gr-nh-curators .Panel > div:last-child:where(.gr-newshub .gr-nh-curators .Panel > div):not(:has(img)) {
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius-12) !important;
 	background: var(--gr-surface-2) !important;
@@ -14676,7 +14849,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	font-size: 13px !important;
 	font-weight: 500 !important;
 }
-.gr-newshub .gr-nh-curators .Panel > div:last-child:not(:has(img)):hover {
+.gr-newshub .gr-nh-curators .Panel > div:last-child:hover:where(.gr-newshub .gr-nh-curators .Panel > div):not(:has(img)) {
 	background: var(--gr-surface-3) !important;
 	color: var(--gr-text) !important;
 }
@@ -14739,18 +14912,21 @@ a.ScreenshotManagementButtonInactive:hover {
 		margin: 0 !important;
 		padding: 0 !important;
 	}
-	.gr-newshub .gr-nh-card div:has(> .YoutubePreviewContainer) {
+	.gr-newshub .gr-nh-card div:where(.gr-newshub .gr-nh-card div):has(> .YoutubePreviewContainer) {
 		justify-content: flex-start !important;
 	}
 	.gr-newshub .gr-nh-card .YoutubePreviewContainer {
 		width: 100% !important;
 	}
-	.gr-newshub .gr-nh-top > div > div:has(img) {
+	.gr-newshub .gr-nh-top > div > div:where(.gr-newshub .gr-nh-top > div > div):has(img) {
 		padding: 14px 24px !important;
 	}
-	.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+	
+@container style(--gr-has-webkit-8: 1) {
+.gr-newshub .gr-nh-top > div > div > div:nth-child(2):not(gr-0) {
 		font-size: 20px !important;
 	}
+}
 	/* likes, comments and more: under the card on the right, as in wide windows */
 	.gr-newshub .gr-nh-card + div {
 		justify-content: flex-start !important;
@@ -14816,7 +14992,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	border-radius: var(--gr-radius-sm) !important;
 	overflow: hidden;
 }
-.gr-ev-banner div[class]:not(:has(*)) {
+.gr-ev-banner div[class]:where(.gr-ev-banner div):not(:has(*)) {
 	font-family: var(--gr-font) !important;
 }
 .gr-ev-banner .FollowButton {
@@ -14946,11 +15122,11 @@ a.ScreenshotManagementButtonInactive:hover {
 	line-height: 1.4 !important;
 	text-transform: none !important;
 }
-.gr-ev-card .gr-ev-body a:not(:has(img, svg)) {
+.gr-ev-card .gr-ev-body a:where(.gr-ev-card .gr-ev-body a):not(:has(img, svg)) {
 	color: var(--gr-accent) !important;
 	text-decoration: none !important;
 }
-.gr-ev-card .gr-ev-body a:not(:has(img, svg)):hover {
+.gr-ev-card .gr-ev-body a:hover:where(.gr-ev-card .gr-ev-body a):not(:has(img, svg)) {
 	text-decoration: underline !important;
 }
 .gr-ev-card .gr-ev-body img,
@@ -15213,7 +15389,7 @@ a.ScreenshotManagementButtonInactive:hover {
 }
 /* "See more: [one] or [the other]" */
 .see_more_link,
-.see_more_link > div:not(:has(a)) {
+.see_more_link > div:where(.see_more_link > div):not(:has(a)) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
@@ -15247,8 +15423,26 @@ a.ScreenshotManagementButtonInactive:hover {
 	border: 0 !important;
 }
 .see_more_link a > span,
-.title_grid a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span,
-.home_title_ctn a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
+.title_grid a.btn_tiny > span,
+.title_grid a.btn_small > span,
+.title_grid a.btn_small_thin > span,
+.title_grid a.btn_small_wide > span,
+.title_grid a.btn_small_tall > span,
+.title_grid a.btn_medium > span,
+.title_grid a.btn_medium_thin > span,
+.title_grid a.btn_medium_wide > span,
+.title_grid a.btn_medium_tall > span,
+.title_grid a.btn_large > span,
+.home_title_ctn a.btn_tiny > span,
+.home_title_ctn a.btn_small > span,
+.home_title_ctn a.btn_small_thin > span,
+.home_title_ctn a.btn_small_wide > span,
+.home_title_ctn a.btn_small_tall > span,
+.home_title_ctn a.btn_medium > span,
+.home_title_ctn a.btn_medium_thin > span,
+.home_title_ctn a.btn_medium_wide > span,
+.home_title_ctn a.btn_medium_tall > span,
+.home_title_ctn a.btn_large > span {
 	padding: 0 !important;
 	background: transparent !important;
 	color: inherit !important;
@@ -16196,18 +16390,18 @@ a.ScreenshotManagementButtonInactive:hover {
 	border-top: 1px solid var(--gr-border) !important;
 	padding-top: 24px !important;
 }
-.specials_tag_show_more .Panel:has(> h2)::before,
-.specials_tag_show_more .Panel:has(> h2)::after,
+.specials_tag_show_more .Panel:where(.specials_tag_show_more .Panel):has(> h2)::before,
+.specials_tag_show_more .Panel:where(.specials_tag_show_more .Panel):has(> h2)::after,
 .specials_tag_show_more h2:not(:first-child),
 .specials_tag_show_more h3:not(:first-child) {
 	position: static !important;
 }
-.specials_tag_show_more div:has(+ h2),
-.specials_tag_show_more div:has(+ h3) {
+.specials_tag_show_more div:where(.specials_tag_show_more div):has(+ h2),
+.specials_tag_show_more div:where(.specials_tag_show_more div):has(+ h3) {
 	display: none !important;
 }
-.specials_tag_show_more .Panel:has(> h2)::before,
-.specials_tag_show_more .Panel:has(> h2)::after {
+.specials_tag_show_more .Panel:where(.specials_tag_show_more .Panel):has(> h2)::before,
+.specials_tag_show_more .Panel:where(.specials_tag_show_more .Panel):has(> h2)::after {
 	content: none !important;
 }
 .specials_tag_show_more h2,
@@ -16231,7 +16425,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
 }
-.specials_tag_show_more div:has(> div > h3) {
+.specials_tag_show_more div:where(.specials_tag_show_more div):has(> div > h3) {
 	margin-top: 12px !important;
 	margin-bottom: 0 !important;
 	padding: 0 !important;
@@ -16467,7 +16661,7 @@ a:has(> .CapsuleBottomBar):hover {
 /* a capsule's picture used once more behind a row's text: every row had another tint */
 :is(.SaleOuterContainer, .AppSummaryWidgetCtn) div > .CapsuleImageCtn:only-child,
 :is(.SaleOuterContainer, .AppSummaryWidgetCtn) div > .HeroCapsuleImageContainer:only-child,
-.LibraryAssetExpandedDisplay .ImpressionTrackedElement > div > div:last-child > div:last-child:not(:has(a, button, .StoreSalePriceWidgetContainer)) {
+.LibraryAssetExpandedDisplay .ImpressionTrackedElement > div > div:last-child > div:last-child:where(.LibraryAssetExpandedDisplay .ImpressionTrackedElement > div > div:last-child > div):not(:has(a, button, .StoreSalePriceWidgetContainer)) {
 	display: none !important;
 }
 /* rows of capsules line up with the headings */
@@ -16489,7 +16683,7 @@ a:has(> .CapsuleBottomBar):hover {
 .SaleSectionContainer.ItemCount_5[style*="fr repeat("] { grid-template-columns: repeat(5, 1fr) !important; }
 .SaleSectionContainer.ItemCount_6[style*="fr repeat("] { grid-template-columns: repeat(6, 1fr) !important; }
 /* "1 hidden", at the end of a section's title */
-.SaleSectionLabelCtn div.Focusable:has(> a:only-child) {
+.SaleSectionLabelCtn div.Focusable:where(.SaleSectionLabelCtn div.Focusable):has(> a:only-child) {
 	align-self: center !important;
 	height: auto !important;
 	margin: 0 0 0 8px !important;
@@ -16498,13 +16692,16 @@ a:has(> .CapsuleBottomBar):hover {
 	background: var(--gr-surface-2) !important;
 	opacity: 1 !important;
 }
-.SaleSectionLabelCtn div.Focusable:has(> a:only-child):hover {
+.SaleSectionLabelCtn div.Focusable:hover:where(.SaleSectionLabelCtn div.Focusable):has(> a:only-child) {
 	background: var(--gr-surface-3) !important;
 }
-.SaleSectionLabelCtn div.Focusable:has(> a:only-child) > a {
+
+@container style(--gr-has-webkit-11: 1) {
+.SaleSectionLabelCtn div.Focusable > a:not(.gr-0):not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11.5px !important;
+}
 }
 /* "Filter by supported device": pills like the tabs */
 .gr-hub-kind {
@@ -16545,12 +16742,15 @@ a:has(> .CapsuleBottomBar):hover {
 .SaleOuterContainer .WidgetTag,
 .SaleOuterContainer .SaleSectionSubtitle,
 .SaleOuterContainer .SaleSectionLabelCtn,
-.SaleOuterContainer :is(.StoreSalePriceWidgetContainer, .SaleSectionLabelCtn) *,
+.SaleOuterContainer .StoreSalePriceWidgetContainer *,
+.SaleOuterContainer .SaleSectionLabelCtn *,
 .StoreSalePriceWidgetContainer *,
 .browse_tabs a,
 .follow_btn_stats *,
 .curator_url,
-:is(#filtercuration_container, #filtertags_container, #filtertype_container) *,
+#filtercuration_container *,
+#filtertags_container *,
+#filtertype_container *,
 .footer_default_social_share *,
 .gr-nh-top *,
 #StoreTemplate section div {
@@ -16778,7 +16978,7 @@ a:has(> .CapsuleBottomBar):hover {
 	margin-bottom: 0 !important;
 }
 /* the event's picture twice more, blurred */
-.crosspromotesalepage .SaleSectionForCustomCSS > div:first-child:not(:has(a, img)) {
+.crosspromotesalepage .SaleSectionForCustomCSS > div:first-child:where(.crosspromotesalepage .SaleSectionForCustomCSS > div):not(:has(a, img)) {
 	display: none !important;
 }
 .crosspromotesalepage .SaleSectionForCustomCSS > div:nth-child(2) {
@@ -16820,7 +17020,7 @@ a:has(> .CapsuleBottomBar):hover {
 .crosspromotesalepage .SaleSectionForCustomCSS > div:last-child:not(:nth-child(-n + 2)) > a:only-child {
 	display: none !important;
 }
-.crosspromotesalepage a:has(> img) {
+.crosspromotesalepage a:where(.crosspromotesalepage a):has(> img) {
 	border-radius: var(--gr-radius-12) !important;
 	overflow: hidden;
 }
@@ -16842,12 +17042,13 @@ a:has(> .CapsuleBottomBar):hover {
 	fill: var(--gr-text-3) !important;
 }
 /* one row of tags; the next one looked out from under it */
-.StoreSaleWidgetOuterContainer div:has(> .WidgetTag) {
+.StoreSaleWidgetOuterContainer div:where(.StoreSaleWidgetOuterContainer div):has(> .WidgetTag) {
 	height: 18px !important;
 	margin-bottom: 8px !important;
 }
 /* "Install demo" next to the price: a grey block, green under the mouse */
-.StoreSaleWidgetOuterContainer div:has(> .StoreSalePriceWidgetContainer) > div:not(.StoreSalePriceWidgetContainer) {
+@container style(--gr-has-webkit-12: 1) {
+.StoreSaleWidgetOuterContainer div > div:not(.StoreSalePriceWidgetContainer):not(.gr-0) {
 	box-sizing: border-box;
 	flex: none !important;
 	width: auto !important;
@@ -16864,8 +17065,12 @@ a:has(> .CapsuleBottomBar):hover {
 	line-height: 30px !important;
 	text-shadow: none !important;
 }
-.StoreSaleWidgetOuterContainer div:has(> .StoreSalePriceWidgetContainer) > div:not(.StoreSalePriceWidgetContainer):hover {
+}
+
+@container style(--gr-has-webkit-12: 1) {
+.StoreSaleWidgetOuterContainer div > div:not(.StoreSalePriceWidgetContainer):hover:not(.gr-0) {
 	background: color-mix(in srgb, var(--gr-text) 12%, var(--gr-surface-3)) !important;
+}
 }
 /* "Pre-purchase" in front of the price: a lime label in capitals, half on the cover */
 .StoreSalePriceWidgetContainer:has(> .StoreSalePrepurchaseLabel) {
@@ -16898,7 +17103,7 @@ a:has(> .CapsuleBottomBar):hover {
 	display: none !important;
 }
 /* "New" in front of it */
-.StoreSalePriceWidgetContainer > div:first-child:not(:last-child, .StoreSaleDiscountBox, :has(*)) {
+.StoreSalePriceWidgetContainer > div:first-child:where(.StoreSalePriceWidgetContainer > div):not(:last-child, .StoreSaleDiscountBox, :has(*)) {
 	align-self: center !important;
 	height: 20px !important;
 	padding: 0 8px !important;
@@ -16935,7 +17140,7 @@ a:has(> .CapsuleBottomBar):hover {
 	overflow: hidden;
 }
 /* "Gameplay | ...", in the corner of the trailer: a grey strip */
-.VideoRow .AppVideoCtn .Panel > div:not(.Panel):has(> span) {
+.VideoRow .AppVideoCtn .Panel > div:not(.Panel):where(.VideoRow .AppVideoCtn .Panel > div):has(> span) {
 	padding: 5px 10px !important;
 	border-radius: 0 0 var(--gr-radius-8) 0;
 	background: rgba(11, 11, 13, 0.72) !important;
@@ -16998,7 +17203,7 @@ a:has(> .CapsuleBottomBar):hover {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 }
-.trailercarousel .gr-hub-hover a:not(:has(img)) {
+.trailercarousel .gr-hub-hover a:where(.trailercarousel .gr-hub-hover a):not(:has(img)) {
 	background: rgba(255, 255, 255, 0.07) !important;
 }
 
@@ -17034,13 +17239,15 @@ a:has(> .CapsuleBottomBar):hover {
 }
 
 /* --- Discovery queue banner (hubs and the store front) ------------------------------- */
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > .Panel > div {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > .Panel > div,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > .Panel > div {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
 	overflow: hidden;
 	background: var(--gr-surface-2) !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > .Panel > div > div {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > .Panel > div > div,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > .Panel > div > div {
 	background-color: transparent !important;
 }
 /* "Earn free stickers ...": one quiet line above the banner */
@@ -17049,13 +17256,16 @@ a:has(> .CapsuleBottomBar):hover {
 	padding: 0 !important;
 	background: none !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel),
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) {
 	margin: 0 0 10px !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:first-child:has(img) {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) > div:first-child:where(.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) > div):has(img),
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) > div:first-child:where([data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) > div):has(img) {
 	display: none !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) > div:last-child,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) > div:last-child {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 8px;
@@ -17065,28 +17275,33 @@ a:has(> .CapsuleBottomBar):hover {
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child::after {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) > div:last-child::after,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) > div:last-child::after {
 	display: none !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) > div:last-child > div {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) > div:last-child > div,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) > div:last-child > div {
 	color: inherit !important;
 	font-size: inherit !important;
 	font-weight: 400 !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) > div:not(.Panel) a {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) > div:not(.Panel) a,
+[data-featuretarget="discovery-queue-home"] > div > .Panel > div:not(.Panel) a {
 	color: var(--gr-text-2) !important;
 }
 :is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn {
 	background: linear-gradient(90deg, var(--gr-surface-2) 40%, transparent 85%) !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn > div:first-child {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) .WidgetHeaderCtn > div:first-child,
+[data-featuretarget="discovery-queue-home"] > div > .Panel .WidgetHeaderCtn > div:first-child {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 20px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.02em !important;
 }
-:is(.DiscoveryQueueCSS, [data-featuretarget="discovery-queue-home"] > div > .Panel) .WidgetHeaderCtn > div:nth-child(2) {
+.DiscoveryQueueCSS:not(.gr-0):not(gr-0) .WidgetHeaderCtn > div:nth-child(2),
+[data-featuretarget="discovery-queue-home"] > div > .Panel .WidgetHeaderCtn > div:nth-child(2) {
 	color: var(--gr-text-2) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
@@ -17185,17 +17400,23 @@ a:has(> .CapsuleBottomBar):hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 }
-.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) {
+.dlc_for_you .ImpressionTrackedElement:where(.dlc_for_you .ImpressionTrackedElement):not(:has(.CapsuleBottomBar)) {
 	background: none !important;
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 }
-.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) * {
+
+@container style(--gr-has-webkit-13: 1) {
+.dlc_for_you .ImpressionTrackedElement *:not(.gr-0) {
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
-.dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) img {
+}
+
+@container style(--gr-has-webkit-13: 1) {
+.dlc_for_you .ImpressionTrackedElement img:not(.gr-0) {
 	border-radius: var(--gr-radius-xs);
+}
 }
 
 /* --- "Browse all": tabs, filter column, the big rows ----------------------------- */
@@ -17674,8 +17895,8 @@ html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSect
 .gr-hub-browser .Panel {
 	scrollbar-color: auto !important;
 }
-.gr-hub-browser > div > div > div:not(:has(*)),
-.gr-hub-browser > div > div:not(:has(*)) {
+.gr-hub-browser > div > div > div:where(.gr-hub-browser > div > div > div):not(:has(*)),
+.gr-hub-browser > div > div:where(.gr-hub-browser > div > div):not(:has(*)) {
 	letter-spacing: 0 !important;
 	text-transform: none !important;
 }
@@ -18394,7 +18615,7 @@ a.curator_page_button:hover {
 .lists_more_container {
 	gap: 12px !important;
 }
-body .page_content h2:has(+ .lists_more_container),
+body .page_content h2:where(body .page_content h2):has(+ .lists_more_container),
 body .page_content .lists_more_ctn h2 {
 	margin: 44px 0 12px !important;
 	padding: 0 !important;
@@ -18476,7 +18697,7 @@ body .page_content .lists_more_ctn h2 {
 .page_content_ctn.grayscale .page_content > div > .Panel {
 	gap: 12px !important;
 }
-.page_content_ctn.grayscale .page_content > div > .Panel ~ div:not(.Panel):has(> span) {
+.page_content_ctn.grayscale .page_content > div > .Panel ~ div:not(.Panel):where(.page_content_ctn.grayscale .page_content > div > .Panel ~ div):has(> span) {
 	margin-top: 12px !important;
 }
 .page_content_ctn.grayscale .page_content > div > .Panel > .Panel {
@@ -19034,10 +19255,12 @@ html.gr-store .page_content h2 .header_inline {
 	font-size: 12px !important;
 }
 .gr-p-recommended [class*="friend_block_avatar"],
-.gr-p-recommended :is(.friend_block_avatar, .friend_block_avatar_92) img {
+.gr-p-recommended .friend_block_avatar img,
+.gr-p-recommended .friend_block_avatar_92 img {
 	background: none !important;
 }
-.gr-p-recommended :is(.friend_block_avatar, .friend_block_avatar_92) img {
+.gr-p-recommended .friend_block_avatar img,
+.gr-p-recommended .friend_block_avatar_92 img {
 	padding: 0 !important;
 	border-radius: var(--gr-radius-8);
 }
@@ -19060,7 +19283,8 @@ html.gr-store .page_content h2 .header_inline {
 	background: none !important;
 	box-shadow: none !important;
 }
-:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab > div {
+.gr-p-recommended .tabbar .tab > div,
+.gr-p-tag .tabbar .tab > div {
 	height: 34px !important;
 	padding: 0 14px !important;
 	border-radius: var(--gr-radius-pill) !important;
@@ -19073,11 +19297,13 @@ html.gr-store .page_content h2 .header_inline {
 	line-height: 34px !important;
 	text-shadow: none !important;
 }
-:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab:hover > div {
+.gr-p-recommended .tabbar .tab:hover > div,
+.gr-p-tag .tabbar .tab:hover > div {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
-:is(.gr-p-recommended, .gr-p-tag) .tabbar .tab.active > div {
+.gr-p-recommended .tabbar .tab.active > div,
+.gr-p-tag .tabbar .tab.active > div {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 	color: var(--gr-accent) !important;
 }
@@ -19752,10 +19978,10 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 .gr-p-bundlelist section > div {
 	background: none !important;
 }
-.gr-p-bundlelist section > div > div:has(> img:only-child) {
+.gr-p-bundlelist section > div > div:where(.gr-p-bundlelist section > div > div):has(> img:only-child) {
 	display: none !important;
 }
-.gr-p-bundlelist section > div > div:not(:has(> img)) {
+.gr-p-bundlelist section > div > div:where(.gr-p-bundlelist section > div > div):not(:has(> img)) {
 	width: min(1200px, 100% - 48px) !important;
 	max-width: none !important;
 	margin: 0 auto !important;
@@ -19771,11 +19997,11 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	padding: 32px 0 20px !important;
 	border: 0 !important;
 }
-.gr-p-bundlelist section > div > div > div:first-child > div:first-child:has(img) {
+.gr-p-bundlelist section > div > div > div:first-child > div:first-child:where(.gr-p-bundlelist section > div > div > div:first-child > div):has(img) {
 	flex: 0 0 230px !important;
 	min-width: 0 !important;
 }
-.gr-p-bundlelist section > div > div > div:first-child > div:first-child:has(img),
+.gr-p-bundlelist section > div > div > div:first-child > div:first-child:where(.gr-p-bundlelist section > div > div > div:first-child > div):has(img),
 .gr-p-bundlelist section > div > div > div:first-child > div:first-child img {
 	width: 230px !important;
 	height: auto !important;
@@ -20443,7 +20669,16 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-bg) !important;
 }
-.game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
+.game_area_play_stats a.btn_tiny > span,
+.game_area_play_stats a.btn_small > span,
+.game_area_play_stats a.btn_small_thin > span,
+.game_area_play_stats a.btn_small_wide > span,
+.game_area_play_stats a.btn_small_tall > span,
+.game_area_play_stats a.btn_medium > span,
+.game_area_play_stats a.btn_medium_thin > span,
+.game_area_play_stats a.btn_medium_wide > span,
+.game_area_play_stats a.btn_medium_tall > span,
+.game_area_play_stats a.btn_large > span {
 	padding: 0 16px !important;
 	background: transparent !important;
 	color: var(--gr-bg) !important;
@@ -20550,7 +20785,8 @@ body.app .page_content h2 {
 }
 .game_area_purchase h2,
 .steam_curators_block h2,
-body.app .page_content :is(.game_area_purchase, .steam_curators_block) h2 {
+body.app .page_content .game_area_purchase h2,
+body.app .page_content .steam_curators_block h2 {
 	color: var(--gr-text) !important;
 	background: none !important;
 	border: none !important;
@@ -21074,13 +21310,13 @@ a.communitylink_achievement_more,
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
 }
-.gr-app-side a[class$="-"]:not(:has(img)) {
+.gr-app-side a[class$="-"]:where(.gr-app-side a):not(:has(img)) {
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-sm) !important;
 	color: var(--gr-text) !important;
 }
-.gr-app-side a[class$="-"]:not(:has(img)):hover {
+.gr-app-side a[class$="-"]:hover:where(.gr-app-side a):not(:has(img)) {
 	background: var(--gr-surface-3) !important;
 }
 .gr-app-side img {
@@ -21120,7 +21356,7 @@ a.communitylink_achievement_more,
 /* the scroll track under the row; the arrows at its sides are enough. And the
    logo's colors, blurred over the whole shelf */
 .gr-app-shelf .carousel > .SliderBody + div,
-.gr-app-shelf > div:has(> canvas) {
+.gr-app-shelf > div:where(.gr-app-shelf > div):has(> canvas) {
 	display: none !important;
 }
 /* nothing else by this maker: "Follow ... and get notified of future releases" */
@@ -21535,7 +21771,7 @@ a.communitylink_achievement_more,
 	text-transform: none !important;
 }
 /* number of comments */
-.gr-rv-card div.Focusable:has(> svg) {
+.gr-rv-card div.Focusable:where(.gr-rv-card div.Focusable):has(> svg) {
 	color: var(--gr-text-3) !important;
 }
 .gr-rv-card div.Focusable > svg,
@@ -21585,7 +21821,7 @@ a.communitylink_achievement_more,
 	align-items: center !important;
 	gap: 6px;
 }
-.gr-rv-helpful button > div:has(> svg),
+.gr-rv-helpful button > div:where(.gr-rv-helpful button > div):has(> svg),
 .gr-rv-helpful button > svg {
 	display: grid !important;
 	place-items: center;
@@ -21597,7 +21833,7 @@ a.communitylink_achievement_more,
 	width: 16px !important;
 	height: 16px !important;
 }
-.gr-rv-helpful button > div:not(:has(svg)) {
+.gr-rv-helpful button > div:where(.gr-rv-helpful button > div):not(:has(svg)) {
 	height: auto !important;
 	line-height: 1 !important;
 	font-size: 12.5px !important;
@@ -21708,15 +21944,23 @@ a.communitylink_achievement_more,
 }
 /* Valve's 1px coloured bar above the dialog and the square shadow of its
    frame (the dialog itself is rounded and casts its own) */
-.ModalPosition:has(.gr-award) .ModalPosition_TopBar {
+@container style(--gr-has-webkit-14: 1) {
+.ModalPosition .ModalPosition_TopBar:not(.gr-0) {
 	display: none !important;
 }
-.ModalPosition:has(.gr-award) .ModalPosition_Content {
+}
+
+@container style(--gr-has-webkit-14: 1) {
+.ModalPosition .ModalPosition_Content:not(.gr-0) {
 	box-shadow: none !important;
 }
-.ModalPosition:has(.gr-award) .closeButton svg * {
+}
+
+@container style(--gr-has-webkit-14: 1) {
+.ModalPosition .closeButton svg *:not(.gr-0) {
 	fill: var(--gr-text-2) !important;
 	stroke: var(--gr-text-2) !important;
+}
 }
 .gr-rv-found * {
 	color: var(--gr-text-3) !important;
@@ -21791,7 +22035,16 @@ a.communitylink_achievement_more,
 .game_area_features_list_ctn details summary * {
 	background-color: transparent !important;
 }
-.game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) * {
+.game_area_play_stats a.btn_tiny *,
+.game_area_play_stats a.btn_small *,
+.game_area_play_stats a.btn_small_thin *,
+.game_area_play_stats a.btn_small_wide *,
+.game_area_play_stats a.btn_small_tall *,
+.game_area_play_stats a.btn_medium *,
+.game_area_play_stats a.btn_medium_thin *,
+.game_area_play_stats a.btn_medium_wide *,
+.game_area_play_stats a.btn_medium_tall *,
+.game_area_play_stats a.btn_large * {
 	color: var(--gr-bg) !important;
 }
 /* "relevant to you" reasons: keep the icons inside the card */
@@ -21886,7 +22139,7 @@ a.communitylink_achievement_more,
 	background: var(--gr-text-3);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.game_meta_data .DRM_notice:has(a)::before {
+.game_meta_data .DRM_notice:where(.game_meta_data .DRM_notice):has(a)::before {
 	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E");
 }
 .game_meta_data .anticheat_section::before {
@@ -21964,7 +22217,7 @@ a.communitylink_achievement_more,
 	display: none !important;
 }
 /* fewer than four achievements: Valve fills up from the left with empty cells */
-[data-featuretarget="achievements"] .gr-app-side a > div > div:has(> div:empty) {
+[data-featuretarget="achievements"] .gr-app-side a > div > div:where([data-featuretarget="achievements"] .gr-app-side a > div > div):has(> div:empty) {
 	grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
 }
 [data-featuretarget="achievements"] .gr-app-side a > div > div > div:empty {
@@ -22231,7 +22484,9 @@ a.communitylink_achievement_more,
 	padding: 6px 10px 8px !important;
 	gap: 6px !important;
 }
-.queue_menu_flyout_content div:has(> button .SVGIcon_Plus) > span {
+
+@container style(--gr-has-webkit-15: 1) {
+.queue_menu_flyout_content div > span:not(.gr-0):not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11.5px !important;
@@ -22239,19 +22494,23 @@ a.communitylink_achievement_more,
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-.queue_menu_flyout_content div:has(> button:not(:has(svg))) {
+}
+.queue_menu_flyout_content div:where(.queue_menu_flyout_content div):has(> button:not(:has(svg))) {
 	display: flex !important;
 	flex-wrap: wrap !important;
 	gap: 6px !important;
 	margin-top: 6px;
 }
-.queue_menu_flyout_content div:has(> button:not(:has(svg))) > button {
+
+@container style(--gr-has-webkit-16: 1) {
+.queue_menu_flyout_content div > button:not(gr-0):not(gr-0) {
 	flex: none !important;
 	width: auto !important;
 	margin: 0 !important;
 }
+}
 /* categories (React): "+" to add one, chips for the recent ones */
-.queue_menu_flyout_content button:has(.SVGIcon_Plus) {
+.queue_menu_flyout_content button:where(.queue_menu_flyout_content button):has(.SVGIcon_Plus) {
 	display: grid !important;
 	place-items: center;
 	width: 26px !important;
@@ -22264,14 +22523,17 @@ a.communitylink_achievement_more,
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.queue_menu_flyout_content button:has(.SVGIcon_Plus):hover {
+.queue_menu_flyout_content button:hover:where(.queue_menu_flyout_content button):has(.SVGIcon_Plus) {
 	background: color-mix(in srgb, var(--gr-accent) 26%, transparent) !important;
 }
-.queue_menu_flyout_content button:has(.SVGIcon_Plus) svg {
+
+@container style(--gr-has-webkit-17: 1) {
+.queue_menu_flyout_content button svg:not(.gr-0) {
 	width: 13px !important;
 	height: 13px !important;
 }
-.queue_menu_flyout_content button:not(:has(svg)) {
+}
+.queue_menu_flyout_content button:where(.queue_menu_flyout_content button):not(:has(svg)) {
 	height: 26px !important;
 	padding: 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
@@ -22284,12 +22546,15 @@ a.communitylink_achievement_more,
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-.queue_menu_flyout_content button:not(:has(svg)):hover {
+.queue_menu_flyout_content button:hover:where(.queue_menu_flyout_content button):not(:has(svg)) {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
-.queue_menu_flyout_content button:not(:has(svg)) span {
+
+@container style(--gr-has-webkit-18: 1) {
+.queue_menu_flyout_content button span:not(gr-0) {
 	color: inherit !important;
+}
 }
 
 /* --- Age rating (USK, PEGI ...): a compact row ------------------------------------
@@ -22297,10 +22562,12 @@ a.communitylink_achievement_more,
    the agency next to it and content descriptors (when there are any) below
    the agency. (React with hashed classes; .ratings_title and .Agency are the
    readable anchors.) */
-:where(.gr-p-app) .block:has(> .ratings_title) {
+:where(.gr-p-app) .block:where(:where(.gr-p-app) .block):has(> .ratings_title) {
 	padding: 12px 14px !important;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) {
+
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title):not(.gr-0) {
 	display: grid !important;
 	grid-template-columns: 44px minmax(0, 1fr);
 	align-items: center;
@@ -22308,23 +22575,35 @@ a.communitylink_achievement_more,
 	column-gap: 12px;
 	row-gap: 2px;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div {
+}
+
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div:not(.gr-0) {
 	display: contents !important;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child {
+}
+
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:first-child:not(.gr-0) {
 	grid-column: 1;
 	grid-row: 1 / span 2;
 	width: 44px;
 	height: 44px;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child img {
+}
+
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:first-child img:not(.gr-0) {
 	display: block;
 	width: 44px !important;
 	height: 44px !important;
 	border-radius: var(--gr-radius-8);
 	object-fit: contain;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) .Agency {
+}
+
+@container style(--gr-has-webkit-20: 1) {
+:where(.gr-p-app) .block .Agency:not(.gr-0) {
 	grid-column: 2;
 	grid-row: 1;
 	align-self: end;
@@ -22333,12 +22612,16 @@ a.communitylink_achievement_more,
 	font-size: 13.5px !important;
 	font-weight: 500 !important;
 }
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:nth-child(2) {
+}
+
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:nth-child(2):not(.gr-0) {
 	grid-column: 2;
 	grid-row: 2;
 	align-self: start;
 	color: var(--gr-text-3) !important;
 	font-size: 12px !important;
+}
 }
 
 /* --- Notice above the purchase box ("no longer available" ...) -------------------- */
@@ -22628,7 +22911,8 @@ a.communitylink_achievement_more,
 }
 
 /* age rating given as text instead of a picture ("All Ages") */
-:where(.gr-p-app) .block:has(> .ratings_title) > div:not(.ratings_title) > div > div:first-child:not(:has(img)) > div {
+@container style(--gr-has-webkit-21: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:first-child > div:not(.gr-0):not(gr-0) {
 	box-sizing: border-box;
 	display: grid !important;
 	place-items: center;
@@ -22644,6 +22928,7 @@ a.communitylink_achievement_more,
 	line-height: 1.1 !important;
 	text-align: center;
 	overflow: hidden;
+}
 }
 
 /* --- Small labels and buttons Valve still paints blue ----------------------------- */
@@ -22847,9 +23132,13 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 }
 /* colored rings around avatars; the dot and the name say who is online */
 [class*="avatar_block_status"],
-:is(.avatar_block_status_in-game, .avatar_block_status_online, .avatar_block_status_offline, .avatar_block_status_golden) img,
+.avatar_block_status_in-game img,
+.avatar_block_status_online img,
+.avatar_block_status_offline img,
+.avatar_block_status_golden img,
 :is(.friend_block_holder, .friend_activity) .friend_block_avatar,
-:is(.friend_block_holder, .friend_activity) .friend_block_avatar img {
+.friend_block_holder .friend_block_avatar img,
+.friend_activity .friend_block_avatar img {
 	background: none !important;
 }
 
@@ -22863,7 +23152,8 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	padding: 0 !important;
 	font-size: 28px !important;
 }
-:is(.gr-p-bundle, .gr-p-sub) body .page_content .game_description_column h2:is(.no_margin, #game_area_description h2) {
+.gr-p-bundle body .page_content .game_description_column h2:is(.no_margin, #game_area_description h2),
+.gr-p-sub body .page_content .game_description_column h2:is(.no_margin, #game_area_description h2) {
 	margin: 32px 0 12px !important;
 	padding: 0 !important;
 	background: none !important;
@@ -22871,7 +23161,8 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	font-size: 18px !important;
 	font-weight: 650 !important;
 }
-:is(.gr-p-bundle, .gr-p-sub) body .page_content .game_area_purchase_game h1 {
+.gr-p-bundle body .page_content .game_area_purchase_game h1,
+.gr-p-sub body .page_content .game_area_purchase_game h1 {
 	font-size: 15px !important;
 }
 :is(.bundle_package_item, .package_contents, #package_contents) .tab_item {
@@ -22880,7 +23171,9 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	overflow: hidden;
 	background: var(--gr-surface) !important;
 }
-:is(.bundle_package_item, .package_contents, #package_contents) .tab_item .tab_item_overlay img {
+:where(.bundle_package_item):not(#gr-0) .tab_item .tab_item_overlay img,
+:where(.package_contents):not(#gr-0) .tab_item .tab_item_overlay img,
+#package_contents .tab_item .tab_item_overlay img {
 	border: 0 !important;
 }
 .package_totals_area {
@@ -22936,7 +23229,8 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	border-radius: var(--gr-radius-lg);
 }
 /* right column: "Bundle details" with the age rating */
-:is(.gr-p-bundle, .gr-p-sub) .rightcol .block_header h4 {
+.gr-p-bundle .rightcol .block_header h4,
+.gr-p-sub .rightcol .block_header h4 {
 	margin: 0 0 8px !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -22944,8 +23238,10 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	font-weight: 600 !important;
 }
 :is(.gr-p-bundle, .gr-p-sub) .rightcol .details_block:not(gr-0),
-:is(.gr-p-bundle, .gr-p-sub) .rightcol :is(.details_block p),
-:is(.gr-p-bundle, .gr-p-sub) .rightcol :is(.details_block span) {
+.gr-p-bundle .rightcol :is(.details_block p),
+.gr-p-sub .rightcol :is(.details_block p),
+.gr-p-bundle .rightcol :is(.details_block span),
+.gr-p-sub .rightcol :is(.details_block span) {
 	color: var(--gr-text-2) !important;
 	font-size: 12.5px !important;
 }
@@ -22954,13 +23250,13 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	padding: 0 !important;
 	background: none !important;
 }
-:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:not(:has(*)) {
+:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:where(:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore):not(:has(*)) {
 	margin-bottom: 4px;
 	color: var(--gr-text) !important;
 	font-size: 12.5px !important;
 	gap: 6px !important;
 }
-:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:not(:has(*))::before {
+:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore:where(:is(.gr-p-bundle, .gr-p-sub) #game_area_metascore):not(:has(*))::before {
 	content: "Metascore:";
 	color: var(--gr-text-3);
 }
@@ -23008,13 +23304,13 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	margin-left: 0 !important;
 }
 /* "See all updates" under the news */
-[data-featuretarget="events-row"] .early_access_announcements > div:last-child:has(> [role="button"]) {
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child:where([data-featuretarget="events-row"] .early_access_announcements > div):has(> [role="button"]) {
 	align-items: center;
 	gap: 8px;
 	margin-top: 4px;
 	color: var(--gr-text-3) !important;
 }
-[data-featuretarget="events-row"] .early_access_announcements > div:last-child > div:has(> svg) {
+[data-featuretarget="events-row"] .early_access_announcements > div:last-child > div:where([data-featuretarget="events-row"] .early_access_announcements > div:last-child > div):has(> svg) {
 	width: 14px !important;
 	height: 14px !important;
 	margin: 0 !important;
@@ -23039,7 +23335,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface) !important;
 }
-[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:first-child:not(:has(a)) {
+[data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:first-child:where([data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div):not(:has(a)) {
 	display: none !important;
 }
 [data-featuretarget="store-sale-crosspromo"] .SaleSectionForCustomCSS > div:nth-child(2) > div:first-child a {
@@ -23216,14 +23512,28 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 .notice_box_content {
 	padding-left: 46px !important;
 }
-:is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) :where(b):not(.gr-0),
-:is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) :where(strong):not(.gr-0),
+.application_top_info_message :where(b):not(.gr-0),
+.dlc_dependency_callout :where(b):not(.gr-0),
+.notice_box_content :where(b):not(.gr-0),
+.release_notice :where(b):not(.gr-0),
+.mature_content_notice :where(b):not(.gr-0),
+.queue_controls_description :where(b):not(.gr-0),
+.application_top_info_message :where(strong):not(.gr-0),
+.dlc_dependency_callout :where(strong):not(.gr-0),
+.notice_box_content :where(strong):not(.gr-0),
+.release_notice :where(strong):not(.gr-0),
+.mature_content_notice :where(strong):not(.gr-0),
+.queue_controls_description :where(strong):not(.gr-0),
 :is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) .title,
 :is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) .notice_box_warning_text {
 	color: var(--gr-text) !important;
 	font-weight: 600 !important;
 }
-:is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice) a {
+.application_top_info_message a,
+.dlc_dependency_callout a,
+.notice_box_content a,
+.release_notice a,
+.mature_content_notice a {
 	color: var(--gr-text) !important;
 	text-decoration: underline;
 }
@@ -23385,7 +23695,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 }
-[data-featuretarget="game-notice-vr-required"] > div > div > div:has(> svg) {
+[data-featuretarget="game-notice-vr-required"] > div > div > div:where([data-featuretarget="game-notice-vr-required"] > div > div > div):has(> svg) {
 	flex: none;
 	width: 40px !important;
 	height: 40px !important;
@@ -23453,16 +23763,18 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	height: auto !important;
 	min-height: 0 !important;
 }
-#steam_awards_app_banner a > div > div:first-child:not(:has(*)),
-#steam_awards_app_banner a > div > div:has(> img) {
+#steam_awards_app_banner a > div > div:first-child:where(#steam_awards_app_banner a > div > div):not(:has(*)),
+#steam_awards_app_banner a > div > div:where(#steam_awards_app_banner a > div > div):has(> img) {
 	display: none !important;
 }
-#steam_awards_app_banner a > div > div:has(> div) {
+#steam_awards_app_banner a > div > div:where(#steam_awards_app_banner a > div > div):has(> div) {
 	flex: 1 1 auto;
 	min-width: 0;
 }
-#steam_awards_app_banner a > div > div:has(> div) > div,
-#steam_awards_app_banner a > div > div:has(> div) > div span {
+
+@container style(--gr-has-webkit-22: 1) {
+#steam_awards_app_banner a > div > div > div:not(gr-0),
+#steam_awards_app_banner a > div > div > div span:not(gr-0) {
 	margin: 0 !important;
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
@@ -23474,14 +23786,18 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	text-shadow: none !important;
 	text-transform: none !important;
 }
-#steam_awards_app_banner a > div > div:has(> div) > div:nth-child(2),
-#steam_awards_app_banner a > div > div:has(> div) > div:nth-child(2) span {
+}
+
+@container style(--gr-has-webkit-22: 1) {
+#steam_awards_app_banner a > div > div > div:nth-child(2):not(gr-0),
+#steam_awards_app_banner a > div > div > div:nth-child(2) span:not(gr-0) {
 	color: var(--gr-text) !important;
 	font-size: 15px !important;
 	font-weight: 600 !important;
 	white-space: normal;
 }
-#steam_awards_app_banner a > div > div:not(:first-child, :has(*)) {
+}
+#steam_awards_app_banner a > div > div:where(#steam_awards_app_banner a > div > div):not(:first-child, :has(*)) {
 	box-sizing: border-box;
 	flex: none;
 	height: 36px !important;
@@ -23498,7 +23814,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	line-height: 34px !important;
 	text-transform: none !important;
 }
-#steam_awards_app_banner a:hover > div > div:not(:first-child, :has(*)) {
+#steam_awards_app_banner a:hover > div > div:where(#steam_awards_app_banner a:hover > div > div):not(:first-child, :has(*)) {
 	background: var(--gr-surface-3) !important;
 }
 
@@ -23510,8 +23826,11 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface) !important;
 }
-.embeddable_ctn_trgt > div:not(:has(.video_placeholder_trgt), .viewer_bar) > div > img {
+
+@container style(--gr-has-webkit-23: 1) {
+.embeddable_ctn_trgt > div > div > img:not(.gr-0) {
 	display: none !important;
+}
 }
 .embeddable_ctn_trgt {
 	border-radius: var(--gr-radius);
@@ -23766,10 +24085,12 @@ html body #agegate_box h2 {
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
 }
-#app_agegate :is(.preferences, p) a {
+#app_agegate .preferences a,
+#app_agegate :where(p):not(.gr-0) a {
 	color: var(--gr-text-2) !important;
 }
-#app_agegate :is(.preferences, p) a:hover {
+#app_agegate .preferences a:hover,
+#app_agegate :where(p):not(.gr-0) a:hover {
 	color: var(--gr-text) !important;
 }
 #app_agegate .agegate_tags {
@@ -24002,7 +24323,7 @@ html body #agegate_box h2 {
 	border-bottom-style: none;
 	font-weight: 400;
 }
-.gr-rv-note > div:not(:has(*)):first-child:not(:last-child) {
+.gr-rv-note > div:first-child:not(:last-child):where(.gr-rv-note > div):not(:has(*)) {
 	color: var(--gr-text-3) !important;
 	font-size: 34px !important;
 }
@@ -24074,7 +24395,11 @@ html body #agegate_box h2 {
 .gr-help #page_content.AccountDataPage {
 	padding-top: 28px !important;
 }
-.gr-help :is(.wizard_content_wrapper, .AccountDataPage, #error_contents, .forgot_login, .login_page) > * {
+.gr-help :where(.wizard_content_wrapper):not(#gr-0) > *,
+.gr-help :where(.AccountDataPage):not(#gr-0) > *,
+.gr-help #error_contents > *,
+.gr-help :where(.forgot_login):not(#gr-0) > *,
+.gr-help :where(.login_page):not(#gr-0) > * {
 	max-width: 760px;
 }
 .gr-help #wizard_perf_data {
@@ -24109,7 +24434,10 @@ html body #agegate_box h2 {
 	color: var(--gr-text) !important;
 	font-weight: 600 !important;
 }
-.gr-help .wizard_content_wrapper :is(p, .help_section_body, .help_section_content, .help_text_block) a:not([class]) {
+.gr-help .wizard_content_wrapper :where(p):not(.gr-0) a:not([class]),
+.gr-help .wizard_content_wrapper .help_section_body a:not([class]),
+.gr-help .wizard_content_wrapper .help_section_content a:not([class]),
+.gr-help .wizard_content_wrapper .help_text_block a:not([class]) {
 	border: 0 !important;
 	color: var(--gr-text) !important;
 	font-size: inherit !important;
@@ -24117,7 +24445,10 @@ html body #agegate_box h2 {
 	text-decoration-color: var(--gr-text-3);
 	text-underline-offset: 3px;
 }
-.gr-help .wizard_content_wrapper :is(p, .help_section_body, .help_section_content, .help_text_block) a:not([class]):hover {
+.gr-help .wizard_content_wrapper :where(p):not(.gr-0) a:not([class]):hover,
+.gr-help .wizard_content_wrapper .help_section_body a:not([class]):hover,
+.gr-help .wizard_content_wrapper .help_section_content a:not([class]):hover,
+.gr-help .wizard_content_wrapper .help_text_block a:not([class]):hover {
 	text-decoration-color: currentColor;
 }
 
@@ -24255,7 +24586,9 @@ html body #agegate_box h2 {
 	margin: 16px 0 0 !important;
 	background: none !important;
 }
-.gr-help :is(.help_section_divider, .help_section_divider_dim, .help_issue_details) hr {
+.gr-help .help_section_divider hr,
+.gr-help .help_section_divider_dim hr,
+.gr-help .help_issue_details hr {
 	border: 0 !important;
 	border-top: 1px solid var(--gr-border) !important;
 	opacity: 1 !important;
@@ -24330,19 +24663,22 @@ html body #agegate_box h2 {
 	border-top-left-radius: var(--gr-radius-lg) !important;
 	border-top-right-radius: var(--gr-radius-lg) !important;
 }
-.gr-help .help_wizard_button:not(:has(+ .help_wizard_button)) {
+.gr-help .help_wizard_button:where(.gr-help .help_wizard_button):not(:has(+ .help_wizard_button)) {
 	border-bottom-left-radius: var(--gr-radius-lg) !important;
 	border-bottom-right-radius: var(--gr-radius-lg) !important;
 }
-.gr-help .DLCLineItemRow:has(+ .DLCLineItemRow) > .help_wizard_button {
+
+@container style(--gr-has-webkit-24: 1) {
+.gr-help .DLCLineItemRow > .help_wizard_button:not(.gr-0) {
 	border-bottom-left-radius: 0 !important;
 	border-bottom-right-radius: 0 !important;
+}
 }
 /* the form is open: the buttons it replaces are gone */
 .gr-help .show_create_help_request_form .help_hide_for_create_request {
 	display: none;
 }
-.gr-help .show_create_help_request_form .help_wizard_button:has(+ .help_hide_for_create_request) {
+.gr-help .show_create_help_request_form .help_wizard_button:where(.gr-help .show_create_help_request_form .help_wizard_button):has(+ .help_hide_for_create_request) {
 	border-bottom-left-radius: var(--gr-radius-lg) !important;
 	border-bottom-right-radius: var(--gr-radius-lg) !important;
 }
@@ -24503,20 +24839,32 @@ html body #agegate_box h2 {
 	border-radius: 0 !important;
 	background: none !important;
 }
-.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) a,
-.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) span,
-.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) b,
-.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) td,
-.gr-help :is(.help_purchase_detail_box, .help_itempurchase_detail_box, .info_box) div {
+.gr-help .help_purchase_detail_box a,
+.gr-help .help_itempurchase_detail_box a,
+.gr-help .info_box a,
+.gr-help .help_purchase_detail_box span,
+.gr-help .help_itempurchase_detail_box span,
+.gr-help .info_box span,
+.gr-help .help_purchase_detail_box b,
+.gr-help .help_itempurchase_detail_box b,
+.gr-help .info_box b,
+.gr-help .help_purchase_detail_box td,
+.gr-help .help_itempurchase_detail_box td,
+.gr-help .info_box td,
+.gr-help .help_purchase_detail_box div,
+.gr-help .help_itempurchase_detail_box div,
+.gr-help .info_box div {
 	font-family: var(--gr-font) !important;
 	font-size: inherit !important;
 }
-.gr-help :is(.help_purchase_detail_box, .help_header_link) a {
+.gr-help .help_purchase_detail_box a,
+.gr-help .help_header_link a {
 	color: var(--gr-text) !important;
 	font-size: inherit !important;
 	font-weight: 500 !important;
 }
-.gr-help :is(.help_purchase_detail_box, .help_header_link) a:hover {
+.gr-help .help_purchase_detail_box a:hover,
+.gr-help .help_header_link a:hover {
 	color: var(--gr-accent) !important;
 }
 .gr-help .help_header_right {
@@ -24604,7 +24952,8 @@ html body #agegate_box h2 {
 	font-weight: 600 !important;
 	letter-spacing: 0 !important;
 }
-.gr-help :is(.help_section_body, .help_section_content) img {
+.gr-help .help_section_body img,
+.gr-help .help_section_content img {
 	max-width: 100%;
 	height: auto;
 	border-radius: var(--gr-radius);
@@ -24782,7 +25131,8 @@ html body #agegate_box h2 {
 .gr-help #page_content .btn_large {
 	border-radius: var(--gr-radius-pill) !important;
 }
-.gr-help #page_content :is(.btn_medium, .btn_large) > span {
+.gr-help #page_content .btn_medium > span,
+.gr-help #page_content .btn_large > span {
 	padding: 0 16px;
 	border-radius: var(--gr-radius-pill) !important;
 	font-family: var(--gr-font) !important;
@@ -24935,7 +25285,8 @@ html body #agegate_box h2 {
 .gr-help .help_request_header_row {
 	color: var(--gr-text-3) !important;
 }
-.gr-help :is(.help_request_state_msg, .help_request_header_row) b {
+.gr-help .help_request_state_msg b,
+.gr-help .help_request_header_row b {
 	color: var(--gr-text) !important;
 	font-size: inherit !important;
 }
@@ -25000,7 +25351,7 @@ html body #agegate_box h2 {
 }
 .gr-help .AccountDataPage > table:not(.gr-0),
 .gr-help .AccountDataPage > .AccountDataTable:not(gr-0),
-.gr-help .AccountDataPage > div:has(> .AccountDataTable) {
+.gr-help .AccountDataPage > div:where(.gr-help .AccountDataPage > div):has(> .AccountDataTable) {
 	max-width: none;
 }
 .gr-help .fraud_refund_table {
@@ -25198,7 +25549,7 @@ html body #agegate_box h2 {
 	letter-spacing: 0 !important;
 }
 /* Valve's blank lines before a title: the title has its distance */
-.gr-help .gr-hp-text br:has(+ :is(.BB_Header1, .BB_Header2, .BB_Header3)),
+.gr-help .gr-hp-text br:where(.gr-help .gr-hp-text br):has(+ :is(.BB_Header1, .BB_Header2, .BB_Header3)),
 .gr-help .gr-hp-text a:not([href]):empty + br {
 	display: none;
 }
@@ -25256,7 +25607,7 @@ html body #agegate_box h2 {
 	border-radius: var(--gr-radius-lg);
 	background: var(--gr-surface) !important;
 }
-.gr-help .gr-hp-side > div > div > div:has(> svg) {
+.gr-help .gr-hp-side > div > div > div:where(.gr-help .gr-hp-side > div > div > div):has(> svg) {
 	display: none !important;
 }
 .gr-help .gr-hp-side > div > div > div {
@@ -25384,7 +25735,7 @@ html body #agegate_box h2 {
 	max-width: none !important;
 }
 @media (max-width: 1260px) {
-	.gr-cart .gr-cart-page .Panel:has(> .gr-cart-cols) {
+	.gr-cart .gr-cart-page .Panel:where(.gr-cart .gr-cart-page .Panel):has(> .gr-cart-cols) {
 		padding-left: 24px !important;
 		padding-right: 24px !important;
 	}
@@ -25406,7 +25757,8 @@ html body #agegate_box h2 {
 	border-color: var(--gr-accent) !important;
 }
 :is(.gr-cart, .gr-addcart) .gr-cart-cap,
-:is(.gr-cart, .gr-addcart) .gr-cart-cap img {
+.gr-cart .gr-cart-cap img,
+.gr-addcart .gr-cart-cap img {
 	border-radius: var(--gr-radius) !important;
 	overflow: hidden;
 }
@@ -25416,7 +25768,8 @@ html body #agegate_box h2 {
 	font-weight: 600 !important;
 	letter-spacing: -0.01em !important;
 }
-:is(.gr-cart, .gr-addcart) .gr-cart-item [title] {
+.gr-cart .gr-cart-item [title],
+.gr-addcart .gr-cart-item [title] {
 	opacity: 0.6;
 }
 :is(.gr-cart, .gr-addcart) .gr-cart-amount {
@@ -25440,7 +25793,8 @@ html body #agegate_box h2 {
 	font-size: 14px !important;
 }
 /* "For my account" / "This is a gift" */
-:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"] {
+.gr-cart .gr-cart-item [role="combobox"],
+.gr-addcart .gr-cart-item [role="combobox"] {
 	box-sizing: border-box;
 	height: 28px !important;
 	padding: 0 4px 0 2px !important;
@@ -25450,10 +25804,12 @@ html body #agegate_box h2 {
 	box-shadow: none !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"]:hover {
+.gr-cart .gr-cart-item [role="combobox"]:hover,
+.gr-addcart .gr-cart-item [role="combobox"]:hover {
 	background: var(--gr-hover) !important;
 }
-:is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"] span {
+.gr-cart .gr-cart-item [role="combobox"] span,
+.gr-addcart .gr-cart-item [role="combobox"] span {
 	color: var(--gr-text) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -25547,18 +25903,18 @@ html body #agegate_box h2 {
 	text-transform: none !important;
 }
 /* an entry without a product behind it (Valve sends app 0 now and then) */
-.gr-cart .gr-cart-rec:has(a[href*="/app/0/"], a[href*="/app/0?"]) {
+.gr-cart .gr-cart-rec:where(.gr-cart .gr-cart-rec):has(a[href*="/app/0/"], a[href*="/app/0?"]) {
 	display: none !important;
 }
 /* the tile's own link (not the links in Valve's hover card inside the tile) */
-.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar) {
+.gr-cart .gr-cart-rec a:where(.gr-cart .gr-cart-rec a):has(.CapsuleBottomBar) {
 	display: block;
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius-12);
 	overflow: hidden;
 	transition: border-color var(--gr-fast) var(--gr-ease);
 }
-.gr-cart .gr-cart-rec a:has(.CapsuleBottomBar):hover {
+.gr-cart .gr-cart-rec a:hover:where(.gr-cart .gr-cart-rec a):has(.CapsuleBottomBar) {
 	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
 }
 .gr-cart .gr-cart-rec .CapsuleBottomBar {
@@ -25842,8 +26198,8 @@ html body #agegate_box h2 {
 	font-weight: 500 !important;
 }
 /* the same at the item: "The price of this item has changed" */
-.gr-cart .gr-cart-item .Panel:not(:has(*)),
-.gr-cart .gr-cart-item .Panel > div:only-child:not(:has(*)):not([class*="gr-"]) {
+.gr-cart .gr-cart-item .Panel:where(.gr-cart .gr-cart-item .Panel):not(:has(*)),
+.gr-cart .gr-cart-item .Panel > div:only-child:not([class*="gr-"]):where(.gr-cart .gr-cart-item .Panel > div):not(:has(*)) {
 	color: var(--gr-text-2) !important;
 }
 /* "This purchase will earn you ... trading cards": progress to the next card */
@@ -26229,8 +26585,14 @@ body.checkout .cart_checkout_buttons [class*="btn_medium"] {
 	margin: 0 !important;
 	height: auto !important;
 }
-body.checkout .button_row :is(.btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall) > span,
-body.checkout .cart_checkout_buttons :is(.btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall) > span {
+body.checkout .button_row .btn_medium > span,
+body.checkout .button_row .btn_medium_thin > span,
+body.checkout .button_row .btn_medium_wide > span,
+body.checkout .button_row .btn_medium_tall > span,
+body.checkout .cart_checkout_buttons .btn_medium > span,
+body.checkout .cart_checkout_buttons .btn_medium_thin > span,
+body.checkout .cart_checkout_buttons .btn_medium_wide > span,
+body.checkout .cart_checkout_buttons .btn_medium_tall > span {
 	display: block;
 	padding: 0 22px !important;
 	font-size: 14px !important;
@@ -26372,7 +26734,7 @@ body.checkout .cart_total_row > div:not(.price) {
 	text-align: left !important;
 }
 /* fees that don't apply (shipping, import, tax ...) have no value */
-body.checkout .cart_total_row:has(> .price:empty) {
+body.checkout .cart_total_row:where(body.checkout .cart_total_row):has(> .price:empty) {
 	display: none !important;
 }
 body.checkout .checkout_review_tax_notice {
@@ -26523,7 +26885,7 @@ body.checkout .receipt_confirmation_data {
 }
 /* no game art behind the pages: the cover of the first game, or a field of covers */
 .SteamChartsShell .Panel > img[src*="library_hero"],
-.SteamChartsShell .Panel > div:first-child:not(:has(h1, h2, a, button, table)):has(img + img + img),
+.SteamChartsShell .Panel > div:first-child:where(.SteamChartsShell .Panel > div):not(:has(h1, h2, a, button, table)):has(img + img + img),
 .gr-ch-hero {
 	display: none !important;
 }
@@ -26615,13 +26977,15 @@ body.checkout .receipt_confirmation_data {
 	-webkit-text-fill-color: currentColor;
 }
 /* the small advert next to the Steam Deck page's title */
-.SteamChartsShell .Panel > div:has(h1) > a:has(> div > img) > div:last-child * {
+@container style(--gr-has-webkit-25: 1) {
+.SteamChartsShell .Panel > div > a > div:last-child *:not(gr-0):not(gr-0):not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 400 !important;
 	letter-spacing: 0 !important;
 	text-transform: none !important;
+}
 }
 .gr-ch-sub {
 	margin-top: 4px !important;
@@ -26633,26 +26997,35 @@ body.checkout .receipt_confirmation_data {
 	line-height: 1.45 !important;
 }
 /* the yearly page: header on the left like everywhere, without the big logo */
-.SteamChartsShell .Panel > div:has(> div > h1):has(> svg) {
+.SteamChartsShell .Panel > div:where(.SteamChartsShell .Panel > div):has(> div > h1):has(> svg) {
 	align-items: flex-start !important;
 	padding-top: 0 !important;
 }
-.SteamChartsShell .Panel > div:has(> div > h1) > svg {
+
+@container style(--gr-has-webkit-26: 1) {
+.SteamChartsShell .Panel > div > svg:not(gr-0):not(gr-0) {
 	display: none !important;
 }
-.SteamChartsShell .Panel > div:has(> .gr-ch-arrows) {
+}
+.SteamChartsShell .Panel > div:where(.SteamChartsShell .Panel > div):has(> .gr-ch-arrows) {
 	justify-content: flex-start !important;
 	gap: 12px !important;
 	margin-left: 0 !important;
 }
-.SteamChartsShell .Panel > div:has(> .gr-ch-arrows) > a {
+
+@container style(--gr-has-webkit-27: 1) {
+.SteamChartsShell .Panel > div > a:not(.gr-0) {
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-2) !important;
 	font-family: var(--gr-font) !important;
 }
-.SteamChartsShell .Panel > div:has(> .gr-ch-arrows) > a:hover {
+}
+
+@container style(--gr-has-webkit-27: 1) {
+.SteamChartsShell .Panel > div > a:hover:not(.gr-0) {
 	background: var(--gr-surface-3) !important;
+}
 }
 /* "Players online", "Weekly 15 Dec 2026" */
 .gr-ch-label {
@@ -26715,19 +27088,24 @@ body.checkout .receipt_confirmation_data {
 	font-family: var(--gr-font) !important;
 }
 /* "39.828.604 peak online" */
-.gr-ch-card > div:not(:has(a, svg)) > div > div:first-child {
+@container style(--gr-has-webkit-28: 1) {
+.gr-ch-card > div > div > div:first-child:not(gr-0) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 600 !important;
 	letter-spacing: -0.02em !important;
 	font-variant-numeric: tabular-nums;
 }
-.gr-ch-card > div:not(:has(a, svg)) > div > div:last-child span {
+}
+
+@container style(--gr-has-webkit-28: 1) {
+.gr-ch-card > div > div > div:last-child span:not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 	font-weight: 400 !important;
 	line-height: 1.5;
+}
 }
 /* rank rows: quiet dividers (Valve: a bright blue line under the top
    entry, blue-grey ones between the rows) */
@@ -26736,7 +27114,7 @@ body.checkout .receipt_confirmation_data {
 	border-bottom-color: var(--gr-border) !important;
 }
 .gr-ch-card > .gr-ch-row:last-of-type,
-.gr-ch-card > div:has(> .gr-ch-row) {
+.gr-ch-card > div:where(.gr-ch-card > div):has(> .gr-ch-row) {
 	border-bottom: 0 !important;
 }
 .gr-ch-row {
@@ -26795,8 +27173,8 @@ body.checkout .receipt_confirmation_data {
 
 /* --- Banners (weekly / monthly / yearly) ------------------------------------------- */
 /* plain cards: Valve lays a field of tilted covers behind them */
-.SteamChartsShell div:has(> div > img:nth-child(8)):not(.Panel, :has(h1)),
-.SteamChartsShell a:has(> div > img:nth-child(8)):not(.Panel, :has(h1)) {
+.SteamChartsShell div:where(.SteamChartsShell div):has(> div > img:nth-child(8)):not(.Panel, :has(h1)),
+.SteamChartsShell a:where(.SteamChartsShell a):has(> div > img:nth-child(8)):not(.Panel, :has(h1)) {
 	position: relative;
 	box-sizing: border-box !important;
 	display: flex !important;
@@ -26815,16 +27193,16 @@ body.checkout .receipt_confirmation_data {
 	overflow: hidden !important;
 	transition: border-color var(--gr-fast) var(--gr-ease);
 }
-.SteamChartsShell div:has(> div > img:nth-child(8)):not(.Panel, :has(h1)):hover,
-.SteamChartsShell a:has(> div > img:nth-child(8)):not(.Panel, :has(h1)):hover {
+.SteamChartsShell div:hover:where(.SteamChartsShell div):has(> div > img:nth-child(8)):not(.Panel, :has(h1)),
+.SteamChartsShell a:hover:where(.SteamChartsShell a):has(> div > img:nth-child(8)):not(.Panel, :has(h1)) {
 	border-color: color-mix(in srgb, var(--gr-text) 24%, transparent) !important;
 }
-.SteamChartsShell div:has(> img:nth-child(8)) {
+.SteamChartsShell div:where(.SteamChartsShell div):has(> img:nth-child(8)) {
 	display: none !important;
 }
 /* the arrow at their right end */
-.SteamChartsShell div:has(> div > img:nth-child(8)):not(.Panel, :has(h1))::after,
-.SteamChartsShell a:has(> div > img:nth-child(8)):not(.Panel, :has(h1))::after {
+.SteamChartsShell div:where(.SteamChartsShell div):has(> div > img:nth-child(8)):not(.Panel, :has(h1))::after,
+.SteamChartsShell a:where(.SteamChartsShell a):has(> div > img:nth-child(8)):not(.Panel, :has(h1))::after {
 	content: "";
 	position: absolute;
 	right: 18px;
@@ -26836,7 +27214,9 @@ body.checkout .receipt_confirmation_data {
 	transform: rotate(-90deg);
 	pointer-events: none;
 }
-.SteamChartsShell div:has(> div > img:nth-child(8)) > a {
+
+@container style(--gr-has-webkit-29: 1) {
+.SteamChartsShell div > a:not(.gr-0):not(gr-0):not(gr-0) {
 	position: absolute !important;
 	inset: 0 !important;
 	display: block !important;
@@ -26845,8 +27225,10 @@ body.checkout .receipt_confirmation_data {
 	background: none !important;
 	box-shadow: none !important;
 }
-.SteamChartsShell div:has(> div > img:nth-child(8)) > a,
-.SteamChartsShell a:has(> div > img:nth-child(8)) > div:nth-child(2) {
+}
+
+@container style(--gr-has-webkit-29: 1) {
+.SteamChartsShell div > a:not(.gr-0):not(gr-0):not(gr-0) {
 	margin: 0 12px 0 0 !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -26858,11 +27240,31 @@ body.checkout .receipt_confirmation_data {
 	text-transform: none !important;
 	white-space: nowrap;
 }
-.SteamChartsShell a:has(> div > img:nth-child(8)) > div:nth-child(2) {
+}
+@container style(--gr-has-webkit-30: 1) {
+.SteamChartsShell a > div:nth-child(2):not(.gr-0):not(gr-0):not(gr-0) {
+	margin: 0 12px 0 0 !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.4 !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+	white-space: nowrap;
+}
+}
+
+@container style(--gr-has-webkit-30: 1) {
+.SteamChartsShell a > div:nth-child(2):not(.gr-0):not(gr-0):not(gr-0) {
 	flex: none !important;
 	width: auto !important;
 }
-.SteamChartsShell a:has(> div > img:nth-child(8)) > div:nth-child(3) {
+}
+
+@container style(--gr-has-webkit-30: 1) {
+.SteamChartsShell a > div:nth-child(3):not(.gr-0):not(gr-0):not(gr-0) {
 	flex: 1 1 auto !important;
 	width: auto !important;
 	margin: 0 !important;
@@ -26871,6 +27273,7 @@ body.checkout .receipt_confirmation_data {
 	font-size: 14px !important;
 	font-weight: 400 !important;
 	line-height: 1.4 !important;
+}
 }
 
 /* --- More stats --------------------------------------------------------------------- */
@@ -26929,7 +27332,7 @@ body.checkout .receipt_confirmation_data {
 		font-weight: 650 !important;
 		letter-spacing: -0.01em !important;
 	}
-	& div:has(> .recharts-wrapper) {
+	& div:where(& div):has(> .recharts-wrapper) {
 		border: 1px solid var(--gr-border);
 		border-radius: var(--gr-radius-lg);
 		background: var(--gr-surface) !important;
@@ -27051,7 +27454,7 @@ body.checkout .receipt_confirmation_data {
 }
 
 /* prices: no dark box behind them (it showed over the header art) */
-.gr-charts .SteamChartsShell div:has(> .StoreSalePriceWidgetContainer) {
+.gr-charts .SteamChartsShell div:where(.gr-charts .SteamChartsShell div):has(> .StoreSalePriceWidgetContainer) {
 	background: transparent !important;
 }
 .gr-charts .SteamChartsShell .StoreSalePriceWidgetContainer {
@@ -27106,11 +27509,11 @@ body.checkout .receipt_confirmation_data {
 }
 
 /* in your library, on your wishlist: a small dark chip on the picture */
-.SteamChartsShell td a > div:first-child:has(> span > svg) {
+.SteamChartsShell td a > div:first-child:where(.SteamChartsShell td a > div):has(> span > svg) {
 	left: 4px !important;
 	top: 4px !important;
 }
-.SteamChartsShell td a > div:first-child > span:has(> svg) {
+.SteamChartsShell td a > div:first-child > span:where(.SteamChartsShell td a > div:first-child > span):has(> svg) {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
@@ -27132,7 +27535,9 @@ body.checkout .receipt_confirmation_data {
 .SteamChartsShell td.Down > .Focusable {
 	color: #d99a6c !important;
 }
-.SteamChartsShell td :is(.Up, .Down, .Focusable) > span:only-child {
+.SteamChartsShell td .Up > span:only-child,
+.SteamChartsShell td .Down > span:only-child,
+.SteamChartsShell td .Focusable > span:only-child {
 	padding: 3px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
@@ -27180,13 +27585,13 @@ body.checkout .receipt_confirmation_data {
 	padding: 0 !important;
 	background: transparent !important;
 }
-.gr-ch-arrows > div:has(> .gr-ch-arrow) {
+.gr-ch-arrows > div:where(.gr-ch-arrows > div):has(> .gr-ch-arrow) {
 	width: auto !important;
 	margin: 0 !important;
 	padding: 0 !important;
 }
 .gr-ch-arrow,
-.gr-ch-arrows > div:has(> svg.SVGIcon_Calendar) {
+.gr-ch-arrows > div:where(.gr-ch-arrows > div):has(> svg.SVGIcon_Calendar) {
 	box-sizing: border-box;
 	display: grid !important;
 	place-items: center;
@@ -27201,7 +27606,7 @@ body.checkout .receipt_confirmation_data {
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 a.gr-ch-arrow:hover,
-.gr-ch-arrows > div:has(> svg.SVGIcon_Calendar):hover {
+.gr-ch-arrows > div:hover:where(.gr-ch-arrows > div):has(> svg.SVGIcon_Calendar) {
 	background: var(--gr-surface-3) !important;
 }
 /* no next week / month yet */
@@ -27224,7 +27629,7 @@ div.gr-ch-arrow > div {
 .gr-ch-arrows > div:nth-child(2) > .gr-ch-arrow > div {
 	transform: rotate(-90deg);
 }
-.gr-ch-arrows > div:has(> svg.SVGIcon_Calendar) {
+.gr-ch-arrows > div:where(.gr-ch-arrows > div):has(> svg.SVGIcon_Calendar) {
 	margin-left: 6px !important;
 	cursor: pointer;
 }
@@ -27249,7 +27654,7 @@ div.gr-ch-arrow > div {
 	color: var(--gr-text-2) !important;
 }
 /* "For Tue, 17 November 2026 - Tue, 24 November 2026" */
-.gr-ch-arrows > div:not(:has(.gr-ch-arrow)):not(:has(svg)) {
+.gr-ch-arrows > div:where(.gr-ch-arrows > div):not(:has(.gr-ch-arrow)):not(:has(svg)) {
 	margin-left: 10px !important;
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
@@ -27329,7 +27734,7 @@ div.gr-ch-arrow > div {
 	color: var(--gr-text-3) !important;
 	fill: currentColor !important;
 }
-.gr-fb-groups > div > div:has(> a) {
+.gr-fb-groups > div > div:where(.gr-fb-groups > div > div):has(> a) {
 	display: flex !important;
 	align-items: center;
 	height: 26px !important;
@@ -27337,10 +27742,12 @@ div.gr-ch-arrow > div {
 	border-radius: var(--gr-radius-sm) !important;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
-.gr-fb-groups > div > div:has(> a):hover {
+.gr-fb-groups > div > div:hover:where(.gr-fb-groups > div > div):has(> a) {
 	background: var(--gr-hover) !important;
 }
-.gr-fb-groups > div > div:has(> a) > a {
+
+@container style(--gr-has-webkit-31: 1) {
+.gr-fb-groups > div > div > a:not(gr-0) {
 	flex: 1;
 	min-width: 0;
 	padding: 0 !important;
@@ -27348,15 +27755,22 @@ div.gr-ch-arrow > div {
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 }
-.gr-fb-groups > div > div:has(> a):hover > a {
+}
+
+@container style(--gr-has-webkit-32: 1) {
+.gr-fb-groups > div > div:hover > a:not(gr-0) {
 	color: var(--gr-text) !important;
 }
-.gr-fb-groups > div > div:has(> a) > div {
+}
+
+@container style(--gr-has-webkit-31: 1) {
+.gr-fb-groups > div > div > div:not(gr-0) {
 	color: var(--gr-text-3) !important;
 	font-size: 11px !important;
 	font-variant-numeric: tabular-nums;
 }
-.gr-fb-groups > div > div:last-child:not(:first-child):not(:has(a)) {
+}
+.gr-fb-groups > div > div:last-child:not(:first-child):where(.gr-fb-groups > div > div):not(:has(a)) {
 	padding: 4px 6px 0 !important;
 	color: var(--gr-accent) !important;
 	font-size: 12px !important;
@@ -27426,7 +27840,7 @@ div.gr-ch-arrow > div {
 	padding-left: 24px !important;
 	padding-right: 24px !important;
 }
-.gr-ch-bar ~ .SteamChartsShell div:has(> .gr-ch-title) {
+.gr-ch-bar ~ .SteamChartsShell div:where(.gr-ch-bar ~ .SteamChartsShell div):has(> .gr-ch-title) {
 	align-items: flex-start !important;
 	justify-content: flex-start !important;
 	padding-top: 24px !important;
@@ -27562,24 +27976,34 @@ div.gr-ch-arrow > div {
 		letter-spacing: -0.01em !important;
 		text-transform: none !important;
 	}
-	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) > .Panel:nth-child(2) {
+	
+@container style(--gr-has-webkit-33: 1) {
+& > .Panel > .Panel:nth-child(n + 3) > .Panel:nth-child(2):not(.gr-0):not(.gr-0) {
 		display: grid !important;
 		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 		width: 100% !important;
 		gap: 12px !important;
 	}
-	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) > .Panel:nth-child(2) > .Panel {
+}
+	
+@container style(--gr-has-webkit-33: 1) {
+& > .Panel > .Panel:nth-child(n + 3) > .Panel:nth-child(2) > .Panel:not(.gr-0):not(.gr-0) {
 		width: auto !important;
 		background: none !important;
 	}
-	& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) .Panel:has(.ImpressionTrackedElement),
-& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) .ImpressionTrackedElement:not(.gr-0),
-& > .Panel > .Panel:nth-child(n + 3):not(:has(> .Panel:nth-child(5))) :where(.ImpressionTrackedElement > div):not(.gr-0):not(.gr-0) {
+}
+	
+@container style(--gr-has-webkit-34: 1) {
+& > .Panel > .Panel:nth-child(n + 3) .Panel:not(.gr-0):not(.gr-0):where(& > .Panel > .Panel:nth-child(n + 3) .Panel):has(.ImpressionTrackedElement),
+& > .Panel > .Panel:nth-child(n + 3) .ImpressionTrackedElement:not(.gr-0):not(.gr-0):not(.gr-0),
+& > .Panel > .Panel:nth-child(n + 3) :where(.ImpressionTrackedElement > div):not(.gr-0):not(.gr-0):not(.gr-0):not(.gr-0) {
 		height: auto !important;
 		min-height: 0 !important;
 	}
+}
 	/* weekdays */
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(2) > .Panel {
+	@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(2) > .Panel:not(.gr-0):not(.gr-0) {
 		margin: 0 !important;
 		padding: 0 10px 8px !important;
 		border: 0 !important;
@@ -27591,8 +28015,10 @@ div.gr-ch-arrow > div {
 		text-align: left !important;
 		text-transform: none !important;
 	}
+}
 	/* days */
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel {
+	@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 3) > .Panel:not(.gr-0):not(.gr-0) {
 		box-sizing: border-box;
 		min-height: 120px !important;
 		border: 1px solid var(--gr-border) !important;
@@ -27600,7 +28026,10 @@ div.gr-ch-arrow > div {
 		overflow: hidden;
 		background: var(--gr-surface) !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel > .Panel:first-child {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 3) > .Panel > .Panel:first-child:not(.gr-0):not(.gr-0) {
 		padding: 9px 10px 2px !important;
 		background: none !important;
 		color: var(--gr-text-2) !important;
@@ -27610,14 +28039,22 @@ div.gr-ch-arrow > div {
 		letter-spacing: 0 !important;
 		text-transform: none !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel.gr-on {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 3) > .Panel.gr-on:not(.gr-0):not(.gr-0) {
 		border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel.gr-on > .Panel:first-child {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 3) > .Panel.gr-on > .Panel:first-child:not(.gr-0):not(.gr-0) {
 		color: var(--gr-accent) !important;
 	}
+}
 	/* narrow windows: a row is a week, with its name and its days under each other */
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2) {
+	@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2):not(.gr-0):not(.gr-0) {
 		min-height: 0 !important;
 		margin: 0 !important;
 		padding: 0 !important;
@@ -27631,12 +28068,18 @@ div.gr-ch-arrow > div {
 		text-align: left !important;
 		text-transform: none !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2):not(:has(+ .Panel img)) {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2):not(.gr-0):not(.gr-0):where(& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel):not(:has(+ .Panel img)) {
 		margin-bottom: 10px !important;
 		color: var(--gr-text-3) !important;
 		font-weight: 500 !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child:not(.gr-0):not(.gr-0) {
 		min-height: 0 !important;
 		margin: 0 0 20px !important;
 		padding: 0 !important;
@@ -27644,20 +28087,31 @@ div.gr-ch-arrow > div {
 		border-radius: var(--gr-radius-12) !important;
 		background: var(--gr-surface) !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child:not(:has(img)) {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child:not(.gr-0):not(.gr-0):where(& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel):not(:has(img)) {
 		display: none !important;
 	}
+}
 	/* a day: its name on the left, the covers next to it */
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel {
+	@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel:not(.gr-0):not(.gr-0) {
 		flex-direction: row !important;
 		align-items: flex-start !important;
 		gap: 12px !important;
 		padding: 12px !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel + .Panel {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel + .Panel:not(.gr-0):not(.gr-0) {
 		border-top: 1px solid var(--gr-border) !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:first-child {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:first-child:not(.gr-0):not(.gr-0) {
 		flex: 0 0 88px;
 		padding: 0 !important;
 		color: var(--gr-text-2) !important;
@@ -27667,7 +28121,10 @@ div.gr-ch-arrow > div {
 		letter-spacing: 0 !important;
 		text-transform: none !important;
 	}
-	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:last-child {
+}
+	
+@container style(--gr-has-webkit-35: 1) {
+& > .Panel > .Panel > .Panel:nth-child(n + 2) > .Panel:nth-child(2):last-child > .Panel > .Panel:last-child:not(.gr-0):not(.gr-0) {
 		flex: 1;
 		flex-wrap: wrap !important;
 		min-width: 0;
@@ -27675,6 +28132,7 @@ div.gr-ch-arrow > div {
 		background: none !important;
 		overflow: visible !important;
 	}
+}
 }
 
 /* --- Interactive Recommender ------------------------------------------------------- */
@@ -27753,8 +28211,10 @@ div.gr-ch-arrow > div {
 	& > div > div:last-child > div:last-child > div:nth-child(2) > div > div {
 		margin: 0 !important;
 	}
-	& > div > div:last-child > div:last-child > :is(div:nth-child(2), div:nth-child(3)) div,
-& > div > div:last-child > div:last-child > :is(div:nth-child(2), div:nth-child(3)) label {
+	& > div > div:last-child > div:last-child > div:nth-child(2) div,
+& > div > div:last-child > div:last-child > div:nth-child(3) div,
+& > div > div:last-child > div:last-child > div:nth-child(2) label,
+& > div > div:last-child > div:last-child > div:nth-child(3) label {
 		color: var(--gr-text-2) !important;
 		font-size: 12.5px !important;
 		text-transform: none !important;
@@ -27913,7 +28373,9 @@ div.gr-ch-arrow > div {
    84px, photos as large as the window. Here: dark cards, text in our sizes, the
    big photos without color and dimmed. web-recolor.js (hookHardware) tells
    headings from text (data-gr-hw). */
-.gr-p-hardware .SaleSectionCtn:is(.template_media_content, .template_faq, .reservation_widget) > div {
+.gr-p-hardware .SaleSectionCtn.template_media_content > div,
+.gr-p-hardware .SaleSectionCtn.template_faq > div,
+.gr-p-hardware .SaleSectionCtn.reservation_widget > div {
 	box-sizing: border-box !important;
 	row-gap: 24px !important;
 	padding: 36px 40px !important;
@@ -27931,14 +28393,16 @@ div.gr-ch-arrow > div {
 	background: var(--gr-surface) !important;
 	box-shadow: none !important;
 }
-.gr-p-hardware .SaleSectionCtn :is(.template-carousel, .TemplateMediaOverlay) img,
-.gr-p-hardware .SaleSectionCtn :is(.template-carousel, .TemplateMediaOverlay) video {
+.gr-p-hardware .SaleSectionCtn .template-carousel img,
+.gr-p-hardware .SaleSectionCtn .TemplateMediaOverlay img,
+.gr-p-hardware .SaleSectionCtn .template-carousel video,
+.gr-p-hardware .SaleSectionCtn .TemplateMediaOverlay video {
 	filter: grayscale(1) brightness(0.42) !important;
 	mix-blend-mode: normal;
 }
 /* (the filter lifts the photo over the text that comes before it) */
-.gr-p-hardware .template_media_overlay > div > div > div:not(:has(> :is(img, video))),
-.gr-p-hardware .template-carousel .Panel > div > div:not(:has(> :is(img, video))) {
+.gr-p-hardware .template_media_overlay > div > div > div:where(.gr-p-hardware .template_media_overlay > div > div > div):not(:has(> :is(img, video))),
+.gr-p-hardware .template-carousel .Panel > div > div:where(.gr-p-hardware .template-carousel .Panel > div > div):not(:has(> :is(img, video))) {
 	z-index: 1;
 }
 /* pictures and films in the cards: without color until hovered, those on black
@@ -27958,9 +28422,13 @@ div.gr-ch-arrow > div {
 }
 /* line drawings: the devices above a "Buy now" are black, the signs of buttons
    and parts navy (hookHardware), both made for a light field */
-.gr-p-hardware .template_media_content .Panel:has(> div .LinkPill) > div a > img,
 .gr-p-hardware .template_media_content img[data-gr-pic="ink"] {
 	filter: invert(0.92) grayscale(1) !important;
+}
+@container style(--gr-has-webkit-36: 1) {
+.gr-p-hardware .template_media_content .Panel > div a > img:not(.gr-0):not(gr-0) {
+	filter: invert(0.92) grayscale(1) !important;
+}
 }
 .gr-p-hardware .SaleSectionCtn.SaleSectionCtn.expanded {
 	padding-top: 20px !important;
@@ -28006,11 +28474,14 @@ div.gr-ch-arrow > div {
 	text-underline-offset: 3px;
 }
 /* fields inside the fields */
-.gr-p-hardware :is(.template_media_content, .template_faq, .reservation_widget) > div div {
+.gr-p-hardware .template_media_content > div div,
+.gr-p-hardware .template_faq > div div,
+.gr-p-hardware .reservation_widget > div div {
 	background-color: transparent !important;
 	border-color: var(--gr-border) !important;
 }
-.gr-p-hardware :is(.template_media_content, .template_faq) > div div,
+.gr-p-hardware .template_media_content > div div,
+.gr-p-hardware .template_faq > div div,
 .gr-p-hardware .SaleSectionCtn [style*="linear-gradient"] {
 	background-image: none !important;
 }
@@ -28045,7 +28516,10 @@ div.gr-ch-arrow > div {
 }
 /* "Buy now", "Sign up", "Watch the video" */
 .gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) .LinkPill:not(gr-0),
-.gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) button:not([class*="carousel__"], :has(img)) {
+.gr-p-hardware .template_media_content button:where(.gr-p-hardware .template_media_content button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .template_media_overlay button:where(.gr-p-hardware .template_media_overlay button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .template_faq button:where(.gr-p-hardware .template_faq button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .reservation_widget button:where(.gr-p-hardware .reservation_widget button):not([class*="carousel__"], :has(img)) {
 	box-sizing: border-box;
 	height: 36px !important;
 	padding: 0 18px !important;
@@ -28060,7 +28534,10 @@ div.gr-ch-arrow > div {
 	text-decoration: none !important;
 }
 .gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) .LinkPill:not(gr-0):hover,
-.gr-p-hardware :is(.template_media_content, .template_media_overlay, .template_faq, .reservation_widget) button:not([class*="carousel__"], :has(img)):hover {
+.gr-p-hardware .template_media_content button:hover:where(.gr-p-hardware .template_media_content button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .template_media_overlay button:hover:where(.gr-p-hardware .template_media_overlay button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .template_faq button:hover:where(.gr-p-hardware .template_faq button):not([class*="carousel__"], :has(img)),
+.gr-p-hardware .reservation_widget button:hover:where(.gr-p-hardware .reservation_widget button):not([class*="carousel__"], :has(img)) {
 	background: var(--gr-accent-strong) !important;
 }
 .gr-p-hardware .SaleSectionCtn button svg {
@@ -28232,7 +28709,12 @@ div.gr-ch-arrow > div {
 	width: auto !important;
 	height: auto !important;
 }
-.gr-p-remoteplay :is(.rpt_anywhere_how_ctn, .rpt_monsterhunter_ctn, .remoteplay_header_section, .remoteplay_howto_section, .remoteplay_friends_columns, .rpt_chat_container) > * {
+.gr-p-remoteplay .rpt_anywhere_how_ctn > *,
+.gr-p-remoteplay .rpt_monsterhunter_ctn > *,
+.gr-p-remoteplay .remoteplay_header_section > *,
+.gr-p-remoteplay .remoteplay_howto_section > *,
+.gr-p-remoteplay .remoteplay_friends_columns > *,
+.gr-p-remoteplay .rpt_chat_container > * {
 	flex: 1 1 0 !important;
 	width: auto !important;
 	min-width: 0;
@@ -28529,10 +29011,10 @@ div.gr-ch-arrow > div {
 		box-shadow: none !important;
 		text-align: left !important;
 	}
-	& > .Panel > .Panel:first-child div:has(> div) {
+	& > .Panel > .Panel:first-child div:where(& > .Panel > .Panel:first-child div):has(> div) {
 		display: block !important;
 	}
-	& > .Panel > .Panel:first-child div:not(:has(div)) {
+	& > .Panel > .Panel:first-child div:where(& > .Panel > .Panel:first-child div):not(:has(div)) {
 		margin: 4px 0 0 !important;
 		color: var(--gr-text-2) !important;
 		font-size: 14px !important;
@@ -28541,7 +29023,7 @@ div.gr-ch-arrow > div {
 		line-height: 1.5 !important;
 		text-transform: none !important;
 	}
-	& > .Panel > .Panel:first-child > div:first-child div:not(:has(div)):first-child {
+	& > .Panel > .Panel:first-child > div:first-child div:first-child:where(& > .Panel > .Panel:first-child > div:first-child div):not(:has(div)) {
 		margin: 0 !important;
 		color: var(--gr-text) !important;
 		font-size: 28px !important;
@@ -28637,7 +29119,7 @@ div.gr-ch-arrow > div {
 		overflow: hidden;
 	}
 	/* "Winner" */
-	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:last-child > div > div:first-child:not(:has(*)) {
+	& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:last-child > div > div:first-child:where(& #Categories .gr-aw-card > :nth-child(1 of div:not(:empty)) > div:last-child > div > div):not(:has(*)) {
 		top: 10px !important;
 		left: 10px !important;
 		right: auto !important;
@@ -28815,13 +29297,16 @@ div.gr-ch-arrow > div {
 	text-align: left !important;
 	text-transform: none !important;
 }
-.steamawards_page :is(.steamawards_header_title, .steamaward_title) br {
+.steamawards_page .steamawards_header_title br,
+.steamawards_page .steamaward_title br {
 	content: " ";
 }
-.steamawards_page :is(.steamawards_header_title, .steamaward_title) br::after {
+.steamawards_page .steamawards_header_title br::after,
+.steamawards_page .steamaward_title br::after {
 	content: " ";
 }
-.steamawards_page :is(.steamawards_header_title, .steamaward_title) * {
+.steamawards_page .steamawards_header_title *,
+.steamawards_page .steamaward_title * {
 	color: inherit !important;
 	font-size: inherit !important;
 	font-weight: inherit !important;
@@ -29087,7 +29572,7 @@ div.gr-ch-arrow > div {
 		font-family: var(--gr-font) !important;
 	}
 	/* layers without a word in them: glow, covers */
-	& > .Panel > .Panel > div > div:not(:has(.Panel, svg, button, a, span)):not([data-gr-rp="keep"]) {
+	& > .Panel > .Panel > div > div:not([data-gr-rp="keep"]):where(& > .Panel > .Panel > div > div):not(:has(.Panel, svg, button, a, span)) {
 		display: none !important;
 	}
 	/* walls of tilted covers; the art of a game over the whole width */
@@ -29160,8 +29645,10 @@ div.gr-ch-arrow > div {
 	height: auto !important;
 	margin: 0 0 20px !important;
 }
-.steamawards_page :is(.steamaward_header_area, .results_list) div,
-.steamawards_page :is(.steamaward_header_area, .results_list) span {
+.steamawards_page .steamaward_header_area div,
+.steamawards_page .results_list div,
+.steamawards_page .steamaward_header_area span,
+.steamawards_page .results_list span {
 	letter-spacing: 0 !important;
 	text-shadow: none !important;
 }
@@ -29228,46 +29715,80 @@ body.eula_body #main > * {
 body.refund_policy #main_content {
 	padding: 0 0 72px !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) p,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) li,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) div,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) span,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) td,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) small {
+#legal_box:not(#gr-0) p,
+#main #ssa_box p,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) p,
+#legal_box:not(#gr-0) li,
+#main #ssa_box li,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) li,
+#legal_box:not(#gr-0) div,
+#main #ssa_box div,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) div,
+#legal_box:not(#gr-0) span,
+#main #ssa_box span,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) span,
+#legal_box:not(#gr-0) td,
+#main #ssa_box td,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) td,
+#legal_box:not(#gr-0) small,
+#main #ssa_box small,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) small {
 	color: inherit !important;
 	font-family: inherit !important;
 	font-size: inherit !important;
 	line-height: inherit !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) p {
+#legal_box:not(#gr-0) p,
+#main #ssa_box p,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) p {
 	margin: 0 0 14px !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) ul,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) ol {
+#legal_box:not(#gr-0) ul,
+#main #ssa_box ul,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) ul,
+#legal_box:not(#gr-0) ol,
+#main #ssa_box ol,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) ol {
 	margin: 0 0 14px !important;
 	padding: 0 0 0 20px !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) li {
+#legal_box:not(#gr-0) li,
+#main #ssa_box li,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) li {
 	margin: 0 !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) a {
+#legal_box:not(#gr-0) a,
+#main #ssa_box a,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) a {
 	color: var(--gr-text) !important;
 	text-decoration: underline;
 	text-decoration-color: var(--gr-text-3);
 	text-underline-offset: 3px;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) a:hover {
+#legal_box:not(#gr-0) a:hover,
+#main #ssa_box a:hover,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) a:hover {
 	text-decoration-color: currentColor;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) b,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) strong {
+#legal_box:not(#gr-0) b,
+#main #ssa_box b,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) b,
+#legal_box:not(#gr-0) strong,
+#main #ssa_box strong,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) strong {
 	color: var(--gr-text) !important;
 	font-weight: 600 !important;
 }
 /* headings; what Valve calls h2 here is a paragraph's title */
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) h1,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) h2,
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) h3 {
+#legal_box:not(#gr-0) h1,
+#main #ssa_box h1,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) h1,
+#legal_box:not(#gr-0) h2,
+#main #ssa_box h2,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) h2,
+#legal_box:not(#gr-0) h3,
+#main #ssa_box h3,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) h3 {
 	margin: 28px 0 6px !important;
 	padding: 0 !important;
 	color: var(--gr-text) !important;
@@ -29278,19 +29799,25 @@ body.refund_policy #main_content {
 	line-height: 1.45 !important;
 	text-transform: none !important;
 }
-:is(#legal_box, #main #ssa_box, body.refund_policy #main_content) h1 {
+#legal_box:not(#gr-0) h1,
+#main #ssa_box h1,
+:where(body.refund_policy #main_content):not(#gr-0):not(#gr-0) h1 {
 	margin-top: 36px !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-:is(#legal_box, #ssa_body) > h1:first-child,
-:is(#legal_box, #ssa_body) > h2:first-child,
-:is(#legal_box, #ssa_body) > h3:first-child {
+#legal_box > h1:first-child,
+#ssa_body > h1:first-child,
+#legal_box > h2:first-child,
+#ssa_body > h2:first-child,
+#legal_box > h3:first-child,
+#ssa_body > h3:first-child {
 	margin-top: 0 !important;
 }
 /* (Valve puts a line break after some headings, which doubles the gap) */
-:is(#legal_box, #ssa_body) h2 + br {
+#legal_box h2 + br,
+#ssa_body h2 + br {
 	display: none;
 }
 /* the arrow back up in the agreement */
@@ -29387,7 +29914,10 @@ body.eula_body .block {
 }
 
 /* --- Lists of choice on the older pages --------------------------------------------------------- */
-:is(#eula_language_select, #substats_sort, #hws_main, #account_form_box) select {
+#eula_language_select select,
+#substats_sort select,
+#hws_main select,
+#account_form_box select {
 	height: 32px !important;
 	padding: 0 10px !important;
 	border: 1px solid var(--gr-border) !important;
@@ -29666,7 +30196,9 @@ body.eula_body .block {
 		background: none !important;
 		color: var(--gr-text-2) !important;
 	}
-	& :is(.substats_row, .stats_row, .stats_row_on) > div {
+	& .substats_row > div,
+& .stats_row > div,
+& .stats_row_on > div {
 		color: var(--gr-text-2) !important;
 		font-size: 12.5px !important;
 		font-variant-numeric: tabular-nums;
@@ -29921,7 +30453,7 @@ body.eula_body .block {
 		margin: 0 !important;
 	}
 	& .feature a,
-	& .feature:not(:has(a)) {
+& .feature:where(& .feature):not(:has(a)) {
 		display: flex !important;
 		gap: 14px;
 		box-sizing: border-box;
@@ -30712,7 +31244,7 @@ body.eula_body .block {
 .store_tooltip strong,
 .gr-tip b,
 .gr-tip strong,
-.gr-tip span:not(:has(*)),
+.gr-tip span:where(.gr-tip span):not(:has(*)),
 #review_histogram_tooltip .positive,
 #review_histogram_tooltip .negative {
 	color: var(--gr-text) !important;
@@ -30794,12 +31326,12 @@ body.eula_body .block {
 	line-height: 1.45 !important;
 }
 /* fields in dialogs: one frame, not two */
-.newmodal .gray_bevel:has(> :is(input, textarea)) {
+.newmodal .gray_bevel:where(.newmodal .gray_bevel):has(> :is(input, textarea)) {
 	display: flow-root !important;
 	height: auto !important;
 	overflow: visible !important;
 }
-.newmodal .gray_bevel:has(> :is(input, textarea)),
+.newmodal .gray_bevel:where(.newmodal .gray_bevel):has(> :is(input, textarea)),
 .newmodal .app_embed_dialog_description {
 	box-sizing: border-box;
 	padding: 0 !important;
@@ -30877,21 +31409,31 @@ body.eula_body .block {
 	font-weight: 600 !important;
 }
 /* "User reviews: language breakdown": three times a title, a line and a box */
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) {
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(odd):not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	margin-top: 20px !important;
 }
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div {
+}
+
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(odd) > div:not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	color: var(--gr-text-2) !important;
 	font-size: 13px !important;
 	font-weight: 400 !important;
 }
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div:first-child {
+}
+
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(odd) > div:first-child:not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	align-items: center;
 	color: var(--gr-text) !important;
 	font-size: 15px !important;
 	font-weight: 600 !important;
 }
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(odd) > div:first-child > div {
+}
+
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(odd) > div:first-child > div:not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	padding: 1px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-surface-3) !important;
@@ -30899,16 +31441,23 @@ body.eula_body .block {
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
 }
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(even) {
+}
+
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(even):not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	padding: 12px 14px !important;
 	border: 1px solid var(--gr-border);
 	border-radius: var(--gr-radius) !important;
 	background: var(--gr-surface-2) !important;
 }
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(even) :is(.tool-tip-source > span),
-.DialogBodyText > div:has(> p + p + div + div) > div:nth-of-type(even) button:not(.gr-0) {
+}
+
+@container style(--gr-has-webkit-37: 1) {
+.DialogBodyText > div > div:nth-of-type(even) :is(.tool-tip-source > span):not(gr-0):not(gr-0):not(gr-0):not(gr-0),
+.DialogBodyText > div > div:nth-of-type(even) button:not(.gr-0):not(gr-0):not(gr-0):not(gr-0):not(gr-0) {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-surface-3) !important;
+}
 }
 
 /* --- Rare light boxes ------------------------------------------------------------------------- */
@@ -30972,7 +31521,9 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) {
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent))::backdrop {
 	background: rgba(0, 0, 0, 0.55);
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) > div {
+
+@container style(--gr-has-webkit-38: 1) {
+dialog[open] > div:not(.gr-0) {
 	opacity: 1 !important;
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
@@ -30980,19 +31531,27 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) > div {
 	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
 	overflow: hidden;
 }
+}
 /* (a thin line from cyan to blue along the top) */
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) > div::before {
+@container style(--gr-has-webkit-38: 1) {
+dialog[open] > div:not(.gr-0)::before {
 	display: none !important;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) .Panel > div:first-child:not(:has(*)):has(+ button) {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] .Panel > div:first-child:not(.gr-0):where(dialog[open] .Panel > div):not(:has(*)):has(+ button) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
 	font-weight: 650 !important;
 	letter-spacing: -0.01em !important;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input[type="text"],
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:not([type]) {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] input[type="text"]:not(.gr-0),
+dialog[open] input:not([type]):not(.gr-0) {
 	box-sizing: border-box;
 	height: 36px !important;
 	padding: 0 12px !important;
@@ -31003,19 +31562,31 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:not([type]) {
 	font-family: var(--gr-font) !important;
 	font-size: 13px !important;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) input:focus {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] input:focus:not(.gr-0) {
 	border-color: var(--gr-accent) !important;
 	outline: none !important;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] button:not(.gr-0) {
 	border-color: var(--gr-border) !important;
 	border-radius: var(--gr-radius-pill) !important;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button:has(> span) {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] button:not(.gr-0):where(dialog[open] button):has(> span) {
 	border-radius: var(--gr-radius-8) !important;
 	overflow: hidden;
 }
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button > span:not([class]) {
+}
+
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] button > span:not([class]):not(.gr-0) {
 	border-radius: var(--gr-radius-8) !important;
 	background-color: var(--gr-surface-3) !important;
 	background-image: none !important;
@@ -31025,10 +31596,13 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button > span:not([cla
 	font-weight: 600 !important;
 	text-shadow: none !important;
 }
+}
 /* ("Done" at the end of the dialog) */
-dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > button:last-child > span:not([class]) {
+@container style(--gr-has-webkit-39: 1) {
+dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 	background-color: var(--gr-accent) !important;
 	color: var(--gr-bg) !important;
+}
 }
 
 /* Millennium plugins (and browser extensions that run through Extendium) on store and
@@ -32368,7 +32942,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 	letter-spacing: 0 !important;
 }
 /* "Native Linux" */
-#protondb-badge > div > div:first-child > span:not(:first-child, :has(> span)) {
+#protondb-badge > div > div:first-child > span:where(#protondb-badge > div > div:first-child > span):not(:first-child, :has(> span)) {
 	padding: 3px 9px !important;
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill, 999px) !important;
@@ -32379,7 +32953,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 	line-height: 16px;
 }
 /* 78% and its bar, which keeps the color of the tier */
-#protondb-badge > div > div:first-child > span:has(> span):not(:first-child) {
+#protondb-badge > div > div:first-child > span:not(:first-child):where(#protondb-badge > div > div:first-child > span):has(> span) {
 	gap: 10px !important;
 }
 #protondb-badge > div > div:first-child > span:not(:first-child) > span:first-child {
@@ -32427,7 +33001,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 }
 
 /* reports, confidence, age ... */
-#protondb-badge > div > div:has(> span > b) {
+#protondb-badge > div > div:where(#protondb-badge > div > div):has(> span > b) {
 	gap: 2px 18px !important;
 	color: var(--gr-text-3) !important;
 	font-size: 12.5px !important;
@@ -32467,7 +33041,7 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 	padding: 10px 0 0 !important;
 }
 /* "Multiplayer will not run": like Graphite's notices above the buy cards, in red */
-#protondb-badge > div:nth-child(2) > div:last-child:not(:first-child, :empty, :has(b)) {
+#protondb-badge > div:nth-child(2) > div:last-child:where(#protondb-badge > div:nth-child(2) > div):not(:first-child, :empty, :has(b)) {
 	gap: 10px !important;
 	padding: 10px 14px !important;
 	border: 1px solid color-mix(in srgb, #ec7a7e 35%, transparent) !important;
@@ -32478,8 +33052,11 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 	font-weight: 400 !important;
 	line-height: 1.45;
 }
-#protondb-badge > div:nth-child(2) > div:last-child:not(:first-child, :empty, :has(b)) > span:first-child {
+
+@container style(--gr-has-webkit-40: 1) {
+#protondb-badge > div:nth-child(2) > div:last-child > span:first-child:not(.gr-0) {
 	color: #ec7a7e !important;
+}
 }
 
 /* no reports, no answer: a line of text */
@@ -33102,14 +33679,14 @@ a.steamdb_prices:hover {
 	color: var(--gr-text);
 }
 /* folded: the card has no second half to close it */
-.queue_and_playtime .game_area_already_owned:has(~ .game_area_play_stats[hidden]) {
+.queue_and_playtime .game_area_already_owned:where(.queue_and_playtime .game_area_already_owned):has(~ .game_area_play_stats[hidden]) {
 	padding-bottom: 18px !important;
 	border-bottom: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-lg) !important;
 }
 
 /* Packages and bundles: "View on SteamDB" is a single button in a card of its own */
-.game_meta_data .block:has(> a.action_btn[href^="https://steamdb.info/"]:only-child) {
+.game_meta_data .block:where(.game_meta_data .block):has(> a.action_btn[href^="https://steamdb.info/"]:only-child) {
 	padding: 0 !important;
 	border: 0 !important;
 	background: none !important;
@@ -33467,7 +34044,8 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 .steamdb_done_button:focus:not(:hover, :focus-visible) {
 	color: var(--gr-text-3);
 }
-:is(.steamdb_fold_button, .steamdb_done_button) > svg {
+.steamdb_fold_button > svg,
+.steamdb_done_button > svg {
 	width: 18px;
 	height: 18px;
 }
@@ -33913,10 +34491,13 @@ button:has(+ #as-menu) {
 button:has(+ #as-menu):hover {
 	color: var(--gr-text) !important;
 }
-button:has(+ #as-menu) > .failed {
+
+@container style(--gr-has-webkit-41: 1) {
+button > .failed:not(#gr-0) {
 	border-radius: var(--gr-radius-sm) !important;
 	background: color-mix(in srgb, var(--as-error) 16%, transparent) !important;
 	color: var(--as-error);
+}
 }
 /* connected with IsThereAnyDeal */
 .asi > .asi__logo {
@@ -34129,7 +34710,7 @@ h2.gradientbg.es_external_icon {
 }
 
 /* a note of one's own, under "wishlist, follow, ignore" */
-.queue_overflow_ctn .container:has(> .label) {
+.queue_overflow_ctn .container:where(.queue_overflow_ctn .container):has(> .label) {
 	align-items: baseline;
 	gap: 14px !important;
 	margin-top: 8px;
@@ -34165,7 +34746,7 @@ h2.gradientbg.es_external_icon {
 	color: var(--gr-accent);
 }
 /* (nothing noted yet: only the link, without a box) */
-.queue_overflow_ctn .container:has(> .label:only-child) {
+.queue_overflow_ctn .container:where(.queue_overflow_ctn .container):has(> .label:only-child) {
 	margin-top: 4px;
 	padding: 4px 0 !important;
 	border: 0 !important;
@@ -34352,7 +34933,8 @@ h2.gradientbg.es_external_icon {
 /* --- Right column --------------------------------------------------------------------------------------------------------- */
 /* links to other sites: rows like "Visit the website" below, not blue bars */
 .block_content_inner > a[class*="svelte-"],
-:is(.game_details, .game_meta_data) > a[class*="svelte-"] {
+.game_details > a[class*="svelte-"],
+.game_meta_data > a[class*="svelte-"] {
 	box-sizing: border-box;
 	gap: 10px !important;
 	height: 32px;
@@ -34367,12 +34949,14 @@ h2.gradientbg.es_external_icon {
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
 .block_content_inner > a[class*="svelte-"]:hover,
-:is(.game_details, .game_meta_data) > a[class*="svelte-"]:hover {
+.game_details > a[class*="svelte-"]:hover,
+.game_meta_data > a[class*="svelte-"]:hover {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
 .block_content_inner > a[class*="svelte-"]::after,
-:is(.game_details, .game_meta_data) > a[class*="svelte-"]::after {
+.game_details > a[class*="svelte-"]::after,
+.game_meta_data > a[class*="svelte-"]::after {
 	content: "";
 	flex: none;
 	width: 11px;
@@ -34383,7 +34967,8 @@ h2.gradientbg.es_external_icon {
 	-webkit-mask: var(--as-icon-link) center / contain no-repeat;
 }
 .block_content_inner > a > img[class*="svelte-"],
-:is(.itad_ico, .steamdb_ico) > i[class*="svelte-"] {
+.itad_ico > i[class*="svelte-"],
+.steamdb_ico > i[class*="svelte-"] {
 	flex: none;
 	filter: grayscale(1) brightness(1.25) !important;
 	opacity: 0.8;
@@ -34403,7 +34988,7 @@ h2.gradientbg.es_external_icon {
 	border-radius: var(--gr-radius-lg) !important;
 	background: var(--gr-surface) !important;
 }
-:is(.game_details, .game_meta_data) > .itad_ico:has(+ .steamdb_ico) {
+:is(.game_details, .game_meta_data) > .itad_ico:where(:is(.game_details, .game_meta_data) > .itad_ico):has(+ .steamdb_ico) {
 	margin: 0 !important;
 	border-bottom-width: 0 !important;
 	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0 !important;
@@ -34899,7 +35484,7 @@ h2.gradientbg.es_external_icon {
 }
 
 /* --- Dialogs ----------------------------------------------------------------------------------------------------------------------------- */
-.container > .bg:has(+ .modal) {
+.container > .bg:where(.container > .bg):has(+ .modal) {
 	background: var(--gr-scrim) !important;
 	opacity: 1 !important;
 }
@@ -34992,7 +35577,7 @@ h2.gradientbg.es_external_icon {
 	line-height: 34px !important;
 }
 /* a note */
-.bg + .modal > .content > div:has(> textarea) {
+.bg + .modal > .content > div:where(.bg + .modal > .content > div):has(> textarea) {
 	padding: 0 !important;
 	border: 0 !important;
 	background: none !important;
@@ -35039,14 +35624,14 @@ h2.gradientbg.es_external_icon {
 	color: var(--gr-accent) !important;
 }
 /* what runs, what does not */
-.bg + .modal > .content > ul > li:has(> .status) {
+.bg + .modal > .content > ul > li:where(.bg + .modal > .content > ul > li):has(> .status) {
 	gap: 10px !important;
 	margin: 0 !important;
 	padding: 7px 0 !important;
 	border-radius: 0 !important;
 	background: none !important;
 }
-.bg + .modal > .content > ul > li + li:has(> .status) {
+.bg + .modal > .content > ul > li + li:where(.bg + .modal > .content > ul > li + li):has(> .status) {
 	border-top: 1px solid var(--gr-border);
 }
 .bg + .modal .content li > .status {
@@ -35066,7 +35651,7 @@ h2.gradientbg.es_external_icon {
 	color: var(--gr-text-3) !important;
 }
 /* wishlist: numbers */
-.bg + .modal > .content > ul:has(> li > .label) {
+.bg + .modal > .content > ul:where(.bg + .modal > .content > ul):has(> li > .label) {
 	width: auto !important;
 	justify-content: flex-start !important;
 	align-items: start !important;
@@ -35075,7 +35660,7 @@ h2.gradientbg.es_external_icon {
 	padding: 0;
 	text-align: start !important;
 }
-.bg + .modal > .content > ul > li:has(> .label, > button > .label),
+.bg + .modal > .content > ul > li:where(.bg + .modal > .content > ul > li):has(> .label, > button > .label),
 .bg + .modal > .content > ul > li > button {
 	padding: 0;
 	color: var(--gr-text) !important;
@@ -35104,7 +35689,7 @@ h2.gradientbg.es_external_icon {
 	border-color: var(--gr-text-3) !important;
 	color: var(--gr-text) !important;
 }
-.as_wexport_buttons > label:has(input:checked) {
+.as_wexport_buttons > label:where(.as_wexport_buttons > label):has(input:checked) {
 	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
 	background: var(--gr-accent-soft);
 	color: var(--gr-accent) !important;
@@ -35230,7 +35815,7 @@ h2.gradientbg.es_external_icon {
 	font-weight: 400;
 }
 /* "Background Override" at the bottom, while a background is tried on */
-body > div[class*="svelte-"]:has(> button) {
+body > div[class*="svelte-"]:where(body > div):has(> button) {
 	box-sizing: border-box;
 	padding: 10px 10px 10px 18px !important;
 	border: 1px solid var(--gr-border);
@@ -35250,10 +35835,10 @@ body > div > button[class*="svelte-"] {
 	font-weight: 600;
 }
 /* "SteamID": a list to copy from */
-.bg + .modal > .content > ul:has(.as-copy-id) {
+.bg + .modal > .content > ul:where(.bg + .modal > .content > ul):has(.as-copy-id) {
 	margin: 0 -8px !important;
 }
-.bg + .modal > .content > ul > li > button:has(.as-copy-id) {
+.bg + .modal > .content > ul > li > button:where(.bg + .modal > .content > ul > li > button):has(.as-copy-id) {
 	box-sizing: border-box;
 	align-items: center !important;
 	min-height: 32px;
@@ -35267,7 +35852,7 @@ body > div > button[class*="svelte-"] {
 	letter-spacing: 0 !important;
 	line-height: 1.4 !important;
 }
-.bg + .modal > .content > ul > li > button:has(.as-copy-id):hover {
+.bg + .modal > .content > ul > li > button:hover:where(.bg + .modal > .content > ul > li > button):has(.as-copy-id) {
 	background: var(--gr-hover) !important;
 }
 .bg + .modal > .content > ul > li > button img {
@@ -35803,7 +36388,8 @@ body > div > button[class*="svelte-"] {
 	filter: grayscale(1) brightness(1.25);
 	opacity: 0.8;
 }
-.apphub_OtherSiteInfo > :is(.itad_ico, .steamdb_ico):hover i[class*="svelte-"] {
+.apphub_OtherSiteInfo > .itad_ico:hover i[class*="svelte-"],
+.apphub_OtherSiteInfo > .steamdb_ico:hover i[class*="svelte-"] {
 	filter: invert(1);
 }
 .apphub_OtherSiteInfo > button img {
@@ -35827,3 +36413,80 @@ body > div > button[class*="svelte-"] {
 	letter-spacing: 0.03em;
 	line-height: 20px !important;
 }
+.search_page .page_content:where(.search_page .page_content):not(:has(h2.pageheader.full)) { --gr-has-webkit-1: 1 }
+#additional_search_options .tab_filter_control_row.checked:where(#additional_search_options .tab_filter_control_row.checked):has(.tab_filter_control_not.checked) { --gr-has-webkit-2: 1 }
+.two_column.right .Panel { --gr-has-webkit-3: 0 }
+.two_column.right .Panel:where(.two_column.right .Panel):has(> .ActiveTab) { --gr-has-webkit-3: 1 }
+.gr-acc-family .Panel div { --gr-has-webkit-4: 0 }
+.gr-acc-family .Panel div:where(.gr-acc-family .Panel div):has(.avatarHolder) { --gr-has-webkit-4: 1 }
+.gr-p-account-authorizeddevices .account_settings_container > div { --gr-has-webkit-5: 0 }
+.gr-p-account-authorizeddevices .account_settings_container > div:where(.gr-p-account-authorizeddevices .account_settings_container > div):has(> div > img) { --gr-has-webkit-5: 1 }
+.gr-p-account-authorizeddevices .Panel.Focusable:where(.gr-p-account-authorizeddevices .Panel.Focusable):has(> svg) { --gr-has-webkit-6: 1 }
+.gr-wishlist .gr-wl-toolbar > div > .Panel:where(.gr-wishlist .gr-wl-toolbar > div > .Panel):has(form) { --gr-has-webkit-7: 1 }
+.gr-newshub .gr-nh-top > div > div { --gr-has-webkit-8: 0 }
+.gr-newshub .gr-nh-top > div > div:where(.gr-newshub .gr-nh-top > div > div):has(img) { --gr-has-webkit-8: 1 }
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div { --gr-has-webkit-9: 0 }
+.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div:where(.gr-p-news #responsive_page_template_content .EventDetail > div:nth-child(2) > div > div):not(:has(img, .CapsuleImageCtn)) { --gr-has-webkit-9: 1 }
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div { --gr-has-webkit-10: 0 }
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:where(.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div):has(img) { --gr-has-webkit-10: 1 }
+.SaleSectionLabelCtn div.Focusable { --gr-has-webkit-11: 0 }
+.SaleSectionLabelCtn div.Focusable:where(.SaleSectionLabelCtn div.Focusable):has(> a:only-child) { --gr-has-webkit-11: 1 }
+.StoreSaleWidgetOuterContainer div { --gr-has-webkit-12: 0 }
+.StoreSaleWidgetOuterContainer div:where(.StoreSaleWidgetOuterContainer div):has(> .StoreSalePriceWidgetContainer) { --gr-has-webkit-12: 1 }
+.dlc_for_you .ImpressionTrackedElement:where(.dlc_for_you .ImpressionTrackedElement):not(:has(.CapsuleBottomBar)) { --gr-has-webkit-13: 1 }
+.ModalPosition:has(.gr-award) { --gr-has-webkit-14: 1 }
+.queue_menu_flyout_content div { --gr-has-webkit-15: 0 }
+.queue_menu_flyout_content div:where(.queue_menu_flyout_content div):has(> button .SVGIcon_Plus) { --gr-has-webkit-15: 1 }
+.queue_menu_flyout_content div { --gr-has-webkit-16: 0 }
+.queue_menu_flyout_content div:where(.queue_menu_flyout_content div):has(> button:not(:has(svg))) { --gr-has-webkit-16: 1 }
+.queue_menu_flyout_content button:where(.queue_menu_flyout_content button):has(.SVGIcon_Plus) { --gr-has-webkit-17: 1 }
+.queue_menu_flyout_content button:where(.queue_menu_flyout_content button):not(:has(svg)) { --gr-has-webkit-18: 1 }
+:where(.gr-p-app) .block { --gr-has-webkit-19: 0 }
+:where(.gr-p-app) .block:where(:where(.gr-p-app) .block):has(> .ratings_title) { --gr-has-webkit-19: 1 }
+:where(.gr-p-app) .block:where(:where(.gr-p-app) .block):has(> .ratings_title) { --gr-has-webkit-20: 1 }
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:first-child { --gr-has-webkit-21: 0 }
+@container style(--gr-has-webkit-19: 1) {
+:where(.gr-p-app) .block > div:not(.ratings_title) > div > div:first-child:not(.gr-0):where(:where(.gr-p-app) .block > div:not(.ratings_title) > div > div):not(:has(img)) { --gr-has-webkit-21: 1 }
+}
+#steam_awards_app_banner a > div > div { --gr-has-webkit-22: 0 }
+#steam_awards_app_banner a > div > div:where(#steam_awards_app_banner a > div > div):has(> div) { --gr-has-webkit-22: 1 }
+.embeddable_ctn_trgt > div { --gr-has-webkit-23: 0 }
+.embeddable_ctn_trgt > div:where(.embeddable_ctn_trgt > div):not(:has(.video_placeholder_trgt), .viewer_bar) { --gr-has-webkit-23: 1 }
+.gr-help .DLCLineItemRow { --gr-has-webkit-24: 0 }
+.gr-help .DLCLineItemRow:where(.gr-help .DLCLineItemRow):has(+ .DLCLineItemRow) { --gr-has-webkit-24: 1 }
+.SteamChartsShell .Panel > div > a { --gr-has-webkit-25: 0 }
+@container style(--gr-has-webkit-42: 1) {
+.SteamChartsShell .Panel > div > a:not(gr-0):where(.SteamChartsShell .Panel > div > a):has(> div > img) { --gr-has-webkit-25: 1 }
+}
+.SteamChartsShell .Panel > div { --gr-has-webkit-26: 0 }
+.SteamChartsShell .Panel > div:where(.SteamChartsShell .Panel > div):has(> div > h1) { --gr-has-webkit-26: 1 }
+.SteamChartsShell .Panel > div { --gr-has-webkit-27: 0 }
+.SteamChartsShell .Panel > div:where(.SteamChartsShell .Panel > div):has(> .gr-ch-arrows) { --gr-has-webkit-27: 1 }
+.gr-ch-card > div { --gr-has-webkit-28: 0 }
+.gr-ch-card > div:where(.gr-ch-card > div):not(:has(a, svg)) { --gr-has-webkit-28: 1 }
+.SteamChartsShell div { --gr-has-webkit-29: 0 }
+.SteamChartsShell div:where(.SteamChartsShell div):has(> div > img:nth-child(8)) { --gr-has-webkit-29: 1 }
+.SteamChartsShell a { --gr-has-webkit-30: 0 }
+.SteamChartsShell a:where(.SteamChartsShell a):has(> div > img:nth-child(8)) { --gr-has-webkit-30: 1 }
+.gr-fb-groups > div > div { --gr-has-webkit-31: 0 }
+.gr-fb-groups > div > div:where(.gr-fb-groups > div > div):has(> a) { --gr-has-webkit-31: 1 }
+.gr-fb-groups > div > div:hover { --gr-has-webkit-32: 0 }
+.gr-fb-groups > div > div:hover:where(.gr-fb-groups > div > div):has(> a) { --gr-has-webkit-32: 1 }
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel:nth-child(n + 3) { --gr-has-webkit-33: 0 }
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel:nth-child(n + 3):where(.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel):not(:has(> .Panel:nth-child(5))) { --gr-has-webkit-33: 1 }
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel:nth-child(n + 3):where(.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel):not(:has(> .Panel:nth-child(5))) { --gr-has-webkit-34: 1 }
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel { --gr-has-webkit-35: 0 }
+.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel:where(.gr-p-personalcalendar #StoreTemplate section .noOpinionatedGlobalStyles > div > div > .Panel > .Panel > .Panel):has(> .Panel:nth-child(5)) { --gr-has-webkit-35: 1 }
+.gr-p-hardware .template_media_content .Panel { --gr-has-webkit-36: 0 }
+.gr-p-hardware .template_media_content .Panel:where(.gr-p-hardware .template_media_content .Panel):has(> div .LinkPill) { --gr-has-webkit-36: 1 }
+.DialogBodyText > div { --gr-has-webkit-37: 0 }
+.DialogBodyText > div:where(.DialogBodyText > div):has(> p + p + div + div) { --gr-has-webkit-37: 1 }
+dialog[open] { --gr-has-webkit-38: 0 }
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) { --gr-has-webkit-38: 1 }
+dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) { --gr-has-webkit-39: 1 }
+#protondb-badge > div:nth-child(2) > div:last-child { --gr-has-webkit-40: 0 }
+#protondb-badge > div:nth-child(2) > div:last-child:where(#protondb-badge > div:nth-child(2) > div):not(:first-child, :empty, :has(b)) { --gr-has-webkit-40: 1 }
+button { --gr-has-webkit-41: 0 }
+button:has(+ #as-menu) { --gr-has-webkit-41: 1 }
+.SteamChartsShell .Panel > div { --gr-has-webkit-42: 0 }
+.SteamChartsShell .Panel > div:where(.SteamChartsShell .Panel > div):has(h1) { --gr-has-webkit-42: 1 }

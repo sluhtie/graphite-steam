@@ -46,11 +46,14 @@
 	padding-right: 14px !important;
 	box-shadow: 30px 0 22px -4px var(--gr-bg);
 }
-._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) > ._2UyOBeiSdBayaFdRa39N2O:not(:first-child) {
+
+@container style(--gr-has-nav-clean-1: 1) {
+._1Ky59qmywxOUtNcI1cgmkX > ._2UyOBeiSdBayaFdRa39N2O:not(:first-child):not(.gr-0) {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
 	transition: opacity 140ms var(--gr-ease), visibility 0s, color var(--gr-fast) var(--gr-ease);
+}
 }
 
 /* logo only, no "Steam" label */
@@ -78,7 +81,7 @@
 
 /* --- Tabs --------------------------------------------------------------------- */
 /* the profile tab is the one whose button wraps the persona name in a span */
-._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD:has(> ._19axKcqYRuaJ8vdYKYmtTQ > span) {
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD:where(._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD):has(> ._19axKcqYRuaJ8vdYKYmtTQ > span) {
 	display: none !important;
 }
 /* no dropdowns open any more, so no "open" highlight either */
@@ -178,6 +181,8 @@
 /* (Steam only lists "Change Account" on a computer it remembers: the second row is
    "Sign Out" only if another one follows before the line) */
 .Steam_Root_Menu .contextMenuContents > .MenuItem:first-child,
-.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(2):not(:has(+ hr)) {
+.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(2):where(.Steam_Root_Menu .contextMenuContents > .MenuItem):not(:has(+ hr)) {
 	display: none !important;
 }
+._1Ky59qmywxOUtNcI1cgmkX { --gr-has-nav-clean-1: 0 }
+._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) { --gr-has-nav-clean-1: 1 }

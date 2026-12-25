@@ -558,7 +558,8 @@
 	font-weight: 400 !important;
 }
 /* the lists behind each of them ("Everywhere", "Never" ...) */
-.gr-acc-main .gr-acc-group > .Panel > div:last-child :is(.DialogDropDown, button, [role="button"], div:has(> div > svg)) {
+.gr-acc-main .gr-acc-group > .Panel > div:last-child :is(.DialogDropDown, button, [role="button"]),
+.gr-acc-main .gr-acc-group > .Panel > div:last-child div:has(> div > svg) {
 	border: 1px solid var(--gr-border) !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-2) !important;

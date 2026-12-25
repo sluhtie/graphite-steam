@@ -15,10 +15,22 @@
 }
 /* The plugin Extendium puts its extensions into it. Clean and Graphite 2.0 move them to the
    title bar (nav.js, which also sets .gr-nav); with Classic a row with only them stays. */
-:root:not(.gr-nav) ._26Gmfe09NRsnF7eprTZYdY:has(> .extensions-bar-container),
-:root:not(.gr-nav) .UkR3sY319PuaUNuUWks2K:has(> .extensions-bar-container) {
+:root:not(.gr-nav) ._26Gmfe09NRsnF7eprTZYdY:where(:root:not(.gr-nav) ._26Gmfe09NRsnF7eprTZYdY):has(> .extensions-bar-container),
+:root:not(.gr-nav) .UkR3sY319PuaUNuUWks2K:where(:root:not(.gr-nav) .UkR3sY319PuaUNuUWks2K):has(> .extensions-bar-container) {
 	display: flex !important;
 }
-:root:not(.gr-nav, .steam-browser-history, .browser_history) :is(._26Gmfe09NRsnF7eprTZYdY,.UkR3sY319PuaUNuUWks2K):has(> .extensions-bar-container) > :not(.extensions-bar-container) {
+
+@container style(--gr-has-hide-url-bar-1: 1) {
+:root:not(.gr-nav, .steam-browser-history, .browser_history) ._26Gmfe09NRsnF7eprTZYdY > :not(.extensions-bar-container):not(.gr-0) {
 	display: none !important;
 }
+}
+@container style(--gr-has-hide-url-bar-2: 1) {
+:root:not(.gr-nav, .steam-browser-history, .browser_history) .UkR3sY319PuaUNuUWks2K > :not(.extensions-bar-container):not(.gr-0) {
+	display: none !important;
+}
+}
+:root:not(.gr-nav, .steam-browser-history, .browser_history) ._26Gmfe09NRsnF7eprTZYdY { --gr-has-hide-url-bar-1: 0 }
+:root:not(.gr-nav, .steam-browser-history, .browser_history) ._26Gmfe09NRsnF7eprTZYdY:where(:root:not(.gr-nav, .steam-browser-history, .browser_history) ._26Gmfe09NRsnF7eprTZYdY):has(> .extensions-bar-container) { --gr-has-hide-url-bar-1: 1 }
+:root:not(.gr-nav, .steam-browser-history, .browser_history) .UkR3sY319PuaUNuUWks2K { --gr-has-hide-url-bar-2: 0 }
+:root:not(.gr-nav, .steam-browser-history, .browser_history) .UkR3sY319PuaUNuUWks2K:where(:root:not(.gr-nav, .steam-browser-history, .browser_history) .UkR3sY319PuaUNuUWks2K):has(> .extensions-bar-container) { --gr-has-hide-url-bar-2: 1 }

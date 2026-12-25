@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { unfold } from './unfold.mjs';
+import { late, unfold, unfoldSheet } from './unfold.mjs';
 
 /*
  * :has() in the CSS for Steam's web pages.
@@ -110,7 +110,8 @@ test('no "[style...] > div" or "[class...] *"', () => {
 const client = ['main', 'dialogs', 'friends', 'menus', 'toasts', 'options/shell', 'options/nav-clean', 'options/hide-url-bar'].flatMap(f => [...new Set(selectors(bare(read(`build/${f}.css`))))]);
 
 test('client: ":has()" on a bare tag stands behind a class', () => {
-  // one on <html> doesn't count, it is above everything. (A dialog has only one <form>.)
+  // (tools/unfold.mjs has the browser look for that class first.) One on <html> doesn't count, it is
+  // above everything. (A dialog has only one <form>.)
   const named = c => /[.#]|^form\b/.test(c.replace(/:(?:has|not)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, '')) && !/^(?::root|html)/.test(c);
   const bad = client.filter(s => compounds(s).some(([c], i, all) => c.includes(':has(') && !named(c) && !all.slice(0, i).some(([x]) => named(x))));
   assert.ok(client.some(s => s.includes(':has(')));
@@ -124,12 +125,41 @@ test('client: only the last part of a selector looks at the inline style', () =>
   assert.deepEqual(bad, []);
 });
 
-test('lists at the end of a selector are written out (tools/unfold.mjs)', () => {
+test('lists are written out where the browser would try them on every element (tools/unfold.mjs)', () => {
   assert.deepEqual(unfold('.x > :is(.a, .b):hover'), ['.x > .a:hover', '.x > .b:hover']);
   assert.deepEqual(unfold(':is(#a, .b.c)::before'), ['#a::before', ':where(.b.c):not(#gr-0)::before']);
   assert.deepEqual(unfold('.x :is(a[href="/x, y"], a:not(.b, #c))'), ['.x :where(a[href="/x, y"]):not(#gr-0):not(gr-0)', '.x a:not(.b, #c)']);
   assert.deepEqual(unfold('.x :is(.a .b, .c)'), ['.x :is(.a .b)', '.x .c:not(.gr-0)']);
-  for (const s of ['.x', ':is(.a, .b) .c', '.x:is(.a, .b)', '.x :is(.a)', '.x :is(.a::part(b), .c)']) assert.deepEqual(unfold(s), [s]);
+  // in front of a tag as well
+  assert.deepEqual(unfold(':is(.a, .b) div'), ['.a div', '.b div']);
+  assert.deepEqual(unfold('.x > .y:where(.a, div) > span:hover'), ['.x > .y:where(.a) > span:hover', '.x > .y:where(div) > span:hover']);
+  for (const s of ['.x', ':is(.a, .b) .c', '.x:is(.a, .b)', '.x :is(.a)', '.x :is(.a::part(b), .c)', ':not(.a, .b) > div']) assert.deepEqual(unfold(s), [s]);
   const bad = [...selectors(css), ...client].filter(s => { const [c] = compounds(s).at(-1); return c.startsWith(':is(') && split(c.slice(4, c.indexOf(')')), ',').length > 1 && !plain(c).match(/[.#[]/); });
   assert.deepEqual(bad.filter(s => unfold(s).length > 1), [], 'tried on every element of the page');
+});
+
+test('":has()" comes after everything else in a selector (tools/unfold.mjs)', () => {
+  assert.equal(late('.x > div:has(a):hover::after'), '.x > div:hover:where(.x > div):has(a)::after');
+  assert.equal(late('.x .y.z:not(:has(*), .b):first-child'), '.x .y.z:first-child:where(.x .y.z):not(:has(*), .b)');
+  for (const s of ['.x > div', 'div:has(a)', '.x:has(a) + div:has(b)']) assert.equal(late(s), s);
+  // else Steam's Chromium looks for it in every such element of every page
+  const bad = [...selectors(css), ...client].filter(s => { const c = compounds(s), [last] = c.at(-1); return c.length > 1 && last.includes(':has(') && !/^[^:]*(?::(?!has\(|where\()[\w-]+(?:\((?:[^()]|\([^()]*\))*\))?)*:where\(/.test(last); });
+  assert.deepEqual(bad, []);
+});
+
+test('":has()" only stands in the last part of a selector (tools/unfold.mjs)', () => {
+  const sheet = css => unfoldSheet(css, 't').replace(/\s+/g, ' ');
+  assert.equal(sheet('.x:has(a) .y { top: 0 }'), '@container style(--gr-has-t-1: 1) { .x .y:not(gr-0) { top: 0 } } .x:has(a) { --gr-has-t-1: 1 }');
+  // an .x without a link can be inside of one with it: for its own children it says 0 again
+  assert.equal(sheet('.x:has(.a) > div::before { top: 0 }'), '@container style(--gr-has-t-1: 1) { .x > div:not(.gr-0)::before { top: 0 } } .x { --gr-has-t-1: 0 } .x:has(.a) { --gr-has-t-1: 1 }');
+  // the rest of a list stays, and a second selector with the same box shares its variable
+  assert.equal(sheet('.z, .x:has(a) i { top: 0 } .x:has(a) b { left: 0 }'), '.z { top: 0 } @container style(--gr-has-t-1: 1) { .x i:not(gr-0) { top: 0 } } @container style(--gr-has-t-1: 1) { .x b:not(gr-0) { left: 0 } } .x:has(a) { --gr-has-t-1: 1 }');
+  // in a rule nested in another one
+  assert.equal(sheet('.p { & > .x:has(a) .y { top: 0 } }'), '.p { @container style(--gr-has-t-1: 1) { & > .x .y:not(gr-0) { top: 0 } } } .p > .x:where(.p > .x):has(a) { --gr-has-t-1: 1 }');
+  // what comes after a box isn't inside of it
+  for (const s of ['.x:has(a) { top: 0 }', '.x:has(a) + div { top: 0 }', '.x:has(a) ~ .y > b { top: 0 }']) assert.equal(sheet(s), s);
+  // which elements a change inside of such a box can reach, Chromium looks up in one list for all
+  // rules and all pages: a single "div" there is every div below each box that has a ":has()"
+  const bad = [...selectors(css), ...client].filter(s => compounds(s).slice(0, -1).some(([c]) => c.includes(':has(')));
+  assert.deepEqual(bad, []);
 });

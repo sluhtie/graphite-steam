@@ -1420,13 +1420,18 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 /* Plugins add stats. Steam lets them wrap into a second row and cuts that off, so the last
    ones vanish without a trace. From the sixth on they close up and do without their icons
    (achievements keep their bar): room for two to three more. */
-._1mDAVT4sTzFRwJtlKCw2Ws:has(> :nth-child(6)) ._1kiZKVbDe-9Ikootk57kpA {
+@container style(--gr-has-main-1: 1) {
+._1mDAVT4sTzFRwJtlKCw2Ws ._1kiZKVbDe-9Ikootk57kpA:not(.gr-0) {
 	margin-inline: 2px !important;
 	padding-inline: 5px !important;
 }
-._1mDAVT4sTzFRwJtlKCw2Ws:has(> :nth-child(6)) ._1tIg-QIrwMNtCm7NcYADyi,
-._1mDAVT4sTzFRwJtlKCw2Ws:has(> :nth-child(6)) ._3bkqc-SsCg0b3FTEuewlK8 {
+}
+
+@container style(--gr-has-main-1: 1) {
+._1mDAVT4sTzFRwJtlKCw2Ws ._1tIg-QIrwMNtCm7NcYADyi:not(.gr-0),
+._1mDAVT4sTzFRwJtlKCw2Ws ._3bkqc-SsCg0b3FTEuewlK8:not(.gr-0) {
 	display: none !important;
+}
 }
 
 /* Gear / info / favourite buttons */
@@ -1692,7 +1697,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 /* unlocked achievements: an inset band, even on both sides (Steam's own band around it
    had square corners) */
-.UVeN0kaD3zv1feMj_mMw5 > div:has(> .yJLy7HDLJT44C1fcm6lPI) {
+.UVeN0kaD3zv1feMj_mMw5 > div:where(.UVeN0kaD3zv1feMj_mMw5 > div):has(> .yJLy7HDLJT44C1fcm6lPI) {
 	margin: 0 14px 14px !important;
 	border: 0 !important;
 	background: none !important;
@@ -1715,7 +1720,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .UVeN0kaD3zv1feMj_mMw5 {
 	position: relative;
 }
-.UVeN0kaD3zv1feMj_mMw5 > div:has(> ._34ZDOJFxOtspOltAZYWy-O > .EhWKRN0QCGwfB7zcx7DwQ) {
+.UVeN0kaD3zv1feMj_mMw5 > div:where(.UVeN0kaD3zv1feMj_mMw5 > div):has(> ._34ZDOJFxOtspOltAZYWy-O > .EhWKRN0QCGwfB7zcx7DwQ) {
 	position: absolute !important;
 	top: 8px;
 	right: 10px;
@@ -2046,8 +2051,10 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background-color: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
 }
 /* it lay on top of the open preferences and closed the whole page */
-.HruWVPwIDh2FFOOH7OiSs:has(.preferences-overlay) .iYW5hWQwg14WYT4PV3xe_ {
+@container style(--gr-has-main-2: 1) {
+.HruWVPwIDh2FFOOH7OiSs .iYW5hWQwg14WYT4PV3xe_:not(.gr-0) {
 	visibility: hidden;
+}
 }
 
 /* Menus: one look for every menu in the client.
@@ -2352,12 +2359,42 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._1VRx9qVxigUC4qeM0NWNMR,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._3n8vALReUk851YHiEiWEfQ,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._32niVn3s7EKoKY0-pASwDJ,
-:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img,
+._2yhmcyeUOyM8lt__Skbk9O ._1KIwOtwkYQUtRoPyxlh3G- img,
+._2yhmcyeUOyM8lt__Skbk9O ._1VRx9qVxigUC4qeM0NWNMR img,
+._2yhmcyeUOyM8lt__Skbk9O ._3n8vALReUk851YHiEiWEfQ img,
+._2yhmcyeUOyM8lt__Skbk9O ._32niVn3s7EKoKY0-pASwDJ img,
+._30fVm4Rsel-4nUKEiPJgz9 ._1KIwOtwkYQUtRoPyxlh3G- img,
+._30fVm4Rsel-4nUKEiPJgz9 ._1VRx9qVxigUC4qeM0NWNMR img,
+._30fVm4Rsel-4nUKEiPJgz9 ._3n8vALReUk851YHiEiWEfQ img,
+._30fVm4Rsel-4nUKEiPJgz9 ._32niVn3s7EKoKY0-pASwDJ img,
+._1lqXpJpRlYvyM2fBx6beHd ._1KIwOtwkYQUtRoPyxlh3G- img,
+._1lqXpJpRlYvyM2fBx6beHd ._1VRx9qVxigUC4qeM0NWNMR img,
+._1lqXpJpRlYvyM2fBx6beHd ._3n8vALReUk851YHiEiWEfQ img,
+._1lqXpJpRlYvyM2fBx6beHd ._32niVn3s7EKoKY0-pASwDJ img,
+._1hFrV3_0BponiGRcGE_jg3 ._1KIwOtwkYQUtRoPyxlh3G- img,
+._1hFrV3_0BponiGRcGE_jg3 ._1VRx9qVxigUC4qeM0NWNMR img,
+._1hFrV3_0BponiGRcGE_jg3 ._3n8vALReUk851YHiEiWEfQ img,
+._1hFrV3_0BponiGRcGE_jg3 ._32niVn3s7EKoKY0-pASwDJ img,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._1KIwOtwkYQUtRoPyxlh3G-,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._1VRx9qVxigUC4qeM0NWNMR,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._3n8vALReUk851YHiEiWEfQ,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._32niVn3s7EKoKY0-pASwDJ,
-:is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img {
+._3ENh9LzRnZgfTyfxp_J2rr ._1KIwOtwkYQUtRoPyxlh3G- img,
+._3ENh9LzRnZgfTyfxp_J2rr ._1VRx9qVxigUC4qeM0NWNMR img,
+._3ENh9LzRnZgfTyfxp_J2rr ._3n8vALReUk851YHiEiWEfQ img,
+._3ENh9LzRnZgfTyfxp_J2rr ._32niVn3s7EKoKY0-pASwDJ img,
+._2NdiftmP-B3C4LPWnNGTCB ._1KIwOtwkYQUtRoPyxlh3G- img,
+._2NdiftmP-B3C4LPWnNGTCB ._1VRx9qVxigUC4qeM0NWNMR img,
+._2NdiftmP-B3C4LPWnNGTCB ._3n8vALReUk851YHiEiWEfQ img,
+._2NdiftmP-B3C4LPWnNGTCB ._32niVn3s7EKoKY0-pASwDJ img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._1KIwOtwkYQUtRoPyxlh3G- img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._1VRx9qVxigUC4qeM0NWNMR img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._3n8vALReUk851YHiEiWEfQ img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._32niVn3s7EKoKY0-pASwDJ img,
+.vW8HMuHYS7fdibpUYwTg3 ._1KIwOtwkYQUtRoPyxlh3G- img,
+.vW8HMuHYS7fdibpUYwTg3 ._1VRx9qVxigUC4qeM0NWNMR img,
+.vW8HMuHYS7fdibpUYwTg3 ._3n8vALReUk851YHiEiWEfQ img,
+.vW8HMuHYS7fdibpUYwTg3 ._32niVn3s7EKoKY0-pASwDJ img {
 	border-radius: var(--gr-radius-8);
 	overflow: hidden;
 }
@@ -2443,7 +2480,22 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-3)) !important;
 }
 /* the price or name Valve highlights in white inside the sub line */
-:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._2yUEtF_eCucoxdu85zlOCp,._3hEeummFKRey8l5VXxZwxz,._2T5BxMT87QHfYWXDHFzpT1,.EVwRp-YAbTHPb2cfgH-Mu) span {
+._2yhmcyeUOyM8lt__Skbk9O ._2yUEtF_eCucoxdu85zlOCp span,
+._2yhmcyeUOyM8lt__Skbk9O ._3hEeummFKRey8l5VXxZwxz span,
+._2yhmcyeUOyM8lt__Skbk9O ._2T5BxMT87QHfYWXDHFzpT1 span,
+._2yhmcyeUOyM8lt__Skbk9O .EVwRp-YAbTHPb2cfgH-Mu span,
+._30fVm4Rsel-4nUKEiPJgz9 ._2yUEtF_eCucoxdu85zlOCp span,
+._30fVm4Rsel-4nUKEiPJgz9 ._3hEeummFKRey8l5VXxZwxz span,
+._30fVm4Rsel-4nUKEiPJgz9 ._2T5BxMT87QHfYWXDHFzpT1 span,
+._30fVm4Rsel-4nUKEiPJgz9 .EVwRp-YAbTHPb2cfgH-Mu span,
+._1lqXpJpRlYvyM2fBx6beHd ._2yUEtF_eCucoxdu85zlOCp span,
+._1lqXpJpRlYvyM2fBx6beHd ._3hEeummFKRey8l5VXxZwxz span,
+._1lqXpJpRlYvyM2fBx6beHd ._2T5BxMT87QHfYWXDHFzpT1 span,
+._1lqXpJpRlYvyM2fBx6beHd .EVwRp-YAbTHPb2cfgH-Mu span,
+._1hFrV3_0BponiGRcGE_jg3 ._2yUEtF_eCucoxdu85zlOCp span,
+._1hFrV3_0BponiGRcGE_jg3 ._3hEeummFKRey8l5VXxZwxz span,
+._1hFrV3_0BponiGRcGE_jg3 ._2T5BxMT87QHfYWXDHFzpT1 span,
+._1hFrV3_0BponiGRcGE_jg3 .EVwRp-YAbTHPb2cfgH-Mu span {
 	color: var(--gr-text) !important;
 	font-weight: 600;
 }
@@ -2492,8 +2544,8 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* Browser History: its menu has plain rows of text, a long address ends in "..." instead of
    a menu as wide as the screen */
-:root.steam-browser-history .contextMenuItem:not(:has(*)),
-:root.browser_history .contextMenuItem:not(:has(*)) {
+:root.steam-browser-history .contextMenuItem:where(:root.steam-browser-history .contextMenuItem):not(:has(*)),
+:root.browser_history .contextMenuItem:where(:root.browser_history .contextMenuItem):not(:has(*)) {
 	display: block !important;
 	max-width: 560px;
 	padding-block: 7px !important;
@@ -2615,7 +2667,7 @@ body .PopupFullWindow {
 	box-shadow: none !important;
 }
 /* a picture from the chat in its own window */
-.ModalPosition_Content > div:has(> img:only-child) {
+.ModalPosition_Content > div:where(.ModalPosition_Content > div):has(> img:only-child) {
 	border: 0 !important;
 	background: var(--gr-bg) !important;
 }
@@ -4558,7 +4610,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	opacity: 1;
 }
 /* "View Details" / "Search HLTB": a quiet text button behind a line, as high as the card */
-#hltb-for-millennium .hltb-info li:has(> .hltb-details-btn) {
+#hltb-for-millennium .hltb-info li:where(#hltb-for-millennium .hltb-info li):has(> .hltb-details-btn) {
 	margin-left: 4px;
 	padding: 0 4px 0 8px;
 	border-left: 1px solid var(--gr-border);
@@ -4794,8 +4846,11 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	transform: rotate(-90deg);
 	transition: transform var(--gr-fast) var(--gr-ease);
 }
-.steam-hunters-achievements-page .achievement-group:has(> .group-content) .expand-button::before {
+
+@container style(--gr-has-main-3: 1) {
+.steam-hunters-achievements-page .achievement-group .expand-button:not(.gr-0)::before {
 	transform: none;
+}
 }
 .steam-hunters-achievements-page .group-header:hover .expand-button {
 	color: var(--gr-text) !important;
@@ -4850,7 +4905,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	box-shadow: none !important;
 }
 /* rare ones: a ring instead of the turning golden glow */
-.steam-hunters-achievements-page .achievement-item .left div:has(+ img) {
+.steam-hunters-achievements-page .achievement-item .left div:where(.steam-hunters-achievements-page .achievement-item .left div):has(+ img) {
 	display: none !important;
 }
 .steam-hunters-achievements-page .achievement-item .left div + img {
@@ -5149,7 +5204,9 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 ._2Th-vimU76KOpmdy45yu52:has(> .steam-collections-plus-path) {
 	align-items: center;
 }
-._2Th-vimU76KOpmdy45yu52:has(> .steam-collections-plus-path) > ._3ONu7-h8EhRcUI72YoSVbD:nth-child(-n + 2) {
+
+@container style(--gr-has-main-4: 1) {
+._2Th-vimU76KOpmdy45yu52 > ._3ONu7-h8EhRcUI72YoSVbD:nth-child(-n + 2):not(.gr-0) {
 	margin-right: 6px;
 	padding: 3px 9px;
 	border: 1px solid var(--gr-border);
@@ -5163,9 +5220,13 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-._2Th-vimU76KOpmdy45yu52:has(> .steam-collections-plus-path) > ._3ONu7-h8EhRcUI72YoSVbD:nth-child(-n + 2):hover {
+}
+
+@container style(--gr-has-main-4: 1) {
+._2Th-vimU76KOpmdy45yu52 > ._3ONu7-h8EhRcUI72YoSVbD:nth-child(-n + 2):hover:not(.gr-0) {
 	background: var(--gr-surface-3);
 	color: var(--gr-text);
+}
 }
 
 /* --- Gratitude ---
@@ -5283,9 +5344,11 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
    the plugin's inline values, and only in that case; Steam's own places always fit. After the
    first click on "ML" it ends, the browser would hold on to its place against the user's
    hand. (Chromium 126 says position-try-options, 128 and later position-try-fallbacks.) */
-.NZMJ6g2iVnFsOOp-lDmIP:not(:has(> .logo-move-done-button)) ._2Eh7Soh97QONu_grMi2m66 {
+@container style(--gr-has-main-5: 1) {
+.NZMJ6g2iVnFsOOp-lDmIP ._2Eh7Soh97QONu_grMi2m66:not(.gr-0) {
 	position-try-options: --gr-logo-up, --gr-logo-left, --gr-logo-corner;
 	position-try-fallbacks: --gr-logo-up, --gr-logo-left, --gr-logo-corner;
+}
 }
 @position-try --gr-logo-up {
 	top: auto;
@@ -5565,13 +5628,16 @@ input[id^="launch-options-input-"]:focus {
 	opacity: 1 !important;
 }
 /* one card per name: Steam's name on top, the own name and the button below */
-.MillenniumDesktopSidebar [data-gr-ignore] > div:has(> div .DialogInput) {
+.MillenniumDesktopSidebar [data-gr-ignore] > div:where(.MillenniumDesktopSidebar [data-gr-ignore] > div):has(> div .DialogInput) {
 	flex-wrap: wrap;
 	gap: 8px;
 }
-.MillenniumDesktopSidebar [data-gr-ignore] > div:has(> div .DialogInput) > div {
+
+@container style(--gr-has-main-6: 1) {
+.MillenniumDesktopSidebar [data-gr-ignore] > div > div:not(.gr-0):not(gr-0) {
 	flex: 1 0 100% !important;
 	max-width: 100% !important;
+}
 }
 [data-gr-ignore] .DialogInput_Wrapper {
 	flex: 1;
@@ -5589,7 +5655,7 @@ input[id^="launch-options-input-"]:focus {
 }
 
 /* the dialog for a new name, without a class of its own */
-:root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper:has(+ div > img) {
+:root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper:where(:root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper):has(+ div > img) {
 	margin-top: 10px;
 }
 :root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper + div > img {
@@ -6359,3 +6425,11 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 		outline-color: var(--gr-border) !important;
 	}
 }
+._1mDAVT4sTzFRwJtlKCw2Ws:has(> :nth-child(6)) { --gr-has-main-1: 1 }
+.HruWVPwIDh2FFOOH7OiSs:has(.preferences-overlay) { --gr-has-main-2: 1 }
+.steam-hunters-achievements-page .achievement-group:where(.steam-hunters-achievements-page .achievement-group):has(> .group-content) { --gr-has-main-3: 1 }
+._2Th-vimU76KOpmdy45yu52 { --gr-has-main-4: 0 }
+._2Th-vimU76KOpmdy45yu52:has(> .steam-collections-plus-path) { --gr-has-main-4: 1 }
+.NZMJ6g2iVnFsOOp-lDmIP:not(:has(> .logo-move-done-button)) { --gr-has-main-5: 1 }
+.MillenniumDesktopSidebar [data-gr-ignore] > div { --gr-has-main-6: 0 }
+.MillenniumDesktopSidebar [data-gr-ignore] > div:where(.MillenniumDesktopSidebar [data-gr-ignore] > div):has(> div .DialogInput) { --gr-has-main-6: 1 }

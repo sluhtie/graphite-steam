@@ -859,11 +859,11 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border-radius: var(--gr-radius-sm) !important;
 	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
 }
-.friendTab .TabSearchButton:has(input) {
+.friendTab .TabSearchButton:where(.friendTab .TabSearchButton):has(input) {
 	background: var(--gr-surface) !important;
 	border-color: var(--gr-border) !important;
 }
-.friendTab .TabSearchButton:has(input:focus) {
+.friendTab .TabSearchButton:where(.friendTab .TabSearchButton):has(input:focus) {
 	border-color: var(--gr-accent) !important;
 }
 .friendTab .TabSearchButton input {
@@ -896,10 +896,15 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 .TabSearchActive .searchIconButton {
 	width: 0 !important;
 }
-.friendTab .TabSearchButton:not(:has(input)) .searchIconButton:hover,
 .addFriendButton:hover {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text);
+}
+@container style(--gr-has-friends-1: 1) {
+.friendTab .TabSearchButton .searchIconButton:hover:not(gr-0) {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text);
+}
 }
 .friendTab .searchIconButton::before,
 .addFriendButton::before {
@@ -1095,7 +1100,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border-radius: 0 !important;
 }
 /* the game's icon already says "in game" */
-.friendlist .quickAccessFriend .avatarHolder:has(.FavoriteFriend_GameIcon)::after {
+.friendlist .quickAccessFriend .avatarHolder:where(.friendlist .quickAccessFriend .avatarHolder):has(.FavoriteFriend_GameIcon)::after {
 	display: none;
 }
 
@@ -1268,7 +1273,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 .friendTab .TabSearchButton input::placeholder {
 	font-style: normal !important;
 }
-.friendTab .TabSearchButton:has(input) {
+.friendTab .TabSearchButton:where(.friendTab .TabSearchButton):has(input) {
 	margin-left: 8px !important;
 }
 
@@ -1379,9 +1384,11 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 /* unread tab: the name in the accent and a dot (Steam: an orange glow), where
    the X appears on hover */
-.chatTabSetContainer .ChatTab:has(.UnreadGlow) .playerName,
-.chatTabSetContainer .ChatTab:has(.UnreadGlow) .ChatTabContent_ChatRoomName {
+@container style(--gr-has-friends-2: 1) {
+.chatTabSetContainer .ChatTab .playerName:not(.gr-0),
+.chatTabSetContainer .ChatTab .ChatTabContent_ChatRoomName:not(.gr-0) {
 	color: var(--gr-accent) !important;
+}
 }
 .ChatTab .UnreadGlow {
 	inset: 0 !important;
@@ -2637,12 +2644,42 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._1VRx9qVxigUC4qeM0NWNMR,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._3n8vALReUk851YHiEiWEfQ,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._32niVn3s7EKoKY0-pASwDJ,
-:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img,
+._2yhmcyeUOyM8lt__Skbk9O ._1KIwOtwkYQUtRoPyxlh3G- img,
+._2yhmcyeUOyM8lt__Skbk9O ._1VRx9qVxigUC4qeM0NWNMR img,
+._2yhmcyeUOyM8lt__Skbk9O ._3n8vALReUk851YHiEiWEfQ img,
+._2yhmcyeUOyM8lt__Skbk9O ._32niVn3s7EKoKY0-pASwDJ img,
+._30fVm4Rsel-4nUKEiPJgz9 ._1KIwOtwkYQUtRoPyxlh3G- img,
+._30fVm4Rsel-4nUKEiPJgz9 ._1VRx9qVxigUC4qeM0NWNMR img,
+._30fVm4Rsel-4nUKEiPJgz9 ._3n8vALReUk851YHiEiWEfQ img,
+._30fVm4Rsel-4nUKEiPJgz9 ._32niVn3s7EKoKY0-pASwDJ img,
+._1lqXpJpRlYvyM2fBx6beHd ._1KIwOtwkYQUtRoPyxlh3G- img,
+._1lqXpJpRlYvyM2fBx6beHd ._1VRx9qVxigUC4qeM0NWNMR img,
+._1lqXpJpRlYvyM2fBx6beHd ._3n8vALReUk851YHiEiWEfQ img,
+._1lqXpJpRlYvyM2fBx6beHd ._32niVn3s7EKoKY0-pASwDJ img,
+._1hFrV3_0BponiGRcGE_jg3 ._1KIwOtwkYQUtRoPyxlh3G- img,
+._1hFrV3_0BponiGRcGE_jg3 ._1VRx9qVxigUC4qeM0NWNMR img,
+._1hFrV3_0BponiGRcGE_jg3 ._3n8vALReUk851YHiEiWEfQ img,
+._1hFrV3_0BponiGRcGE_jg3 ._32niVn3s7EKoKY0-pASwDJ img,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._1KIwOtwkYQUtRoPyxlh3G-,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._1VRx9qVxigUC4qeM0NWNMR,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._3n8vALReUk851YHiEiWEfQ,
 :is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) ._32niVn3s7EKoKY0-pASwDJ,
-:is(._3ENh9LzRnZgfTyfxp_J2rr,._2NdiftmP-B3C4LPWnNGTCB,.QbSr4hMpMfp0Qtsg4qOh5,.vW8HMuHYS7fdibpUYwTg3) :is(._1KIwOtwkYQUtRoPyxlh3G-,._1VRx9qVxigUC4qeM0NWNMR,._3n8vALReUk851YHiEiWEfQ,._32niVn3s7EKoKY0-pASwDJ) img {
+._3ENh9LzRnZgfTyfxp_J2rr ._1KIwOtwkYQUtRoPyxlh3G- img,
+._3ENh9LzRnZgfTyfxp_J2rr ._1VRx9qVxigUC4qeM0NWNMR img,
+._3ENh9LzRnZgfTyfxp_J2rr ._3n8vALReUk851YHiEiWEfQ img,
+._3ENh9LzRnZgfTyfxp_J2rr ._32niVn3s7EKoKY0-pASwDJ img,
+._2NdiftmP-B3C4LPWnNGTCB ._1KIwOtwkYQUtRoPyxlh3G- img,
+._2NdiftmP-B3C4LPWnNGTCB ._1VRx9qVxigUC4qeM0NWNMR img,
+._2NdiftmP-B3C4LPWnNGTCB ._3n8vALReUk851YHiEiWEfQ img,
+._2NdiftmP-B3C4LPWnNGTCB ._32niVn3s7EKoKY0-pASwDJ img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._1KIwOtwkYQUtRoPyxlh3G- img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._1VRx9qVxigUC4qeM0NWNMR img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._3n8vALReUk851YHiEiWEfQ img,
+.QbSr4hMpMfp0Qtsg4qOh5 ._32niVn3s7EKoKY0-pASwDJ img,
+.vW8HMuHYS7fdibpUYwTg3 ._1KIwOtwkYQUtRoPyxlh3G- img,
+.vW8HMuHYS7fdibpUYwTg3 ._1VRx9qVxigUC4qeM0NWNMR img,
+.vW8HMuHYS7fdibpUYwTg3 ._3n8vALReUk851YHiEiWEfQ img,
+.vW8HMuHYS7fdibpUYwTg3 ._32niVn3s7EKoKY0-pASwDJ img {
 	border-radius: var(--gr-radius-8);
 	overflow: hidden;
 }
@@ -2728,7 +2765,22 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-3)) !important;
 }
 /* the price or name Valve highlights in white inside the sub line */
-:is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) :is(._2yUEtF_eCucoxdu85zlOCp,._3hEeummFKRey8l5VXxZwxz,._2T5BxMT87QHfYWXDHFzpT1,.EVwRp-YAbTHPb2cfgH-Mu) span {
+._2yhmcyeUOyM8lt__Skbk9O ._2yUEtF_eCucoxdu85zlOCp span,
+._2yhmcyeUOyM8lt__Skbk9O ._3hEeummFKRey8l5VXxZwxz span,
+._2yhmcyeUOyM8lt__Skbk9O ._2T5BxMT87QHfYWXDHFzpT1 span,
+._2yhmcyeUOyM8lt__Skbk9O .EVwRp-YAbTHPb2cfgH-Mu span,
+._30fVm4Rsel-4nUKEiPJgz9 ._2yUEtF_eCucoxdu85zlOCp span,
+._30fVm4Rsel-4nUKEiPJgz9 ._3hEeummFKRey8l5VXxZwxz span,
+._30fVm4Rsel-4nUKEiPJgz9 ._2T5BxMT87QHfYWXDHFzpT1 span,
+._30fVm4Rsel-4nUKEiPJgz9 .EVwRp-YAbTHPb2cfgH-Mu span,
+._1lqXpJpRlYvyM2fBx6beHd ._2yUEtF_eCucoxdu85zlOCp span,
+._1lqXpJpRlYvyM2fBx6beHd ._3hEeummFKRey8l5VXxZwxz span,
+._1lqXpJpRlYvyM2fBx6beHd ._2T5BxMT87QHfYWXDHFzpT1 span,
+._1lqXpJpRlYvyM2fBx6beHd .EVwRp-YAbTHPb2cfgH-Mu span,
+._1hFrV3_0BponiGRcGE_jg3 ._2yUEtF_eCucoxdu85zlOCp span,
+._1hFrV3_0BponiGRcGE_jg3 ._3hEeummFKRey8l5VXxZwxz span,
+._1hFrV3_0BponiGRcGE_jg3 ._2T5BxMT87QHfYWXDHFzpT1 span,
+._1hFrV3_0BponiGRcGE_jg3 .EVwRp-YAbTHPb2cfgH-Mu span {
 	color: var(--gr-text) !important;
 	font-weight: 600;
 }
@@ -2777,8 +2829,8 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* Browser History: its menu has plain rows of text, a long address ends in "..." instead of
    a menu as wide as the screen */
-:root.steam-browser-history .contextMenuItem:not(:has(*)),
-:root.browser_history .contextMenuItem:not(:has(*)) {
+:root.steam-browser-history .contextMenuItem:where(:root.steam-browser-history .contextMenuItem):not(:has(*)),
+:root.browser_history .contextMenuItem:where(:root.browser_history .contextMenuItem):not(:has(*)) {
 	display: block !important;
 	max-width: 560px;
 	padding-block: 7px !important;
@@ -2878,13 +2930,21 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 #recent-chats-tab-host::before {
 	display: none;
 }
-.friendTab:has(~ #recent-chats-tab-host) .tabLabel,
 #recent-chats-tab-host .tabLabel {
 	transition: color var(--gr-fast) var(--gr-ease) !important;
 }
-.friendTab.activeTab:has(~ #recent-chats-tab-host) .tabLabel,
+@container style(--gr-has-friends-3: 1) {
+.friendTab .tabLabel:not(#gr-0) {
+	transition: color var(--gr-fast) var(--gr-ease) !important;
+}
+}
 #recent-chats-tab-host.activeTab .tabLabel {
 	color: var(--gr-text) !important;
+}
+@container style(--gr-has-friends-4: 1) {
+.friendTab.activeTab .tabLabel:not(#gr-0) {
+	color: var(--gr-text) !important;
+}
 }
 #recent-chats-tab-host:not(.activeTab):is(:hover, :focus-visible) .tabLabel {
 	color: var(--gr-text-2) !important;
@@ -3056,3 +3116,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 		outline-color: var(--gr-border) !important;
 	}
 }
+.friendTab .TabSearchButton:where(.friendTab .TabSearchButton):not(:has(input)) { --gr-has-friends-1: 1 }
+.chatTabSetContainer .ChatTab:where(.chatTabSetContainer .ChatTab):has(.UnreadGlow) { --gr-has-friends-2: 1 }
+.friendTab:has(~ #recent-chats-tab-host) { --gr-has-friends-3: 1 }
+.friendTab.activeTab:has(~ #recent-chats-tab-host) { --gr-has-friends-4: 1 }

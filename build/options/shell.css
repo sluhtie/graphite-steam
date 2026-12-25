@@ -54,11 +54,14 @@
 	padding-right: 14px !important;
 	box-shadow: 30px 0 22px -4px var(--gr-bg);
 }
-._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) > ._2UyOBeiSdBayaFdRa39N2O:not(:first-child) {
+
+@container style(--gr-has-shell-1: 1) {
+._1Ky59qmywxOUtNcI1cgmkX > ._2UyOBeiSdBayaFdRa39N2O:not(:first-child):not(.gr-0) {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
 	transition: opacity 140ms var(--gr-ease), visibility 0s, color var(--gr-fast) var(--gr-ease);
+}
 }
 
 /* logo only, no "Steam" label */
@@ -86,7 +89,7 @@
 
 /* --- Tabs --------------------------------------------------------------------- */
 /* the profile tab is the one whose button wraps the persona name in a span */
-._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD:has(> ._19axKcqYRuaJ8vdYKYmtTQ > span) {
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD:where(._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD):has(> ._19axKcqYRuaJ8vdYKYmtTQ > span) {
 	display: none !important;
 }
 /* no dropdowns open any more, so no "open" highlight either */
@@ -186,7 +189,7 @@
 /* (Steam only lists "Change Account" on a computer it remembers: the second row is
    "Sign Out" only if another one follows before the line) */
 .Steam_Root_Menu .contextMenuContents > .MenuItem:first-child,
-.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(2):not(:has(+ hr)) {
+.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(2):where(.Steam_Root_Menu .contextMenuContents > .MenuItem):not(:has(+ hr)) {
 	display: none !important;
 }
 
@@ -244,19 +247,25 @@
 /* Family sharing (floating and sticky bar): Steam adds a second row "From the library of <friend>".
    Pull it into the bar's own row, between the stats and the icon buttons, and
    lay it out like a stat (avatar in place of the icon, label over the value). */
-._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:has(.z8GYwNt_nbBZrf7OVjs-s) {
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:where(._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5):has(.z8GYwNt_nbBZrf7OVjs-s) {
 	display: flex !important;
 	align-items: center;
 }
-._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:has(.z8GYwNt_nbBZrf7OVjs-s) > ._9EHg918wH6CQCQlD5PWOO:first-child {
+
+@container style(--gr-has-shell-2: 1) {
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 > ._9EHg918wH6CQCQlD5PWOO:first-child:not(.gr-0) {
 	display: contents !important;
 }
-._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 > div:has(> .z8GYwNt_nbBZrf7OVjs-s) {
+}
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 > div:where(._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 > div):has(> .z8GYwNt_nbBZrf7OVjs-s) {
 	order: 1;
 	flex: none;
 }
-._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:has(.z8GYwNt_nbBZrf7OVjs-s) ._1EAxK56o5a9Nieu5HYkJ4k {
+
+@container style(--gr-has-shell-3: 1) {
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 ._1EAxK56o5a9Nieu5HYkJ4k:not(.gr-0) {
 	order: 2;
+}
 }
 ._3fLo166MlaNqP8r8tTyRz .z8GYwNt_nbBZrf7OVjs-s {
 	display: grid !important;
@@ -2206,8 +2215,8 @@
 }
 ._3cykd-VfN_xBxf3Qxriccm .gr-q-dl,
 ._3cykd-VfN_xBxf3Qxriccm .gr-q-add,
-._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:has(._5wILZhsLODVwGfcJ0hKmJ),
-._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:has(._3LKQ3S_yqrebeNLF6aeiog) {
+._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:where(._3cykd-VfN_xBxf3Qxriccm .tool-tip-source):has(._5wILZhsLODVwGfcJ0hKmJ),
+._3cykd-VfN_xBxf3Qxriccm .tool-tip-source:where(._3cykd-VfN_xBxf3Qxriccm .tool-tip-source):has(._3LKQ3S_yqrebeNLF6aeiog) {
 	display: none !important;
 }
 ._3Z7VQ1IMk4E3HsHvrkLNgo .qP17eBPXkfezFfexZ4hC3 {
@@ -2244,7 +2253,7 @@
 ._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX > ._2UyOBeiSdBayaFdRa39N2O:first-child {
 	pointer-events: auto;
 }
-._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) {
+._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX:where(._3Z7VQ1IMk4E3HsHvrkLNgo ._1Ky59qmywxOUtNcI1cgmkX):has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) {
 	padding-right: 8px !important;
 	background: var(--gr-surface-2);
 	box-shadow: 0 0 0 1px var(--gr-border), 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -3443,10 +3452,15 @@
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
-.gr-chat-compose:has(textarea:not(:placeholder-shown)) .gr-chat-send,
 .gr-chat-compose.gr-has-pic .gr-chat-send {
 	background: var(--gr-accent);
 	color: var(--gr-bg);
+}
+@container style(--gr-has-shell-4: 1) {
+.gr-chat-compose .gr-chat-send:not(.gr-0):not(gr-0) {
+	background: var(--gr-accent);
+	color: var(--gr-bg);
+}
 }
 .gr-chat-send svg {
 	width: 16px;
@@ -3746,3 +3760,9 @@
 	transform: translateX(12px);
 	background: var(--gr-bg);
 }
+._1Ky59qmywxOUtNcI1cgmkX { --gr-has-shell-1: 0 }
+._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) { --gr-has-shell-1: 1 }
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 { --gr-has-shell-2: 0 }
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:where(._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5):has(.z8GYwNt_nbBZrf7OVjs-s) { --gr-has-shell-2: 1 }
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5:where(._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5):has(.z8GYwNt_nbBZrf7OVjs-s) { --gr-has-shell-3: 1 }
+.gr-chat-compose:has(textarea:not(:placeholder-shown)) { --gr-has-shell-4: 1 }

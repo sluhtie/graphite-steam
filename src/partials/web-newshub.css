@@ -255,7 +255,7 @@
 .gr-newshub .gr-nh-top > div > div > div:has(img) {
 	background: none !important;
 }
-.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+.gr-newshub .gr-nh-top > div > div:has(img) > div:nth-child(2) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 28px !important;
@@ -264,7 +264,7 @@
 	line-height: 1.25 !important;
 }
 /* ("News Hub") */
-.gr-newshub .gr-nh-top > div > div > div:has(img) + div > div {
+.gr-newshub .gr-nh-top > div > div:has(img) > div:nth-child(2) > div {
 	color: var(--gr-text-3) !important;
 	font-size: 14px !important;
 	font-weight: 400 !important;
@@ -667,7 +667,7 @@
 .gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div img {
 	border-radius: var(--gr-radius-sm);
 }
-.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div > div:has(img) + div {
+.gr-p-news #responsive_page_template_content .AppPartnerEventsBanner > div > div:has(img) > div:nth-child(2) {
 	color: var(--gr-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 18px !important;
@@ -869,7 +869,7 @@
 	.gr-newshub .gr-nh-top > div > div:has(img) {
 		padding: 14px 24px !important;
 	}
-	.gr-newshub .gr-nh-top > div > div > div:has(img) + div {
+	.gr-newshub .gr-nh-top > div > div:has(img) > div:nth-child(2) {
 		font-size: 20px !important;
 	}
 	/* likes, comments and more: under the card on the right, as in wide windows */

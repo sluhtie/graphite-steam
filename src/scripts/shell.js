@@ -48,9 +48,10 @@
 		   page inside the frame, so only the page's bottom corners are the frame's */
 		html.gr-urlbar::after { border-radius: 0 0 calc(var(--gr-radius-xl, 16px) - 1px) calc(var(--gr-radius-xl, 16px) - 1px); }
 		/* the store's top bar (React, hashed classes: found by its mount point, or by its
-		   search form, which it only has on wide pages) and the legacy header */
+		   search form, which it only has on wide pages; :where() as in tools/unfold.mjs)
+		   and the legacy header */
 		[data-featuretarget="store-menu-v7"],
-		.responsive_page_content > div:first-child:has(form[role="search"]),
+		.responsive_page_content > div:first-child:where(.responsive_page_content > div):has(form[role="search"]),
 		#store_header, .store_header_btn_gray,
 		/* (one with "display: block" in its style is Extendium's: closed until its button opens it) */
 		#global_header:not([style*="display: block"]) { display: none !important; }
