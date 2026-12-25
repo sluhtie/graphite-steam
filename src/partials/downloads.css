@@ -245,6 +245,15 @@
 .$(DownloadSectionActiveItem) .$(HoverRing) {
 	display: none !important;
 }
+/* a game that is dragged: the parts of the queue that can take it, the one it would go to */
+.$(SectionList@DownloadSectionActiveItem).$(DropOption@DownloadSectionActiveItem) {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	border-radius: var(--gr-radius) !important;
+}
+.$(SectionList@DownloadSectionActiveItem).$(DropOption@DownloadSectionActiveItem).$(DragOver@DownloadSectionActiveItem) {
+	border-color: var(--gr-accent) !important;
+	background: color-mix(in srgb, var(--gr-accent) 10%, var(--gr-surface)) !important;
+}
 
 /* "Patch notes" of a queued game: a quiet link instead of Steam's blue capitals */
 .$(PatchNotes@DownloadsPage) :is(.$(Text@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes) path) {

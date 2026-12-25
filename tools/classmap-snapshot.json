@@ -1584,11 +1584,47 @@
  "CollectionDropDownContainer": [
   "_2Sj4-UDM-dHSxtxwQ_Pwwz"
  ],
+ "DropOption@ShowcaseOuter": [
+  "_1HgDLE-DG3HVYV4bVvKdAJ"
+ ],
+ "DropTarget@ShowcaseOuter": [
+  "_3oXyqYCk5syor0ZiuqyboQ"
+ ],
+ "DragElement@ShowcaseOuter": [
+  "_176H2JawcvTj3qzNqyhSGl"
+ ],
+ "Reordering@ShowcaseOuter": [
+  "_2Ho8z58cxQIJljp55uGkdt"
+ ],
  "PlayNextSubHead": [
   "_1kdinbVqPuXSbJRQa_pAuw"
  ],
  "Rule@ScrollContainer+EventContainer": [
   "_2wbrxC_eBJa8BqRcsMJhlb"
+ ],
+ "DropOption@ScrollContainer+EventContainer": [
+  "-D43EUFy_hOQ6W8fjUSV3"
+ ],
+ "DropTarget@ScrollContainer+EventContainer": [
+  "_2AN97sM1rwSxFm4tZqB4JK"
+ ],
+ "NewCollectionTarget": [
+  "_3PAPBHNnHiNjIQiBr7Ya3t"
+ ],
+ "Container@Message+AppName+CollectionName": [
+  "_1rdB72srqUsfYI63F3UmGn"
+ ],
+ "DropTarget@Message+AppName+CollectionName": [
+  "_3m8OWhk-mDnSSyNNCpYjJa"
+ ],
+ "AppName@Message+CollectionName": [
+  "_1cn0X9mbJqBDSQL1BXrXPe"
+ ],
+ "CollectionName@Message+AppName": [
+  "_3Wdcnn441kMnbBhOOz7uba"
+ ],
+ "Container@MissingCollectionMessage": [
+  "_2q70uOe6xM3-c5XIVfBLe6"
  ],
  "Header@MissingCollectionMessage": [
   "_2rqTSCLSSEycEiuCS_OkpX"
@@ -1601,6 +1637,12 @@
  ],
  "Rule@MissingCollectionMessage": [
   "_1grg9gmk1v5ri4iOuDymaz"
+ ],
+ "DropOption@MissingCollectionMessage": [
+  "_3BuvsawgurSVH2VrlfyD49"
+ ],
+ "DropTarget@MissingCollectionMessage": [
+  "dTH3e7ytjojWGC4otYUq2"
  ],
  "DynamicCollectionLabelAndButton": [
   "_8JUfQypf4Uxt2i_hxBk_t"
@@ -1620,14 +1662,35 @@
  "SearchByTypePrompt": [
   "_2zPn_rFC5ZJw3NvUu3Jt5Y"
  ],
+ "DropOption@GameListEntryContainer": [
+  "_3WdXWyhLHLmRV1y0koSG9I"
+ ],
+ "DropTarget@GameListEntryContainer": [
+  "_1m8McNxY74W6zXfUn8Bq81"
+ ],
  "HasContextMenuOpen@GameListEntryContainer": [
   "_3km84Vscc0uS91f0RN_30C"
+ ],
+ "DropOption@SectionHeaderContent": [
+  "_2iS5rrpqHApjSzVZBrJuab"
+ ],
+ "DropTarget@SectionHeaderContent": [
+  "_3zHMJ5G47DFRWd_Mld_lU2"
  ],
  "HasContextMenuOpen@SectionHeaderContent": [
   "_1dcGFHhye9BeEOg7CkFNQG"
  ],
  "Selected@SectionHeaderContent": [
   "sXMOsx8OIRalBMxO9yFY5"
+ ],
+ "SectionList@DownloadSectionActiveItem": [
+  "OINnOU8K5HzPe2nzczpZi"
+ ],
+ "DropOption@DownloadSectionActiveItem": [
+  "_2m6Q3ca-wXeLIVShFCO51T"
+ ],
+ "DragOver@DownloadSectionActiveItem": [
+  "d9VKGABvFZQGmdqtaicMo"
  ],
  "PortraitMessage": [
   "_3gwMkKp82bb5aZj4EeQnpi"

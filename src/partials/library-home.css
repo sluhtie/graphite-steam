@@ -457,3 +457,48 @@
 .$(AppGridSectionHeader) .$(AppGridSectionLabel):empty + .$(Rule@AppGridSectionHeader) {
 	visibility: hidden;
 }
+
+/* --- Dragging a game ----------------------------------------------------------------
+   What can take it gets a dashed frame, what it would land in a full one and a tint: in the accent, Steam
+   paints the whole page of a collection bright blue. (The list on the left: library-list.css) */
+.$(Collection@ScrollContainer).$(DropOption@ScrollContainer+EventContainer),
+.$(Collection@ScrollContainer).$(DropOption@ScrollContainer+EventContainer):hover {
+	border: 1px dashed color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+.$(Collection@ScrollContainer).$(DropTarget@ScrollContainer+EventContainer),
+.$(Collection@ScrollContainer).$(DropTarget@ScrollContainer+EventContainer):hover {
+	border: 1px solid var(--gr-accent) !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-2)) !important;
+}
+.$(Container@MissingCollectionMessage).$(DropOption@MissingCollectionMessage),
+.$(DropOption@ShowcaseOuter) .$(Showcase) {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	border-radius: var(--gr-radius-lg) !important;
+}
+.$(Container@MissingCollectionMessage).$(DropTarget@MissingCollectionMessage),
+.$(DropTarget@ShowcaseOuter) .$(Showcase) {
+	border-color: var(--gr-accent) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: color-mix(in srgb, var(--gr-accent) 8%, var(--gr-surface)) !important;
+}
+/* "Drag and hold here to view all collections": over the corner of the page. While it waits, a ring runs
+   around once. */
+.$(MainPanel@LibraryWindowDivider) .$(NewCollectionTarget) {
+	margin: 8px;
+	background: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.$(NewCollectionTarget) circle {
+	stroke: var(--gr-accent) !important;
+}
+/* a shelf that gets a new place */
+.$(DragElement@ShowcaseOuter) .$(ShowcaseHeader) {
+	border: 1px solid var(--gr-accent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.$(ShowcaseHeader).$(Reordering@ShowcaseOuter) {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}

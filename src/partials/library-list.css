@@ -247,3 +247,42 @@
 .$(FilterTag).$(Error@FilterTag) {
 	background: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
 }
+
+/* --- Dragging a game ----------------------------------------------------------------
+   Steam draws dashed blue frames around the collections that can take it, and paints the one under the
+   mouse blue. Here it's the accent: a frame around the heading, and a tint while the game is over it.
+   (The page of a collection, tiles and shelves: library-home.css) */
+.$(Container@SectionHeaderContent).$(DropOption@SectionHeaderContent) {
+	border: 1px dashed color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+.$(Container@SectionHeaderContent).$(DropTarget@SectionHeaderContent) {
+	border: 1px solid var(--gr-accent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+.$(Container@GameListEntryContainer).$(DropOption@GameListEntryContainer),
+.$(Container@GameListEntryContainer).$(DropTarget@GameListEntryContainer) {
+	border-color: transparent !important;
+}
+.$(Container@GameListEntryContainer).$(DropTarget@GameListEntryContainer) {
+	background: color-mix(in srgb, var(--gr-accent) 9%, transparent) !important;
+}
+/* "Drag here to remove ... from ...", over the top of the list */
+.$(Container@Message+AppName+CollectionName) {
+	border: 1px dashed color-mix(in srgb, #e5484d 65%, transparent) !important;
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, #e5484d 9%, var(--gr-surface-2)) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+.$(Container@Message+AppName+CollectionName).$(DropTarget@Message+AppName+CollectionName) {
+	border: 1px solid #e5484d !important;
+	background: color-mix(in srgb, #e5484d 24%, var(--gr-surface-2)) !important;
+	color: var(--gr-text) !important;
+}
+.$(AppName@Message+CollectionName),
+.$(CollectionName@Message+AppName) {
+	color: var(--gr-text) !important;
+	text-transform: none !important;
+}

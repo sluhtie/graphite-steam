@@ -970,6 +970,45 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
 }
 
+/* --- Dragging a game ----------------------------------------------------------------
+   Steam draws dashed blue frames around the collections that can take it, and paints the one under the
+   mouse blue. Here it's the accent: a frame around the heading, and a tint while the game is over it.
+   (The page of a collection, tiles and shelves: library-home.css) */
+._2sYIghGVXJr6tsQVvcryy8._2iS5rrpqHApjSzVZBrJuab {
+	border: 1px dashed color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+._2sYIghGVXJr6tsQVvcryy8._3zHMJ5G47DFRWd_Mld_lU2 {
+	border: 1px solid var(--gr-accent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
+}
+._2-O4ZG0KrnSrzISHBKctFQ._3WdXWyhLHLmRV1y0koSG9I,
+._2-O4ZG0KrnSrzISHBKctFQ._1m8McNxY74W6zXfUn8Bq81 {
+	border-color: transparent !important;
+}
+._2-O4ZG0KrnSrzISHBKctFQ._1m8McNxY74W6zXfUn8Bq81 {
+	background: color-mix(in srgb, var(--gr-accent) 9%, transparent) !important;
+}
+/* "Drag here to remove ... from ...", over the top of the list */
+._1rdB72srqUsfYI63F3UmGn {
+	border: 1px dashed color-mix(in srgb, #e5484d 65%, transparent) !important;
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, #e5484d 9%, var(--gr-surface-2)) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+._1rdB72srqUsfYI63F3UmGn._3m8OWhk-mDnSSyNNCpYjJa {
+	border: 1px solid #e5484d !important;
+	background: color-mix(in srgb, #e5484d 24%, var(--gr-surface-2)) !important;
+	color: var(--gr-text) !important;
+}
+._1cn0X9mbJqBDSQL1BXrXPe,
+._3Wdcnn441kMnbBhOOz7uba {
+	color: var(--gr-text) !important;
+	text-transform: none !important;
+}
+
 /* Library: right panel becomes an inset, rounded content card. */
 
 ._1iWOJQlrzyvbZvZo_x2KA3,
@@ -1499,6 +1538,51 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._3bWISeqP3H2j6YJnFwVEwu ._2hvQbTq62AjXQS4tZqVepi:empty + ._3pJqXMYgfG8Emi3vn6e2WV {
 	visibility: hidden;
+}
+
+/* --- Dragging a game ----------------------------------------------------------------
+   What can take it gets a dashed frame, what it would land in a full one and a tint: in the accent, Steam
+   paints the whole page of a collection bright blue. (The list on the left: library-list.css) */
+._3IWn-2rn7x98o5fDd0rAxb.-D43EUFy_hOQ6W8fjUSV3,
+._3IWn-2rn7x98o5fDd0rAxb.-D43EUFy_hOQ6W8fjUSV3:hover {
+	border: 1px dashed color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+._3IWn-2rn7x98o5fDd0rAxb._2AN97sM1rwSxFm4tZqB4JK,
+._3IWn-2rn7x98o5fDd0rAxb._2AN97sM1rwSxFm4tZqB4JK:hover {
+	border: 1px solid var(--gr-accent) !important;
+	background: color-mix(in srgb, var(--gr-accent) 16%, var(--gr-surface-2)) !important;
+}
+._2q70uOe6xM3-c5XIVfBLe6._3BuvsawgurSVH2VrlfyD49,
+._1HgDLE-DG3HVYV4bVvKdAJ .V7RuDNUxhxoBRaiGWbk3B {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	border-radius: var(--gr-radius-lg) !important;
+}
+._2q70uOe6xM3-c5XIVfBLe6.dTH3e7ytjojWGC4otYUq2,
+._3oXyqYCk5syor0ZiuqyboQ .V7RuDNUxhxoBRaiGWbk3B {
+	border-color: var(--gr-accent) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: color-mix(in srgb, var(--gr-accent) 8%, var(--gr-surface)) !important;
+}
+/* "Drag and hold here to view all collections": over the corner of the page. While it waits, a ring runs
+   around once. */
+:is(._1iWOJQlrzyvbZvZo_x2KA3,._3BFcmjAaMyP6GTPwc0VyWi) ._3PAPBHNnHiNjIQiBr7Ya3t {
+	margin: 8px;
+	background: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+._3PAPBHNnHiNjIQiBr7Ya3t circle {
+	stroke: var(--gr-accent) !important;
+}
+/* a shelf that gets a new place */
+._176H2JawcvTj3qzNqyhSGl ._23SnllqT_AqZ1C_QHcNQ4Z {
+	border: 1px solid var(--gr-accent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+._23SnllqT_AqZ1C_QHcNQ4Z._2Ho8z58cxQIJljp55uGkdt {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
 }
 
 /* Library: game details page. */
@@ -3598,6 +3682,15 @@ body .bhfWNpXbH4Q- {
 }
 ._2sCvZTD6ZTZz3p9_ekH_gI ._3B3J2qtE6ozU_VXMMN2L51 {
 	display: none !important;
+}
+/* a game that is dragged: the parts of the queue that can take it, the one it would go to */
+.OINnOU8K5HzPe2nzczpZi._2m6Q3ca-wXeLIVShFCO51T {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	border-radius: var(--gr-radius) !important;
+}
+.OINnOU8K5HzPe2nzczpZi._2m6Q3ca-wXeLIVShFCO51T.d9VKGABvFZQGmdqtaicMo {
+	border-color: var(--gr-accent) !important;
+	background: color-mix(in srgb, var(--gr-accent) 10%, var(--gr-surface)) !important;
 }
 
 /* "Patch notes" of a queued game: a quiet link instead of Steam's blue capitals */
