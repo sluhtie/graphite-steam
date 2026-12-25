@@ -179,3 +179,23 @@
 	border-radius: var(--gr-radius-xs);
 	overflow: hidden;
 }
+
+/* the filters: headings, and what a dynamic collection filters by (chips under its title) */
+.$(FilterBucketLabel) {
+	color: var(--gr-text-3) !important;
+	font-weight: 500 !important;
+	text-transform: none !important;
+}
+.$(FilterTag) {
+	align-items: center;
+	height: 20px !important;
+	padding: 0 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 20%, var(--gr-surface-3)) !important;
+	color: var(--gr-text) !important;
+	font-size: 12px;
+	line-height: 20px;
+}
+.$(FilterTag).$(Error@FilterTag) {
+	background: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
+}

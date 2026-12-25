@@ -90,14 +90,17 @@
 .gpfocus > .$(PartnerEventRowCapsule_Container) .$(EventSummaryContainer) {
 	background-color: color-mix(in srgb, var(--gr-surface-2) 94%, transparent) !important;
 }
+/* (through Steam's variables: until the mouse is there its text is see-through and
+   blurred, a fixed color showed it as smears on every card) */
+.$(PartnerEventRowCapsule_Container):hover,
+.gpfocus > .$(PartnerEventRowCapsule_Container) {
+	--news-row-summary-text-color: var(--gr-text) !important;
+	--news-row-summary-type-color: var(--gr-accent) !important;
+}
 .$(EventSummaryType) {
-	color: var(--gr-accent) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.06em !important;
-}
-.$(EventSummaryText) {
-	color: var(--gr-text) !important;
 }
 
 /* Game hover card (hovering a capsule) */
@@ -173,6 +176,54 @@
 .$(LibraryItemBoxShine) {
 	display: none !important;
 }
+/* What a collection is sorted by, on every cover (achievements, hours, size,
+   reviews ...): a quiet label inside its lower edge instead of a blue-grey tab on it */
+.$(LibraryItemBoxSubscript) {
+	max-width: calc(100% - 16px);
+	margin-top: -30px !important;
+	padding: 0 8px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	backdrop-filter: blur(10px);
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	line-height: 20px !important;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.LibraryDisplaySizeSmall .$(LibraryItemBoxSubscript) {
+	max-width: calc(100% - 8px);
+	margin-top: -26px !important;
+	padding: 0 5px !important;
+	font-size: 10.5px !important;
+	line-height: 18px !important;
+}
+.$(LibraryItemBoxSubscript).$(AllAchieved@LibraryItemBoxSubscript) {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+/* ratings keep their color, in the text */
+.$(LibraryItemBoxSubscript):is(.$(SteamReviewPositive@LibraryItemBoxSubscript), .$(MCGreen@LibraryItemBoxSubscript)) {
+	color: var(--gr-sale) !important;
+}
+.$(LibraryItemBoxSubscript):is(.$(SteamReviewMixed@LibraryItemBoxSubscript), .$(MCOrange@LibraryItemBoxSubscript)) {
+	color: #b9a074 !important;
+}
+.$(LibraryItemBoxSubscript):is(.$(SteamReviewNegative@LibraryItemBoxSubscript), .$(MCRed@LibraryItemBoxSubscript)) {
+	color: #e08a6a !important;
+}
+/* "Demo" across a corner of the cover (and of a game's picture), other notes on it */
+.$(DemoBanner),
+.$(AppPortraitBanner) {
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	color: var(--gr-text) !important;
+}
 
 /* Footer of the big "recently played" capsule */
 .$(RecentGameFooter) {
@@ -202,4 +253,53 @@
 .$(LibraryItemActionButton) svg {
 	fill: var(--gr-play-text) !important;
 	color: var(--gr-play-text) !important;
+}
+
+/* round arrow that folds a shelf */
+.$(Collapser) {
+	border-radius: var(--gr-radius-pill) !important;
+}
+
+/* --- Collections (Steam's own library page) ---
+   Steam washes the covers on a tile with the blurred colors of one of them. */
+.$(Collection@ScrollContainer) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background-color: var(--gr-surface-2) !important; /* (folders of Collections+ have a picture) */
+	box-shadow: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease) !important;
+}
+.$(Collection@ScrollContainer):hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, var(--gr-border)) !important;
+}
+.$(CollectionImage@ScrollContainer) {
+	border-radius: inherit;
+}
+.$(CollectionBG@ScrollContainer) {
+	display: none !important;
+}
+.$(CollectionImage@ScrollContainer) .$(CapsuleImage@ScrollContainer) {
+	border-color: transparent !important;
+	filter: none !important;
+}
+.$(CollectionImage@ScrollContainer)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	background: linear-gradient(to top, var(--gr-surface-2) 12%, color-mix(in srgb, var(--gr-surface-2) 66%, transparent) 46%, color-mix(in srgb, var(--gr-surface-2) 12%, transparent));
+}
+.$(CollectionLabel@ScrollContainer) {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	text-shadow: none !important;
+}
+.$(CollectionLabelCount) {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
 }

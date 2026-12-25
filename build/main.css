@@ -895,6 +895,26 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	overflow: hidden;
 }
 
+/* the filters: headings, and what a dynamic collection filters by (chips under its title) */
+._3iV2vMTw_vwWJ_gmiz1Q1k {
+	color: var(--gr-text-3) !important;
+	font-weight: 500 !important;
+	text-transform: none !important;
+}
+._3gzh_NvTKey56JeHY7Q1WW {
+	align-items: center;
+	height: 20px !important;
+	padding: 0 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 20%, var(--gr-surface-3)) !important;
+	color: var(--gr-text) !important;
+	font-size: 12px;
+	line-height: 20px;
+}
+._3gzh_NvTKey56JeHY7Q1WW._2cpSBApqycTLpwhqkkTLNf {
+	background: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
+}
+
 /* Library: right panel becomes an inset, rounded content card. */
 
 :is(._1iWOJQlrzyvbZvZo_x2KA3,._3BFcmjAaMyP6GTPwc0VyWi) {
@@ -1049,14 +1069,17 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .gpfocus > .B-vCdL38RiJlhfSRgZv78 ._3Rb_j3lgHaVVIud4Gla7_m {
 	background-color: color-mix(in srgb, var(--gr-surface-2) 94%, transparent) !important;
 }
+/* (through Steam's variables: until the mouse is there its text is see-through and
+   blurred, a fixed color showed it as smears on every card) */
+.B-vCdL38RiJlhfSRgZv78:hover,
+.gpfocus > .B-vCdL38RiJlhfSRgZv78 {
+	--news-row-summary-text-color: var(--gr-text) !important;
+	--news-row-summary-type-color: var(--gr-accent) !important;
+}
 ._1vIlyxb5BAwKPUkOfO94qZ {
-	color: var(--gr-accent) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.06em !important;
-}
-._3XsLynGyI82XQfWQ8FBuOT {
-	color: var(--gr-text) !important;
 }
 
 /* Game hover card (hovering a capsule) */
@@ -1132,6 +1155,54 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .MyNb5dG3FsBnKdp8j_ntk {
 	display: none !important;
 }
+/* What a collection is sorted by, on every cover (achievements, hours, size,
+   reviews ...): a quiet label inside its lower edge instead of a blue-grey tab on it */
+._1LJqx_qFOC8199RBQO5kU8 {
+	max-width: calc(100% - 16px);
+	margin-top: -30px !important;
+	padding: 0 8px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	backdrop-filter: blur(10px);
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	line-height: 20px !important;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.LibraryDisplaySizeSmall ._1LJqx_qFOC8199RBQO5kU8 {
+	max-width: calc(100% - 8px);
+	margin-top: -26px !important;
+	padding: 0 5px !important;
+	font-size: 10.5px !important;
+	line-height: 18px !important;
+}
+._1LJqx_qFOC8199RBQO5kU8._1fddiVOLgn9nNxAEDjyV4k {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+/* ratings keep their color, in the text */
+._1LJqx_qFOC8199RBQO5kU8:is(.YMFWNw7ysEz2lagC8pW5N, ._1KR40mXc7Z4Dss99aBDbyN) {
+	color: var(--gr-sale) !important;
+}
+._1LJqx_qFOC8199RBQO5kU8:is(._2DHhHuQVbivzEpsIvhaAys, ._1H3NRDhuiZh5xH5jZsiI38) {
+	color: #b9a074 !important;
+}
+._1LJqx_qFOC8199RBQO5kU8:is(._2-196-NjaMB6Mbhh7xGpXB, ._3lWVD8RYypVvbk60T5Vqcs) {
+	color: #e08a6a !important;
+}
+/* "Demo" across a corner of the cover (and of a game's picture), other notes on it */
+:is(._3EXklzsbt_QeypOM4_vp1K,._2Rdc6pUgmVdZQzQidmrXuh),
+.N8aJrSpxQ6II4CY_aFdYI {
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	color: var(--gr-text) !important;
+}
 
 /* Footer of the big "recently played" capsule */
 ._2d1hSvdpY5L2-GN1EnUb9Z {
@@ -1161,6 +1232,55 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._3AjoLnMNKxYmNTGTJCLfgs svg {
 	fill: var(--gr-play-text) !important;
 	color: var(--gr-play-text) !important;
+}
+
+/* round arrow that folds a shelf */
+._3sz4Ldugm_cV_JaHOErVR8 {
+	border-radius: var(--gr-radius-pill) !important;
+}
+
+/* --- Collections (Steam's own library page) ---
+   Steam washes the covers on a tile with the blurred colors of one of them. */
+._3IWn-2rn7x98o5fDd0rAxb {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background-color: var(--gr-surface-2) !important; /* (folders of Collections+ have a picture) */
+	box-shadow: none !important;
+	transition: border-color var(--gr-fast) var(--gr-ease) !important;
+}
+._3IWn-2rn7x98o5fDd0rAxb:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 24%, var(--gr-border)) !important;
+}
+._2ERAQD94mxjbyV0G5P9ic5 {
+	border-radius: inherit;
+}
+.akZKnBQkmOCFmiD2JWwfo {
+	display: none !important;
+}
+._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ {
+	border-color: transparent !important;
+	filter: none !important;
+}
+._2ERAQD94mxjbyV0G5P9ic5::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	background: linear-gradient(to top, var(--gr-surface-2) 12%, color-mix(in srgb, var(--gr-surface-2) 66%, transparent) 46%, color-mix(in srgb, var(--gr-surface-2) 12%, transparent));
+}
+._1J1LQ0vGtpM3n0xw7XwQM6 {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	text-shadow: none !important;
+}
+._36QQLBgXFUVTOhU9jMkCWD {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
 }
 
 /* Library: game details page. */
@@ -1292,9 +1412,11 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	color: var(--gr-text-2);
 	fill: var(--gr-text-2);
 }
+.lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg path,
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg {
 	color: var(--gr-accent) !important;
 	fill: var(--gr-accent) !important;
+	stroke: var(--gr-accent) !important;
 }
 
 /* --- Game info (collapsible) ---------------------------------------------- */
@@ -1345,6 +1467,11 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	border-bottom: 1px solid var(--gr-border) !important;
 	border-radius: 0 !important;
 }
+/* (Steam puts 44px between two links) */
+.DgVQapkBmhAW6oPY5rPZo > ._7k4qmaN8SUMvv6u-L81uk {
+	margin: 0 !important;
+	padding: 4px 2px 4px 0 !important;
+}
 .DgVQapkBmhAW6oPY5rPZo ._1b6LYWVijW-9E4YV0keDWZ {
 	color: var(--gr-text-2) !important;
 	border-radius: var(--gr-radius-sm);
@@ -1353,6 +1480,10 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .DgVQapkBmhAW6oPY5rPZo ._1b6LYWVijW-9E4YV0keDWZ:hover {
 	color: var(--gr-text) !important;
 	background: var(--gr-hover) !important;
+}
+/* (Steam colors the text in it as well) */
+.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ ._2sNDjgK9EWiPLdNGkjun-w {
+	color: inherit !important;
 }
 
 /* Activity feed & events */
@@ -1529,13 +1660,23 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	border-radius: var(--gr-radius-pill) !important;
 	overflow: hidden;
 }
-/* unlocked achievements: an inset band, even on both sides */
+/* unlocked achievements: an inset band, even on both sides (Steam's own band around it
+   had square corners) */
 .UVeN0kaD3zv1feMj_mMw5 > div:has(> .yJLy7HDLJT44C1fcm6lPI) {
 	margin: 0 14px 14px !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
 }
 .yJLy7HDLJT44C1fcm6lPI {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
+}
+/* hidden achievements: the "?" in place of their icon */
+:is(._1ABm6sfuqiZZDSL9z8mW1a,._1smYxH70zcX0D3CUQDwF3o) {
+	background: color-mix(in srgb, var(--gr-text) 7%, var(--gr-surface-3)) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-3) !important;
 }
 /* rate / comment buttons of an entry (they show on hover): while the thread
    is collapsed they sit in the card's top right corner instead of taking a
@@ -1798,6 +1939,83 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: var(--gr-accent) !important;
 	filter: brightness(1.08);
 	color: var(--gr-bg) !important;
+}
+
+/* Library: a game's achievements page, a card over the game page with Steam's header, the friends
+   row and the list (or the one of the plugin Achievement Groups, plugins.css). Steam draws it with
+   the color scales of its design system: they get Graphite's values here, for this card only.
+   (The overlay keeps a backdrop-filter: the plugin's preferences are position: fixed and stay
+   inside of the card because of it.) */
+.HruWVPwIDh2FFOOH7OiSs {
+	background: var(--gr-scrim);
+	backdrop-filter: blur(4px) !important;
+
+	--color-greyneutral-1: var(--gr-bg);
+	--color-greyneutral-2: var(--gr-bg);
+	--color-greyneutral-3: var(--gr-surface);
+	--color-greyneutral-4: var(--gr-surface);
+	--color-greyneutral-5: var(--gr-surface-2);
+	--color-greyneutral-6: var(--gr-surface-2);
+	--color-greyneutral-7: var(--gr-surface-2);
+	--color-greyneutral-8: var(--gr-surface-3);
+	--color-greyneutral-9: color-mix(in srgb, var(--gr-surface-3) 55%, var(--gr-text-3));
+	--color-greyneutral-10: var(--gr-text-3);
+	--color-greyneutral-11: var(--gr-text-2);
+	--color-greyneutral-12: var(--gr-text);
+	--color-dull-1: var(--gr-surface-3);
+	--color-dull-2: var(--gr-bg);
+	--color-dull-3: var(--gr-surface);
+	--color-dull-4: var(--gr-surface);
+	--color-dull-5: var(--gr-surface-2);
+	--color-dull-6: var(--gr-surface-2);
+	--color-dull-7: var(--gr-surface-3);
+	--color-dull-8: var(--gr-surface-3);
+	--color-dull-9: color-mix(in srgb, var(--gr-surface-3) 55%, var(--gr-text-3));
+	--color-dull-10: var(--gr-text-3);
+	--color-dull-11: var(--gr-text-2);
+	--color-dull-12: var(--gr-text);
+	--color-blue-8: var(--gr-accent);
+	--color-blue-9: var(--gr-accent);
+	--color-accent-8: var(--gr-accent);
+	--color-accent-9: var(--gr-accent);
+	--color-plum-10: color-mix(in srgb, var(--gr-accent) 55%, var(--gr-text-2));
+	--color-purple-11: var(--gr-text-2);
+	--color-text-body-title: var(--gr-text);
+	--color-text-body-subtitle: var(--gr-text-2);
+	--color-text-body-body: var(--gr-text-2);
+	--color-text-body-description: var(--gr-text-2);
+	--color-text-body-note: var(--gr-text-3);
+}
+._3wZikWklEMl4xapKRF27D_ {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+._3wZikWklEMl4xapKRF27D_ > .ODpLjkbgMnhnQTcm8ZCMO {
+	display: none !important;
+}
+/* the two boxes above the list, with colors of their own */
+._2Cap9kDsIiQhd0jROKcZh1,
+._3yQg8ImDrqj78xIoWem3m5,
+._2lSMTrlRCO3dEI-pM3uZt6 {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+}
+.iYW5hWQwg14WYT4PV3xe_ {
+	--library-achievements-closebutton-stroke: var(--gr-text-2);
+	border-color: var(--gr-border) !important;
+	background-color: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow-sm) !important;
+}
+.iYW5hWQwg14WYT4PV3xe_:hover {
+	--library-achievements-closebutton-stroke: var(--gr-text);
+	background-color: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+}
+/* it lay on top of the open preferences and closed the whole page */
+.HruWVPwIDh2FFOOH7OiSs:has(.preferences-overlay) .iYW5hWQwg14WYT4PV3xe_ {
+	visibility: hidden;
 }
 
 /* Menus: one look for every menu in the client.

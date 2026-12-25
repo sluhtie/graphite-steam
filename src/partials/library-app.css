@@ -127,9 +127,11 @@
 	color: var(--gr-text-2);
 	fill: var(--gr-text-2);
 }
+.$(AppButtonsContainer) .$(FavoriteButton@StatusAndStats).$(Favorited@StatusAndStats) svg path,
 .$(AppButtonsContainer) .$(FavoriteButton@StatusAndStats).$(Favorited@StatusAndStats) svg {
 	color: var(--gr-accent) !important;
 	fill: var(--gr-accent) !important;
+	stroke: var(--gr-accent) !important;
 }
 
 /* --- Game info (collapsible) ---------------------------------------------- */
@@ -180,6 +182,11 @@
 	border-bottom: 1px solid var(--gr-border) !important;
 	border-radius: 0 !important;
 }
+/* (Steam puts 44px between two links) */
+.$(Links@LinksSectionBody) > .$(LinkInner@LinksSectionBody) {
+	margin: 0 !important;
+	padding: 4px 2px 4px 0 !important;
+}
 .$(Links@LinksSectionBody) .$(Link@LinksSectionBody) {
 	color: var(--gr-text-2) !important;
 	border-radius: var(--gr-radius-sm);
@@ -188,6 +195,10 @@
 .$(Links@LinksSectionBody) .$(Link@LinksSectionBody):hover {
 	color: var(--gr-text) !important;
 	background: var(--gr-hover) !important;
+}
+/* (Steam colors the text in it as well) */
+.$(Anchor@LinksSectionBody) .$(Link@LinksSectionBody) .$(Text@LinksSectionBody) {
+	color: inherit !important;
 }
 
 /* Activity feed & events */
@@ -364,13 +375,23 @@
 	border-radius: var(--gr-radius-pill) !important;
 	overflow: hidden;
 }
-/* unlocked achievements: an inset band, even on both sides */
+/* unlocked achievements: an inset band, even on both sides (Steam's own band around it
+   had square corners) */
 .$(Event@AppActivityDate) > div:has(> .$(ActivityAchievementUnlocked@AppActivityDate)) {
 	margin: 0 14px 14px !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
 }
 .$(ActivityAchievementUnlocked@AppActivityDate) {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
+}
+/* hidden achievements: the "?" in place of their icon */
+.$(HiddenLabel@AchievementIconWrapper) {
+	background: color-mix(in srgb, var(--gr-text) 7%, var(--gr-surface-3)) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-3) !important;
 }
 /* rate / comment buttons of an entry (they show on hover): while the thread
    is collapsed they sit in the card's top right corner instead of taking a

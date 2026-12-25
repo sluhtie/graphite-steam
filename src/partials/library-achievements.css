@@ -1,0 +1,76 @@
+/* Library: a game's achievements page, a card over the game page with Steam's header, the friends
+   row and the list (or the one of the plugin Achievement Groups, plugins.css). Steam draws it with
+   the color scales of its design system: they get Graphite's values here, for this card only.
+   (The overlay keeps a backdrop-filter: the plugin's preferences are position: fixed and stay
+   inside of the card because of it.) */
+.$(AchievementsOverlayContainer) {
+	background: var(--gr-scrim);
+	backdrop-filter: blur(4px) !important;
+
+	--color-greyneutral-1: var(--gr-bg);
+	--color-greyneutral-2: var(--gr-bg);
+	--color-greyneutral-3: var(--gr-surface);
+	--color-greyneutral-4: var(--gr-surface);
+	--color-greyneutral-5: var(--gr-surface-2);
+	--color-greyneutral-6: var(--gr-surface-2);
+	--color-greyneutral-7: var(--gr-surface-2);
+	--color-greyneutral-8: var(--gr-surface-3);
+	--color-greyneutral-9: color-mix(in srgb, var(--gr-surface-3) 55%, var(--gr-text-3));
+	--color-greyneutral-10: var(--gr-text-3);
+	--color-greyneutral-11: var(--gr-text-2);
+	--color-greyneutral-12: var(--gr-text);
+	--color-dull-1: var(--gr-surface-3);
+	--color-dull-2: var(--gr-bg);
+	--color-dull-3: var(--gr-surface);
+	--color-dull-4: var(--gr-surface);
+	--color-dull-5: var(--gr-surface-2);
+	--color-dull-6: var(--gr-surface-2);
+	--color-dull-7: var(--gr-surface-3);
+	--color-dull-8: var(--gr-surface-3);
+	--color-dull-9: color-mix(in srgb, var(--gr-surface-3) 55%, var(--gr-text-3));
+	--color-dull-10: var(--gr-text-3);
+	--color-dull-11: var(--gr-text-2);
+	--color-dull-12: var(--gr-text);
+	--color-blue-8: var(--gr-accent);
+	--color-blue-9: var(--gr-accent);
+	--color-accent-8: var(--gr-accent);
+	--color-accent-9: var(--gr-accent);
+	--color-plum-10: color-mix(in srgb, var(--gr-accent) 55%, var(--gr-text-2));
+	--color-purple-11: var(--gr-text-2);
+	--color-text-body-title: var(--gr-text);
+	--color-text-body-subtitle: var(--gr-text-2);
+	--color-text-body-body: var(--gr-text-2);
+	--color-text-body-description: var(--gr-text-2);
+	--color-text-body-note: var(--gr-text-3);
+}
+.$(AchievementsPage) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.$(AchievementsPage) > .$(Background@AchievementsPage) {
+	display: none !important;
+}
+/* the two boxes above the list, with colors of their own */
+.$(SummaryHeading),
+.$(FriendCompareBox),
+.$(FriendCompareBoxOpen) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+}
+.$(CloseButton@AchievementsOverlayContainer) {
+	--library-achievements-closebutton-stroke: var(--gr-text-2);
+	border-color: var(--gr-border) !important;
+	background-color: var(--gr-surface-3) !important;
+	box-shadow: var(--gr-shadow-sm) !important;
+}
+.$(CloseButton@AchievementsOverlayContainer):hover {
+	--library-achievements-closebutton-stroke: var(--gr-text);
+	background-color: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+}
+/* it lay on top of the open preferences and closed the whole page */
+.$(AchievementsOverlayContainer):has(.preferences-overlay) .$(CloseButton@AchievementsOverlayContainer) {
+	visibility: hidden;
+}

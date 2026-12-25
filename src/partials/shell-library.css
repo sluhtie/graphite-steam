@@ -4,12 +4,25 @@
    become one quiet row with an underline, sections are cards. */
 
 /* --- Game page: hero ----------------------------------------------------------- */
-/* keep the logo clear of the play bar that now overlaps the hero */
-.$(TopCapsule) .$(BoxSizerContainer) {
-	bottom: 64px !important;
+/* The play bar covers the lower 48px of the picture. What lies on the picture (the
+   logo, the name of a game without one, Steam's "Done" while you move the logo,
+   what plugins put there) is laid out above it: the box ends there, a transparent
+   border takes the rest, and only the picture itself goes on behind the bar. */
+.$(TopCapsule) {
+	position: relative !important;
+	z-index: 0 !important;
+	box-sizing: border-box !important;
+	border-bottom: 48px solid transparent !important;
+}
+.$(TopCapsule) > .$(HeaderBackgroundImage) {
+	margin-bottom: -48px !important;
+}
+.$(TopCapsule) > .$(TitleSection@TopCapsule) {
+	z-index: 2;
 }
 .$(TopCapsule)::after {
-	height: 60% !important;
+	bottom: -48px !important;
+	height: calc(60% + 29px) !important;
 	background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--gr-surface) 70%, transparent) 55%, var(--gr-surface)) !important;
 }
 
@@ -129,7 +142,11 @@
 }
 
 /* --- Game page: store / DLC / hub links as one row ------------------------------- */
+/* Steam makes the row 100% wide: with the margins it would end 24px outside of the page.
+   (main.css comes later and has the same links for the other layouts, so here the row's own
+   class stands in front.) */
 .$(LinksSection) {
+	width: auto !important;
 	margin: 18px 24px 0 !important;
 	padding: 0 !important;
 	border-bottom: 1px solid var(--gr-border) !important;
@@ -141,22 +158,25 @@
 	border: 0 !important;
 	box-shadow: none !important;
 }
-.$(Links@LinksSectionBody) {
-	gap: 2px !important;
+.$(LinksSection) .$(LinksSectionBody) {
+	padding-bottom: 0 !important;
 }
-.$(Links@LinksSectionBody) .$(Link@LinksSectionBody) {
-	height: 40px !important;
-	padding: 0 12px !important;
+.$(LinksSection) .$(Links@LinksSectionBody) > .$(LinkInner@LinksSectionBody) {
+	padding: 0 2px 0 0 !important;
+}
+.$(LinksSection) .$(Links@LinksSectionBody) .$(Link@LinksSectionBody) {
+	height: 36px !important;
+	padding: 0 11px !important;
 	display: inline-flex !important;
 	align-items: center !important;
 	border-radius: 0 !important;
 	background: transparent !important;
 	color: var(--gr-text-3) !important;
-	font-size: 13.5px !important;
+	font-size: 13px !important;
 	font-weight: 500 !important;
 	box-shadow: none !important;
 }
-.$(Links@LinksSectionBody) .$(Link@LinksSectionBody):hover {
+.$(LinksSection) .$(Links@LinksSectionBody) .$(Link@LinksSectionBody):hover {
 	background: transparent !important;
 	color: var(--gr-text) !important;
 	box-shadow: inset 0 -2px 0 var(--gr-text-3) !important;
