@@ -1562,5 +1562,80 @@
  ],
  "FieldChildrenInner@FieldLabelRow+ToggleRail": [
   "_2o2fXzn99OddeqZMjbDuxQ"
+ ],
+ "AppGridSectionHeader": [
+  "_3bWISeqP3H2j6YJnFwVEwu"
+ ],
+ "AppGridSectionLabel": [
+  "_2hvQbTq62AjXQS4tZqVepi"
+ ],
+ "Rule@AppGridSectionHeader": [
+  "_3pJqXMYgfG8Emi3vn6e2WV"
+ ],
+ "SortingDropDown": [
+  "_1tBzypb5E2AwNuBuVns9Hl"
+ ],
+ "SortingDropDownLabel": [
+  "_1ljKTq3H58WbDZGNPfM0TY"
+ ],
+ "SortingDropDownContainer": [
+  "_1ZpBQtDqcKBbfIIv01Vs1R"
+ ],
+ "CollectionDropDownContainer": [
+  "_2Sj4-UDM-dHSxtxwQ_Pwwz"
+ ],
+ "PlayNextSubHead": [
+  "_1kdinbVqPuXSbJRQa_pAuw"
+ ],
+ "Rule@ScrollContainer+EventContainer": [
+  "_2wbrxC_eBJa8BqRcsMJhlb"
+ ],
+ "Header@MissingCollectionMessage": [
+  "_2rqTSCLSSEycEiuCS_OkpX"
+ ],
+ "CollectionName@MissingCollectionMessage": [
+  "_2oJt3qYLAqr6xMjnpmBFLN"
+ ],
+ "SectionCount@MissingCollectionMessage": [
+  "_3Xgxj6vaGiKSEal2iaSrYl"
+ ],
+ "Rule@MissingCollectionMessage": [
+  "_1grg9gmk1v5ri4iOuDymaz"
+ ],
+ "DynamicCollectionLabelAndButton": [
+  "_8JUfQypf4Uxt2i_hxBk_t"
+ ],
+ "DynamicCollectionLabel": [
+  "_2cTiGDjpUyBonh9hRHHcwz"
+ ],
+ "FreezeButton": [
+  "_1qkt419yLi7E3LkTrMtdm4"
+ ],
+ "Extended@AdvancedSearchPane": [
+  "_31r1_h2SmzwQtP9ZLLyA0I"
+ ],
+ "AdvancedSearchPaneContainer": [
+  "_1dgAMymUAUYzUcZjUjOFm7"
+ ],
+ "SearchByTypePrompt": [
+  "_2zPn_rFC5ZJw3NvUu3Jt5Y"
+ ],
+ "HasContextMenuOpen@GameListEntryContainer": [
+  "_3km84Vscc0uS91f0RN_30C"
+ ],
+ "HasContextMenuOpen@SectionHeaderContent": [
+  "_1dcGFHhye9BeEOg7CkFNQG"
+ ],
+ "Selected@SectionHeaderContent": [
+  "sXMOsx8OIRalBMxO9yFY5"
+ ],
+ "PortraitMessage": [
+  "_3gwMkKp82bb5aZj4EeQnpi"
+ ],
+ "Message@PortraitMessage": [
+  "_3CRLA2FFclTRCznNBgtiIH"
+ ],
+ "AppIconDownloading": [
+  "_2kzMb_F7UTOEdecAFftN-l"
  ]
 }

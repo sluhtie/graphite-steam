@@ -78,7 +78,11 @@
 	opacity: 1;
 }
 
-/* Search */
+/* Search. While filters are chosen or set, their names stand where the text goes, without a field in Steam. */
+.$(Container@ContainerHide) {
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-surface-2) !important;
+}
 .$(SearchInput@AdvancedSearchPane) .DialogInput {
 	background: var(--gr-surface-2) !important;
 	border-color: transparent !important;
@@ -101,6 +105,23 @@
 	opacity: 1;
 	background: var(--gr-hover);
 }
+/* open: one piece with the filters next to it (the strip between them is part of those) */
+.$(AdvancedSearchContainer) {
+	background-color: transparent !important;
+}
+.$(AdvancedSearchContainer).$(Extended@AdvancedSearchPane),
+.$(AdvancedSearchPaneContainer)::before {
+	background-color: var(--gr-surface-2) !important;
+}
+/* a filter is set */
+.$(AdvancedSearchButton).$(Active@AdvancedSearchPane) {
+	opacity: 1;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
+}
+.$(AdvancedSearchButton).$(Active@AdvancedSearchPane) svg path {
+	fill: var(--gr-accent) !important;
+}
 .$(AdvancedSearchPane) {
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
@@ -114,6 +135,7 @@
 }
 .$(Container@SectionHeaderContent) {
 	background: transparent !important;
+	box-shadow: none !important;
 }
 .$(SectionName) {
 	color: var(--gr-text-3) !important;
@@ -125,6 +147,15 @@
 	color: var(--gr-text-3) !important;
 	opacity: 0.7;
 	font-size: 11px !important;
+}
+/* its page is open; its menu is open */
+.$(Container@SectionHeaderContent).$(Selected@SectionHeaderContent) .$(SectionName) {
+	color: var(--gr-text) !important;
+}
+.$(Container@SectionHeaderContent).$(HasContextMenuOpen@SectionHeaderContent) {
+	border-color: transparent !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-hover) !important;
 }
 .$(SectionRule) {
 	display: none !important;
@@ -144,15 +175,28 @@
 .$(Container@GameListEntryContainer):hover {
 	background: var(--gr-hover) !important;
 }
-.$(Container@GameListEntryContainer).$(Selected@GameListEntryContainer) {
+.$(Container@GameListEntryContainer).$(HasContextMenuOpen@GameListEntryContainer) {
+	border-color: transparent !important;
+	background: var(--gr-hover) !important;
+}
+/* the open game; several selected ones (Ctrl or Shift and a click), there Steam marks the box around the row */
+.$(Container@GameListEntryContainer).$(Selected@GameListEntryContainer),
+.$(Selected@GameListEntryContainer) .$(Container@GameListEntryContainer) {
 	background: var(--gr-active) !important;
+	box-shadow: none !important;
+}
+/* (Steam gives everything in it that is under the mouse a blue of its own) */
+.$(Selected@GameListEntryContainer) .$(GameListEntryContainer):hover,
+.$(Selected@GameListEntryContainer) .$(GameListEntryContainer) :hover {
+	background-color: transparent !important;
 }
 /* the whole name of a hovered game, when the list is too narrow for it: Steam
    lays it over the page, so it needs a solid background */
 .$(Container@GameListEntryContainer).$(HoverOverlay@GameListEntryContainer) {
 	background: linear-gradient(var(--gr-active), var(--gr-active)) var(--gr-bg) !important;
 }
-.$(Container@GameListEntryContainer).$(Selected@GameListEntryContainer) .$(GameListEntryContainer) {
+.$(Container@GameListEntryContainer).$(Selected@GameListEntryContainer) .$(GameListEntryContainer),
+.$(Selected@GameListEntryContainer) .$(Container@GameListEntryContainer) .$(GameListEntryContainer) {
 	color: var(--gr-text) !important;
 }
 .$(GameListEntryContainer) {
@@ -178,6 +222,10 @@
 .$(GameIcon@GameListEntryContainer) {
 	border-radius: var(--gr-radius-xs);
 	overflow: hidden;
+}
+/* the ring that fills up while a game updates */
+.$(AppIconDownloading) circle {
+	stroke: var(--gr-accent) !important;
 }
 
 /* the filters: headings, and what a dynamic collection filters by (chips under its title) */

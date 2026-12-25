@@ -2155,11 +2155,14 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
-/* in the head of a collection it stands right next to the sort order, in a row that Steam aligns to the bottom
-   (only the one on the library home has inline styles) */
-.easygrid-button:not([style]) {
-	align-self: center;
-	margin-inline-start: 8px;
+/* in the head of a collection it stands right next to the sort order, as high as that */
+.BpxCzVzPf5Y8EFlz5bZrP .easygrid-button {
+	margin-inline: 8px;
+}
+.BpxCzVzPf5Y8EFlz5bZrP .easygrid-button .DialogButton {
+	box-sizing: border-box;
+	height: 28px;
+	line-height: 26px;
 }
 
 /* --- HLTB for Steam ---
@@ -2780,13 +2783,14 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	display: none;
 }
 
-/* a collection: "C+" next to the sort order, as low as that */
+/* a collection: "C+" next to the sort order, as high as that */
 .DialogButton.collectionsplus-button {
+	box-sizing: border-box;
 	min-width: 0 !important;
-	height: 24px !important;
+	height: 28px !important;
 	padding: 0 !important;
 	font-size: 12px !important;
-	line-height: 22px !important;
+	line-height: 26px !important;
 }
 
 /* all collections: "[UP]" and "[C+]" are copies of the title in front of it, the open folder

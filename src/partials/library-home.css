@@ -40,6 +40,22 @@
 	box-shadow: none !important;
 }
 
+/* "Play Next": "Players like you love these ...", and why the first one is there ("Most popular") */
+.$(PlayNextSubHead) {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+.$(PortraitMessage) {
+	color: var(--gr-text-2) !important;
+}
+.$(PortraitMessage).$(Message@PortraitMessage) {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
 .$(AddShowcase) {
 	color: var(--gr-text-3) !important;
 	border-radius: var(--gr-radius-sm);
@@ -302,4 +318,142 @@
 	font-size: 12.5px !important;
 	font-weight: 400 !important;
 	letter-spacing: 0 !important;
+}
+
+/* --- The page of a collection, "Your collections" (Steam's own library pages) ----------
+   Titles in thin, spaced capitals in Steam */
+.$(Header@MissingCollectionMessage) .$(CollectionName@MissingCollectionMessage),
+.$(Header@ScrollContainer+EventContainer) .$(Label@ScrollContainer+EventContainer) {
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.$(Header@MissingCollectionMessage) .$(SectionCount@MissingCollectionMessage) {
+	color: var(--gr-text-3) !important;
+	font-size: 14px !important;
+}
+.$(Header@MissingCollectionMessage) .$(Rule@MissingCollectionMessage),
+.$(Header@ScrollContainer+EventContainer) .$(Rule@ScrollContainer+EventContainer),
+.$(AppGridSectionHeader) .$(Rule@AppGridSectionHeader) {
+	background: var(--gr-border) !important;
+}
+/* "Dynamic collection" at the end of that line opens its filters, "Convert to static" is next to them */
+.$(Header@MissingCollectionMessage) .$(DynamicCollectionLabelAndButton):hover {
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-hover) !important;
+}
+.$(Header@MissingCollectionMessage) .$(DynamicCollectionLabelAndButton) .$(DynamicCollectionLabel) {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.$(Header@MissingCollectionMessage) .$(DynamicCollectionLabelAndButton):hover .$(DynamicCollectionLabel) {
+	color: var(--gr-text) !important;
+}
+.$(Header@MissingCollectionMessage) .$(DynamicCollectionLabelAndButton) .$(DynamicCollectionLabel) svg {
+	width: 18px !important;
+	height: 18px !important;
+	fill: var(--gr-accent) !important;
+}
+.$(FreezeButton) {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px;
+	text-transform: none !important;
+}
+.$(FreezeButton):hover {
+	background-color: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+
+/* "Sort by", also in the head of a shelf: a small list like the others (its open list: menus.css). Plugins put
+   their buttons next to it. */
+.$(CollectionOptions),
+.$(SortingDropDown) {
+	align-items: center !important;
+}
+.$(SortingDropDown) .$(SortingDropDownLabel) {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.$(SortingDropDown) .DialogDropDown {
+	align-items: center !important;
+	gap: 6px !important;
+	min-height: 0 !important;
+	height: 28px !important;
+	margin: 0 8px !important;
+	padding: 0 8px 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+.$(SortingDropDown) .DialogDropDown:hover {
+	background: var(--gr-surface-3) !important;
+}
+.$(SortingDropDown) .DialogDropDown :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) {
+	display: flex !important;
+	align-items: center;
+	padding: 0 !important;
+	background: transparent !important;
+}
+.$(SortingDropDown) .DialogDropDown .DialogDropDown_Arrow {
+	flex: none;
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 !important;
+}
+.$(SortingDropDown) .DialogDropDown .DialogDropDown_Arrow svg {
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 !important;
+}
+.$(SortingDropDown) .DialogDropDown .DialogDropDown_CurrentDisplay {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+}
+
+/* Its games in sections ("Over 100 hours"): the heading stays at the top while they scroll by, on a bar that
+   Steam fades in with this variable, in blue. Sorted by name there is one section without a heading, only a
+   line: no bar then, and no line. */
+.$(AppGridSectionHeader) {
+	padding-inline-end: 24px !important; /* (the line as long as the one of the title) */
+}
+.$(AppGridSectionHeader)::after {
+	display: none !important;
+}
+.$(AppGridSectionHeader) .$(AppGridSectionLabel) {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.$(AppGridSectionHeader) .$(AppGridSectionLabel):not(:empty)::before {
+	content: "";
+	position: absolute;
+	inset: -1px 0 0; /* (or a hair of the covers shows above it) */
+	z-index: -1;
+	border-bottom: 1px solid var(--gr-border);
+	background: color-mix(in srgb, var(--gr-surface) 92%, transparent);
+	backdrop-filter: blur(16px);
+	opacity: var(--sticky-header-background-opacity, 0);
+	pointer-events: none;
+}
+.$(AppGridSectionHeader) .$(Rule@AppGridSectionHeader) {
+	opacity: calc(1 - var(--sticky-header-background-opacity, 0)); /* (the bar has its own at the bottom) */
+}
+.$(AppGridSectionHeader) .$(AppGridSectionLabel):empty + .$(Rule@AppGridSectionHeader) {
+	visibility: hidden;
 }

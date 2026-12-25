@@ -800,7 +800,11 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	opacity: 1;
 }
 
-/* Search */
+/* Search. While filters are chosen or set, their names stand where the text goes, without a field in Steam. */
+._20QAC4WMXm8qFE8waUT5oo {
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-surface-2) !important;
+}
 ._12vo5L1hsNGdao6_ssuirS .DialogInput {
 	background: var(--gr-surface-2) !important;
 	border-color: transparent !important;
@@ -823,6 +827,23 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	opacity: 1;
 	background: var(--gr-hover);
 }
+/* open: one piece with the filters next to it (the strip between them is part of those) */
+.vCCmYvn9yQ_V8CpKupllU {
+	background-color: transparent !important;
+}
+.vCCmYvn9yQ_V8CpKupllU._31r1_h2SmzwQtP9ZLLyA0I,
+._1dgAMymUAUYzUcZjUjOFm7::before {
+	background-color: var(--gr-surface-2) !important;
+}
+/* a filter is set */
+._1TxHdzOt3OD9ikR3xIseKe._2rILnoW6swWh4_9TDWWc31 {
+	opacity: 1;
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
+}
+._1TxHdzOt3OD9ikR3xIseKe._2rILnoW6swWh4_9TDWWc31 svg path {
+	fill: var(--gr-accent) !important;
+}
 .Woh0kBQCmatzC1daBX9i6 {
 	background: var(--gr-surface-2) !important;
 	border: 1px solid var(--gr-border) !important;
@@ -836,6 +857,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._2sYIghGVXJr6tsQVvcryy8 {
 	background: transparent !important;
+	box-shadow: none !important;
 }
 ._2mZ8LlvoUiyeEUtIWuTri {
 	color: var(--gr-text-3) !important;
@@ -847,6 +869,15 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	color: var(--gr-text-3) !important;
 	opacity: 0.7;
 	font-size: 11px !important;
+}
+/* its page is open; its menu is open */
+._2sYIghGVXJr6tsQVvcryy8.sXMOsx8OIRalBMxO9yFY5 ._2mZ8LlvoUiyeEUtIWuTri {
+	color: var(--gr-text) !important;
+}
+._2sYIghGVXJr6tsQVvcryy8._1dcGFHhye9BeEOg7CkFNQG {
+	border-color: transparent !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-hover) !important;
 }
 ._1PxXcZNpN0cCxbnjEoTdYT {
 	display: none !important;
@@ -866,15 +897,28 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._2-O4ZG0KrnSrzISHBKctFQ:hover {
 	background: var(--gr-hover) !important;
 }
-._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 {
+._2-O4ZG0KrnSrzISHBKctFQ._3km84Vscc0uS91f0RN_30C {
+	border-color: transparent !important;
+	background: var(--gr-hover) !important;
+}
+/* the open game; several selected ones (Ctrl or Shift and a click), there Steam marks the box around the row */
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9,
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ {
 	background: var(--gr-active) !important;
+	box-shadow: none !important;
+}
+/* (Steam gives everything in it that is under the mouse a blue of its own) */
+._1UBpAXP408Ez_L_mXhW5Q9 ._1vO6BoiVslZgs1kqDGdUs8:hover,
+._1UBpAXP408Ez_L_mXhW5Q9 ._1vO6BoiVslZgs1kqDGdUs8 :hover {
+	background-color: transparent !important;
 }
 /* the whole name of a hovered game, when the list is too narrow for it: Steam
    lays it over the page, so it needs a solid background */
 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
 	background: linear-gradient(var(--gr-active), var(--gr-active)) var(--gr-bg) !important;
 }
-._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 ._1vO6BoiVslZgs1kqDGdUs8 {
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 ._1vO6BoiVslZgs1kqDGdUs8,
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 {
 	color: var(--gr-text) !important;
 }
 ._1vO6BoiVslZgs1kqDGdUs8 {
@@ -900,6 +944,10 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 .ga1hyw11cdBVodrCAidPF {
 	border-radius: var(--gr-radius-xs);
 	overflow: hidden;
+}
+/* the ring that fills up while a game updates */
+._2kzMb_F7UTOEdecAFftN-l circle {
+	stroke: var(--gr-accent) !important;
 }
 
 /* the filters: headings, and what a dynamic collection filters by (chips under its title) */
@@ -1031,6 +1079,22 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: var(--gr-border) !important;
 	height: 1px !important;
 	box-shadow: none !important;
+}
+
+/* "Play Next": "Players like you love these ...", and why the first one is there ("Most popular") */
+._1kdinbVqPuXSbJRQa_pAuw {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+._3gwMkKp82bb5aZj4EeQnpi {
+	color: var(--gr-text-2) !important;
+}
+._3gwMkKp82bb5aZj4EeQnpi._3CRLA2FFclTRCznNBgtiIH {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 }
 
 ._2aw5aUUo3lrK6wxJb4_ms5 {
@@ -1296,6 +1360,145 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	font-size: 12.5px !important;
 	font-weight: 400 !important;
 	letter-spacing: 0 !important;
+}
+
+/* --- The page of a collection, "Your collections" (Steam's own library pages) ----------
+   Titles in thin, spaced capitals in Steam */
+._2rqTSCLSSEycEiuCS_OkpX ._2oJt3qYLAqr6xMjnpmBFLN,
+._2Th-vimU76KOpmdy45yu52 ._3ONu7-h8EhRcUI72YoSVbD {
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX ._3Xgxj6vaGiKSEal2iaSrYl {
+	color: var(--gr-text-3) !important;
+	font-size: 14px !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX ._1grg9gmk1v5ri4iOuDymaz,
+._2Th-vimU76KOpmdy45yu52 ._2wbrxC_eBJa8BqRcsMJhlb,
+._3bWISeqP3H2j6YJnFwVEwu ._3pJqXMYgfG8Emi3vn6e2WV {
+	background: var(--gr-border) !important;
+}
+/* "Dynamic collection" at the end of that line opens its filters, "Convert to static" is next to them */
+._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover {
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-hover) !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t ._2cTiGDjpUyBonh9hRHHcwz {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover ._2cTiGDjpUyBonh9hRHHcwz {
+	color: var(--gr-text) !important;
+}
+._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t ._2cTiGDjpUyBonh9hRHHcwz svg {
+	width: 18px !important;
+	height: 18px !important;
+	fill: var(--gr-accent) !important;
+}
+._1qkt419yLi7E3LkTrMtdm4 {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px;
+	text-transform: none !important;
+}
+._1qkt419yLi7E3LkTrMtdm4:hover {
+	background-color: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+
+/* "Sort by", also in the head of a shelf: a small list like the others (its open list: menus.css). Plugins put
+   their buttons next to it. */
+.BpxCzVzPf5Y8EFlz5bZrP,
+._1tBzypb5E2AwNuBuVns9Hl {
+	align-items: center !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl ._1ljKTq3H58WbDZGNPfM0TY {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown {
+	align-items: center !important;
+	gap: 6px !important;
+	min-height: 0 !important;
+	height: 28px !important;
+	margin: 0 8px !important;
+	padding: 0 8px 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown:hover {
+	background: var(--gr-surface-3) !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown .DialogDropDown_CurrentDisplay,
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown .DialogDropDown_Arrow {
+	display: flex !important;
+	align-items: center;
+	padding: 0 !important;
+	background: transparent !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown .DialogDropDown_Arrow {
+	flex: none;
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown .DialogDropDown_Arrow svg {
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 !important;
+}
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown .DialogDropDown_CurrentDisplay {
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px !important;
+}
+
+/* Its games in sections ("Over 100 hours"): the heading stays at the top while they scroll by, on a bar that
+   Steam fades in with this variable, in blue. Sorted by name there is one section without a heading, only a
+   line: no bar then, and no line. */
+._3bWISeqP3H2j6YJnFwVEwu {
+	padding-inline-end: 24px !important; /* (the line as long as the one of the title) */
+}
+._3bWISeqP3H2j6YJnFwVEwu::after {
+	display: none !important;
+}
+._3bWISeqP3H2j6YJnFwVEwu ._2hvQbTq62AjXQS4tZqVepi {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+._3bWISeqP3H2j6YJnFwVEwu ._2hvQbTq62AjXQS4tZqVepi:not(:empty)::before {
+	content: "";
+	position: absolute;
+	inset: -1px 0 0; /* (or a hair of the covers shows above it) */
+	z-index: -1;
+	border-bottom: 1px solid var(--gr-border);
+	background: color-mix(in srgb, var(--gr-surface) 92%, transparent);
+	backdrop-filter: blur(16px);
+	opacity: var(--sticky-header-background-opacity, 0);
+	pointer-events: none;
+}
+._3bWISeqP3H2j6YJnFwVEwu ._3pJqXMYgfG8Emi3vn6e2WV {
+	opacity: calc(1 - var(--sticky-header-background-opacity, 0)); /* (the bar has its own at the bottom) */
+}
+._3bWISeqP3H2j6YJnFwVEwu ._2hvQbTq62AjXQS4tZqVepi:empty + ._3pJqXMYgfG8Emi3vn6e2WV {
+	visibility: hidden;
 }
 
 /* Library: game details page. */
@@ -4568,11 +4771,14 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	background: var(--gr-hover) !important;
 	color: var(--gr-text) !important;
 }
-/* in the head of a collection it stands right next to the sort order, in a row that Steam aligns to the bottom
-   (only the one on the library home has inline styles) */
-.easygrid-button:not([style]) {
-	align-self: center;
-	margin-inline-start: 8px;
+/* in the head of a collection it stands right next to the sort order, as high as that */
+.BpxCzVzPf5Y8EFlz5bZrP .easygrid-button {
+	margin-inline: 8px;
+}
+.BpxCzVzPf5Y8EFlz5bZrP .easygrid-button .DialogButton {
+	box-sizing: border-box;
+	height: 28px;
+	line-height: 26px;
 }
 
 /* --- HLTB for Steam ---
@@ -5193,13 +5399,14 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	display: none;
 }
 
-/* a collection: "C+" next to the sort order, as low as that */
+/* a collection: "C+" next to the sort order, as high as that */
 .DialogButton.collectionsplus-button {
+	box-sizing: border-box;
 	min-width: 0 !important;
-	height: 24px !important;
+	height: 28px !important;
 	padding: 0 !important;
 	font-size: 12px !important;
-	line-height: 22px !important;
+	line-height: 26px !important;
 }
 
 /* all collections: "[UP]" and "[C+]" are copies of the title in front of it, the open folder
