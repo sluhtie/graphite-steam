@@ -29,6 +29,10 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 - **Covers**: what a collection is sorted by (achievements, hours, size, reviews) stands on the covers as a quiet label. Collections, Steam's filters and a game's achievements page are in Graphite colors as well.
 - **Fixes**: unread messages in the friends list are marked in your accent color instead of a glowing yellow; an empty cart, Steam's own browser window and the switches in some settings fit the rest; no more smeared text on the cards in What's New; "Go Offline" is back in Steam's menu on computers where "Change Account" isn't listed.
 
+**Since 2.4.0**
+
+- **2.4.1**: Steam has less work with Graphite. In the library, games open as fast with plugins like Collections+ as without them again (2.4.0 slowed that down), and store and community pages need less work to load and scroll, above all the points shop.
+
 ## What's new in 2.3
 
 ![Store, news, charts, community hub, workshop and market in Graphite](docs/web.jpg)
