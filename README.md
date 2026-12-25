@@ -6,7 +6,7 @@
 
 Neutral graphite surfaces, one accent color you choose and quiet typography. Graphite restyles the whole client, from the library and menus to the store, community and friends chat, without gradients, glow or visual noise.
 
-**New in 2.3:** every page of the store, the community and Steam Support has one quiet look now. Page art, banners and glows are gone, the games and the text stay. Also new: a "+" in the library to add games, and pictures in the friends dock's chat. Graphite 2.2 brought library views for Graphite 2.0 (Split, Grid, Rows), French, Russian and Spanish, and a choice of where Steam opens, 2.1 start pages of your own, and 2.0 the rebuilt app layout with an icon rail, one search for your library and the store, a side navigation and a friends dock.
+**New in 2.4:** what Millennium plugins add to Steam looks like it belongs there, for more than 30 of them. Sharp corners are sharp everywhere, and Steam's High Contrast Mode works. Graphite 2.3 brought one quiet look for every page of the store, the community and Steam Support, 2.2 library views for Graphite 2.0 (Split, Grid, Rows), French, Russian and Spanish, and a choice of where Steam opens, 2.1 start pages of your own, and 2.0 the rebuilt app layout with an icon rail, one search for your library and the store, a side navigation and a friends dock.
 
 [![Millennium theme](https://img.shields.io/badge/Millennium-theme-8fa8ff?style=for-the-badge&labelColor=18181c&logo=steam&logoColor=ececf0)](https://steambrew.app/theme/AhWCRyHBVXoohiaVWWBW)
 [![Version](https://img.shields.io/github/package-json/v/sluhtie/graphite-steam?style=for-the-badge&labelColor=18181c&color=8fa8ff&label=version)](https://github.com/sluhtie/graphite-steam/commits/main)
@@ -15,6 +15,19 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 [![License](https://img.shields.io/github/license/sluhtie/graphite-steam?style=for-the-badge&labelColor=18181c&color=2c2c33)](LICENSE)
 
 ---
+
+## What's new in 2.4
+
+| **Corners: Sharp** | **A collection sorted by achievements** |
+| --- | --- |
+| ![Start page with sharp corners](docs/corners-sharp.jpg) | ![Covers with the share of achievements you have](docs/library-steam.jpg) |
+
+- **Plugins**: what Millennium plugins add to Steam follows your colors, font and corners. More than 30 are covered, among them Extendium, HLTB for Steam, Size on Disk, Non-Steam Playtimes, Achievement Groups, Easy SteamGrid, Steam Nativefier and Achievement Manager; the list is under [Plugins](#plugins). Entries that plugins put into Steam's menus can be reached with Graphite 2.0 and Clean too.
+- **Sharp corners**: with **Corners: Sharp**, cards, buttons, tabs, fields and pictures are sharp in every window and on every store and community page, not only some of them.
+- **High Contrast Mode** (in Steam's settings under Accessibility): the same look with clearer texts and lines, without the white boxes.
+- **Game pages in the library**: the links to the store page, DLC, community hub and so on are smaller and plain text. The logo, and what plugins put on the picture, stay above the play bar.
+- **Covers**: what a collection is sorted by (achievements, hours, size, reviews) stands on the covers as a quiet label. Collections, Steam's filters and a game's achievements page are in Graphite colors as well.
+- **Fixes**: unread messages in the friends list are marked in your accent color instead of a glowing yellow; an empty cart, Steam's own browser window and the switches in some settings fit the rest; no more smeared text on the cards in What's New; "Go Offline" is back in Steam's menu on computers where "Change Account" isn't listed.
 
 ## What's new in 2.3
 
@@ -135,9 +148,30 @@ Graphite 2.0 is the default layout for the main window. The earlier layouts stay
 | 👥 | **Community** | Home, hubs, discussions, workshop, guides, groups, activity, profiles with their games, friends, reviews, screenshots / artwork and badges, inventory and trade offers, achievements and leaderboards, notifications and the Community Market in its new design from December 2026 (home, search, item pages). |
 | 💬 | **Friends & chat** | Friends list with status dots, favorites and friend requests, a roomy chat window with flat cards for links and invites, emoji picker, group chats with their channels, voice chat and settings. In 2.0 a friends dock in the main window with your favorites on top. |
 | 🧩 | **Menus & dialogs** | One style for every menu (root menus, dropdowns, context menus, the game menu in the library views), the settings window, toggles, inputs, buttons, modals, the notification bell and toasts. |
+| 🔌 | **Plugins** | What Millennium plugins add to Steam, and the sidebar with their settings: see [Plugins](#plugins). |
 | ⏳ | **Loading** | Steam's spinning logo becomes the Graphite logo everywhere; 2.0 adds a startup screen while the main window loads. |
 
 Custom profile backgrounds stay visible, discounts stay green, and item rarity and online / in-game colors are untouched.
+
+## Plugins
+
+What Millennium plugins add to Steam looks like it belongs there. There is nothing to set.
+
+| Where | Plugins |
+| --- | --- |
+| **Game page and play bar** | HLTB for Steam, Size on Disk, Non-Steam Playtimes, Player Count, ProtonDB Status, ProtonDB Library Badges, Gratitude, Custom Logo Position, Steam Librarian, Launch Options Shortcut, Game Theme Song, Custom Buttons, Steam Nativefier, Achievement Manager |
+| **Library** | Achievement Groups, Collections+, Sortium, Easy SteamGrid, Game Renamer, RSS feed in What's New |
+| **Title bar** | Extendium: your browser extensions sit next to friends and notifications, on every page. Browser History, Custom Buttons |
+| **Store and community** | Augmented Steam and SteamDB (both through Extendium), HLTB for Steam, ProtonDB, Steam Share |
+| **Profiles** | FaceIt Stats, Leetify, CSStats.gg, CSWatch, CS2 Profile Stats, Dota 2 Stats |
+| **Friends window** | Recent Chats |
+| **Settings** | Brew Hub, and the sidebar in which every plugin shows its settings, also those that aren't in this list |
+
+Some also put entries into Steam's menus (Steam Nativefier, Custom Buttons). Graphite 2.0 has those in the side navigation of the store and the community, and behind the **+** in the library.
+
+Some only show with Steam's own library, since Graphite's library views replace that page: the sort order and filters of Sortium, the folders of Collections+, the buttons of Easy SteamGrid for a whole collection. Set **Library view: Steam** for those.
+
+The styles follow the plugins' source code as of December 2026; an update of a plugin can change what it draws. A plugin looks off, or is missing here? Open an issue, a screenshot helps.
 
 ## Make it yours
 
@@ -149,7 +183,7 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 | --- | --- |
 | **Colors** | Accent (with presets), play button, background, surfaces, borders and three text levels, all editable |
 | **Font** | Inter (default), System (Segoe UI), Motiva Sans |
-| **Corners** | Rounded (default), Sharp |
+| **Corners** | Rounded (default), Sharp: cards, buttons, tabs, fields and pictures, in every window and on web pages |
 | **Hide scrollbars** | Hide every scrollbar; scrolling with wheel, touchpad and keys still works (off by default) |
 | **Game icons for friends** | Friends who are playing show the game's icon on their avatar instead of the green dot (2.0, off by default). Switches right away on the Graphite page |
 | **Navigation** | Graphite 2.0 (default), Clean, Classic (Steam's own menus and hover dropdowns) |
@@ -163,6 +197,8 @@ Everything is set in **Millennium → Themes → Graphite**, and also on the **G
 | **Extras** | Hide URL bar (on by default), Hide What's New, Hide "Add shelf" |
 
 Options other than colors take effect after reloading the UI (the Graphite page offers a button) or restarting Steam. A new **Navigation** layout needs a Steam restart. Options that don't apply with your other choices (for example the header with Graphite 2.0, or Hide What's New with a start page of its own) are greyed out on the Graphite page and say what they need.
+
+Steam's own **High Contrast Mode** (Settings → Accessibility) works too: the same look with clearer texts and lines.
 
 ### Language
 
@@ -229,7 +265,7 @@ Graphite has no server of its own and sends no data anywhere. Besides the Inter 
 | Command | Purpose |
 | --- | --- |
 | `npm run build` | Resolve tokens and write `build/` |
-| `npm test` | Build, then check that every language has every text, that the generated scripts parse, and that no selector in the web CSS makes pages slow (why: `tools/test-selectors.mjs`, `tools/unfold.mjs`) |
+| `npm test` | Build, then check that every language has every text, that the generated scripts parse, that no selector makes the main window or web pages slow (why: `tools/test-selectors.mjs`, `tools/unfold.mjs`), and that every corner follows the option **Corners** |
 | `npm run live` | Inject the built theme into a running Steam started with `-dev` (DevTools on port 8080), without restarting Steam. `--set "Option=Value"` previews an option, `--colors` also injects `colors.css`. On Steam's current client the injected files skip Millennium's class name mapping, so rules on Steam's own classes only show after a Steam restart |
 | `node tools/lookup.mjs <Key or hash>` | Show which Steam module defines a class, plus unique anchors (needs a webpack client, before December 2026) |
 | `node tools/render-docs.mjs ...` | Render the README images from `docs/src` (see [docs/src/README.md](docs/src/README.md)) |

@@ -8,7 +8,7 @@ the repo root.
 | --- | --- | --- |
 | `docs/banner.webp` | `banner.html` | frames, then encode (below) |
 | `docs/thumbnail.jpg` (steambrew header) | `thumbnail.html` | `node tools/render-docs.mjs still docs/src/thumbnail.html docs/thumbnail.jpg 1920 1080` |
-| `docs/library.jpg`, `library-grid.jpg`, `library-rows.jpg`, `game.jpg`, `store.jpg`, `category.jpg`, `points.jpg`, `app.jpg`, `wishlist.jpg`, `hub.jpg`, `workshop.jpg`, `market.jpg`, `graphite.jpg`, `home-cockpit.jpg`, `home-spotlight.jpg`, `home-bento.jpg` | `frame.html#<shot>` | `node tools/render-docs.mjs still "docs/src/frame.html#library" docs/library.jpg 1800 1060` |
+| `docs/library.jpg`, `library-grid.jpg`, `library-rows.jpg`, `library-steam.jpg`, `corners-sharp.jpg`, `game.jpg`, `store.jpg`, `category.jpg`, `points.jpg`, `app.jpg`, `wishlist.jpg`, `hub.jpg`, `workshop.jpg`, `market.jpg`, `graphite.jpg`, `home-cockpit.jpg`, `home-spotlight.jpg`, `home-bento.jpg` | `frame.html#<shot>` | `node tools/render-docs.mjs still "docs/src/frame.html#library" docs/library.jpg 1800 1060` |
 | `docs/web.jpg` | `web.html` (the pages cut out of `store`, `news`, `charts`, `hub`, `workshop` and `market`) | `node tools/render-docs.mjs still docs/src/web.html docs/web.jpg 1800 1060` |
 | `docs/features.jpg` | `features.html` | `node tools/render-docs.mjs still docs/src/features.html docs/features.jpg 1800 760` |
 | `docs/accents.jpg` | `accents.html` | `node tools/render-docs.mjs still docs/src/accents.html docs/accents.jpg 1800 1150` |
@@ -25,8 +25,9 @@ names; on current clients its hashed name comes from Millennium's
 are the names of other people on community pages. The
 library views and start pages can be shown for a capture without changing the
 setting: `window.dispatchEvent(new CustomEvent('graphite-condition', { detail:
-{ name: 'Library view', value: 'Grid' } }))` in the main window. The accent rows
-are real captures of the wishlist with the accent changed live.
+{ name: 'Library view', value: 'Grid' } }))` in the main window. Sharp corners
+are `build/options/corners-sharp.css`, added to the window for the capture. The
+accent rows are real captures of the wishlist with the accent changed live.
 
 ## Banner
 
