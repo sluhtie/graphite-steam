@@ -60,6 +60,18 @@
 	--gr-fast: 120ms;
 	--gr-med: 220ms;
 }
+/* Steam's "High Contrast Mode" (Settings > Accessibility): the same look, with grey
+   texts and lines that stand out. contrast.css takes back the white boxes Steam
+   draws for its own colors. */
+@media (prefers-contrast: more) {
+	:root:root {
+		--gr-text-2: color-mix(in srgb, var(--gr-text) 90%, var(--gr-bg));
+		--gr-text-3: color-mix(in srgb, var(--gr-text) 74%, var(--gr-bg));
+		--gr-border: color-mix(in srgb, var(--gr-text) 32%, var(--gr-bg));
+		--gr-hover: color-mix(in srgb, var(--gr-text) 14%, transparent);
+		--gr-active: color-mix(in srgb, var(--gr-text) 20%, transparent);
+	}
+}
 
 /* Graphite icon set: one stroke style for every title bar control.
    Used as CSS masks (background: currentColor), so they follow the

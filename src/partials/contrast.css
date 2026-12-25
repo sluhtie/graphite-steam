@@ -1,0 +1,37 @@
+/* Steam's "High Contrast Mode" (Settings > Accessibility). tokens.css makes the greys and
+   lines stand out more; here go the parts where Steam's own rules for that mode would draw
+   white boxes and black fields, made for its own colors. */
+@media (prefers-contrast: more) {
+	/* game page: the links are plain texts, the round buttons plain icons */
+	.$(Anchor@LinksSectionBody) {
+		background: transparent !important;
+	}
+	.$(Anchor@LinksSectionBody) .$(Link@LinksSectionBody) {
+		border: 0 !important;
+		color: var(--gr-text-2) !important;
+	}
+	.$(AppButtonsContainer) .$(MenuButton@StatusAndStats) {
+		border: 0 !important;
+	}
+	/* its boxes: the line under a progress, places without a picture */
+	.$(Highlight@AppDetailsSectionContainer),
+	.$(CommunityItem).$(Blank@CommunityItem) {
+		border-color: var(--gr-border) !important;
+	}
+	/* the library's list: choice of what it shows, search, filters */
+	.$(MenuHeader@ViewFiltersBar),
+	.$(Container@ContainerHide) {
+		border-color: var(--gr-border) !important;
+		background: var(--gr-surface-2) !important;
+	}
+	.$(Container@ContainerHide) .$(AdvancedSearchContainer),
+	.$(CheckboxWithImage),
+	.$(ScrollToTop) .SVGIcon_Arrow {
+		border: 0 !important;
+		background: transparent !important;
+	}
+	/* covers */
+	.$(LibraryItemBox) {
+		outline-color: var(--gr-border) !important;
+	}
+}

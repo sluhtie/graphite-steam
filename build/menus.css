@@ -34,6 +34,18 @@
 	--gr-fast: 120ms;
 	--gr-med: 220ms;
 }
+/* Steam's "High Contrast Mode" (Settings > Accessibility): the same look, with grey
+   texts and lines that stand out. contrast.css takes back the white boxes Steam
+   draws for its own colors. */
+@media (prefers-contrast: more) {
+	:root:root {
+		--gr-text-2: color-mix(in srgb, var(--gr-text) 90%, var(--gr-bg));
+		--gr-text-3: color-mix(in srgb, var(--gr-text) 74%, var(--gr-bg));
+		--gr-border: color-mix(in srgb, var(--gr-text) 32%, var(--gr-bg));
+		--gr-hover: color-mix(in srgb, var(--gr-text) 14%, transparent);
+		--gr-active: color-mix(in srgb, var(--gr-text) 20%, transparent);
+	}
+}
 
 /* Graphite icon set: one stroke style for every title bar control.
    Used as CSS masks (background: currentColor), so they follow the
@@ -592,4 +604,42 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 /* --- Account menu ------------------------------------------------------------------------ */
 ._11phBiBefcVQdzrnrezkKa {
 	color: var(--gr-accent) !important;
+}
+
+/* Steam's "High Contrast Mode" (Settings > Accessibility). tokens.css makes the greys and
+   lines stand out more; here go the parts where Steam's own rules for that mode would draw
+   white boxes and black fields, made for its own colors. */
+@media (prefers-contrast: more) {
+	/* game page: the links are plain texts, the round buttons plain icons */
+	.DY4_wSF8h9T5o46hO5I9V {
+		background: transparent !important;
+	}
+	.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ {
+		border: 0 !important;
+		color: var(--gr-text-2) !important;
+	}
+	.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- {
+		border: 0 !important;
+	}
+	/* its boxes: the line under a progress, places without a picture */
+	._38t1mljBjmJfqjpVzMT1CG,
+	._3QS6OBHpvI5bXsSQA2zQuW._1HAb-NaNR6acl6S32uCNZ_ {
+		border-color: var(--gr-border) !important;
+	}
+	/* the library's list: choice of what it shows, search, filters */
+	._2PF_m-I5yte3WnQhpcz8RC,
+	._20QAC4WMXm8qFE8waUT5oo {
+		border-color: var(--gr-border) !important;
+		background: var(--gr-surface-2) !important;
+	}
+	._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU,
+	._3mzKdQXht__YHo6PX1LmB6,
+	.uE7Pj4tb2n3_Bx4vjEX0a .SVGIcon_Arrow {
+		border: 0 !important;
+		background: transparent !important;
+	}
+	/* covers */
+	.WYgDg9NyCcMIVuMyZ_NBC {
+		outline-color: var(--gr-border) !important;
+	}
 }
