@@ -183,7 +183,10 @@
 /* --- Steam menu: account switching / sign out live in the account menu ---- */
 /* (this sheet is also loaded into the "Steam Root Menu" popup; Millennium
    tags that window with .Steam_Root_Menu) */
-.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(-n+2) {
+/* (Steam only lists "Change Account" on a computer it remembers: the second row is
+   "Sign Out" only if another one follows before the line) */
+.Steam_Root_Menu .contextMenuContents > .MenuItem:first-child,
+.Steam_Root_Menu .contextMenuContents > .MenuItem:nth-child(2):not(:has(+ hr)) {
 	display: none !important;
 }
 

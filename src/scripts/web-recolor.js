@@ -150,8 +150,10 @@
 			const hb = parse(cs.backgroundColor);
 			if (hb && hb.a > 0.05 && isBrightBlue(hb)) set.push(['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
 			const himg = cs.backgroundImage;
-			if (himg && himg.includes('gradient') && !himg.includes('url(') && [...himg.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).some(c => c && (isBrightBlue(c) || (isButtonGreen(c) && el.textContent.trim())))) {
-				set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+			if (himg && himg.includes('gradient') && !himg.includes('url(')) {
+				const stops = [...himg.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(Boolean);
+				if (stops.some(c => (c.a > 0.5 && isBrightBlue(c)) || (isButtonGreen(c) && el.textContent.trim()))) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+				else if (stops.some(isBrightBlue)) set.push(['background-image', 'none']); // a faint glow
 			}
 			// a fade into Steam's blue (long reviews, the text of a video) ends in the card's color
 			const fade = himg && himg.startsWith('linear-gradient') && !himg.includes('url(') ? [...himg.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])) : [];
@@ -449,7 +451,12 @@
 		// two columns: items + actions + recommendations | total + info
 		// (Valve also renders a hidden copy of the right column for narrow
 		// windows, so the columns are found from the visible links)
-		const pay = [...page.querySelectorAll('a[href*="checkout.steampowered.com/checkout"]')];
+		// An empty cart has the same parts, but buttons instead of the links and no
+		// price: there the summary is what stands right beside the license note
+		const pay = [...page.querySelectorAll('a[href*="checkout.steampowered.com/checkout"]')], license = 'a[href*="subscriber_agreement"]';
+		const empty = !pay.length;
+		if (empty) { const all = [...page.querySelectorAll('button')]; pay.push(...all.filter(b => all.some(o => o !== b && o.textContent === b.textContent))); }
+		const isTotal = p => (empty ? [...p.parentElement.children].some(o => o !== p && o.querySelector(license) && !pay.some(a => o.contains(a))) : leaves(p).some(l => MONEY.test(l.textContent)));
 		pay.forEach(a => addCls(a, 'gr-cart-pay'));
 		page.querySelectorAll('a[data-accent-color]').forEach(a => addCls(a, 'gr-cart-btn'));
 		const shown = pay.filter(a => a.getBoundingClientRect().width > 0);
@@ -466,9 +473,9 @@
 		}
 		// narrow windows: one column with everything in it
 		if (!main) {
-			const box = [...page.querySelectorAll('[role="combobox"]')].find(b => b.getBoundingClientRect().width > 0);
+			const box = empty ? shown[0] : [...page.querySelectorAll('[role="combobox"]')].find(b => b.getBoundingClientRect().width > 0);
 			main = box || null;
-			while (main && main !== page && !pay.some(a => main.contains(a))) main = main.parentElement;
+			while (main && main !== page && pay.filter(a => main.contains(a)).length < (empty ? 2 : 1)) main = main.parentElement;
 			if (main === page) main = null;
 			if (main) { addCls(main, 'gr-cart-main'); addCls(main.parentElement, 'gr-cart-cols'); }
 		}
@@ -487,9 +494,10 @@
 		// a price around it is the button under the items
 		for (const a of pay) {
 			let p = a.parentElement;
-			while (p && p !== page && !leaves(p).some(l => MONEY.test(l.textContent))) p = p.parentElement;
-			if (!p || p === page) continue;
-			if (p.querySelector('[role="combobox"]')) {
+			while (p && p !== page && !isTotal(p)) p = p.parentElement;
+			const none = !p || p === page;
+			if (none && !empty) continue;
+			if (none || p.querySelector('[role="combobox"]')) {
 				if (!main || !main.contains(a)) continue;
 				let row = a;
 				while (row.parentElement && row.parentElement !== main) row = row.parentElement;
@@ -501,7 +509,7 @@
 			leaves(p).filter(l => MONEY.test(l.textContent)).forEach(l => addCls(l, 'gr-cart-sum'));
 			for (const part of p.parentElement.children) {
 				if (part === p) continue;
-				if (part.querySelector('a[href*="subscriber_agreement"]')) addCls(part, 'gr-cart-license');
+				if (part.querySelector(license)) addCls(part, 'gr-cart-license');
 				else if (part.querySelector('img') && part.children.length >= 3) {
 					addCls(part, 'gr-cart-creators');
 					const list = part.lastElementChild;
@@ -514,6 +522,7 @@
 				}
 			}
 		}
+		if (empty && main && !main.firstElementChild.contains(pay[0])) addCls(main.firstElementChild, 'gr-cart-empty');
 		// "Recommendations for you"
 		if (main) {
 			for (const c of main.children) {

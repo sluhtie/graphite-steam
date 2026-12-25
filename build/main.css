@@ -2232,6 +2232,7 @@ hr.ContextMenuHRSeparator,
 hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 ._21GPYlKBCLsHQpTsHw_RL_,
 .PP7LM0Ow1K5qkR8WElLpt > .Rule {
+	width: auto !important;
 	height: 1px !important;
 	min-height: 0 !important;
 	margin: 4px 6px !important;
@@ -2707,6 +2708,7 @@ body .PopupFullWindow {
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;
+	line-height: 20px !important; /* (16px cut the g and p of other fonts) */
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -2914,6 +2916,63 @@ body .PopupFullWindow {
 	box-shadow: var(--gr-shadow-sm) !important;
 }
 
+/* a few choices side by side (size of the texts in chats) */
+.Shared_Radio_Group:not(.L2J24Sa_dQql2exoKoBMi) {
+	gap: 2px;
+	padding: 3px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+.Shared_Radio_Group > .RadioButton {
+	margin: 0 !important;
+	padding: 5px 8px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	text-shadow: none !important;
+}
+.Shared_Radio_Group > .RadioButton::before {
+	display: none !important;
+}
+.Shared_Radio_Group > .RadioButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.Shared_Radio_Group > .RadioButton[aria-checked="true"] {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+
+/* a switch that can't be used */
+._9Ql-oVe_j8E-vsDdyVdWo.Disabled {
+	opacity: 0.4;
+}
+
+/* bar of a progress (plugins use this part of Steam's as well): its colors are inline */
+._1-nHjRywUoX7Mpyc6JOPaQ {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+._1-nHjRywUoX7Mpyc6JOPaQ > ._2_0JonK7eKEvh8IoOvq0-B {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-accent) !important;
+}
+
+/* note under a field: at the left, like its label (Steam centers it) */
+.DialogLabelExplainer {
+	color: var(--gr-text-3);
+	text-align: start;
+}
+
+/* "1.8 GB available" in a game's properties: Steam's bright blue */
+._1KmR8MOpvgQ9OO2AmwOCca {
+	color: var(--gr-text) !important;
+}
+
 /* Big tile buttons (account page) */
 .TEWmsM70ZLEOxLAjDMpcv {
 	background: var(--gr-surface-2) !important;
@@ -2924,9 +2983,10 @@ body .PopupFullWindow {
 	background: var(--gr-surface-3) !important;
 }
 
-/* Sliders. Only the plain track's color and without !important: colored and
+/* Sliders. Only the plain track's colors and without !important: colored and
    see-through tracks (controller editor: LED color, dead zones) stay theirs. */
 body :is(._2_vG6TwMW2XtyLlTEaODH9,._1AbErMQt3j46sNGHR3IoCb,.bhfWNpXbH4Q-) {
+	--left-track-color: var(--gr-accent);
 	background-color: var(--gr-surface-3);
 }
 :is(._11PBfip2UlKlY3vWSz8PA4,._2tYbweNgKYhawAUtGhUcMC) {
@@ -3179,6 +3239,18 @@ body :is(._2_vG6TwMW2XtyLlTEaODH9,._1AbErMQt3j46sNGHR3IoCb,.bhfWNpXbH4Q-) {
 }
 ._2sCvZTD6ZTZz3p9_ekH_gI ._3B3J2qtE6ozU_VXMMN2L51 {
 	display: none !important;
+}
+
+/* "Patch notes" of a queued game: a quiet link instead of Steam's blue capitals */
+._3kXEpnxa2qb5znYMSbKT0p :is(._1nCT-M7nZcoNzedbVzbXha, .-OgRzXqfwOvAWFZS3Rk_N, .-OgRzXqfwOvAWFZS3Rk_N path) {
+	color: var(--gr-text-2) !important;
+	fill: currentColor !important;
+	font-weight: 500 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+}
+._3kXEpnxa2qb5znYMSbKT0p:hover :is(._1nCT-M7nZcoNzedbVzbXha, .-OgRzXqfwOvAWFZS3Rk_N, .-OgRzXqfwOvAWFZS3Rk_N path) {
+	color: var(--gr-text) !important;
 }
 
 /* Console tab (Steam started with -dev / -console). */

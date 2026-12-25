@@ -593,6 +593,7 @@ body .PopupFullWindow {
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;
+	line-height: 20px !important; /* (16px cut the g and p of other fonts) */
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -800,6 +801,63 @@ body .PopupFullWindow {
 	box-shadow: var(--gr-shadow-sm) !important;
 }
 
+/* a few choices side by side (size of the texts in chats) */
+.Shared_Radio_Group:not(.L2J24Sa_dQql2exoKoBMi) {
+	gap: 2px;
+	padding: 3px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+.Shared_Radio_Group > .RadioButton {
+	margin: 0 !important;
+	padding: 5px 8px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	text-shadow: none !important;
+}
+.Shared_Radio_Group > .RadioButton::before {
+	display: none !important;
+}
+.Shared_Radio_Group > .RadioButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.Shared_Radio_Group > .RadioButton[aria-checked="true"] {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+
+/* a switch that can't be used */
+._9Ql-oVe_j8E-vsDdyVdWo.Disabled {
+	opacity: 0.4;
+}
+
+/* bar of a progress (plugins use this part of Steam's as well): its colors are inline */
+._1-nHjRywUoX7Mpyc6JOPaQ {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+._1-nHjRywUoX7Mpyc6JOPaQ > ._2_0JonK7eKEvh8IoOvq0-B {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-accent) !important;
+}
+
+/* note under a field: at the left, like its label (Steam centers it) */
+.DialogLabelExplainer {
+	color: var(--gr-text-3);
+	text-align: start;
+}
+
+/* "1.8 GB available" in a game's properties: Steam's bright blue */
+._1KmR8MOpvgQ9OO2AmwOCca {
+	color: var(--gr-text) !important;
+}
+
 /* Big tile buttons (account page) */
 .TEWmsM70ZLEOxLAjDMpcv {
 	background: var(--gr-surface-2) !important;
@@ -810,13 +868,106 @@ body .PopupFullWindow {
 	background: var(--gr-surface-3) !important;
 }
 
-/* Sliders. Only the plain track's color and without !important: colored and
+/* Sliders. Only the plain track's colors and without !important: colored and
    see-through tracks (controller editor: LED color, dead zones) stay theirs. */
 body :is(._2_vG6TwMW2XtyLlTEaODH9,._1AbErMQt3j46sNGHR3IoCb,.bhfWNpXbH4Q-) {
+	--left-track-color: var(--gr-accent);
 	background-color: var(--gr-surface-3);
 }
 :is(._11PBfip2UlKlY3vWSz8PA4,._2tYbweNgKYhawAUtGhUcMC) {
 	background: var(--gr-text) !important;
+}
+
+/* Steam's own browser window: opens for links to a new window or tab. Tabs, then a row with
+   back / forward, bookmark, home and the address. (Its pages: the web-*.css files.) */
+
+/* --- Tabs ------------------------------------------------------------------------------- */
+.aqvbkhC1ejt4s8QvWA-c5 {
+	gap: 2px;
+	padding: 0 8px 4px !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8- {
+	box-sizing: border-box;
+	height: 30px;
+	padding: 0 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm);
+	background: transparent !important;
+	color: var(--gr-text-3) !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text-2) !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-.QuIYZbR9gWI- {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8- ._2RI6oQrDKUNzBqhIk4zI {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 ._2DQbopwR5aguhf6fXQO8dQ,
+.aqvbkhC1ejt4s8QvWA-c5 ._3j1xDQwp3Lvcn7_5RTTBYk {
+	color: var(--gr-text-3) !important;
+}
+.aqvbkhC1ejt4s8QvWA-c5 ._2DQbopwR5aguhf6fXQO8dQ:hover,
+.aqvbkhC1ejt4s8QvWA-c5 ._2DQbopwR5aguhf6fXQO8dQ :hover,
+.aqvbkhC1ejt4s8QvWA-c5 .TSlxCkeUMGwzmg21_WU8-:hover ._3j1xDQwp3Lvcn7_5RTTBYk {
+	color: var(--gr-text) !important;
+}
+
+/* --- Address ------------------------------------------------------------------------------ */
+._26Gmfe09NRsnF7eprTZYdY {
+	gap: 2px;
+	padding: 4px 8px 8px !important;
+	background: transparent !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._2UTNf-Ec4o5_3LPJtc2u7M {
+	color: var(--gr-text-2) !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn {
+	border-radius: var(--gr-radius-sm) !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn.ILN1PeHz4vU- {
+	color: var(--gr-text-3) !important;
+	opacity: 0.5;
+}
+/* a page with a bookmark */
+._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn.WIb1FyHC1Tm7gOvbbiI2k {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS {
+	padding-inline: 8px 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS::after {
+	display: none;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1W55urU2WazGofFzN0_jHB input.DialogInput {
+	height: 28px;
+	padding-inline: 10px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+._26Gmfe09NRsnF7eprTZYdY ._1W55urU2WazGofFzN0_jHB input.DialogInput:focus {
+	color: var(--gr-text) !important;
+}
+
+/* --- Page ----------------------------------------------------------------------------------- */
+/* (what shows until the page is there, blue-grey with Steam's logo) */
+._22LPPg9PMLlPRAP1u7N5mb {
+	background-color: var(--gr-bg) !important;
+	background-image: none !important;
 }
 
 /* Menus: one look for every menu in the client.
@@ -1022,6 +1173,7 @@ hr.ContextMenuHRSeparator,
 hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 ._21GPYlKBCLsHQpTsHw_RL_,
 .PP7LM0Ow1K5qkR8WElLpt > .Rule {
+	width: auto !important;
 	height: 1px !important;
 	min-height: 0 !important;
 	margin: 4px 6px !important;

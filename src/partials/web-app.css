@@ -136,6 +136,12 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	font-size: 14px !important;
 	line-height: 1.55 !important;
 }
+/* (a narrow window leaves no room between it and the reviews) */
+@media (min-width: 911px) and (max-width: 1100px) {
+	.game_description_snippet {
+		margin-bottom: 10px !important;
+	}
+}
 .glance_ctn .subtitle,
 .user_reviews_summary_row .subtitle,
 .release_date .subtitle,
@@ -2478,23 +2484,15 @@ a.communitylink_achievement_more,
 }
 
 /* --- Notice above the purchase box ("no longer available" ...) -------------------- */
+/* (the card itself: "Notices" below; here its icon) */
 .notice_box_content {
 	position: relative;
-	box-sizing: border-box;
-	padding: 12px 14px 12px 42px !important;
-	border: 1px solid color-mix(in srgb, #e0a64a 35%, transparent) !important;
-	border-radius: var(--gr-radius) !important;
-	background: color-mix(in srgb, #e0a64a 8%, transparent) !important;
-	color: var(--gr-text-2) !important;
-	font-family: var(--gr-font) !important;
-	font-size: 13px !important;
-	line-height: 1.45 !important;
 }
 .notice_box_content::before {
 	content: "";
 	position: absolute;
-	left: 14px;
-	top: 13px;
+	left: 18px;
+	top: 16px;
 	width: 17px;
 	height: 17px;
 	background: #e0a64a;
@@ -3347,6 +3345,9 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	line-height: 1.5 !important;
 	text-align: left;
 	text-shadow: none !important;
+}
+.notice_box_content {
+	padding-left: 46px !important;
 }
 :is(.application_top_info_message, .dlc_dependency_callout, .notice_box_content, .release_notice, .mature_content_notice, .queue_controls_description) :is(b, strong, .title, .notice_box_warning_text) {
 	color: var(--gr-text) !important;

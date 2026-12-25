@@ -52,6 +52,7 @@
 }
 /* (its content is 10px narrower than the header) */
 .gr-ct-head :is(.gr-ct-title, .gr-ct-sub) {
+	display: block;
 	padding-left: 10px;
 }
 .gr-ct-title {

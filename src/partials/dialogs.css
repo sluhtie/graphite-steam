@@ -214,6 +214,7 @@ body .PopupFullWindow {
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;
+	line-height: 20px !important; /* (16px cut the g and p of other fonts) */
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -421,6 +422,63 @@ body .PopupFullWindow {
 	box-shadow: var(--gr-shadow-sm) !important;
 }
 
+/* a few choices side by side (size of the texts in chats) */
+.Shared_Radio_Group:not(.$(CenteredPill)) {
+	gap: 2px;
+	padding: 3px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+.Shared_Radio_Group > .RadioButton {
+	margin: 0 !important;
+	padding: 5px 8px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	text-shadow: none !important;
+}
+.Shared_Radio_Group > .RadioButton::before {
+	display: none !important;
+}
+.Shared_Radio_Group > .RadioButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.Shared_Radio_Group > .RadioButton[aria-checked="true"] {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+
+/* a switch that can't be used */
+.$(Toggle@WithBottomSeparatorStandard).$(Disabled@WithBottomSeparatorStandard) {
+	opacity: 0.4;
+}
+
+/* bar of a progress (plugins use this part of Steam's as well): its colors are inline */
+.$(ProgressBar@ProgressBarFieldStatus) {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+.$(ProgressBar@ProgressBarFieldStatus) > .$(Percent@ProgressBarFieldStatus) {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-accent) !important;
+}
+
+/* note under a field: at the left, like its label (Steam centers it) */
+.DialogLabelExplainer {
+	color: var(--gr-text-3);
+	text-align: start;
+}
+
+/* "1.8 GB available" in a game's properties: Steam's bright blue */
+.$(BlueHighlight@BuildInfo) {
+	color: var(--gr-text) !important;
+}
+
 /* Big tile buttons (account page) */
 .$(FatButton) {
 	background: var(--gr-surface-2) !important;
@@ -431,9 +489,10 @@ body .PopupFullWindow {
 	background: var(--gr-surface-3) !important;
 }
 
-/* Sliders. Only the plain track's color and without !important: colored and
+/* Sliders. Only the plain track's colors and without !important: colored and
    see-through tracks (controller editor: LED color, dead zones) stay theirs. */
 body .$(SliderTrack@SliderControlAndNotches) {
+	--left-track-color: var(--gr-accent);
 	background-color: var(--gr-surface-3);
 }
 .$(SliderHandle@SliderControlAndNotches) {

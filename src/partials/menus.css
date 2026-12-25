@@ -201,6 +201,7 @@ hr.ContextMenuHRSeparator,
 hr.$(MenuItem@MenuWrapper).$(Separator@MenuWrapper),
 .$(Separator@MenuWrapper),
 .$(contextMenu@ContextMenuMouseOverlay) > .Rule {
+	width: auto !important;
 	height: 1px !important;
 	min-height: 0 !important;
 	margin: 4px 6px !important;

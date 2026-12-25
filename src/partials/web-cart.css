@@ -86,6 +86,18 @@
 :is(.gr-cart, .gr-addcart) .gr-cart-was {
 	color: var(--gr-text-3) !important;
 }
+/* "Your cart is empty." */
+.gr-cart .gr-cart-empty {
+	padding: 18px 20px !important;
+	background: var(--gr-surface) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	cursor: default;
+}
+.gr-cart .gr-cart-empty * {
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+}
 /* "For my account" / "This is a gift" */
 :is(.gr-cart, .gr-addcart) .gr-cart-item [role="combobox"] {
 	box-sizing: border-box;

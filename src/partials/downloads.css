@@ -245,3 +245,15 @@
 .$(DownloadSectionActiveItem) .$(HoverRing) {
 	display: none !important;
 }
+
+/* "Patch notes" of a queued game: a quiet link instead of Steam's blue capitals */
+.$(PatchNotes@DownloadsPage) :is(.$(Text@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes) path) {
+	color: var(--gr-text-2) !important;
+	fill: currentColor !important;
+	font-weight: 500 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+}
+.$(PatchNotes@DownloadsPage):hover :is(.$(Text@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes), .$(Icon@DownloadsPage+PatchNotes) path) {
+	color: var(--gr-text) !important;
+}

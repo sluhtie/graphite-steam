@@ -193,6 +193,25 @@ body,
 	border-radius: var(--gr-radius-sm) !important;
 	overflow: hidden;
 }
+/* unread messages of a friend or a group in the friends list: Steam's glowing amber */
+.unreadFriend .FriendMessageCount,
+.ChatRoomListGroupItem .FriendMessageCount {
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px !important;
+	margin-top: 16px !important;
+	padding: 0 5px !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-accent) !important;
+	box-shadow: none !important;
+	color: var(--gr-bg) !important;
+	font-size: 11px !important;
+	font-weight: 700;
+	line-height: 18px !important;
+}
+.CompactFriendsList .unreadFriend .FriendMessageCount {
+	margin-top: 8px !important;
+}
 .ChatUnreadMessageIndicator {
 	background: none !important;
 }

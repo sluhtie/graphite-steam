@@ -1,0 +1,91 @@
+/* Steam's own browser window: opens for links to a new window or tab. Tabs, then a row with
+   back / forward, bookmark, home and the address. (Its pages: the web-*.css files.) */
+
+/* --- Tabs ------------------------------------------------------------------------------- */
+.$(BrowserTabs) {
+	gap: 2px;
+	padding: 0 8px 4px !important;
+}
+.$(BrowserTabs) .$(BrowserTab@BrowserTabIcon) {
+	box-sizing: border-box;
+	height: 30px;
+	padding: 0 10px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm);
+	background: transparent !important;
+	color: var(--gr-text-3) !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.$(BrowserTabs) .$(BrowserTab@BrowserTabIcon):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text-2) !important;
+}
+.$(BrowserTabs) .$(BrowserTab@BrowserTabIcon).$(Active@BrowserTabIcon) {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.$(BrowserTabs) .$(BrowserTab@BrowserTabIcon) .$(TabTitle@BrowserTabIcon) {
+	color: inherit !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+.$(BrowserTabs) .$(CloseTabButton@BrowserTabIcon),
+.$(BrowserTabs) .$(AddTabButton@BrowserTabIcon) {
+	color: var(--gr-text-3) !important;
+}
+.$(BrowserTabs) .$(CloseTabButton@BrowserTabIcon):hover,
+.$(BrowserTabs) .$(CloseTabButton@BrowserTabIcon) :hover,
+.$(BrowserTabs) .$(BrowserTab@BrowserTabIcon):hover .$(AddTabButton@BrowserTabIcon) {
+	color: var(--gr-text) !important;
+}
+
+/* --- Address ------------------------------------------------------------------------------ */
+.$(URLBar@BrowserTabIcon) {
+	gap: 2px;
+	padding: 4px 8px 8px !important;
+	background: transparent !important;
+}
+.$(URLBar@BrowserTabIcon) .$(StatusIcon@BrowserTabIcon) {
+	color: var(--gr-text-2) !important;
+}
+.$(URLBar@BrowserTabIcon) .$(NavigationButton@BrowserTabIcon) {
+	border-radius: var(--gr-radius-sm) !important;
+}
+.$(URLBar@BrowserTabIcon) .$(NavigationButton@BrowserTabIcon):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.$(URLBar@BrowserTabIcon) .$(NavigationButton@BrowserTabIcon).$(Disabled@BrowserTabIcon) {
+	color: var(--gr-text-3) !important;
+	opacity: 0.5;
+}
+/* a page with a bookmark */
+.$(URLBar@BrowserTabIcon) .$(NavigationButton@BrowserTabIcon).$(Toggled@BrowserTabIcon) {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.$(URLBar@BrowserTabIcon) .$(URLBarText@BrowserTabIcon) {
+	padding-inline: 8px 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+}
+.$(URLBar@BrowserTabIcon) .$(URLBarText@BrowserTabIcon)::after {
+	display: none;
+}
+.$(URLBar@BrowserTabIcon) .$(URL@BrowserTabIcon) input.DialogInput {
+	height: 28px;
+	padding-inline: 10px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+.$(URLBar@BrowserTabIcon) .$(URL@BrowserTabIcon) input.DialogInput:focus {
+	color: var(--gr-text) !important;
+}
+
+/* --- Page ----------------------------------------------------------------------------------- */
+/* (what shows until the page is there, blue-grey with Steam's logo) */
+.$(BrowserViewHost@BrowserTabIcon) {
+	background-color: var(--gr-bg) !important;
+	background-image: none !important;
+}
