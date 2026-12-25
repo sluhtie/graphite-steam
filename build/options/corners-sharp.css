@@ -13,4 +13,7 @@
 	--radius-sm: 2px;
 	--radius-md: 2px;
 	--radius-lg: 3px;
+	/* the plugin Steam Nativefier: its corners are multiplied with these (up to 9px, from 10px) */
+	--gpe-corner: 0.35;
+	--gpe-pill: 0;
 }

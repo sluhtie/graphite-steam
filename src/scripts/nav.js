@@ -6,7 +6,8 @@
  * - Main window: Steam opens a dropdown whenever the pointer touches the
  *   Store / Library / Community tabs. Those dropdowns only repeat what each
  *   section's own page navigation already offers, so they are switched off
- *   here. Clicking a tab still navigates as usual.
+ *   here, unless a plugin has put something into them. Clicking a tab still
+ *   navigates as usual.
  *   The bottom bar is hidden too: Downloads and Friends & Chat become two
  *   icon buttons next to the notifications. They simply click Steam's own
  *   (hidden) buttons, and the download icon mirrors the download progress.
@@ -52,26 +53,39 @@
 				e.preventDefault();
 			}, true);
 		}
+		const W = window.opener;
+/* @include plugin-menus.js */
 		// React derives onMouseEnter / onMouseLeave from mouseover / mouseout
 		// (using relatedTarget), so swallowing every such event that starts or
 		// ends on a tab keeps the dropdown closed. CSS :hover is unaffected.
+		// With entries of a plugin in them the dropdowns open: there is no other
+		// way to those (looked up again after a few seconds).
 		const TAB = '.$(SuperNavMenu)';
 		const inTab = n => !!(n && n.nodeType === 1 && n.closest(TAB));
+		let used = false;
+		let asked = 0;
+		const usedByPlugins = () => {
+			if (Date.now() - asked > 5000) {
+				asked = Date.now();
+				used = ['Store Supernav', 'Community Supernav'].some(title => pluginEntries(title).length);
+			}
+			return used;
+		};
 		const stop = e => {
-			if (inTab(e.target) || inTab(e.relatedTarget)) e.stopImmediatePropagation();
+			if ((inTab(e.target) || inTab(e.relatedTarget)) && !usedByPlugins()) e.stopImmediatePropagation();
 		};
 		for (const type of ['mouseover', 'mouseout', 'pointerover', 'pointerout']) {
 			window.addEventListener(type, stop, true);
 		}
 
 		// Add a game / Downloads / Friends & Chat in the title bar
-		const W = window.opener;
 		const steamUrl = url => { try { W.SteamClient.URL.ExecuteSteamURL(url); } catch (e) { /* ignore */ } };
 		const steamLang = (() => {
 			try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 		})();
 		const T = texts(catalogs, clientLanguage(steamLang), 'navigation');
 /* @include add-game.js */
+/* @include downloads-menu.js */
 		const CTRL = '.$(TitleBarControls@AnnouncementsButton)';
 		const DL = '.$(DownloadStatus@BottomBarContainer)';
 		const FR = '.$(FriendsButton)';
@@ -91,12 +105,21 @@
 		};
 		const mount = () => {
 			const ctrl = document.querySelector(CTRL);
-			if (!ctrl || ctrl.querySelector('.gr-quick')) return;
+			if (!ctrl) return;
+			const quick = ctrl.querySelector('.gr-quick');
+			if (quick) {
+				// The plugin Extendium puts its extensions into Steam's address bar. With that
+				// hidden (option "Hide URL bar") they move up here, on library pages too.
+				const ext = document.querySelector('.extensions-bar-container');
+				if (ext && ext.parentElement !== quick && getComputedStyle(ext.parentElement).display === 'none') quick.prepend(ext);
+				return;
+			}
 			const wrap = document.createElement('div');
 			wrap.className = 'gr-quick';
 			wrap.innerHTML = `<button type="button" class="gr-qbtn gr-q-add">${ICON_ADD}</button><div class="gr-qbtn gr-q-dl">${ICON_DL}<span class="gr-q-bar"><i></i></span></div><div class="gr-qbtn gr-q-fr">${ICON_FR}</div>`;
 			bindAddGame(wrap.querySelector('.gr-q-add'), true);
 			wrap.querySelector('.gr-q-dl').addEventListener('click', () => press(document.querySelector(DL)));
+			bindDownloadsMenu(wrap.querySelector('.gr-q-dl'));
 			wrap.querySelector('.gr-q-fr').addEventListener('click', () => { const f = document.querySelector(FR); if (f) f.click(); });
 			ctrl.prepend(wrap);
 		};
@@ -125,6 +148,7 @@
 			const f = document.querySelector(FR);
 			if (fr && f) fr.title = text(f);
 		};
+		document.documentElement.classList.add('gr-nav'); // (hide-url-bar.css)
 		update();
 		setInterval(update, 1000);
 		return;

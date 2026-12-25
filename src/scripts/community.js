@@ -193,6 +193,8 @@
 			if (a.getBoundingClientRect().height > 28) hook(a, 'gr-ct-quiet');
 			else addCls(a, 'gr-ach-link');
 		}
+		// SteamDB's own list: "EARNED ACHIEVEMENTS: 4"
+		sentenceCase([...ct.querySelectorAll('.steamdb_achievements_list > summary')]);
 		// "(21 rare)" in gold
 		for (const s of head.querySelectorAll('span')) if (!s.childElementCount && /^\(.*\)$/.test(s.textContent.trim())) addCls(s, 'gr-ct-sub');
 		// "ACHIEVEMENTS (36)"

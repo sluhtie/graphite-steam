@@ -606,6 +606,108 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	color: var(--gr-accent) !important;
 }
 
+/* --- Plugins -------------------------------------------------------------------------- */
+/* Easy Restart / Reload for Steam: its line above "Exit" in Steam's menu (inline styles) */
+[data-restart-steam-root-item="separator"] {
+	height: 1px !important;
+	margin: 4px 6px !important;
+	background: var(--gr-border) !important;
+}
+/* Browser History: its menu has plain rows of text, a long address ends in "..." instead of
+   a menu as wide as the screen */
+:root.steam-browser-history .contextMenuItem:not(:has(*)),
+:root.browser_history .contextMenuItem:not(:has(*)) {
+	display: block !important;
+	max-width: 560px;
+	padding-block: 7px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* Extendium: the menu of its puzzle button, rows like in every other menu */
+.extendium-toolbar-manager-context-menu.extendium-toolbar-manager-context-menu .contextMenuContents {
+	width: 272px;
+	padding: 0 !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > .DialogHeader {
+	margin: 0 !important;
+	padding: 6px 10px 4px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 16px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* one extension: Steam's settings row without its box (the last row sits in a box of its own) */
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:not(.DialogHeader):not(:last-child),
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div {
+	min-height: 32px;
+	margin: 0 !important;
+	padding: 0 4px 0 10px !important;
+	border-radius: var(--gr-radius-sm);
+	background: transparent !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div > div {
+	align-self: center;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div div {
+	color: inherit;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div img {
+	object-fit: contain;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child svg {
+	width: 16px;
+	height: 14px;
+}
+/* pin and settings side by side (Steam stacks them) */
+.extendium-toolbar-manager-context-menu .DialogButton {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	vertical-align: top;
+	width: 28px !important;
+	min-width: 0 !important;
+	height: 24px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+	color: var(--gr-text-3) !important;
+}
+.extendium-toolbar-manager-context-menu .DialogButton:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+.extendium-toolbar-manager-context-menu .DialogButton svg {
+	width: 14px;
+	height: 14px;
+}
+/* pinned (light blue as an inline style): the accent */
+.extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
+	color: var(--gr-accent) !important;
+}
+/* "Manage extensions" */
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid var(--gr-border);
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div {
+	color: var(--gr-text-2) !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+
 /* Steam's "High Contrast Mode" (Settings > Accessibility). tokens.css makes the greys and
    lines stand out more; here go the parts where Steam's own rules for that mode would draw
    white boxes and black fields, made for its own colors. */

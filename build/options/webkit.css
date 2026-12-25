@@ -31016,3 +31016,4800 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > butto
 	background-color: var(--gr-accent) !important;
 	color: var(--gr-bg) !important;
 }
+
+/* Millennium plugins (and browser extensions that run through Extendium) on store and
+   community pages. Every block starts with the plugin's own ids and classes, so it does
+   nothing without the plugin. What they put into the client's windows: plugins.css.
+   Most bring their own colors, some of them inline: hence the many !important. */
+
+/* --- FaceIt Stats, CSStats, Leetify, CSWatch: their box on a profile, the same class in all four --- */
+.account-row {
+	margin: 0 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	overflow: hidden;
+}
+.account-row:empty {
+	display: none;
+}
+
+/* --- FaceIt Stats (millennium-faceit-stats): right column of a profile ---------------------
+   [created, restrictions, hours] [level, name] [three numbers, a click shows three others] [link] */
+
+/* what Steam knows: label left, value right */
+.account-steaminfo-container {
+	padding: 10px 14px !important;
+	background: none !important;
+}
+.account-steaminfo-row {
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 24px !important;
+}
+.account-steaminfo-row li {
+	display: flex;
+	gap: 8px;
+}
+/* (dots, green or red by row and not by what the row says) */
+.account-steaminfo-row li::before {
+	content: none !important;
+}
+.account-steaminfo-row li > :first-child {
+	margin-inline-start: auto !important;
+}
+.account-steaminfo-row-value {
+	margin-inline-end: 0 !important;
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+	font-variant-numeric: tabular-nums;
+}
+.account-steaminfo-row-value:not(:first-child) {
+	margin-inline-start: 0 !important;
+}
+.account-steaminfo-row-value-confirmed {
+	color: var(--gr-sale) !important;
+}
+.account-steaminfo-row-value-urgent {
+	color: #ec7a7e !important;
+}
+
+/* the player on FACEIT: [level] [name, flag] [FACEIT's mark] */
+.account-faceitinfo-container {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 10px;
+	padding: 12px 14px 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+}
+/* (the player's banner on FACEIT, dimmed, behind the names and numbers. Without this rule it
+   shows again, 150px high) */
+.account-faceit-cover {
+	display: none !important;
+}
+.account-faceit-level {
+	grid-area: 1 / 1;
+	margin: 0 !important;
+	line-height: 0;
+}
+.account-faceit-level img {
+	width: 36px !important;
+	height: 36px !important;
+}
+.account-faceit-title {
+	grid-area: 1 / 2;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	text-align: start !important;
+}
+.account-faceit-title a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.account-faceit-title-username {
+	position: static !important;
+	min-width: 0;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+.account-faceit-flag {
+	order: 1;
+	flex: none;
+	width: 18px !important;
+	height: 13px !important;
+	margin: 0 !important;
+	object-fit: cover;
+}
+.account-faceitinfo-container > a {
+	grid-area: 1 / 3;
+	line-height: 0;
+}
+.account-faceitinfo-container-arrow {
+	position: static !important;
+	height: 14px !important;
+}
+/* label over value; the row under the mouse says it can be clicked */
+.stats_pager {
+	grid-column: 1 / -1;
+	margin: 8px -8px 0;
+	padding: 6px 8px;
+	border-radius: var(--gr-radius-8);
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.stats_pager:hover {
+	background: var(--gr-hover);
+}
+.account-faceit-stats:not(.hidden) {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+.account-faceit-stats-single {
+	display: flex;
+	flex-direction: column;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+	text-align: start !important;
+}
+.account-faceit-stats-single strong {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	font-variant-numeric: tabular-nums;
+	line-height: 20px;
+}
+.account-faceit-detailed-stats {
+	grid-column: 1 / -1;
+	height: auto !important;
+	margin: 8px -14px 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: none !important;
+}
+.account-faceit-detailed-stats a {
+	display: block;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	line-height: 36px !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.account-faceit-detailed-stats a:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text) !important;
+}
+
+/* no account, no answer, still loading */
+.account-container {
+	margin: 0 !important;
+	background: none !important;
+}
+.account-faceit-message {
+	grid-column: 1 / -1;
+	padding: 12px 14px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	text-align: start !important;
+}
+.account-faceitinfo-container .account-faceit-message {
+	padding: 0 0 12px !important;
+}
+.account-faceit-message strong {
+	font-weight: 400 !important;
+}
+.faceit-loading-container {
+	gap: 10px;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 28px 14px !important;
+	background: none !important;
+}
+.faceit-spinner {
+	box-sizing: border-box;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 !important;
+	border: 2px solid var(--gr-surface-3) !important;
+	/* (not the plain accent: web-recolor.js takes it for a blue line of Valve's and paints it grey) */
+	border-top-color: color-mix(in srgb, var(--gr-accent) 90%, var(--gr-text)) !important;
+}
+.faceit-loading-text {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+
+/* (the plugin gives the status above it a margin of 15px on every profile; in narrow windows the
+   status stands in a cell of its own, which has none) */
+@media (max-width: 910px) {
+	.responsive_status_info .profile_in_game {
+		margin-bottom: 0 !important;
+	}
+}
+
+/* --- Leetify Extension, CSStats.gg Extension, CSWatch: right column of a profile, one link each -------- */
+/* the link fills it: name left, "opens a page" right */
+.leetify-btn,
+.csstats-btn,
+.cswatch-btn {
+	box-sizing: border-box;
+	justify-content: flex-start !important;
+	height: 40px !important;
+	margin: 0 !important;
+	padding: 0 14px !important;
+	border-radius: 0 !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	transition: background var(--gr-fast) var(--gr-ease) !important;
+}
+.leetify-btn:hover,
+.csstats-btn:hover,
+.cswatch-btn:hover {
+	background: var(--gr-hover) !important;
+}
+.leetify-btn::after,
+.csstats-btn::after,
+.cswatch-btn::after {
+	content: "";
+	width: 13px;
+	height: 13px;
+	margin-inline-start: auto;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.leetify-btn:hover::after,
+.csstats-btn:hover::after,
+.cswatch-btn:hover::after {
+	background: var(--gr-text);
+}
+/* Leetify's mark (pink) and name (white), as high as the names of the other links */
+.leetify-btn svg {
+	height: 15px !important;
+}
+.leetify-btn svg path:first-child {
+	fill: var(--gr-text);
+}
+/* "CS" [stats] ".gg", in slanted capitals and two colors */
+.csstats-btn {
+	font-variation-settings: normal !important;
+	text-transform: none !important;
+}
+.csstats-btn .stats {
+	color: inherit !important;
+}
+
+/* --- CS2 Profile Stats (millennium-cs2-profile-stats): right column of a profile -------------
+   Valve blue, gradients and texts of 7 to 10px in the plugin; here Graphite's card, labels of
+   12px over values of 15px. Colors only where they say something: ranks, levels, aim, results. */
+.cs2ps-root {
+	margin: 0 0 12px !important;
+	color: var(--gr-text-2) !important;
+}
+.cs2ps-card {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+}
+
+/* head: opens and closes the details */
+.cs2ps-header {
+	min-height: 0 !important;
+	padding: 11px 14px !important;
+	border: 0 !important;
+	background: none !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.cs2ps-header:hover {
+	background: var(--gr-hover) !important;
+}
+.cs2ps-title-mark {
+	display: none !important;
+}
+.cs2ps-title-copy strong {
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 19px !important;
+}
+.cs2ps-title-copy small {
+	margin: 1px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+}
+.cs2ps-header-meta {
+	gap: 5px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+}
+.cs2ps-header:hover .cs2ps-header-meta {
+	color: var(--gr-text) !important;
+}
+.cs2ps-chevron {
+	width: 14px;
+	height: 14px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 14px no-repeat;
+	mask: var(--gr-icon-chevron) center / 14px no-repeat;
+	font-size: 0;
+	transform: none !important;
+}
+.cs2ps-is-expanded .cs2ps-chevron {
+	transform: rotate(180deg) !important;
+}
+
+/* rating: Premier in the color of its rank, or Leetify's own with a scale */
+.cs2ps-rating {
+	gap: 14px !important;
+	min-height: 0 !important;
+	padding: 4px 14px 14px !important;
+	background: none !important;
+}
+.cs2ps-rating-premier {
+	justify-content: flex-start !important;
+}
+.cs2ps-rating-copy > span:first-child,
+.cs2ps-secondary-rating > span:first-child,
+.cs2ps-premier-emblem.cs2ps-premier-emblem > span:not(.cs2ps-premier-icon) {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+	text-transform: none !important;
+}
+.cs2ps-rating-copy > strong,
+.cs2ps-secondary-rating > strong {
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em !important;
+	line-height: 24px !important;
+}
+.cs2ps-premier-emblem {
+	--rank: #aab3ba;
+	flex: none;
+	width: 104px !important;
+	height: 62px !important;
+	padding: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, var(--rank) 14%, transparent) !important;
+	clip-path: none !important;
+}
+.cs2ps-premier-emblem::after,
+.cs2ps-premier-icon,
+.cs2ps-metric-icon {
+	display: none !important;
+}
+.cs2ps-premier-emblem > strong {
+	margin: 0 !important;
+	color: color-mix(in srgb, var(--rank) 88%, var(--gr-text)) !important;
+	font-size: 20px !important;
+	font-weight: 650 !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em !important;
+	line-height: 26px;
+}
+.cs2ps-premier-cyan { --rank: #70d3df; }
+.cs2ps-premier-blue { --rank: #7f9ff0; }
+.cs2ps-premier-purple { --rank: #b088e8; }
+.cs2ps-premier-pink { --rank: #e07fb5; }
+.cs2ps-premier-red { --rank: #ec7a7e; }
+.cs2ps-premier-gold { --rank: #e2c574; }
+.cs2ps-secondary-rating {
+	padding: 0 !important;
+	border: 0 !important;
+}
+.cs2ps-rating .cs2ps-rating-meta {
+	display: flex !important;
+	gap: 0 8px !important;
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px !important;
+	text-transform: none !important;
+}
+.cs2ps-rating-meta strong {
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+}
+.cs2ps-rating-scale {
+	flex: 0 0 96px !important;
+	height: 28px !important;
+}
+.cs2ps-scale-line {
+	height: 3px !important;
+	border-radius: var(--gr-radius-bar, 999px);
+	background: var(--gr-surface-3) !important;
+}
+/* (mixed: as a fill, web-recolor.js takes --gr-text-3 for one of Valve's blue-greys) */
+.cs2ps-scale-zero {
+	background: color-mix(in srgb, var(--gr-text-3) 90%, var(--gr-text)) !important;
+}
+.cs2ps-scale-dot {
+	top: 5px !important;
+	width: 11px !important;
+	height: 11px !important;
+	border: 0 !important;
+	background: var(--gr-text) !important;
+	box-shadow: none !important;
+}
+.cs2ps-scale-labels {
+	top: 17px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 11px !important;
+	line-height: 13px;
+}
+
+/* aim, reaction, win rate */
+.cs2ps-summary-grid {
+	gap: 10px;
+	padding: 11px 14px !important;
+	border-color: var(--gr-border) !important;
+}
+.cs2ps-metric {
+	padding: 0 !important;
+}
+.cs2ps-metric + .cs2ps-metric {
+	border: 0 !important;
+}
+.cs2ps-metric-label {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+	text-transform: none !important;
+}
+.cs2ps-metric-value {
+	margin: 0 !important;
+	color: color-mix(in srgb, var(--aim, var(--gr-text)) 85%, var(--gr-text)) !important;
+	font-size: 15px !important;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em !important;
+	line-height: 20px !important;
+}
+/* how good the aim is: the plugin's eight steps, a bit calmer */
+.cs2ps-aim-awful { --aim: #a98163; }
+.cs2ps-aim-poor { --aim: #d98083; }
+.cs2ps-aim-developing { --aim: #cfa06d; }
+.cs2ps-aim-good { --aim: #78b8db; }
+.cs2ps-aim-great { --aim: #e1a75f; }
+.cs2ps-aim-elite { --aim: #79c9ef; }
+.cs2ps-aim-suspicious { --aim: #ec7a7e; }
+/* (an emoji for the same thing) */
+.cs2ps-metric-marker {
+	margin-inline-start: 4px !important;
+	font-size: 11px !important;
+	opacity: 0.75;
+	filter: saturate(0.6);
+}
+
+/* last matches */
+.cs2ps-form-row {
+	min-height: 0 !important;
+	padding: 11px 14px !important;
+	border-color: var(--gr-border) !important;
+}
+.cs2ps-form-label,
+.cs2ps-form-empty {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.cs2ps-form {
+	gap: 4px !important;
+}
+.cs2ps-form-result,
+.cs2ps-match-result {
+	width: 20px !important;
+	height: 20px !important;
+	border-radius: var(--gr-radius-xs, 4px) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+}
+.cs2ps-form-win {
+	background: color-mix(in srgb, var(--gr-sale) 14%, transparent) !important;
+	color: var(--gr-sale) !important;
+}
+.cs2ps-form-loss {
+	background: color-mix(in srgb, #ec7a7e 14%, transparent) !important;
+	color: #ec7a7e !important;
+}
+.cs2ps-form-unknown {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+
+/* FACEIT: name, three numbers, level */
+.cs2ps-faceit-status {
+	gap: 10px !important;
+	min-height: 0 !important;
+	padding: 11px 14px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+.cs2ps-faceit-mark {
+	display: none !important;
+}
+.cs2ps-faceit-title .cs2ps-faceit-copy {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+}
+.cs2ps-faceit-nickname {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 17px;
+}
+.cs2ps-faceit-nickname::before {
+	content: none !important;
+}
+.cs2ps-faceit-meta {
+	flex-wrap: wrap;
+	gap: 0 9px;
+	margin: 1px 0 0 !important;
+}
+.cs2ps-faceit-stat {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+}
+.cs2ps-faceit-stat + .cs2ps-faceit-stat::before {
+	content: none !important;
+}
+.cs2ps-faceit-stat strong {
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	font-variant-numeric: tabular-nums;
+}
+.cs2ps-faceit-stat span {
+	letter-spacing: 0 !important;
+}
+/* the level: a tinted tile like the Premier rating, not a ring */
+.cs2ps-faceit-level {
+	flex: none !important;
+	width: 32px !important;
+	height: 32px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: color-mix(in srgb, var(--cs2ps-faceit-level-color) 14%, transparent) !important;
+	color: color-mix(in srgb, var(--cs2ps-faceit-level-color) 85%, var(--gr-text)) !important;
+	font-size: 14px !important;
+	font-weight: 650 !important;
+}
+.cs2ps-faceit-level::before {
+	content: none !important;
+}
+.cs2ps-faceit-level > span {
+	transform: none !important;
+}
+
+/* --- Details: tabs like those of the community, then rows ------------------------------------ */
+.cs2ps-details {
+	border-color: var(--gr-border) !important;
+}
+.cs2ps-tabs {
+	display: flex !important;
+	justify-content: space-between;
+	min-height: 0 !important;
+	padding: 8px 8px 0 !important;
+	border: 0 !important;
+}
+.cs2ps-tab {
+	flex: 0 1 auto;
+	height: 26px;
+	padding: 0 9px !important;
+	border-radius: var(--gr-radius-pill, 999px) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.cs2ps-tab:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.cs2ps-tab-active,
+.cs2ps-tab-active:hover {
+	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
+	color: var(--gr-accent) !important;
+}
+.cs2ps-tab-active::after {
+	content: none !important;
+}
+.cs2ps-panel {
+	padding: 12px 14px 14px !important;
+}
+.cs2ps-panel-heading {
+	margin-bottom: 8px !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+}
+.cs2ps-panel-heading a,
+.cs2ps-scope-source {
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	text-decoration: none !important;
+}
+.cs2ps-scope-source {
+	color: var(--gr-text-3) !important;
+}
+.cs2ps-panel-heading a:hover,
+.cs2ps-scope-source:not(gr-0):hover {
+	color: var(--gr-text) !important;
+}
+/* two columns, label over value ("Counter-strafing" does not fit beside its number) */
+.cs2ps-detail-stats {
+	gap: 9px 12px;
+	border: 0 !important;
+}
+.cs2ps-detail-stat,
+.cs2ps-detail-stat:nth-child(even) {
+	display: block !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+.cs2ps-detail-stat span {
+	display: block;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+}
+.cs2ps-detail-stat strong {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-variant-numeric: tabular-nums;
+	line-height: 19px;
+}
+.cs2ps-sources {
+	min-height: 0 !important;
+	margin-top: 12px !important;
+}
+/* ("Data provided by Leetify": 15px high and not readable in the plugin) */
+.cs2ps-leetify-attribution img {
+	max-width: none !important;
+	max-height: 24px !important;
+}
+.cs2ps-detail-note,
+.cs2ps-provider-state {
+	min-height: 0 !important;
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	line-height: 1.45 !important;
+}
+
+/* matches */
+.cs2ps-match-list {
+	margin: -4px 0 -6px !important;
+}
+.cs2ps-match {
+	grid-template-columns: 20px minmax(0, 1fr) auto !important;
+	gap: 10px !important;
+	border-color: var(--gr-border) !important;
+}
+.cs2ps-match-copy strong {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 17px;
+}
+.cs2ps-match-copy small {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px;
+}
+.cs2ps-match-score {
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Steam: rows, what the inventory is worth */
+.cs2ps-detail-list,
+.cs2ps-detail-row {
+	border: 0 !important;
+}
+.cs2ps-detail-row {
+	padding: 0 !important;
+	line-height: 24px;
+}
+.cs2ps-detail-row span {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.cs2ps-detail-row strong {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	font-variant-numeric: tabular-nums;
+}
+.cs2ps-inventory-action,
+.cs2ps-inventory-state,
+.cs2ps-inventory-value {
+	min-height: 0 !important;
+	margin-top: 10px !important;
+	padding: 9px 12px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.cs2ps-inventory-action:hover {
+	background: var(--gr-surface-3) !important;
+}
+.cs2ps-inventory-action strong,
+.cs2ps-inventory-value strong,
+.cs2ps-inventory-large strong {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 17px;
+}
+/* (one line each in the plugin, cut off at this size) */
+.cs2ps-inventory-action small,
+.cs2ps-inventory-value small,
+.cs2ps-inventory-large small {
+	margin: 1px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px;
+	white-space: normal !important;
+}
+.cs2ps-inventory-action b,
+.cs2ps-inventory-state a,
+.cs2ps-inventory-state button {
+	padding: 0;
+	color: var(--gr-accent) !important;
+	font-size: 12.5px !important;
+}
+.cs2ps-inventory-state .cs2ps-spinner + span {
+	margin-inline-end: auto;
+}
+.cs2ps-inventory-price strong {
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	font-variant-numeric: tabular-nums;
+}
+.cs2ps-inventory-price a {
+	margin: 1px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px;
+}
+.cs2ps-inventory-price a:hover {
+	color: var(--gr-text) !important;
+}
+
+/* --- Loading, nothing found ------------------------------------------------------------------ */
+.cs2ps-loading-summary {
+	min-height: 0 !important;
+	padding: 24px 14px 28px;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+.cs2ps-loading-summary + .cs2ps-faceit-status,
+.cs2ps-empty-state + .cs2ps-faceit-status {
+	border-top: 1px solid var(--gr-border);
+}
+.cs2ps-empty-state {
+	min-height: 0 !important;
+	padding: 2px 14px 13px !important;
+}
+.cs2ps-empty-icon {
+	display: none !important;
+}
+.cs2ps-empty-copy strong {
+	margin: 0 0 2px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.cs2ps-empty-copy span,
+.cs2ps-empty-copy small {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+}
+.cs2ps-spinner {
+	box-sizing: border-box;
+	flex: none;
+	width: 12px !important;
+	height: 12px !important;
+	border: 2px solid var(--gr-surface-3) !important;
+	/* (not the plain accent: web-recolor.js takes it for a blue line of Valve's and paints it grey) */
+	border-top-color: color-mix(in srgb, var(--gr-accent) 90%, var(--gr-text)) !important;
+}
+.cs2ps-provider-dot {
+	background: color-mix(in srgb, var(--gr-text-3) 90%, var(--gr-text)) !important;
+	box-shadow: none !important;
+}
+.cs2ps-provider-error .cs2ps-provider-dot,
+.cs2ps-provider-rate_limited .cs2ps-provider-dot,
+.cs2ps-provider-unauthorized .cs2ps-provider-dot {
+	background: #ec7a7e !important;
+}
+
+/* --- Dota 2 Stats (Dota-Stats): top of the right column of a profile ------------------------
+   The plugin's order: heroes, "More" and what opens under it, rank, date. Here, like the other
+   cards: who and which rank, heroes, what "More" opens, "More" itself. */
+.dotastats-widget,
+.dotastats-skeleton {
+	display: flex;
+	flex-direction: column;
+	margin: 0 0 20px !important;
+	padding: 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	backdrop-filter: none !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	overflow: hidden;
+}
+.dotastats-widget--error,
+.dotastats-no-data {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+
+/* who, rank, numbers */
+.dotastats-widget .dotastats-main {
+	order: -2;
+	gap: 12px !important;
+	margin: 0 !important;
+}
+.dotastats-widget .dotastats-rank-img {
+	width: 48px !important;
+	height: 48px !important;
+}
+.dotastats-name {
+	max-width: none !important;
+	margin: 0 !important;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 20px;
+}
+.dotastats-plus img {
+	width: 14px !important;
+	height: 14px !important;
+	margin-inline-start: 5px;
+	vertical-align: -2px;
+}
+/* a color per rank, flat and calmer. (With "background: none" alone web-recolor.js still turns
+   Crusader and Divine into the accent; it leaves colors written with color-mix() alone) */
+.dotastats-rank-label {
+	--rank: var(--gr-text-2);
+	margin: 0 0 2px !important;
+	background: none !important;
+	color: color-mix(in srgb, var(--rank) 78%, var(--gr-text-2)) !important;
+	-webkit-text-fill-color: currentColor !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 18px;
+}
+.dotastats-rank-label--tier-1 { --rank: #6fcf6f; }
+.dotastats-rank-label--tier-2 { --rank: #c8845a; }
+.dotastats-rank-label--tier-3 { --rank: #4fd0d0; }
+.dotastats-rank-label--tier-4 { --rank: #dede6a; }
+.dotastats-rank-label--tier-5 { --rank: #f2c75a; }
+.dotastats-rank-label--tier-6 { --rank: #a8c8f0; }
+.dotastats-rank-label--tier-7 { --rank: #7fdcf5; }
+.dotastats-rank-label--tier-8 { --rank: #ff8080; }
+.dotastats-stats-row {
+	flex-wrap: wrap;
+	gap: 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+	white-space: nowrap;
+}
+.dotastats-stat-val {
+	color: var(--gr-text-2) !important;
+	font-variant-numeric: tabular-nums;
+}
+/* "Since Jan 19, 2024": one more line under the numbers */
+.dotastats-footer {
+	order: -1;
+	margin: 0 !important;
+	padding-inline-start: 60px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+}
+
+/* sections */
+.dotastats-heroes,
+.dotastats-recent-matches,
+.dotastats-teammates {
+	margin: 12px 0 0 !important;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--gr-border);
+}
+.dotastats-heroes-title {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+	text-transform: none !important;
+}
+.dotastats-dotabuff-icon {
+	border-radius: var(--gr-radius-xs, 4px);
+}
+.dotastats-hero-row {
+	gap: 9px !important;
+	min-height: 28px;
+	margin: 0 !important;
+}
+.dotastats-hero-dot {
+	display: none !important;
+}
+.dotastats-hero-img,
+.dotastats-teammate-avatar {
+	border-radius: var(--gr-radius-xs, 4px) !important;
+}
+.dotastats-hero-plus-badge {
+	inset: auto -4px -4px auto !important;
+	width: 14px !important;
+	height: 14px !important;
+}
+.dotastats-hero-name,
+.dotastats-teammate-name {
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+}
+.dotastats-teammate-name:hover {
+	color: var(--gr-accent) !important;
+}
+.dotastats-hero-stats,
+.dotastats-hero-count {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
+}
+/* half of the games won, or not */
+.dotastats-hero-wr {
+	color: var(--gr-sale) !important;
+}
+.dotastats-hero-wr--loss {
+	color: #ec7a7e !important;
+}
+
+/* what "More" opens */
+.dotastats-expand-panel {
+	order: 1;
+}
+.dotastats-recent-row {
+	gap: 6px !important;
+}
+.dotastats-wl-badge {
+	flex: 1 1 0 !important;
+	width: auto !important;
+	height: 26px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+}
+.dotastats-wl-overlay {
+	background: color-mix(in srgb, var(--gr-bg) 62%, transparent) !important;
+}
+.dotastats-wl-letter {
+	inset: 0 !important;
+	display: grid;
+	place-items: center;
+	font-size: 11.5px !important;
+	font-weight: 700 !important;
+	text-shadow: none !important;
+}
+.dotastats-wl-badge.win .dotastats-wl-letter {
+	color: var(--gr-sale) !important;
+}
+.dotastats-wl-badge.loss .dotastats-wl-letter {
+	color: #ec7a7e !important;
+}
+.dotastats-activity {
+	margin: 10px 0 0 !important;
+	padding: 0 !important;
+}
+.dotastats-activity-level {
+	font-weight: 500 !important;
+}
+.dotastats-activity-level--inactive,
+.dotastats-activity-level--low {
+	color: var(--gr-text-2) !important;
+}
+.dotastats-activity-level--normal {
+	color: var(--gr-sale) !important;
+}
+.dotastats-activity-level--hard {
+	color: #e0a64a !important;
+}
+.dotastats-activity-level--very-high {
+	color: #ec7a7e !important;
+}
+/* the role has its icon in a color of its own already */
+.dotastats-role-content,
+.dotastats-role-content > span,
+.dotastats-role-placeholder {
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px;
+}
+
+/* "More": the last row of the card */
+.dotastats-expand-btn {
+	order: 2;
+	margin: 12px -14px -14px !important;
+	padding: 0 !important;
+	border-top: 1px solid var(--gr-border);
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.dotastats-expand-btn:hover {
+	background: var(--gr-hover);
+}
+.dotastats-expand-btn::before,
+.dotastats-expand-btn::after {
+	display: none !important;
+}
+.dotastats-expand-inner {
+	gap: 6px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	line-height: 36px;
+}
+.dotastats-expand-btn:hover .dotastats-expand-inner {
+	color: var(--gr-text) !important;
+}
+.dotastats-expand-arrow {
+	display: grid;
+	place-items: center;
+}
+
+/* private, second source, no answer */
+.dotastats-private-badge {
+	justify-content: flex-start !important;
+	margin: 12px 0 0 !important;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--gr-border);
+}
+.dotastats-private-badge-icon,
+.dotastats-private-inline,
+.dotastats-private-badge-text {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+}
+.dotastats-private-badge-icon svg {
+	width: 15px !important;
+	height: 15px !important;
+}
+.dotastats-fallback-notice {
+	margin: 12px 0 0 !important;
+	padding: 10px 0 0;
+	border-top: 1px solid var(--gr-border);
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 17px;
+	text-align: start !important;
+}
+.dotastats-retry {
+	height: 24px;
+	padding: 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill, 999px) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+}
+.dotastats-retry:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+
+/* loading */
+.dotastats-skel-block {
+	background: var(--gr-surface-3) !important;
+	animation: dotastats-wait 1.6s ease-in-out infinite !important;
+}
+@keyframes dotastats-wait {
+	50% { opacity: 0.45; }
+}
+.dotastats-skel-divider {
+	order: -1;
+	gap: 0 !important;
+	margin: 6px 0 12px !important;
+}
+.dotastats-skel-divider .dotastats-skel-block {
+	display: none;
+}
+.dotastats-skel-divider-line {
+	background: var(--gr-border) !important;
+}
+.dotastats-skel-row--main {
+	order: -2;
+	margin: 0 0 6px !important;
+}
+
+/* --- HLTB for Steam (hltb-millennium-plugin), its card on a game's store page ----------------
+   In the right column (settings "Top", "Achievements", "Details", "Bottom"): a block like the
+   others there. Beside the title (the default): small, no box, as high as "Community Hub". */
+#hltb-store-data {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	padding: 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+}
+#hltb-store-data .hltb-store-title {
+	margin: 0 0 8px !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+	text-transform: none !important;
+}
+#hltb-store-data .hltb-store-rows {
+	gap: 0 !important;
+}
+#hltb-store-data .hltb-store-row {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	line-height: 24px !important;
+}
+#hltb-store-data .hltb-store-row span {
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+	font-variant-numeric: tabular-nums;
+}
+#hltb-store-data .hltb-store-link {
+	margin-top: 8px !important;
+	color: var(--gr-accent) !important;
+	font-size: 12.5px !important;
+	text-decoration: none !important;
+}
+#hltb-store-data .hltb-store-link:hover {
+	color: var(--gr-text) !important;
+}
+#hltb-store-data .hltb-store-loading {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+
+/* beside the title: [How Long To Beat ↗] [Main Story 8.5h] [Main + Extras 13.5h] [Completionist --],
+   in line with the button next to it. (The plugin: three lines in a box that is as high as the
+   whole row and touches the picture below it) */
+#hltb-store-data[data-hltb-header] {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin: 0 !important;
+	margin-inline-start: auto !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+#hltb-store-data[data-hltb-header="title"] {
+	grid-row: 2 !important;
+	align-self: start;
+	height: 34px;
+}
+#hltb-store-data[data-hltb-header="art"] {
+	justify-content: space-between;
+	width: 100% !important;
+	margin: 0 0 10px !important;
+}
+#hltb-store-data[data-hltb-header] .hltb-store-title,
+#hltb-store-data[data-hltb-header] .hltb-store-link {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px !important;
+	text-transform: none !important;
+}
+#hltb-store-data[data-hltb-header] .hltb-store-link:hover {
+	color: var(--gr-text) !important;
+}
+#hltb-store-data[data-hltb-header] .hltb-store-rows {
+	gap: 18px !important;
+	margin: 0 !important;
+}
+#hltb-store-data[data-hltb-header] .hltb-store-row {
+	font-size: 12px !important;
+	line-height: 15px !important;
+}
+#hltb-store-data[data-hltb-header] .hltb-store-row span {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 19px !important;
+}
+/* (smaller windows: the name above the numbers again, the game's title needs the room) */
+@media (max-width: 1100px) {
+	#hltb-store-data[data-hltb-header="title"] {
+		grid-row: 1 / span 2 !important;
+		flex-direction: column;
+		align-items: flex-start;
+		align-self: end;
+		gap: 3px;
+		height: auto;
+		margin-bottom: 12px !important;
+	}
+}
+
+/* --- ProtonDB (protondb-millennium), store pages -------------------------------------------------
+   The panel above the buy cards has one id and no classes, all of its styles are inline. Parts,
+   by structure (shared/widget.ts, shared/dom.ts):
+     #protondb-badge > div:first-child            logo, "ProtonDB Compatibility"
+                     > div:nth-child(2)           the verdict, or a line of text and a link
+                         > div:first-child        [tile, tier] [Native Linux] [78%, bar] [Retry] [link]
+                         > div:has(> span > b)    1,284 reports, confidence strong ...
+                         > span                   anti-cheat
+                         > div:last-child         warning
+   A tier's color is in the inline background of its tile only: the tile hands it to its glyph and
+   to a tint of its own, so a new tier needs nothing here. */
+#protondb-badge {
+	box-sizing: border-box;
+	margin: 0 0 12px !important;
+	padding: 18px 20px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px;
+}
+#protondb-badge > div:first-child {
+	gap: 8px !important;
+	margin: 0 0 12px !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 20px;
+	text-transform: none !important;
+}
+#protondb-badge > div:first-child > img {
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: var(--gr-radius-xs, 4px);
+	opacity: 1 !important;
+}
+#protondb-badge > div:nth-child(2) {
+	gap: 12px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+
+/* the verdict */
+#protondb-badge > div:nth-child(2) > div:first-child {
+	gap: 10px 16px !important;
+}
+#protondb-badge > div > div:first-child > span:first-child {
+	gap: 10px !important;
+}
+#protondb-badge > div > div:first-child > span:first-child > span:first-child {
+	position: relative;
+	width: 36px !important;
+	height: 36px !important;
+	border-radius: var(--gr-radius) !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	/* (color-mix: for web-recolor.js a pale tile with dark text is one of Valve's light boxes, and
+	   Platinum turns grey; it can't read this color) */
+	color: color-mix(in srgb, var(--gr-bg) 99%, transparent) !important;
+	-webkit-text-fill-color: transparent !important;
+	font-size: 17px !important;
+}
+#protondb-badge > div > div:first-child > span:first-child > span:first-child::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: inherit;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	opacity: 0.16;
+}
+#protondb-badge > div > div:first-child > span:first-child > span:last-child {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+}
+/* "Native Linux" */
+#protondb-badge > div > div:first-child > span:not(:first-child, :has(> span)) {
+	padding: 3px 9px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-pill, 999px) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	line-height: 16px;
+}
+/* 78% and its bar, which keeps the color of the tier */
+#protondb-badge > div > div:first-child > span:has(> span):not(:first-child) {
+	gap: 10px !important;
+}
+#protondb-badge > div > div:first-child > span:not(:first-child) > span:first-child {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+#protondb-badge > div > div:first-child > span:not(:first-child) > span:last-child {
+	height: 4px !important;
+	border-radius: var(--gr-radius-bar, 999px) !important;
+	background: var(--gr-surface-3) !important;
+}
+#protondb-badge > div > div:first-child > span > span > span {
+	border-radius: var(--gr-radius-bar, 999px) !important;
+	filter: saturate(0.8);
+}
+/* "View on ProtonDB": like "Package info" on the buy cards. "Retry", "Submit report": plain */
+#protondb-badge > div > div > a[target] {
+	box-sizing: border-box;
+	height: 36px;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	line-height: 34px;
+	/* (no score, no bar that pushes it to the end) */
+	margin-inline-start: auto;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+#protondb-badge > div > div > a[target]:hover {
+	background: var(--gr-surface-3) !important;
+}
+#protondb-badge > div > a,
+#protondb-badge > div > div > a:not([target]) {
+	color: var(--gr-accent) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+#protondb-badge > div > a:hover,
+#protondb-badge > div > div > a:not([target]):hover {
+	color: var(--gr-text) !important;
+}
+
+/* reports, confidence, age ... */
+#protondb-badge > div > div:has(> span > b) {
+	gap: 2px 18px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	line-height: 18px;
+}
+#protondb-badge > div > div > span > b {
+	color: var(--gr-text-2) !important;
+	font-weight: 500 !important;
+}
+
+/* anti-cheat: a dot in the color of its state, the words as text */
+#protondb-badge > div > span {
+	gap: 7px !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 18px;
+}
+#protondb-badge > div > span > span:first-child {
+	filter: saturate(0.8);
+}
+#protondb-badge > div > span > b {
+	color: var(--gr-text) !important;
+	font-weight: 600 !important;
+}
+#protondb-badge > div > span > a,
+#protondb-badge > div > span > span:last-child:not(:first-child) {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+}
+#protondb-badge > div > span > a:hover {
+	color: var(--gr-text) !important;
+}
+/* its row below "No ProtonDB reports yet" */
+#protondb-badge > div:nth-child(3) {
+	padding: 10px 0 0 !important;
+}
+/* "Multiplayer will not run": like Graphite's notices above the buy cards, in red */
+#protondb-badge > div:nth-child(2) > div:last-child:not(:first-child, :empty, :has(b)) {
+	gap: 10px !important;
+	padding: 10px 14px !important;
+	border: 1px solid color-mix(in srgb, #ec7a7e 35%, transparent) !important;
+	border-radius: var(--gr-radius) !important;
+	background: color-mix(in srgb, #ec7a7e 8%, transparent) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.45;
+}
+#protondb-badge > div:nth-child(2) > div:last-child:not(:first-child, :empty, :has(b)) > span:first-child {
+	color: #ec7a7e !important;
+}
+
+/* no reports, no answer: a line of text */
+#protondb-badge > div > div > img {
+	display: none !important;
+}
+#protondb-badge > div > div > div {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 18px;
+}
+#protondb-badge > div > div > div + div {
+	margin: 1px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+}
+/* loading: three grey shapes, no text in them */
+#protondb-badge > div > div:empty,
+#protondb-badge > div > div > div:empty {
+	background: var(--gr-surface-3) !important;
+}
+#protondb-badge > div > div:empty:first-child {
+	width: 36px !important;
+	height: 36px !important;
+	border-radius: var(--gr-radius) !important;
+}
+#protondb-badge > div > div:empty:last-child {
+	height: 36px !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+/* a page without buy cards: the plugin hangs the panel into the corner of the window */
+#protondb-badge[style*="position: fixed"] {
+	margin: 0 !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+
+/* --- Badges in lists: search, start page, wishlist, DLC ------------------------------------------
+   A dot in the color of the tier (inline) and its name as quiet text */
+.protondb-list-badge:not(:empty) {
+	gap: 5px !important;
+	margin-inline-start: 8px !important;
+	padding: 1px 8px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-pill, 999px) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	line-height: 17px;
+}
+.protondb-list-badge > span,
+.protondb-list-badge:empty {
+	filter: saturate(0.85);
+}
+/* on a picture */
+.protondb-list-badge[style*="position: absolute"]:not(:empty) {
+	margin: 0 !important;
+	background: color-mix(in srgb, var(--gr-bg) 82%, transparent) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Steam Share (Steam-Share): "Share" in the row under a game's trailer, its dialog ---------------
+   The button is a copy of Steam's first own one there, classes included: web-app.css styles it, and
+   as a copy of "Add to your wishlist" it gets that button's heart as well. Here: its own icon. */
+#steam-share-action [role="button"] > span::before {
+	content: "";
+	flex: none;
+	width: 15px;
+	height: 15px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='2.8'/%3E%3Ccircle cx='6' cy='12' r='2.8'/%3E%3Ccircle cx='18' cy='19' r='2.8'/%3E%3Cpath d='M8.5 10.6l7-4.1M8.5 13.4l7 4.1'/%3E%3C/svg%3E") center / contain no-repeat !important;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='2.8'/%3E%3Ccircle cx='6' cy='12' r='2.8'/%3E%3Ccircle cx='18' cy='19' r='2.8'/%3E%3Cpath d='M8.5 10.6l7-4.1M8.5 13.4l7 4.1'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+/* the dialog: Graphite's window (web-popups.css). The same classes in the library, there in a
+   window of its own */
+.steam-share-picker-backdrop {
+	background: var(--gr-scrim) !important;
+}
+.steam-share-picker {
+	padding: 20px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55) !important;
+	color: var(--gr-text-2) !important;
+}
+.steam-share-picker h2 {
+	margin: 0 0 4px !important;
+	color: var(--gr-text) !important;
+	font-size: 18px !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.01em !important;
+	line-height: 24px !important;
+	text-transform: none !important;
+}
+.steam-share-picker p {
+	margin: 0 0 14px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	line-height: 1.45 !important;
+}
+.steam-share-picker .steam-share-picker__search {
+	flex: none;
+	height: 36px;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	outline: 0 !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13px;
+}
+.steam-share-picker .steam-share-picker__search:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+.steam-share-picker__count {
+	min-height: 0 !important;
+	margin: 8px 0 12px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+
+/* favorites, all friends */
+.steam-share-picker__favorites {
+	margin: 0 -8px !important;
+	padding: 0 8px;
+	border: 1px dashed transparent !important;
+	border-radius: var(--gr-radius);
+}
+.steam-share-picker__friends {
+	margin: 0 -8px;
+	border: 1px dashed transparent !important;
+	border-radius: var(--gr-radius);
+}
+/* (a friend is dragged over it) */
+.steam-share-picker__favorites--drop-target,
+.steam-share-picker__friends--drop-target {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+	background: var(--gr-accent-soft) !important;
+	box-shadow: none !important;
+}
+.steam-share-picker .steam-share-picker__section-title {
+	padding: 4px 0 8px !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	line-height: 18px;
+}
+.steam-share-picker__favorite-tiles {
+	gap: 8px !important;
+	min-height: 0 !important;
+	padding: 0 0 10px !important;
+}
+.steam-share-picker__favorites-hint {
+	padding: 4px 0 6px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-style: normal !important;
+}
+.steam-share-picker__favorite-tile {
+	width: 68px !important;
+}
+.steam-share-picker__favorite-avatar,
+.steam-share-picker__avatar {
+	box-sizing: border-box;
+	border: 0 !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+/* (no picture: the browser draws a white frame) */
+.steam-share-picker__avatar--missing {
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%236b6b75'%3E%3Ccircle cx='16' cy='12.5' r='5'/%3E%3Cpath d='M6.5 26c1.2-5.2 5-7.5 9.5-7.5s8.3 2.3 9.5 7.5z'/%3E%3C/svg%3E");
+}
+.steam-share-picker__favorite-avatar {
+	width: 52px !important;
+	height: 52px !important;
+	border-radius: var(--gr-radius-12) !important;
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+	transition: outline-color var(--gr-fast) var(--gr-ease) !important;
+}
+.steam-share-picker__favorite-tile:hover .steam-share-picker__favorite-avatar,
+.steam-share-picker__favorite-tile:focus-visible .steam-share-picker__favorite-avatar {
+	outline-color: var(--gr-surface-3);
+}
+.steam-share-picker__favorite-tile .steam-share-picker__favorite-avatar--selected {
+	outline-color: var(--gr-accent) !important;
+}
+.steam-share-picker__favorite-name {
+	margin-top: 7px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12px !important;
+}
+.steam-share-picker__favorite-avatar--selected + .steam-share-picker__favorite-name {
+	color: var(--gr-text) !important;
+}
+.steam-share-picker__friend {
+	min-height: 46px !important;
+	padding: 6px 8px !important;
+	border-radius: var(--gr-radius-8);
+	color: var(--gr-text) !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.steam-share-picker__friend:hover,
+.steam-share-picker__friend:focus-visible {
+	background: var(--gr-hover) !important;
+}
+.steam-share-picker__friend:focus:not(:focus-visible, :hover, .steam-share-picker__friend--selected) {
+	background: none !important;
+}
+/* chosen: tinted, with a tick at the end */
+.steam-share-picker__friend--selected,
+.steam-share-picker__friend--selected:hover {
+	background: var(--gr-accent-soft) !important;
+	box-shadow: none !important;
+}
+.steam-share-picker__friend--selected::after {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin-inline-start: auto;
+	background: var(--gr-accent);
+	-webkit-mask: var(--gr-icon-check) center / contain no-repeat;
+	mask: var(--gr-icon-check) center / contain no-repeat;
+}
+.steam-share-picker__friend strong {
+	color: var(--gr-text) !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 18px;
+}
+.steam-share-picker__friend small {
+	margin: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px;
+}
+.steam-share-picker__recent-badge {
+	margin-inline-start: 8px !important;
+	padding: 0 7px !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-pill, 999px) !important;
+	background: var(--gr-surface-3);
+	color: var(--gr-text-2) !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	line-height: 16px !important;
+}
+.steam-share-picker__empty {
+	color: var(--gr-text-3) !important;
+	font-size: 13px;
+}
+
+/* the foot */
+.steam-share-picker__error {
+	min-height: 0 !important;
+	margin: 0 !important;
+	color: #ec7a7e !important;
+	font-size: 12.5px !important;
+}
+.steam-share-picker__error:not(:empty) {
+	margin-top: 10px !important;
+}
+.steam-share-picker__actions {
+	margin-top: 14px !important;
+}
+.steam-share-picker__button {
+	min-width: 0 !important;
+	height: 34px;
+	padding: 0 16px !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	transition: background var(--gr-fast) var(--gr-ease), filter var(--gr-fast) var(--gr-ease);
+}
+/* (a filter, as on "Add to cart": web-recolor.js writes the accent onto the button itself) */
+.steam-share-picker__button:hover:not(:disabled) {
+	filter: brightness(1.08);
+}
+.steam-share-picker__button--secondary {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.steam-share-picker__button--secondary:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+	filter: none;
+}
+
+/* right click on a friend: Graphite's menu (web-base.css, .popup_menu) */
+.steam-share-picker__context-menu {
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.steam-share-picker__context-action {
+	padding: 7px 10px !important;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+.steam-share-picker__context-action:hover,
+.steam-share-picker__context-action:focus {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+
+/* "Sent to 2 friends" above the button: a tooltip. (The one in the library has other names, its
+   styles are inline) */
+.steam-share-toast,
+#steam-share-library-toast {
+	padding: 9px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	line-height: 1.4 !important;
+}
+
+/* --- Steam Librarian (steam-librarian), web part: "download" on the cards of a game's hub --------
+   web-apphub.css has the button already (it uses Steam's classes); left over is the sign in it,
+   a double arrow from the font. Here: an arrow into a tray, drawn like the thumbs next to it. */
+.extra-dl-button-added > a:not([onclick]) > span {
+	display: inline-flex !important;
+	align-items: center;
+	height: 24px;
+	font-size: 0 !important;
+}
+.extra-dl-button-added > a:not([onclick]) > span::before {
+	content: "";
+	width: 15px;
+	height: 15px;
+	background: var(--gr-text-2);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Gratitude ---
+   Shown over the page for the seconds in which it reads the licenses or friends there. Everything
+   in it is styled inline. */
+#gratitude-sync-overlay {
+	background: color-mix(in srgb, var(--gr-bg) 92%, transparent) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+}
+#gratitude-sync-overlay > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+#gratitude-sync-overlay > div > div:first-child {
+	margin-bottom: 6px !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+#gratitude-sync-status {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+}
+#gratitude-sync-progress-container {
+	height: 4px !important;
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-surface-3) !important;
+}
+#gratitude-sync-progress-bar {
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-accent) !important;
+}
+#gratitude-sync-spinner {
+	width: 20px !important;
+	height: 20px !important;
+	border: 2px solid var(--gr-surface-3) !important;
+	border-top-color: var(--gr-accent) !important;
+}
+
+/* ================================================================================================
+   Extendium: "Show Header" at the start of store and community pages, shown while Ctrl is held
+   down. It opens a copy of Steam's old page header for extensions that put their menu there. */
+/* the button has neither a class nor an id */
+button[style*="z-index: 9000"] {
+	margin: 10px 12px;
+	padding: 0 12px;
+	height: 30px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+	font: 500 13px var(--gr-font);
+	cursor: pointer;
+}
+button[style*="z-index: 9000"]:hover {
+	background: var(--gr-surface-3);
+}
+/* the header it opens (older pages: a <div>, React pages: a <header>). Valve took down
+   the style sheet of the older one's second bell (404): only a white box is left of it */
+div#global_header [data-featuretarget="green-envelope"] {
+	display: none;
+}
+#global_header#global_header .supernav_active::after,
+#global_header#global_header a[aria-current="page"]::after {
+	background: var(--gr-accent);
+}
+
+/* ================================================================================================
+   SteamDB (browser extension, runs in Steam through Extendium): store pages. Its own sheets come
+   before every sheet of the page, so plain selectors are enough, but for appicon.css and
+   inventory-sidebar.css (links at the end of <head>). */
+
+/* Lowest price, above the purchase boxes: one line in one of their cards. The
+   discount in it gets the store's own chip (.gr-pct, set by web-recolor.js). */
+a.steamdb_prices {
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+	padding: 12px 20px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface);
+	color: var(--gr-text-2);
+	font-size: 13px;
+	line-height: 22px;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+a.steamdb_prices:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 20%, transparent);
+	color: var(--gr-text-2);
+}
+.steamdb_prices > img {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	opacity: 0.45;
+}
+.steamdb_prices > div {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 16px;
+}
+.steamdb_prices:hover .steamdb_prices_top {
+	text-decoration: none;
+}
+.steamdb_prices_top b:not(.gr-pct) {
+	color: var(--gr-text);
+	font-weight: 600;
+}
+.steamdb_prices .steamdb_prices_bottom {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-style: normal;
+}
+
+/* "# 68476" in a purchase box: quiet, on the left of the row with the price. SteamDB
+   hangs it on Valve's floating row, which is part of the card in Graphite: it
+   landed on the box's title. */
+.game_area_purchase_game a.btn_black.steamdb_link.steamdb_link {
+	position: static;
+	align-self: center;
+	margin-right: auto;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.steamdb_link.steamdb_link > span {
+	padding: 0;
+	color: inherit !important;
+	font-size: inherit;
+}
+.steamdb_link > span > span {
+	font-weight: 400 !important; /* "# " is bold by its style attribute */
+}
+.game_area_purchase_game a.btn_black.steamdb_link.steamdb_link:hover {
+	color: var(--gr-text) !important;
+	text-decoration: none;
+}
+/* (boxes with a list to choose from: no such row, it stands next to the list) */
+.game_purchase_sub_dropdown .game_area_purchase_game a.btn_black.steamdb_link.steamdb_link {
+	position: absolute;
+	bottom: 27px;
+	left: 20px;
+}
+
+/* Players and followers: a card of the right column */
+.steamdb_stats .block_content_inner {
+	align-items: flex-start;
+	gap: 12px;
+}
+.steamdb_stats .steamdb_stats_grid {
+	gap: 5px 16px;
+	color: var(--gr-text-3);
+	font-size: 12.5px;
+	line-height: 18px;
+}
+.steamdb_stats .steamdb_stats_number {
+	color: var(--gr-text);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.steamdb_stats .steamdb_stats_logo {
+	flex: none;
+	width: 18px;
+	height: 18px;
+}
+.steamdb_stats_logo img {
+	display: block;
+	width: 100%;
+}
+
+/* Rating and last update: rows like Steam's own above and below them */
+.steamdb_rating.steamdb_rating_good {
+	color: var(--gr-sale) !important;
+}
+.steamdb_rating.steamdb_rating_average {
+	color: #cdb35c !important;
+}
+.steamdb_rating.steamdb_rating_poor {
+	color: #e08a6a !important;
+}
+.steamdb_rating.steamdb_rating_white {
+	color: var(--gr-text-2) !important;
+}
+.steamdb_rating {
+	font-weight: 500;
+}
+.glance_ctn .steamdb_last_update a.date {
+	color: var(--gr-text-2);
+	font-weight: 400;
+}
+.glance_ctn .steamdb_last_update a.date:hover {
+	color: var(--gr-text);
+}
+.steamdb_last_update .date:not(:hover) .steamdb_last_update_old {
+	color: #e08a6a;
+}
+/* logo behind developer and publisher */
+.steamdb_dev_pub_link {
+	width: 13px;
+	height: 13px;
+	margin-left: 6px;
+	vertical-align: -1px;
+	opacity: 0.45;
+}
+
+/* Head of the page: SteamDB and PCGamingWiki as round buttons next to "Community Hub" */
+.game_title_area .apphub_OtherSiteInfo a.btn_steamdb {
+	justify-content: center;
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px !important;
+	margin-right: 2px;
+	padding: 0 !important;
+	vertical-align: top;
+}
+.btn_steamdb .ico16 {
+	display: block;
+	opacity: 0.7;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.btn_steamdb:hover .ico16 {
+	opacity: 1;
+}
+/* the same two links once more at the end of the page's links: only meant for phones */
+.details_block a.linkbar_steamdb.linkbar_steamdb {
+	display: none !important;
+}
+.apphub_AppIcon.apphub_AppIcon > img {
+	border-radius: var(--gr-radius-sm);
+}
+
+/* "... is already in your Steam library": SteamDB makes the name a link and adds an
+   arrow that folds the playtime under it away */
+.steamdb_already_in_library_collapse.steamdb_already_in_library_collapse {
+	top: 12px;
+	right: 14px;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: var(--gr-radius-sm);
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.steamdb_already_in_library_collapse.steamdb_already_in_library_collapse:is(:hover, :focus-visible) {
+	background: var(--gr-hover);
+}
+.steamdb_already_in_library_collapse:focus:not(:hover, :focus-visible) {
+	background: transparent;
+}
+.steamdb_already_in_library_collapse > .graph_toggle_icon {
+	width: 14px !important;
+	height: 14px !important;
+	margin: 0 !important;
+	background: var(--gr-text-2) !important;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.steamdb_already_in_library_collapse > .graph_toggle_icon.up {
+	transform: rotate(180deg);
+}
+.steamdb_already_in_library_link:hover {
+	color: var(--gr-text);
+}
+/* folded: the card has no second half to close it */
+.queue_and_playtime .game_area_already_owned:has(~ .game_area_play_stats[hidden]) {
+	padding-bottom: 18px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+}
+
+/* Packages and bundles: "View on SteamDB" is a single button in a card of its own */
+.game_meta_data .block:has(> a.action_btn[href^="https://steamdb.info/"]:only-child) {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.rightcol.game_meta_data a.action_btn[href^="https://steamdb.info/"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 36px;
+	margin: 0;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text) !important;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+/* Discovery queue: "Auto-discover" */
+.steamdb_cheat_queue .steamdb_cheat_queue_text {
+	color: var(--gr-text-2);
+	font-size: 13px;
+}
+.steamdb_cheat_queue > img {
+	width: 18px;
+	height: 18px;
+	opacity: 0.45;
+}
+/* Steam's error page and the page a product key leads to */
+.steamdb_agecheck_hint a {
+	color: var(--gr-text-3);
+	font-size: 12.5px;
+}
+.steamdb_registerkey_lineitem img {
+	opacity: 0.6;
+}
+/* "Steam appears to be experiencing some downtime": a red bar over the page */
+.steamdb_downtime {
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--gr-border);
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+	font-size: 13.5px;
+	line-height: 20px;
+}
+.steamdb_downtime a,
+.steamdb_downtime a:is(:hover, :focus) {
+	color: var(--gr-accent);
+}
+/* --- SteamDB: community pages --- */
+
+/* Profile: the logo as a button, or an entry in the "..." menu */
+.steamdb_self_profile {
+	margin: 7px 0;
+	opacity: 0.7;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.btn_profile_action:hover .steamdb_self_profile {
+	opacity: 1;
+}
+.popup_menu_item img.steamdb_popup_icon {
+	width: 16px !important;
+	height: 16px !important;
+	opacity: 0.7;
+}
+/* badges, trading cards: the pills other pages have in their head, level with the name */
+.profile_small_header_additional.steamdb {
+	margin-top: 29px;
+}
+.profile_small_header_additional.steamdb a.btn_medium {
+	box-sizing: border-box;
+	height: 34px;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-2) !important;
+	vertical-align: top;
+}
+.profile_small_header_additional.steamdb a.btn_medium:hover {
+	background: var(--gr-surface-3) !important;
+}
+.profile_small_header_additional.steamdb a.btn_medium > span {
+	height: 32px;
+	padding: 0 14px;
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 32px;
+}
+/* game hub, badges: SteamDB and PCGamingWiki as round buttons */
+.gr-com a.btn_steamdb.btn_medium {
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px;
+	vertical-align: top;
+}
+.gr-com a.btn_steamdb.btn_medium > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	padding: 0 !important;
+}
+.gr-com .btn_steamdb.btn_medium .ico16 {
+	vertical-align: top;
+}
+a.apphub_NumInApp:hover {
+	color: var(--gr-text);
+}
+/* badges: how many cards are left to drop */
+.steamdb_drops_remaining {
+	margin-inline-end: 4px;
+	padding: 3px 10px;
+	border-radius: var(--gr-radius-pill);
+	background: var(--gr-surface-3);
+	color: var(--gr-text-2);
+	font-size: 12px;
+	line-height: 18px;
+}
+/* reviews: Steam's own icons there are grey */
+.steamdb_ogg_icon {
+	opacity: 0.6;
+}
+/* guides: "Reveal spoilers", switched on */
+.steamdb_reveal_spoilers_button.general_btn:has(input:checked) {
+	border-color: color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+span.bb_spoiler.steamdb_spoiler_revealed {
+	border-radius: var(--gr-radius-xs);
+	background-color: var(--gr-surface-3);
+	color: var(--gr-text);
+}
+
+/* Inventory: the list of games as a side bar (pages from 1450px on). Without SteamDB it is
+   a grid of cards over the items, so the rows below only count in a narrow box. */
+@media (min-width: 1450px) {
+	.tabitems_ctn {
+		container: gr-games / inline-size;
+	}
+}
+@container gr-games (max-width: 300px) {
+	/* starts where the box with the items does */
+	.games_list_tabs_ctn {
+		margin-top: 16px !important;
+	}
+	.games_list_tabs {
+		gap: 2px;
+	}
+	.games_list_tabs a.games_list_tab {
+		height: 40px;
+		border-radius: var(--gr-radius-8) !important;
+		background: transparent !important;
+	}
+	.games_list_tabs a.games_list_tab:hover {
+		background: var(--gr-surface-2) !important;
+	}
+	/* (it stays in view while the list scrolls under it: no see-through color) */
+	.games_list_tabs a.games_list_tab.active,
+	.games_list_tabs a.games_list_tab.active:hover {
+		background: color-mix(in srgb, var(--gr-accent) 14%, var(--gr-bg)) !important;
+	}
+	.games_list_tabs .games_list_tab:hover .games_list_tab_name {
+		text-decoration: none;
+	}
+	.games_list_tab_icon img {
+		width: 24px !important;
+		height: 24px !important;
+	}
+}
+
+/* Inventory: what the item goes for, in a card under Steam's */
+steamdb-iteminfo-footer {
+	margin-top: 8px;
+	padding: 14px 16px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: color-mix(in srgb, var(--gr-surface) 50%, var(--gr-surface-2));
+	color: var(--gr-text-2);
+}
+/* no empty box while the prices load, or when the market does not answer */
+steamdb-iteminfo-footer:has(> .steamdb_quicksell:only-child:not(.steamdb_quicksell_visible)) {
+	border-color: transparent;
+	background: none;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_sell_summary,
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_buy_summary {
+	color: var(--gr-text-2);
+	font-size: 13px;
+	line-height: 20px;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_buy_summary {
+	color: var(--gr-text-3);
+	font-size: 12.5px;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_sell_summary .steamdb_orders_header_promote {
+	color: var(--gr-text);
+	font-weight: 600;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_buy_summary .steamdb_orders_header_promote {
+	color: var(--gr-text-2);
+	font-weight: 500;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_sell_summary:hover,
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_buy_summary:hover {
+	color: var(--gr-text);
+	text-decoration: none;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_order_header .steamdb_icon {
+	width: 16px;
+	height: 16px;
+	opacity: 0.45;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_order_header a:hover .steamdb_icon {
+	opacity: 1;
+}
+/* "Mouse over a price to sell", "List at 0,37€ -> 0,33€" */
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_hover_text {
+	margin: 8px 0 6px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	color: var(--gr-text-3);
+	font-size: 12.5px;
+	font-weight: 400;
+	opacity: 1;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_hover_text.steamdb_hover_visible {
+	color: var(--gr-text);
+	font-weight: 500;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_hover_text > span {
+	color: inherit;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_hover_text.steamdb_hover_visible > span {
+	color: var(--gr-sale);
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_table {
+	width: calc(100% + 16px);
+	margin: 0 -8px;
+	font-size: 12.5px;
+	line-height: 24px;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_table tr:nth-child(odd):not(:first-child, :hover) {
+	background-color: transparent;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_table td {
+	padding: 0 8px;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_table td:first-child {
+	border-radius: var(--gr-radius-sm) 0 0 var(--gr-radius-sm);
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_orders_table td:last-child {
+	border-radius: 0 var(--gr-radius-sm) var(--gr-radius-sm) 0;
+	color: var(--gr-text-3);
+	text-align: end;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_order_row_clickable {
+	color: var(--gr-text-2);
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_order_row_clickable:hover {
+	background: none;
+	color: var(--gr-text);
+	text-decoration: none;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_order_row_clickable:hover td {
+	background: var(--gr-active);
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell {
+	height: 32px;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3);
+	color: var(--gr-text);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
+	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2));
+}
+/* items that were just listed (only with Steam's old sell dialog) */
+.steamdb_confirm_listed::before,
+.steamdb_confirm_mobile::before,
+.steamdb_confirm_email::before {
+	bottom: 0;
+	padding: 5px 0;
+	background: color-mix(in srgb, var(--gr-bg) 86%, transparent);
+	color: var(--gr-text);
+	font-size: 10.5px;
+	font-weight: 500;
+	line-height: 13px;
+}
+/* (SteamDB's "CONFIRM\aBY EMAIL" comes out as "CONFIRM«Y EMAIL": \aB is one character) */
+.steamdb_confirm_listed::before {
+	content: "Listed\a on market";
+}
+.steamdb_confirm_mobile::before {
+	content: "Confirm\a on mobile";
+}
+.steamdb_confirm_email::before {
+	content: "Confirm\a by email";
+}
+/* trade offers: what SteamDB adds to Steam's error */
+.steamdb_trade_error {
+	color: #e08a6a;
+}
+.steamdb_trade_error_explained {
+	color: var(--gr-text-3);
+	font-style: normal;
+}
+#booster_available_date {
+	color: #e08a6a;
+}
+
+/* Achievements: SteamDB replaces Steam's list with its own. Rows on the page with a line
+   between them, like the original. */
+.steamdb_achievement_search {
+	gap: 10px;
+	margin-bottom: 24px;
+}
+.steamdb_achievement_search > input[type="search"] {
+	height: 36px;
+	border-radius: var(--gr-radius-sm) !important;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 11px center / 16px no-repeat var(--gr-surface-2) !important;
+	font-size: 13px;
+}
+.steamdb_stats_extra_tabs {
+	gap: 6px;
+}
+.steamdb_stats_extra_tabs > a,
+.steamdb_stats_extra_tabs .steamdb_fold_button,
+.steamdb_stats_extra_tabs .steamdb_done_button,
+.steamdb_achievements_title > .steamdb_fold_button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	margin-left: 0;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-3);
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.steamdb_achievements_title > .steamdb_fold_button {
+	margin-left: auto;
+}
+.steamdb_stats_extra_tabs > a:hover,
+.steamdb_stats_extra_tabs .steamdb_fold_button:is(:hover, :focus-visible),
+.steamdb_stats_extra_tabs .steamdb_done_button:is(:hover, :focus-visible),
+.steamdb_achievements_title > .steamdb_fold_button:is(:hover, :focus-visible) {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.steamdb_fold_button:focus:not(:hover, :focus-visible),
+.steamdb_done_button:focus:not(:hover, :focus-visible) {
+	color: var(--gr-text-3);
+}
+:is(.steamdb_fold_button, .steamdb_done_button) > svg {
+	width: 18px;
+	height: 18px;
+}
+.steamdb_hide_earned_achievements .steamdb_stats_extra_tabs .steamdb_done_button {
+	background: var(--gr-accent-soft);
+	color: var(--gr-accent);
+}
+.steamdb_stats_tab_icon {
+	width: 16px;
+	height: 16px;
+	opacity: 0.6;
+}
+.steamdb_stats_extra_tabs > a:hover .steamdb_stats_tab_icon {
+	opacity: 1;
+}
+.steamdb_achievements_sort_button.steamdb_achievements_sort_button {
+	height: 34px;
+	margin-inline-end: 4px;
+	padding: 0 12px;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	font-size: 13px;
+	font-weight: 500;
+}
+.steamdb_achievements_sort_button.steamdb_achievements_sort_button:hover {
+	background: var(--gr-surface-3) !important;
+}
+/* game and each DLC */
+.steamdb_achievements_title {
+	gap: 16px;
+	margin-bottom: 18px;
+}
+.steamdb_achievements_group .steamdb_achievements_game_logo {
+	width: 148px;
+	border-radius: var(--gr-radius-8);
+	object-fit: cover;
+}
+.steamdb_achievements_game_name {
+	color: var(--gr-text);
+	font-size: 18px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 26px;
+}
+.steamdb_achievements_update_name {
+	color: var(--gr-text-3);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+.steamdb_completed_achievements_icon {
+	left: -8px;
+	bottom: -8px;
+	width: 28px;
+	height: 28px;
+}
+.steamdb_achievement_progress {
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+}
+.steamdb_achievement_progressbar {
+	height: 4px;
+	margin-top: 6px;
+	background: var(--gr-surface-3);
+}
+.steamdb_achievement_progressbar_inner {
+	border-radius: var(--gr-radius-bar);
+	background: var(--gr-accent);
+}
+/* "EARNED ACHIEVEMENTS: 4" */
+.steamdb_achievements_list {
+	color: var(--gr-text-3);
+	font-weight: 400;
+}
+.steamdb_achievements_list + .steamdb_achievements_list {
+	margin-top: 24px;
+}
+.steamdb_achievements_list > summary {
+	margin-bottom: 0;
+	padding: 4px 0;
+	font-size: 12.5px;
+	font-weight: 500;
+}
+.steamdb_achievements_list > summary:hover {
+	color: var(--gr-text);
+}
+/* one achievement */
+.steamdb_achievement {
+	gap: 12px;
+	min-height: 54px;
+	margin-bottom: 0;
+	padding: 12px 8px;
+	border-bottom: 1px solid var(--gr-border);
+	background: none;
+}
+.steamdb_achievement_image {
+	flex: none;
+	width: 54px;
+	height: 54px;
+	border-radius: var(--gr-radius-8);
+}
+/* rare ones glow gold: a thin gold frame */
+.steamdb_achievement_image_glow {
+	box-shadow: 0 0 0 1px var(--gr-bg), 0 0 0 2px #cdb35c;
+}
+.steamdb_achievement h3 {
+	color: var(--gr-text) !important;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0 !important;
+	line-height: 20px;
+}
+.steamdb_achievement h5 {
+	color: var(--gr-text-2);
+	font-size: 13px;
+	line-height: 18px;
+}
+.steamdb_achievement h5 i {
+	color: var(--gr-text-3);
+	font-style: normal;
+}
+.steamdb_achievement h6 {
+	color: var(--gr-text-3);
+	line-height: 18px;
+}
+.steamdb_achievement_status {
+	flex: none;
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+	line-height: 18px;
+}
+.steamdb_achievement_status_row > div > div:not([class]) {
+	color: var(--gr-text-3);
+}
+.steamdb_achievement_checkmark {
+	width: 16px;
+	padding: 0 4px;
+}
+.steamdb_achievement_checkmark > svg {
+	width: 16px;
+	fill: var(--gr-accent);
+}
+/* all players: how many have it, as a brighter stretch of the line under the row */
+.steamdb_achievement_global_progress_overlay {
+	border-bottom: 0;
+	background:
+		linear-gradient(color-mix(in srgb, var(--gr-text) 34%, transparent), color-mix(in srgb, var(--gr-text) 34%, transparent)) left bottom / var(--steamdb-progress) 1px no-repeat,
+		linear-gradient(var(--gr-border), var(--gr-border)) left bottom / 100% 1px no-repeat;
+}
+.steamdb_achievement_unlock_global {
+	color: var(--gr-text);
+	font-size: 13.5px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.steamdb_achievement_groups_disclaimer {
+	margin: 32px 0 0;
+	color: var(--gr-text-3);
+	font-size: 12px;
+}
+.steamdb_achievement_groups_disclaimer > img {
+	width: 16px;
+	height: 16px;
+	opacity: 0.6;
+}
+.steamdb_achievement_groups_disclaimer:not(:hover) img {
+	filter: grayscale(1);
+}
+.steamdb_achievement_groups_disclaimer > a {
+	font-style: normal;
+}
+
+/* CS2, your own profile: rating history under the list. The graph is a canvas, its colors
+   sit in the extension's script. */
+.steamdb_achievements_game_name.steamdb_achievements_csrating_fold {
+	margin: 32px 0 12px;
+	color: var(--gr-text);
+}
+.steamdb_achievements_csrating_graph_slider {
+	height: 16px;
+	margin: 6px 0 14px;
+	accent-color: var(--gr-accent);
+}
+.steamdb_achievements_csrating {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+	background: var(--gr-surface);
+	color: var(--gr-text-2);
+	font-size: 13px;
+}
+.steamdb_achievements_csrating tr:nth-child(odd) {
+	background: none;
+}
+.steamdb_achievements_csrating tr:hover {
+	background: var(--gr-hover);
+}
+.steamdb_achievements_csrating td {
+	padding: 7px 14px;
+	border-top: 1px solid var(--gr-border);
+}
+.steamdb_achievements_csrating th {
+	padding: 7px 14px;
+	border-top: 1px solid var(--gr-border);
+	background: none;
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-weight: 500;
+}
+.steamdb_achievements_csrating .steamdb_achievements_csrating_season {
+	padding: 10px 14px;
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+	font-size: 13px;
+	font-weight: 600;
+	text-align: left;
+}
+.steamdb_achievements_csrating tr:first-child > th {
+	border-top: 0;
+}
+.steamdb_achievements_csrating-value {
+	color: var(--gr-text);
+	font-weight: 600;
+}
+/* won or lost */
+.steamdb_achievements_csrating_positive {
+	color: var(--gr-sale);
+}
+.steamdb_achievements_csrating_negative {
+	color: #e08a6a;
+}
+.steamdb_achievements_csrating_significant {
+	font-weight: 600;
+}
+
+/* ================================================================================================
+   Augmented Steam (browser extension, runs in Steam through the plugin Extendium): store pages.
+   Its parts are written in Svelte. Most only have a generated class ("svelte-1ab2c3"), so they are
+   found by the few names of its own, by their place in Steam's readable markup or, as the last
+   part of a selector, by [class*="svelte-"]. */
+
+/* --- Its variables ---------------------------------------------------------------------------------- */
+:root:root {
+	--as-accent: var(--gr-accent);
+	--as-success: var(--gr-sale);
+	--as-mid: #e0a64a;
+	--as-error: #ec7a7e;
+	--as-icon-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
+	--as-icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+	--as-icon-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c5.500 5 5.500 13 0 18M12 3c-5.500 5-5.500 13 0 18'/%3E%3C/svg%3E");
+}
+/* The colors of its highlights: its own defaults here. hookAugmented() in web-recolor.js puts the ones
+   picked in the extension's options on <html>. */
+:where(:root) {
+	--as-owned: #00ce67;
+	--as-wishlisted: #0491bf;
+	--as-followed: #d64550;
+	--as-waitlisted: #4c7521;
+	--as-collected: #856d0e;
+	--as-ignored: #4f4f4f;
+	--as-ignoredowned: #4f4f4f;
+}
+[data-ashbg="owned"], [data-ashcolor="owned"], [data-ashoutline="owned"] { --as: var(--as-owned); }
+[data-ashbg="wishlisted"], [data-ashcolor="wishlisted"], [data-ashoutline="wishlisted"] { --as: var(--as-wishlisted); }
+[data-ashbg="followed"], [data-ashcolor="followed"], [data-ashoutline="followed"] { --as: var(--as-followed); }
+[data-ashbg="waitlisted"], [data-ashcolor="waitlisted"], [data-ashoutline="waitlisted"] { --as: var(--as-waitlisted); }
+[data-ashbg="collected"], [data-ashcolor="collected"], [data-ashoutline="collected"] { --as: var(--as-collected); }
+[data-ashbg="ignored"], [data-ashcolor="ignored"], [data-ashoutline="ignored"] { --as: var(--as-ignored); }
+[data-ashbg="ignoredOwned"], [data-ashcolor="ignoredOwned"], [data-ashoutline="ignoredOwned"] { --as: var(--as-ignoredowned); }
+
+/* the little arrow behind links that leave Steam (a .gif) */
+.es_external_icon::after {
+	content: "" !important;
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-inline-start: 6px;
+	background: currentColor;
+	opacity: 0.55;
+	vertical-align: -1px !important;
+	-webkit-mask: var(--as-icon-link) center / contain no-repeat;
+}
+
+/* --- Highlights ------------------------------------------------------------------------------------------
+   Rows (search, front page, DLC, bundles, wishlist, search suggestions): Steam's blue-grey made way for a
+   strong fade in the picked color. Here a tint of it and a line around the row, as Graphite marks what is
+   switched on. The same row without the mouse and under it, in every list: hence the ids. */
+[data-ashbg][data-ashbg],
+#search_resultsRows .search_result_row[data-ashbg],
+#content_more .home_content.single[data-ashbg],
+#package_contents .tab_item[data-ashbg],
+.gr-wishlist .gr-wl-row[data-ashbg] {
+	--as-base: var(--gr-surface);
+	background: color-mix(in srgb, var(--as) var(--as-tint, 11%), var(--as-base)) !important;
+	border-color: color-mix(in srgb, color-mix(in srgb, var(--as) 75%, var(--gr-text)) 34%, transparent) !important;
+}
+[data-ashbg][data-ashbg]:hover,
+#search_resultsRows .search_result_row[data-ashbg]:hover,
+#package_contents .tab_item[data-ashbg]:hover,
+.gr-wishlist .gr-wl-row[data-ashbg]:hover {
+	--as-base: var(--gr-surface-2);
+}
+/* (large cards: less of it) */
+.gr-wl-row[data-ashbg],
+.home_content.single[data-ashbg] {
+	--as-tint: 7%;
+}
+/* (these have no border of their own) */
+.tab_row_item[data-ashbg],
+.tab_item[data-ashbg],
+.game_area_dlc_row[data-ashbg] {
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--as) 75%, var(--gr-text)) 28%, transparent) !important;
+}
+.game_area_dlc_row.game_area_dlc_row[data-ashbg] {
+	margin-bottom: 2px !important;
+}
+/* names: a game's title, its hub, links in the friends' activity. (The fill color, because
+   web-recolor.js may have written the color of a link into its style attribute already.) */
+[data-ashcolor] {
+	-webkit-text-fill-color: color-mix(in srgb, var(--as) 62%, var(--gr-text));
+}
+
+/* tags: a chip with a dot in the picked color (its inline background) */
+.as-tags.as-tags {
+	margin: 0 0 0 8px;
+	vertical-align: middle;
+}
+.as-tags > span {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 20px;
+	max-height: none !important;
+	margin: -3px 4px -3px 0 !important;
+	padding: 0 8px !important;
+	border-radius: var(--gr-radius-pill);
+	box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--gr-surface-3) 86%, transparent) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1 !important;
+	text-transform: none !important;
+	-webkit-text-fill-color: currentColor;
+}
+.as-tags > span::before {
+	content: "";
+	position: relative;
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 3px;
+	background-color: inherit;
+	box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--gr-text) 22%, transparent);
+}
+
+/* "Early Access" on capsules (it only has a generated class): Graphite's flag, bottom left */
+.search_result_row > div[class*="svelte-"],
+.tab_row_item > div[class*="svelte-"],
+.capsule_image_ctn > div[class*="svelte-"] {
+	bottom: 6px !important;
+	left: 6px !important;
+	height: 20px;
+	padding: 0 7px !important;
+	border-radius: var(--gr-radius-sm);
+	background: rgba(11, 11, 13, 0.84) !important;
+	box-shadow: none !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 10px !important;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	line-height: 20px !important;
+}
+
+/* --- Menu in the page's header ------------------------------------------------------------------------------- */
+#as-menu > button {
+	margin: 0 12px 0 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+#as-menu > button::after {
+	content: "";
+	width: 12px;
+	height: 12px;
+	margin-inline-start: 4px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 11px no-repeat;
+}
+#as-menu > button:hover,
+#as-menu > button.is-open {
+	color: var(--gr-text) !important;
+}
+#as-menu > .body,
+.asi__hover > .asi__content {
+	box-sizing: border-box;
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+#as-menu > .body {
+	top: calc(100% + 4px) !important;
+	min-width: 200px;
+}
+#as-menu .group + .group {
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid var(--gr-border) !important;
+}
+#as-menu .group > a {
+	min-height: 32px;
+	padding: 7px 10px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+#as-menu .group > a:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+/* how many of its features run, how many failed */
+button:has(+ #as-menu) {
+	margin-inline-end: 12px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11px !important;
+	font-variant-numeric: tabular-nums;
+}
+button:has(+ #as-menu):hover {
+	color: var(--gr-text) !important;
+}
+button:has(+ #as-menu) > .failed {
+	border-radius: var(--gr-radius-sm) !important;
+	background: color-mix(in srgb, var(--as-error) 16%, transparent) !important;
+	color: var(--as-error);
+}
+/* connected with IsThereAnyDeal */
+.asi > .asi__logo {
+	width: 16px;
+	height: 16px !important;
+}
+.asi__hover > .asi__content {
+	padding: 12px 14px !important;
+	color: var(--gr-text-2) !important;
+}
+.asi__content .asi-head {
+	color: var(--gr-text);
+	font-weight: 600;
+}
+.asi__content .asi-label {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 11.5px !important;
+	text-transform: none !important;
+}
+.asi__content .asi-label::first-letter {
+	text-transform: uppercase;
+}
+.asi__content .asi__sync-now {
+	padding: 0;
+	color: var(--gr-accent) !important;
+	font-size: 12.5px;
+	text-decoration: none;
+}
+.asi__content .asi__sync-now:hover {
+	text-decoration: underline;
+}
+
+/* --- Prices elsewhere (IsThereAnyDeal) ------------------------------------------------------------------------------
+   A strip above each purchase box; here the upper part of its card. */
+.itad-pricing.itad-pricing {
+	box-sizing: border-box;
+	column-gap: 14px;
+	row-gap: 3px;
+	padding: 14px 20px 13px 50px;
+	border: 1px solid var(--gr-border);
+	border-bottom: 0;
+	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0;
+	background-color: var(--gr-surface) !important;
+	background-position: 20px center;
+	background-size: 17px;
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+	line-height: 19px;
+}
+.itad-pricing + .game_area_purchase_game,
+.itad-pricing + .game_area_purchase_game_wrapper > .game_area_purchase_game:first-child {
+	border-radius: 0 0 var(--gr-radius-lg) var(--gr-radius-lg) !important;
+}
+/* ("Advanced access" stands between the two) */
+.itad-pricing:has(+ .game_area_purchase_game_wrapper > .advanced_access_header_wrapper) {
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+}
+.itad-pricing > a {
+	color: var(--gr-text-3) !important;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.itad-pricing > .main {
+	color: var(--gr-text-2) !important;
+}
+.itad-pricing > a:hover {
+	color: var(--gr-text) !important;
+}
+.itad-pricing > .price {
+	color: var(--gr-text) !important;
+	font-size: inherit !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+.itad-pricing .cut {
+	display: inline-flex;
+	margin-inline-end: 4px !important;
+	padding: 0 5px !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: var(--gr-sale-bg) !important;
+	color: var(--gr-sale) !important;
+	font-size: 11.5px !important;
+	font-weight: 600;
+	line-height: 17px !important;
+}
+.itad-pricing .voucher {
+	font-size: inherit !important;
+}
+.itad-pricing .voucher b {
+	color: var(--gr-text);
+	font-weight: 600;
+}
+.itad-pricing .drm {
+	color: var(--gr-text-3) !important;
+	text-transform: none !important;
+}
+
+/* "Bundles that include this game": Steam's own purchase boxes, under a heading */
+h2.gradientbg.es_external_icon {
+	margin: 32px 0 12px !important;
+	padding: 0 !important;
+}
+.package_contents > .as_bundle_tier_title {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+}
+.package_contents > .highlight {
+	color: var(--gr-text);
+	font-weight: 500;
+	text-decoration: none !important;
+}
+
+/* The price in other countries, under the mouse. A globe in front of the price says so (its own icon is
+   gone, Graphite's prices have no background). */
+.game_purchase_action .es_regional_icon.es_regional_icon {
+	position: relative;
+	padding-inline-start: 22px !important;
+}
+.es_regional_icon::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	background: var(--gr-text-3);
+	-webkit-mask: var(--as-icon-globe) center / contain no-repeat;
+}
+.regional.regional {
+	padding: 8px 12px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow);
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+}
+.regional > .regional_arrow {
+	display: none;
+}
+.regional > .regprice {
+	align-items: center !important;
+	gap: 8px;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	line-height: 23px;
+}
+.regional .converted,
+.regional .none {
+	color: var(--gr-text-3);
+	font-size: 12px;
+}
+.regional .perc {
+	--as-turn: var(--gr-text-3);
+	color: var(--as-turn) !important;
+	font-size: 12px;
+}
+.regional .perc.higher {
+	--as-turn: var(--as-error);
+}
+.regional .perc.higher::after {
+	border-bottom-color: var(--as-turn) !important;
+}
+.regional .perc.lower {
+	--as-turn: var(--gr-sale);
+}
+.regional .perc.lower::after {
+	border-top-color: var(--as-turn) !important;
+}
+
+/* --- A game's page: above the prices --------------------------------------------------------------------------------- */
+/* "3rd-party DRM": a red bar; the card of Graphite's other notices, with a lock */
+#game_area_purchase > ul[class*="svelte-"],
+#game_area_purchase_top > ul[class*="svelte-"] {
+	position: relative;
+	margin: 0 0 12px !important;
+	padding: 14px 18px 14px 46px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+#game_area_purchase > ul[class*="svelte-"]::before,
+#game_area_purchase_top > ul[class*="svelte-"]::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 16px;
+	inset-inline-start: 19px;
+	width: 16px;
+	height: 16px;
+	background: var(--as-mid);
+	-webkit-mask: var(--as-icon-lock) center / contain no-repeat;
+}
+
+/* "(Homepage)" behind the names of developer and publisher */
+.as-homepage,
+.as-homepage.as-homepage > a {
+	color: var(--gr-text-3) !important;
+	font-weight: 400 !important;
+}
+.as-homepage.as-homepage > a:hover {
+	color: var(--gr-text) !important;
+}
+
+/* a note of one's own, under "wishlist, follow, ignore" */
+.queue_overflow_ctn .container:has(> .label) {
+	align-items: baseline;
+	gap: 14px !important;
+	margin-top: 8px;
+	padding: 10px 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface) !important;
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.queue_overflow_ctn .container > .label {
+	flex: none;
+	margin: 0 !important;
+	color: var(--gr-text-2) !important;
+	font-weight: 500;
+}
+.queue_overflow_ctn .container > .label:hover {
+	color: var(--gr-text) !important;
+}
+.queue_overflow_ctn .container > .label i {
+	width: 15px !important;
+	margin-inline-end: 5px;
+	fill: currentColor !important;
+	opacity: 0.7;
+	vertical-align: -2px;
+}
+.queue_overflow_ctn .container > .note {
+	font-size: inherit !important;
+	line-height: 1.5 !important;
+}
+.queue_overflow_ctn .container > .note a {
+	color: var(--gr-accent);
+}
+/* (nothing noted yet: only the link, without a box) */
+.queue_overflow_ctn .container:has(> .label:only-child) {
+	margin-top: 4px;
+	padding: 4px 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+
+/* "is already in your IsThereAnyDeal Collection": yellow; the card of "already in your library" */
+.queue_and_playtime .game_area_already_owned[class*="svelte-"] {
+	padding: 16px 20px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	background-image: none !important;
+}
+.game_area_already_owned > .ds_owned_flag[class*="svelte-"] {
+	display: inline-flex !important;
+	margin: 0 0 10px !important;
+	background: color-mix(in srgb, var(--as-collected) 26%, transparent) !important;
+	color: color-mix(in srgb, var(--as-collected) 45%, var(--gr-text)) !important;
+}
+.already_in_library > .copy {
+	gap: 12px !important;
+	margin: 0 !important;
+	padding: 9px 0 !important;
+	border-top: 1px solid var(--gr-border) !important;
+	color: var(--gr-text-2) !important;
+	fill: currentColor !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.35 !important;
+}
+.already_in_library > .copy:not(.copy + .copy) {
+	margin-top: 12px !important;
+}
+.already_in_library > .copy:last-child {
+	padding-bottom: 0 !important;
+}
+.already_in_library > .copy > .icon {
+	opacity: 0.6;
+}
+.already_in_library > .copy > .shop {
+	min-width: 130px !important;
+	color: var(--gr-text);
+}
+.already_in_library > .copy .label,
+.already_in_library > .copy .tag,
+.already_in_library > .copy .note {
+	color: var(--gr-text-3);
+	font-size: 12px !important;
+}
+
+/* "Get help", next to "Play": quiet */
+.game_area_play_stats .already_owned_actions + .game_area_already_owned_btn > a.btn_medium {
+	border: 1px solid var(--gr-border) !important;
+	background: var(--gr-surface-2) !important;
+}
+.game_area_play_stats .already_owned_actions + .game_area_already_owned_btn > a.btn_medium:hover {
+	background: var(--gr-surface-3) !important;
+}
+.game_area_play_stats .already_owned_actions + .game_area_already_owned_btn > a.btn_medium > span {
+	color: var(--gr-text) !important;
+	line-height: 32px !important;
+}
+/* the button that folds "Write a review" */
+#review_create h2 > button {
+	width: 30px;
+	height: 26px;
+	justify-content: center;
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text-3) !important;
+	font-size: 14px;
+}
+#review_create h2 > button:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+/* "14 of 36 achievements earned" */
+.achievements:has(> .bar > .progress) {
+	box-sizing: border-box;
+	padding: 10px 0 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+}
+.achievements.in-activity:has(> .bar > .progress) {
+	top: 0 !important;
+	padding: 0 !important;
+}
+.achievements > .bar {
+	height: 6px !important;
+	margin-top: 6px;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-3) !important;
+}
+.achievements > .bar > .progress {
+	border-radius: var(--gr-radius-pill);
+	background: var(--gr-accent) !important;
+}
+/* the second button at the end of a discovery queue */
+#es_new_queue {
+	background: var(--gr-surface-3) !important;
+}
+#es_new_queue span {
+	color: var(--gr-text) !important;
+}
+
+/* --- DLC: buttons to pick several, a box in every row, what they cost ------------------------------------------------ */
+.game_area_dlc_section > div[class*="svelte-"] {
+	gap: 6px !important;
+	height: auto !important;
+	margin: 8px 0 10px !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.game_area_dlc_section > div > button[class*="svelte-"] {
+	height: 26px;
+	padding: 0 11px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+	line-height: 24px !important;
+}
+.game_area_dlc_section > div > button[class*="svelte-"]:hover {
+	border-color: var(--gr-text-3) !important;
+	color: var(--gr-text) !important;
+}
+/* (it slides out over the card's edge; here the box stands in the card's padding) */
+.as-dlc-row > div > label[class*="svelte-"] {
+	left: 8px !important;
+	width: 16px !important;
+	background: none !important;
+	overflow: visible !important;
+}
+.as-dlc-row > div > label > input {
+	position: relative;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0 !important;
+	border: 1px solid #34343c !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: var(--gr-surface-3) !important;
+}
+.as-dlc-row > div > label:hover > input {
+	border-color: var(--gr-text-3) !important;
+}
+.as-dlc-row > div > label > input:checked {
+	border-color: var(--gr-accent) !important;
+	background: var(--gr-accent) !important;
+}
+.as-dlc-row > div > label > input:checked::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--gr-bg);
+	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
+}
+.game_area_dlc_list .game_purchase_action.game_purchase_action_bg[class*="svelte-"] {
+	clear: both;
+	margin: 0 !important;
+	padding: 12px 0 0 !important;
+	justify-content: flex-end;
+}
+.game_purchase_action .btn_addtocart > button.btn_green_steamui {
+	height: 36px;
+	padding: 0 !important;
+	font-family: var(--gr-font);
+}
+.game_purchase_action .btn_addtocart > button.btn_green_steamui > span {
+	padding: 0 18px !important;
+	font-size: 13.5px !important;
+	line-height: 36px !important;
+}
+
+/* --- Right column --------------------------------------------------------------------------------------------------------- */
+/* links to other sites: rows like "Visit the website" below, not blue bars */
+.block_content_inner > a[class*="svelte-"],
+:is(.game_details, .game_meta_data) > a[class*="svelte-"] {
+	box-sizing: border-box;
+	gap: 10px !important;
+	height: 32px;
+	margin: 0 -6px !important;
+	padding: 0 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 32px !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.block_content_inner > a[class*="svelte-"]:hover,
+:is(.game_details, .game_meta_data) > a[class*="svelte-"]:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.block_content_inner > a[class*="svelte-"]::after,
+:is(.game_details, .game_meta_data) > a[class*="svelte-"]::after {
+	content: "";
+	flex: none;
+	width: 11px;
+	height: 11px;
+	margin-inline-start: -4px;
+	background: currentColor;
+	opacity: 0.55;
+	-webkit-mask: var(--as-icon-link) center / contain no-repeat;
+}
+.block_content_inner > a > img[class*="svelte-"],
+:is(.itad_ico, .steamdb_ico) > i[class*="svelte-"] {
+	flex: none;
+	filter: grayscale(1) brightness(1.25) !important;
+	opacity: 0.8;
+}
+/* (it swaps these two for black ones under the mouse, for its light blue) */
+.itad_ico:hover > i[class*="svelte-"],
+.steamdb_ico:hover > i[class*="svelte-"] {
+	filter: invert(1) !important;
+}
+/* bundles and packages: the two links stand above the first card, in one of their own */
+:is(.game_details, .game_meta_data) > .itad_ico,
+:is(.game_details, .game_meta_data) > .steamdb_ico {
+	height: 44px;
+	margin: 0 0 12px !important;
+	padding: 0 16px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+}
+:is(.game_details, .game_meta_data) > .itad_ico:has(+ .steamdb_ico) {
+	margin: 0 !important;
+	border-bottom-width: 0 !important;
+	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0 !important;
+}
+:is(.game_details, .game_meta_data) > .itad_ico + .steamdb_ico {
+	border-radius: 0 0 var(--gr-radius-lg) var(--gr-radius-lg) !important;
+}
+
+/* "Current players", "How long to beat": three numbers with a line of text each */
+.block_content_inner > ul[class*="svelte-"],
+.block_content_inner > .container > ul[class*="svelte-"] {
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	align-items: start;
+	gap: 12px !important;
+	margin: 6px 0 0 !important;
+	padding: 0;
+}
+.block_content_inner > ul > li[class*="svelte-"] {
+	align-items: flex-start !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 17px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+}
+.block_content_inner > ul > li > span[class*="svelte-"],
+.block_content_inner > .container > ul > li[class*="svelte-"] {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font);
+	font-size: 12px !important;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.35 !important;
+	text-align: start !important;
+	text-transform: none !important;
+}
+.block_content_inner > .container > ul > li > div {
+	color: var(--gr-text) !important;
+	font-size: 17px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none !important;
+}
+.block_content_inner > .container > a.es_external_icon,
+.block_content_inner > .details_block + a.es_external_icon {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	margin: 8px -6px -6px !important;
+	padding: 0 6px !important;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.block_content_inner > .container > a.es_external_icon:hover,
+.block_content_inner > .details_block + a.es_external_icon:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+/* widescreen medals: gold, silver and bronze stay, a little quieter */
+.block_content_inner > .details_block[class*="svelte-"] {
+	grid-template-columns: repeat(4, auto) !important;
+	justify-content: start !important;
+	gap: 14px !important;
+	margin: 6px 0 0 !important;
+}
+.block_content_inner > .details_block img[class*="svelte-"] {
+	display: block;
+	width: 44px !important;
+	filter: saturate(0.7) brightness(0.88);
+}
+/* badge */
+.progress_block > .badge {
+	padding: 0 !important;
+	border: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px !important;
+}
+.progress_block > .badge > .circle {
+	margin: 4px 0 !important;
+	border-color: var(--gr-surface-3) !important;
+}
+.progress_block > .badge > div:last-child > div:first-child {
+	color: var(--gr-text) !important;
+	font-size: 13.5px;
+	font-weight: 500;
+}
+.progress_block > .badge > img {
+	width: 56px !important;
+	height: 56px !important;
+	background: none !important; /* (its own is red) */
+}
+.progress_block > .cards_numbers {
+	padding: 10px 0 2px !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.progress_block > .game_area_details_specs {
+	display: block !important;
+	padding: 0 !important;
+	background: none !important;
+}
+.progress_block > .game_area_details_specs > .icon {
+	display: none;
+}
+.progress_block > .game_area_details_specs > .name {
+	display: inline !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	color: var(--gr-accent) !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+}
+
+/* scores: the badges of Graphite's Metacritic score */
+.responsive_apppage_reviewblock > .container {
+	gap: 14px;
+	color: var(--gr-text-3);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+}
+.responsive_apppage_reviewblock > .container:not(:first-child) {
+	padding-top: 12px !important;
+}
+.responsive_apppage_reviewblock > .container > .score {
+	--as-tier: var(--gr-text-2);
+	display: grid;
+	place-items: center;
+	flex: none;
+	box-sizing: border-box;
+	width: 48px !important;
+	height: 48px !important;
+	border: 1px solid color-mix(in srgb, var(--as-tier) 40%, transparent);
+	border-radius: var(--gr-radius-lg);
+	background: color-mix(in srgb, var(--as-tier) 16%, transparent) !important;
+	color: color-mix(in srgb, var(--as-tier) 72%, white) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 20px !important;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1 !important;
+}
+.container > .score.high { --as-tier: #66cc33; }
+.container > .score.medium { --as-tier: #ffcc33; }
+.container > .score.low { --as-tier: #ff4d4d; }
+.container > .score.mighty { --as-tier: #fc430a; }
+.container > .score.strong { --as-tier: #b04ac0; }
+.container > .score.fair { --as-tier: #4aa1ce; }
+.container > .score.weak { --as-tier: #80b06a; }
+.responsive_apppage_reviewblock > .container > .logo {
+	display: none;
+}
+.responsive_apppage_reviewblock > .container .label {
+	margin-bottom: 4px;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.2 !important;
+}
+.responsive_apppage_reviewblock > .container a {
+	color: var(--gr-text) !important;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-decoration: none !important;
+}
+.responsive_apppage_reviewblock > .container a:hover {
+	color: var(--gr-accent) !important;
+}
+.responsive_apppage_reviewblock > .container a::after {
+	content: "";
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-inline-start: 6px;
+	background: currentColor;
+	opacity: 0.55;
+	vertical-align: -1px;
+	-webkit-mask: var(--as-icon-link) center / contain no-repeat;
+}
+.responsive_apppage_reviewblock > .container img {
+	display: none;
+}
+
+/* --- SteamPeek: similar games, a shelf like the ones below it ----------------------------------------------------------------- */
+#steampeek {
+	margin: 0 0 36px !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+#steampeek > header {
+	margin: 0 0 12px !important;
+}
+#steampeek > header > div {
+	color: var(--gr-text);
+	font-family: var(--gr-font) !important;
+	font-size: 18px !important;
+	font-weight: 650;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+#steampeek > header > a,
+.vaporlens > .header > a,
+.vaporlens > .header > button {
+	box-sizing: border-box;
+	height: 28px;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	line-height: 26px !important;
+}
+#steampeek > header > a:hover,
+.vaporlens > .header > a:hover,
+.vaporlens > .header > button:hover {
+	border-color: var(--gr-text-3) !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+}
+#steampeek > ul > li {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface);
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+#steampeek > ul > li:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 22%, var(--gr-border));
+}
+#steampeek .buy {
+	height: 36px !important;
+	padding: 0 12px !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+/* --- VaporLens: what a language model makes of the reviews ---------------------------------------------------------------------- */
+.vaporlens.vaporlens {
+	margin: 0 0 24px;
+	padding: 16px 20px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+}
+.vaporlens > .header {
+	gap: 8px !important;
+}
+.vaporlens .eyebrow {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600;
+	letter-spacing: -0.01em !important;
+	text-transform: none !important;
+}
+.vaporlens .eyebrow a {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+.vaporlens .eyebrow a:hover {
+	color: var(--gr-text) !important;
+}
+.vaporlens .eyebrow .date {
+	margin-top: 1px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400;
+}
+.vaporlens > .header > button {
+	gap: 4px;
+}
+.vaporlens > .header > button i {
+	margin: 0 !important;
+}
+.vaporlens > .body {
+	margin-top: 14px !important;
+	border-top-color: var(--gr-border) !important;
+}
+.vaporlens .body section > header {
+	margin-bottom: 8px !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.vaporlens .summary-section li,
+.vaporlens .body section li > button,
+.vaporlens .point-static {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+}
+.vaporlens .body section li > button {
+	padding: 1px 0;
+}
+.vaporlens .body section li > button:hover {
+	color: var(--gr-text) !important;
+}
+.vaporlens .categories > li {
+	padding: 3px 10px !important;
+	border: 0 !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+/* how often it comes up: the higher, the more solid */
+.vaporlens .importance-badge {
+	border: 0 !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: var(--gr-hover) !important;
+	color: var(--gr-text-3) !important;
+	font-size: 11px !important;
+	font-variant-numeric: tabular-nums;
+}
+.vaporlens .importance-badge.mid {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+}
+.vaporlens .importance-badge.high {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent) !important;
+}
+.vaporlens .popover {
+	padding: 10px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text-2) !important;
+}
+.vaporlens .empty {
+	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+}
+.vaporlens .body > .note {
+	margin-top: 18px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 11.5px !important;
+	text-align: start !important;
+	text-transform: none !important;
+}
+.vaporlens .body > .note a {
+	color: var(--gr-text-2) !important;
+}
+
+/* --- Search: its block in the filter column ----------------------------------------------------------------------------------- */
+.search_collapse_block[data-collapse-name="augmented_steam"] .block_content > button {
+	gap: 10px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+}
+.search_collapse_block[data-collapse-name="augmented_steam"] .block_content > button:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.search_collapse_block[data-collapse-name="augmented_steam"] .block_content > button.checked {
+	color: var(--gr-text) !important;
+}
+.block_content > button > .checkbox {
+	position: relative;
+	flex: none;
+	box-sizing: border-box;
+	border: 1px solid #34343c;
+	border-radius: var(--gr-radius-xs);
+	background: var(--gr-surface-3) !important;
+}
+.block_content > button.checked > .checkbox {
+	border-color: var(--gr-accent);
+	background: var(--gr-accent) !important;
+}
+.block_content > button.checked > .checkbox::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--gr-bg);
+	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
+}
+#additional_search_options .as-range-display,
+#additional_search_options .as-header {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	text-align: center;
+}
+#additional_search_options .as-header {
+	margin-inline: 8px !important;
+	text-align: start;
+}
+#additional_search_options .as-content {
+	gap: 8px;
+	padding: 0 8px !important;
+	color: var(--gr-text-3);
+}
+#additional_search_options .as-content > input {
+	box-sizing: border-box;
+	flex: 1 1 0;
+	width: 0;
+	height: 32px;
+	margin: 4px 0 !important;
+	padding: 0 10px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	outline: none;
+}
+#additional_search_options .as-content > input:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+
+/* --- Wishlist ------------------------------------------------------------------------------------------------------------------------- */
+/* "Empty wishlist", "Export wishlist", "stats" over the list: red and grey-blue in capitals */
+.gr-wl-head + div[class*="svelte-"] {
+	gap: 6px !important;
+	height: 28px !important;
+	margin: -34px 0 10px !important;
+}
+.gr-wl-head + div > div > button {
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+	text-transform: none !important;
+}
+.gr-wl-head + div > div > button::first-letter {
+	text-transform: uppercase;
+}
+.gr-wl-head + div > div > button:hover {
+	border-color: var(--gr-text-3) !important;
+	color: var(--gr-text) !important;
+}
+.gr-wl-head + div > div > button.destructive:hover {
+	border-color: color-mix(in srgb, var(--as-error) 50%, transparent) !important;
+	color: var(--as-error) !important;
+}
+/* notes in the rows */
+.gr-wishlist .as-note {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+}
+.gr-wishlist .as-note.is-empty {
+	color: var(--gr-text-3) !important;
+	font-style: normal !important;
+	opacity: 0;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.gr-wishlist .gr-wl-row:hover .as-note.is-empty {
+	opacity: 1;
+}
+.gr-wishlist .as-note:hover {
+	color: var(--gr-text) !important;
+}
+/* prices elsewhere, under the row the mouse is on: over the next row instead of pushing the list down */
+.gr-wishlist [data-index] > .itad-pricing {
+	position: absolute;
+	z-index: 5;
+	width: max-content;
+	max-width: 100%;
+	margin: -15px 0 0 !important;
+	padding: 12px 18px 12px 46px;
+	border: 1px solid color-mix(in srgb, var(--gr-text) 12%, var(--gr-border));
+	border-top-color: var(--gr-border);
+	border-radius: 0 0 var(--gr-radius) var(--gr-radius);
+	background-color: var(--gr-surface-2) !important;
+	background-position: 17px center;
+	box-shadow: var(--gr-shadow);
+}
+
+/* --- Dialogs ----------------------------------------------------------------------------------------------------------------------------- */
+.container > .bg:has(+ .modal) {
+	background: var(--gr-scrim) !important;
+	opacity: 1 !important;
+}
+.bg + .modal {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	box-shadow: var(--gr-shadow);
+	font-family: var(--gr-font) !important;
+	overflow: hidden;
+}
+.bg + .modal > .top-bar {
+	display: none;
+}
+.bg + .modal .header > .title {
+	padding: 20px 56px 0 22px !important;
+	color: var(--gr-text) !important;
+	font-size: 17px !important;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+.bg + .modal .header > button {
+	position: absolute;
+	top: 14px;
+	inset-inline-end: 14px;
+	float: none !important;
+	width: 28px !important;
+	height: 28px !important;
+	margin: 0 !important;
+	border-radius: var(--gr-radius-sm);
+	background: none !important;
+	color: var(--gr-text-3);
+	opacity: 1 !important;
+}
+.bg + .modal .header > button::before {
+	content: "";
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-close) center / 12px no-repeat;
+}
+.bg + .modal .header > button:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text);
+}
+.bg + .modal > .content {
+	padding: 16px 22px 20px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13.5px !important;
+	line-height: 1.55 !important;
+}
+.bg + .modal .content a {
+	color: var(--gr-accent);
+}
+.bg + .modal .content h2,
+.bg + .modal .content h3 {
+	margin: 0 0 8px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+}
+.bg + .modal .buttons {
+	gap: 8px !important;
+	margin-top: 18px !important;
+}
+.bg + .modal .buttons button {
+	height: 34px;
+	padding: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	text-shadow: none !important;
+}
+.bg + .modal .buttons button:hover {
+	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+}
+.bg + .modal .buttons button.primary {
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+}
+.bg + .modal .buttons button.primary:hover {
+	background: var(--gr-accent-strong) !important;
+}
+.bg + .modal .buttons button > span {
+	padding: 0 16px !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	line-height: 34px !important;
+}
+/* a note */
+.bg + .modal > .content > div:has(> textarea) {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.bg + .modal > .content textarea {
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid var(--gr-border) !important;
+	background: var(--gr-bg) !important;
+	font-family: var(--gr-font);
+	font-size: 13.5px !important;
+	line-height: 1.55;
+}
+.bg + .modal > .content > label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: var(--gr-text-3);
+	font-size: 12.5px !important;
+}
+.bg + .modal > .content > label > input {
+	margin: 0;
+}
+/* what is new after an update */
+.bg + .modal > .content > .changelog {
+	gap: 24px !important;
+	font-size: 13.5px !important;
+}
+.bg + .modal > .content > .changelog > img {
+	width: 44px;
+	height: 44px;
+	margin-inline-start: auto;
+}
+.bg + .modal > .content > .changelog p {
+	margin: 0 0 6px !important;
+	font-size: 13.5px !important;
+}
+.bg + .modal > .content > .changelog ul {
+	margin: 0 0 14px !important;
+	padding: 0 0 0 18px !important;
+}
+.bg + .modal > .content > .changelog a {
+	color: var(--gr-accent) !important;
+}
+/* what runs, what does not */
+.bg + .modal > .content > ul > li:has(> .status) {
+	gap: 10px !important;
+	margin: 0 !important;
+	padding: 7px 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+.bg + .modal > .content > ul > li + li:has(> .status) {
+	border-top: 1px solid var(--gr-border);
+}
+.bg + .modal .content li > .status {
+	color: var(--gr-text-3) !important;
+}
+.bg + .modal .content li.enabled > .status {
+	color: var(--as-success) !important;
+}
+.bg + .modal .content li.failed > .status {
+	color: var(--as-error) !important;
+}
+.bg + .modal .content li > .status + div > .name {
+	color: var(--gr-text) !important;
+	font-size: 13.5px;
+}
+.bg + .modal .content li > .status + div > div:not(.name) {
+	color: var(--gr-text-3) !important;
+}
+/* wishlist: numbers */
+.bg + .modal > .content > ul:has(> li > .label) {
+	width: auto !important;
+	justify-content: flex-start !important;
+	align-items: start !important;
+	gap: 14px 34px !important;
+	margin: 0;
+	padding: 0;
+	text-align: start !important;
+}
+.bg + .modal > .content > ul > li:has(> .label, > button > .label),
+.bg + .modal > .content > ul > li > button {
+	padding: 0;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 22px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+	text-align: start;
+}
+.bg + .modal > .content > ul .label,
+.bg + .modal > .content > ul .label span {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0;
+}
+/* wishlist: export */
+.as_wexport_buttons > label {
+	padding: 9px 14px !important;
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+}
+.as_wexport_buttons > label:hover {
+	border-color: var(--gr-text-3) !important;
+	color: var(--gr-text) !important;
+}
+.as_wexport_buttons > label:has(input:checked) {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
+	background: var(--gr-accent-soft);
+	color: var(--gr-accent) !important;
+}
+.as_wexport_symbols > button {
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+}
+.as_wexport_symbols > button > span {
+	color: var(--gr-text-3) !important;
+}
+
+/* ================================================================================================
+   Augmented Steam: community pages. Its variables, highlights, tags, menu and dialogs are the
+   same on both sites, they are above. */
+
+/* --- Profile ------------------------------------------------------------------------------------------------- */
+/* links to other sites under "Games, Inventory, Reviews": the names in line with those, the grey icon behind */
+.profile_count_link > .link[class*="svelte-"] {
+	gap: 7px;
+}
+.profile_count_link > .link > span[class*="svelte-"] {
+	order: 1;
+	width: 14px !important;
+	height: 14px !important;
+	margin: 0 !important;
+	border-radius: 3px;
+	opacity: 0.5;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.profile_count_link > .link > span > img {
+	width: 14px !important;
+	height: 14px !important;
+}
+.profile_count_link > .link:hover > span[class*="svelte-"] {
+	opacity: 0.9;
+}
+.profile_count_link > .link > .profile_count_link_total {
+	display: none;
+}
+/* "message in the client", a square next to the round buttons */
+.profile_header_actions > button[class*="svelte-"] {
+	box-sizing: border-box;
+	width: 34px !important;
+	height: 34px;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+}
+.profile_header_actions > button[class*="svelte-"]:hover {
+	background: var(--gr-surface-3) !important;
+}
+/* "Visit Store Page" under the games played lately (10px, inline) */
+.recent_game .game_name br + .whiteLink {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400;
+}
+.recent_game .game_name br + .whiteLink:hover {
+	color: var(--gr-text) !important;
+}
+/* a stream on Twitch: one of the profile's cards */
+#es_twitch > .as-stream {
+	padding: 8px 16px 14px;
+	background: none !important;
+	text-decoration: none;
+}
+#es_twitch .as-preview {
+	position: relative;
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+}
+#es_twitch .as-preview > img:first-child {
+	width: 100%;
+	height: auto;
+}
+#es_twitch .as-play {
+	width: 56px;
+	opacity: 0.85;
+}
+#es_twitch .as-live {
+	top: 8px !important;
+	left: 8px !important;
+	box-sizing: border-box;
+	height: 22px !important;
+	padding: 0 8px 0 19px !important;
+	border-radius: var(--gr-radius-sm);
+	background: rgba(11, 11, 13, 0.84) !important;
+	box-shadow: none !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font);
+	font-size: 11px !important;
+	font-weight: 600;
+	letter-spacing: 0 !important;
+	line-height: 22px;
+	text-transform: none !important;
+}
+#es_twitch .as-live::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	width: 6px;
+	height: 6px;
+	border-radius: 3px;
+	background: #e5484d;
+}
+#es_twitch .as-twitch {
+	color: inherit !important;
+	font-weight: inherit !important;
+}
+#es_twitch .as-title {
+	padding: 10px 0 0 !important;
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13.5px;
+	font-weight: 500;
+}
+#es_twitch .as-title > span:last-child {
+	color: var(--gr-text-3);
+	font-weight: 400;
+}
+/* "Background Override" at the bottom, while a background is tried on */
+body > div[class*="svelte-"]:has(> button) {
+	box-sizing: border-box;
+	padding: 10px 10px 10px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 13.5px;
+}
+body > div > button[class*="svelte-"] {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-accent) !important;
+	color: var(--gr-bg) !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+	font-weight: 600;
+}
+/* "SteamID": a list to copy from */
+.bg + .modal > .content > ul:has(.as-copy-id) {
+	margin: 0 -8px !important;
+}
+.bg + .modal > .content > ul > li > button:has(.as-copy-id) {
+	box-sizing: border-box;
+	align-items: center !important;
+	min-height: 32px;
+	padding: 0 8px !important;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 13.5px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.4 !important;
+}
+.bg + .modal > .content > ul > li > button:has(.as-copy-id):hover {
+	background: var(--gr-hover) !important;
+}
+.bg + .modal > .content > ul > li > button img {
+	top: 3px !important;
+	height: 15px !important;
+	margin-inline-end: 6px;
+	opacity: 0.6 !important;
+}
+.bg + .modal > .content button:hover > span > .as-copy-id {
+	text-decoration: none !important;
+}
+.bg + .modal > .content .as-copied {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+}
+
+/* --- Lists to choose from: "View", "Show", "Sort by" -------------------------------------------------------------- */
+/* badges: the title on the left, the lists together on the right (Graphite turns this row around) */
+.profile_badges_header > .profile_badges_header_title:not(:first-child) {
+	margin-inline-end: auto !important;
+}
+.profile_badges_header:has(> div > .as-dropdown) {
+	justify-content: flex-start !important;
+	gap: 16px;
+}
+.profile_badges_header > div[class*="svelte-"] {
+	align-items: center;
+	gap: 7px !important;
+	margin: 0 !important;
+	color: var(--gr-text-3);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+}
+.as-dropdown > .as-active,
+.as-sortbox .as-trigger.as-trigger {
+	box-sizing: border-box;
+	display: flex !important;
+	align-items: center;
+	gap: 5px;
+	height: 28px;
+	padding: 0 9px 0 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	line-height: 1 !important;
+	transition: border-color var(--gr-fast) var(--gr-ease);
+}
+.as-dropdown:hover > .as-active,
+.as-sortbox .as-trigger:hover,
+.as-sortbox .as-trigger.is-open {
+	border-color: var(--gr-text-3) !important;
+}
+/* (not on the <i> itself: web-recolor.js takes a fill in --gr-text-3 for one of Steam's greys) */
+.as-dropdown > .as-active > i {
+	width: auto !important;
+	height: auto !important;
+	margin-inline-start: auto;
+	background: none !important;
+}
+.as-dropdown > .as-active > i::before,
+.as-sortbox .as-trigger::after {
+	content: "";
+	position: static !important;
+	display: block;
+	flex: none;
+	width: 12px !important;
+	height: 12px !important;
+	margin-inline-start: auto;
+	background: var(--gr-text-3) !important;
+	-webkit-mask: var(--gr-icon-chevron) center / 11px no-repeat;
+}
+.as-dropdown > .as-active + ul,
+.as-sortbox .as-dropdown > ul {
+	box-sizing: border-box;
+	min-width: 100%;
+	padding: 4px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+/* (it opens under the mouse: no gap to cross) */
+.as-dropdown > .as-active + ul {
+	margin-top: 4px !important;
+}
+.as-dropdown > .as-active + ul::before {
+	content: "";
+	position: absolute;
+	inset: -6px 0 100%;
+}
+.as-sortbox .as-dropdown > ul {
+	top: 4px !important;
+	right: auto !important;
+	line-height: normal !important;
+	overflow: visible !important;
+}
+.as-dropdown > ul > li {
+	margin: 0 !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+}
+.as-dropdown > ul > li > a,
+.as-dropdown > ul > li > button {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 7px 10px !important;
+	border-radius: var(--gr-radius-sm);
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 13px !important;
+	line-height: 18px !important;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.as-dropdown > ul > li > a:hover,
+.as-dropdown > ul > li > button:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+/* friends, groups, reviews */
+.as-sortbox.as-sortbox {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 7px;
+	margin-top: 0;
+	color: var(--gr-text-3);
+	font-family: var(--gr-font);
+}
+.as-sortbox > .as-label {
+	margin: 0 !important;
+	font-size: 12.5px !important;
+}
+.as-sortbox > .as-reverse {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: var(--gr-radius-pill);
+	color: var(--gr-text-2) !important;
+	font-size: 14px !important;
+}
+.as-sortbox > .as-reverse:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text) !important;
+}
+
+/* --- Badges --------------------------------------------------------------------------------------------------------- */
+/* card drops: a line in the card with level and experience */
+.profile_xp_block > .parent {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 28px;
+	margin: 14px 0 0 !important;
+	padding: 12px 0 0 !important;
+	border-top: 1px solid var(--gr-border);
+	color: var(--gr-text-3);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+	clear: both;
+}
+.profile_xp_block > .parent .as-cnt {
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+.profile_xp_block > .parent > button,
+.gr-c-market section > header > .error > button {
+	box-sizing: border-box;
+	height: 28px;
+	padding: 0 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-pill) !important;
+	background: none !important;
+	color: var(--gr-text-2) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+.profile_xp_block > .parent > button:hover,
+.gr-c-market section > header > .error > button:hover {
+	border-color: var(--gr-text-3);
+	color: var(--gr-text) !important;
+}
+/* Steam Card Exchange: its blue sign in every row */
+.badge_title_row > div > a[class*="svelte-"] {
+	filter: grayscale(1);
+	height: 20px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	opacity: 0.45;
+	transition: opacity var(--gr-fast) var(--gr-ease);
+}
+.badge_title_row > div > a[class*="svelte-"]:hover {
+	filter: none !important;
+	opacity: 1;
+}
+.badge_title_row > div > a > img[class*="svelte-"] {
+	width: 20px !important;
+	height: 20px !important;
+}
+/* "Binder View": a grid of small cards. (Graphite's margins for the rows of the list win over the ones
+   it uses to lay them out, so they stand edge to edge.) */
+.as_binder_view .badges_sheet {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 12px;
+	margin: 0 !important;
+	overflow: visible !important;
+}
+.as_binder_view .badges_sheet > :not(.badge_row) {
+	grid-column: 1 / -1;
+}
+.as_binder_view .badge_row.badge_row.badge_row {
+	box-sizing: border-box;
+	float: none !important;
+	width: auto !important;
+	height: 216px !important;
+	margin: 0 !important;
+}
+.as_binder_view .badge_title_row {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	gap: 6px;
+	height: auto !important;
+	padding: 10px 12px 0 !important;
+}
+.as_binder_view .badge_title_row > .badge_title {
+	flex: 1;
+	min-width: 0;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	line-height: 18px !important;
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.as_binder_view .badge_title_row > div[class*="svelte-"] {
+	top: 0 !important;
+	flex: none;
+	float: none !important;
+	margin: 0 !important;
+}
+.as_badge_progress_info {
+	color: var(--gr-text-3);
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* one badge: what every card costs, below its name */
+.badge_card_set_card > span[class*="svelte-"] {
+	flex-wrap: wrap;
+	justify-content: flex-start !important;
+	gap: 0 6px;
+	padding-top: 2px;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
+}
+.badge_card_set_card > span > a[class*="svelte-"] {
+	margin: 0 !important;
+	padding: 0 !important;
+	color: var(--gr-text-3) !important;
+	text-decoration: none !important;
+}
+.badge_card_set_card > span > a[class*="svelte-"]:hover {
+	color: var(--gr-text) !important;
+}
+.gamecards_inventorylink > .as-container {
+	flex-wrap: wrap;
+	margin: 0 0 10px !important;
+}
+.gamecard_details > .badge_info_unlocked[class*="svelte-"] {
+	margin: 10px 0 0 !important;
+}
+
+/* --- Inventory --------------------------------------------------------------------------------------------------------- */
+/* sell, turn into gems, equip: a card under the item's, buttons like the other ones there */
+.inventory_page_right > .container {
+	gap: 8px !important;
+	margin-top: 10px;
+	padding: 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: color-mix(in srgb, var(--gr-surface) 50%, var(--gr-surface-2)) !important;
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.es_qsell_ctn {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.as-inv-btn.as-inv-btn {
+	height: 30px;
+	padding: 0 14px;
+	border-radius: var(--gr-radius-pill);
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 30px;
+}
+.as-inv-btn.as-inv-btn:hover {
+	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+}
+/* first and last page, a page's number */
+#es_pagego {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+#es_pagego > #es_pagenumber {
+	box-sizing: border-box;
+	width: 58px !important;
+	height: 28px !important;
+	padding: 0 10px !important;
+	font-size: 12.5px !important;
+	text-align: center;
+	appearance: textfield;
+}
+#es_pagenumber::-webkit-inner-spin-button {
+	display: none;
+}
+#es_pagego > #es_gotopage_btn {
+	width: auto !important;
+	height: 28px;
+	margin: 0 !important;
+	padding: 0 11px !important;
+	border-radius: var(--gr-radius-pill);
+	font-family: var(--gr-font);
+	line-height: 28px;
+	cursor: pointer;
+}
+#es_pagego > #es_gotopage_btn:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+
+/* --- Market --------------------------------------------------------------------------------------------------------------- */
+/* "Market Transactions", under the head of every market page: earned, spent, the difference */
+.gr-c-market #CommunityTemplate section[class*="svelte-"] {
+	margin: 4px auto 20px !important;
+	padding: 16px 20px 18px !important;
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+}
+.gr-c-market section > header[class*="svelte-"] {
+	margin: 0 0 10px !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 15px !important;
+	font-weight: 600;
+	letter-spacing: -0.01em !important;
+	line-height: 20px !important;
+}
+.gr-c-market section > header > div[class*="svelte-"] {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+.gr-c-market section > ul[class*="svelte-"] {
+	flex-wrap: wrap;
+	gap: 12px 40px !important;
+}
+.gr-c-market section > ul > li[class*="svelte-"] {
+	color: var(--gr-text);
+	font-size: 20px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	line-height: 1.35 !important;
+}
+.gr-c-market section > ul > li.profit[class*="svelte-"] {
+	color: var(--as-success);
+}
+.gr-c-market section > ul > li.deficit[class*="svelte-"] {
+	color: var(--as-error);
+}
+.gr-c-market section > ul > li > div[class*="svelte-"] {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px !important;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+.gr-c-market section > div > button[class*="svelte-"] {
+	height: 32px;
+	padding: 0 14px !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px !important;
+	font-weight: 500;
+}
+.gr-c-market section > div > button[class*="svelte-"]:hover {
+	background: var(--gr-surface-3) !important;
+}
+/* items one has already: a line around the card and how many, both in the picked color */
+[data-ashoutline] {
+	border-radius: var(--gr-radius-lg);
+	outline: 1px solid color-mix(in srgb, color-mix(in srgb, var(--as) 75%, var(--gr-text)) 50%, transparent) !important;
+	outline-offset: -1px;
+}
+[data-as-owned-count][data-as-owned-count]::after {
+	top: auto;
+	right: 10px;
+	bottom: 10px;
+	padding: 0 7px;
+	border-radius: var(--gr-radius-pill);
+	background: color-mix(in srgb, var(--as) 20%, var(--gr-surface-2));
+	color: color-mix(in srgb, var(--as) 62%, var(--gr-text));
+	font-family: var(--gr-font);
+	font-size: 11.5px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 19px;
+	text-shadow: none;
+}
+/* an item's page: "1,204 sold in the last 24 hours", "View Badge", "Preview Background" */
+.gr-c-market :where(#CommunityTemplate) div[class*="svelte-"] {
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+}
+.gr-c-market :where(#CommunityTemplate) div > a:only-child[class*="svelte-"] {
+	gap: 6px;
+	height: 30px;
+	padding: 0 13px !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px !important;
+	font-weight: 500;
+	letter-spacing: 0 !important;
+	line-height: 30px !important;
+}
+.gr-c-market :where(#CommunityTemplate) div > a:only-child[class*="svelte-"]:hover {
+	background: var(--gr-surface-3) !important;
+}
+
+/* --- Games of a player: four numbers over the list ------------------------------------------------------------------------- */
+#tabs_baseline + ul[class*="svelte-"] {
+	flex-wrap: wrap;
+	gap: 12px 40px !important;
+	margin: 16px 0 12px !important;
+	padding: 14px 18px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface) !important;
+}
+#tabs_baseline + ul > li[class*="svelte-"] {
+	display: flex;
+	flex-direction: column-reverse;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 17px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+}
+#tabs_baseline + ul > li > div[class*="svelte-"] {
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px;
+	font-weight: 400 !important;
+	letter-spacing: 0;
+	text-transform: none !important;
+}
+#tabs_baseline + ul > li > div::first-letter {
+	text-transform: uppercase;
+}
+
+/* --- A game's hub: "ITAD", "SteamDB", "Add to your wishlist" next to "Store Page" ------------------------------------------------ */
+.apphub_OtherSiteInfo > .itad_ico,
+.apphub_OtherSiteInfo > .steamdb_ico,
+.apphub_OtherSiteInfo > button[class*="svelte-"] {
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	height: 34px;
+	margin: 0 0 0 6px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-pill) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 12.5px !important;
+	font-weight: 500;
+	line-height: 1 !important;
+	vertical-align: top;
+}
+.apphub_OtherSiteInfo > .itad_ico:hover,
+.apphub_OtherSiteInfo > .steamdb_ico:hover,
+.apphub_OtherSiteInfo > button[class*="svelte-"]:hover {
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	text-decoration: none;
+}
+.apphub_OtherSiteInfo > .steamdb_ico {
+	gap: 6px;
+}
+.apphub_OtherSiteInfo > .itad_ico > span,
+.apphub_OtherSiteInfo > button > span {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	color: inherit !important;
+}
+.apphub_OtherSiteInfo i[class*="svelte-"] {
+	margin: 0 !important;
+	filter: grayscale(1) brightness(1.25);
+	opacity: 0.8;
+}
+.apphub_OtherSiteInfo > :is(.itad_ico, .steamdb_ico):hover i[class*="svelte-"] {
+	filter: invert(1);
+}
+.apphub_OtherSiteInfo > button img {
+	margin: 0 !important;
+}
+
+/* --- What friends do -------------------------------------------------------------------------------------------------------------- */
+/* "Early Access" on a game's picture: the flag it has in the store */
+.blotter_block a > div[class*="svelte-"] {
+	bottom: 6px !important;
+	left: 6px !important;
+	height: 20px;
+	padding: 0 7px !important;
+	border-radius: var(--gr-radius-sm);
+	background: rgba(11, 11, 13, 0.84) !important;
+	box-shadow: none !important;
+	color: #ececf0 !important;
+	font-family: var(--gr-font) !important;
+	font-size: 10px !important;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	line-height: 20px !important;
+}

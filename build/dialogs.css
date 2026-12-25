@@ -1179,9 +1179,1910 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	color: var(--gr-accent) !important;
 }
 
-/* --- Millennium plugins ---------------------------------------------------- */
+/* --- Plugins -------------------------------------------------------------------------- */
+/* Easy Restart / Reload for Steam: its line above "Exit" in Steam's menu (inline styles) */
+[data-restart-steam-root-item="separator"] {
+	height: 1px !important;
+	margin: 4px 6px !important;
+	background: var(--gr-border) !important;
+}
+/* Browser History: its menu has plain rows of text, a long address ends in "..." instead of
+   a menu as wide as the screen */
+:root.steam-browser-history .contextMenuItem:not(:has(*)),
+:root.browser_history .contextMenuItem:not(:has(*)) {
+	display: block !important;
+	max-width: 560px;
+	padding-block: 7px !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* Extendium: the menu of its puzzle button, rows like in every other menu */
+.extendium-toolbar-manager-context-menu.extendium-toolbar-manager-context-menu .contextMenuContents {
+	width: 272px;
+	padding: 0 !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > .DialogHeader {
+	margin: 0 !important;
+	padding: 6px 10px 4px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 16px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* one extension: Steam's settings row without its box (the last row sits in a box of its own) */
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:not(.DialogHeader):not(:last-child),
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div {
+	min-height: 32px;
+	margin: 0 !important;
+	padding: 0 4px 0 10px !important;
+	border-radius: var(--gr-radius-sm);
+	background: transparent !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font);
+	font-size: 13px !important;
+	line-height: 18px !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div > div {
+	align-self: center;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div div {
+	color: inherit;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div img {
+	object-fit: contain;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child svg {
+	width: 16px;
+	height: 14px;
+}
+/* pin and settings side by side (Steam stacks them) */
+.extendium-toolbar-manager-context-menu .DialogButton {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	vertical-align: top;
+	width: 28px !important;
+	min-width: 0 !important;
+	height: 24px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+	color: var(--gr-text-3) !important;
+}
+.extendium-toolbar-manager-context-menu .DialogButton:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+.extendium-toolbar-manager-context-menu .DialogButton svg {
+	width: 14px;
+	height: 14px;
+}
+/* pinned (light blue as an inline style): the accent */
+.extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
+	color: var(--gr-accent) !important;
+}
+/* "Manage extensions" */
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid var(--gr-border);
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div {
+	color: var(--gr-text-2) !important;
+}
+.extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child > div:hover {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
 
-/* Brew Hub (its tab in Millennium's settings): Graphite's surfaces, lines,
+/* Millennium plugins: what they add to the client's windows, most used first. On store
+   and community pages: web-plugins.css, in windows of their own: plugins-windows.css.
+   Every block starts with the plugin's own ids and classes, so it does nothing without the
+   plugin. Parts that have none stand behind ":root.<plugin>" (Millennium puts the names of
+   active plugins on <html>), or the browser would look for them on every element. Much of
+   what they draw is inline: hence the many !important. A plugin that uses Steam's own
+   classes for its parts needs nothing here, it looks like Graphite already. */
+
+/* --- Settings of all plugins ---
+   Millennium's sidebar ("Millennium Library Manager" in Steam's menu, Ctrl+2): every plugin and
+   theme shows its settings in it, built from Steam's own parts. Those are done in base.css and
+   dialogs.css, this is the panel around them. (Doubled classes: Millennium's own sheet comes later
+   in the document.) */
+
+/* Millennium's variables, also used by its settings pages */
+:root:root {
+	--MillenniumText-Font: var(--gr-font);
+	--MillenniumTextColor-Normal: var(--gr-text);
+	--MillenniumTextColor-Muted: var(--gr-text-3);
+	--MillenniumControls-BorderRadius: var(--gr-radius-sm);
+}
+
+.MillenniumDesktopSidebar.MillenniumDesktopSidebar {
+	--sidebar-bg: var(--gr-surface);
+	box-sizing: border-box;
+	border-left: 1px solid var(--gr-border);
+	color: var(--gr-text-2);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.MillenniumDesktopSidebar_Overlay.MillenniumDesktopSidebar_Overlay {
+	background: var(--gr-scrim);
+}
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title {
+	padding-bottom: 12px !important;
+	background: var(--gr-surface) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 17px !important;
+	font-weight: 600 !important;
+	line-height: 24px !important;
+	letter-spacing: -0.01em !important;
+}
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_EditorHeader {
+	margin-top: 0;
+	box-shadow: none;
+}
+.MillenniumDesktopSidebar .MillenniumIconButton {
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+}
+.MillenniumDesktopSidebar .MillenniumIconButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+
+/* sections: as wide as the fields outside of them, small quiet titles */
+.MillenniumDesktopSidebar .PanelSection {
+	margin: 0 0 20px !important;
+	padding: 0 !important;
+}
+.MillenniumDesktopSidebar .PanelSectionTitle {
+	padding: 0 2px 8px !important;
+	color: var(--gr-text-3) !important;
+	font-family: var(--gr-font) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 16px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+/* fields: 350px are narrow, smaller text than in Steam's settings window */
+.MillenniumDesktopSidebar .FieldLabel {
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	line-height: 19px !important;
+}
+.MillenniumDesktopSidebar .FieldDescription {
+	font-size: 12px !important;
+	line-height: 17px !important;
+}
+.MillenniumDesktopSidebar .DialogLabel {
+	margin: 4px 0 6px !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+}
+.MillenniumDesktopSidebar .DialogLabelExplainer {
+	margin: 6px 0 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	line-height: 17px !important;
+	text-align: start !important;
+}
+.MillenniumDesktopSidebar :is(.DialogInput, .DialogDropDown) {
+	box-sizing: border-box !important;
+	width: 100%;
+	min-width: 0;
+	min-height: 34px;
+	padding-block: 6px !important;
+	font-size: 13px !important;
+}
+.MillenniumDesktopSidebar .Field :is(.DialogInput, .DialogDropDown) {
+	background: var(--gr-surface-3) !important; /* on a card of its own */
+}
+.MillenniumDesktopSidebar .DialogInput_Wrapper {
+	min-width: 0;
+}
+.MillenniumDesktopSidebar .DialogButton:not(.MillenniumIconButton) {
+	box-sizing: border-box !important;
+	min-height: 32px;
+	padding-inline: 8px;
+	font-size: 13px !important;
+}
+.MillenniumDesktopSidebar .Field .DialogButton:not(.MillenniumIconButton) {
+	padding-inline: 14px;
+	white-space: nowrap;
+}
+
+/* Plugins that bring the browser's own checkboxes, numbers and lists (HLTB): like Graphite's */
+.MillenniumDesktopSidebar_EditorContent input[type="checkbox"] {
+	appearance: none;
+}
+.MillenniumDesktopSidebar_EditorContent :is(input[type="checkbox"], input[type="number"], select) {
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3);
+	color: var(--gr-text);
+	font: inherit;
+	font-size: 13px;
+	outline: none;
+	color-scheme: dark;
+}
+.MillenniumDesktopSidebar_EditorContent :is(input[type="number"], select) {
+	height: 32px;
+	padding: 0 10px !important;
+}
+.MillenniumDesktopSidebar_EditorContent input[type="number"] {
+	width: 68px !important;
+}
+.MillenniumDesktopSidebar_EditorContent select {
+	max-width: 160px;
+	cursor: pointer;
+}
+.MillenniumDesktopSidebar_EditorContent :is(input[type="number"], select):focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent);
+}
+.MillenniumDesktopSidebar_EditorContent option {
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+}
+.MillenniumDesktopSidebar_EditorContent input[type="checkbox"] {
+	flex: none;
+	border-radius: var(--gr-radius-xs);
+	cursor: pointer;
+}
+.MillenniumDesktopSidebar_EditorContent input[type="checkbox"]:checked {
+	border-color: transparent;
+	background: var(--gr-accent);
+}
+.MillenniumDesktopSidebar_EditorContent input[type="checkbox"]:checked::before {
+	content: "";
+	display: block;
+	height: 100%;
+	background: var(--gr-bg);
+	-webkit-mask: var(--gr-icon-check) center / 16px 16px no-repeat;
+}
+.MillenniumDesktopSidebar_EditorContent :is(input[type="checkbox"], select):focus-visible {
+	outline: 2px solid var(--gr-accent);
+	outline-offset: 2px;
+}
+
+/* Plain boxes with everything inline (HLTB): headings without capitals, notes and lines in Graphite's greys */
+.MillenniumDesktopSidebar_EditorContent > div[style*="text-transform: uppercase"] {
+	color: var(--gr-text);
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	border-color: var(--gr-border) !important;
+}
+.MillenniumDesktopSidebar_EditorContent > div[style*="rgb(143, 152, 160)"] {
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	line-height: 16px;
+	border-color: var(--gr-border) !important;
+}
+
+/* --- Extendium ---
+   Runs Chrome extensions in Steam. Its bar: icon buttons like Graphite's own. (The plugin adds
+   its sheet while Steam runs, behind the theme's: the first class is doubled here.) */
+.extensions-bar-container.extensions-bar-container .extensions-bar,
+.extensions-bar-container.extensions-bar-container .extensions-bar:hover {
+	align-items: center;
+	gap: 2px;
+	border: 0;
+	border-radius: 0;
+}
+.extensions-bar-container.extensions-bar-container .extension-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 24px;
+	padding: 0;
+	border-radius: var(--gr-radius-sm);
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.extensions-bar-container.extensions-bar-container .extension-button:hover {
+	background: var(--gr-hover);
+}
+.extensions-bar-container.extensions-bar-container .extension-button img {
+	width: 16px;
+	height: 16px;
+	object-fit: contain;
+}
+/* the puzzle: its grey is an inline style */
+.extensions-bar-container .extension-button svg {
+	color: var(--gr-text-2) !important;
+	transition: color var(--gr-fast) var(--gr-ease);
+}
+.extensions-bar-container .extension-button:hover svg {
+	color: var(--gr-text) !important;
+}
+/* In Graphite's title bar (moved there by nav.js) the distances meant for the
+   address bar, and the plugin's own "Margin left / right" settings, don't apply. */
+.gr-quick .extensions-bar-container.extensions-bar-container {
+	flex: none;
+	margin: 0;
+}
+.gr-quick .extensions-bar-container .extensions-bar {
+	margin: 0 !important;
+}
+
+/* its manager, a window of its own */
+.extension-manager-popup.extension-manager-popup {
+	margin-top: 20px;
+	color: var(--gr-text-2);
+	font-size: 13px;
+	line-height: 19px;
+}
+.extension-manager-popup.extension-manager-popup .root-buttons,
+.extension-manager-popup.extension-manager-popup .card-container {
+	max-width: 1224px;
+	margin: 0 auto;
+}
+.extension-manager-popup.extension-manager-popup .root-buttons {
+	justify-content: flex-start;
+	gap: 8px;
+}
+.extension-manager-popup .root-buttons > .DialogButton {
+	flex: none !important;
+	width: auto !important;
+	padding: 0 14px !important;
+}
+/* settings: at the end of the row */
+.extension-manager-popup .root-buttons > div {
+	margin-left: auto;
+}
+.extension-manager-popup .root-buttons svg {
+	width: 14px;
+	height: 14px;
+	color: var(--gr-text-2);
+}
+.extension-manager-popup.extension-manager-popup .card-container {
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	margin-top: 16px;
+}
+.extension-manager-popup.extension-manager-popup .extension-card {
+	height: 164px;
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+.extension-manager-popup.extension-manager-popup .extension-main {
+	padding: 14px 16px 0;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .icon {
+	padding: 2px 0 0;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .icon img {
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .content {
+	flex: 1;
+	min-width: 0;
+	margin-left: 14px;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .name-and-version {
+	gap: 0;
+	margin-bottom: 2px;
+	color: var(--gr-text);
+}
+.extension-manager-popup.extension-manager-popup .extension-main .name-and-version .name {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--gr-text);
+	font-size: 14px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .name-and-version .version {
+	margin-right: 8px;
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+/* how well it works in Steam: colored words instead of filled labels */
+.extension-manager-popup.extension-manager-popup .extension-main .name-and-version .compatibility-pill {
+	height: auto;
+	margin-left: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none !important;
+	box-shadow: none;
+	color: var(--gr-text-2);
+	font-size: 12px;
+	font-weight: 500;
+	text-shadow: none;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .name-and-version .compatibility-pill:hover {
+	filter: none;
+	text-decoration: underline;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .compatibility-pill:is([title*="Perfect"], [title*="Great"]) {
+	color: var(--gr-sale) !important;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .compatibility-pill[title*="Okay"] {
+	color: #cdb35c !important;
+}
+.extension-manager-popup.extension-manager-popup .extension-main .compatibility-pill[title*="Broken"] {
+	color: #e08a6a !important;
+}
+/* whole lines instead of one cut through the middle */
+.extension-manager-popup.extension-manager-popup .extension-main .content .description {
+	display: -webkit-box;
+	height: auto;
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	line-height: 18px;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+.extension-manager-popup.extension-manager-popup .extension-buttons {
+	align-items: center;
+	height: auto;
+	padding: 10px 16px 14px;
+	gap: 8px;
+}
+.extension-manager-popup .extension-buttons > .DialogButton {
+	flex: none !important;
+	width: auto !important;
+	min-width: 0 !important;
+	height: 28px !important;
+	padding: 0 12px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	font-size: 12.5px !important;
+	line-height: 26px !important;
+}
+.extension-manager-popup.extension-manager-popup .extension-buttons > :last-child {
+	margin: 0 0 0 auto;
+}
+
+/* one extension; back buttons (here and in the settings) */
+.extension-manager-popup.extension-manager-popup .md-button {
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2);
+	font-size: 18px;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.extension-manager-popup.extension-manager-popup .md-button:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info {
+	box-sizing: border-box;
+	margin: 0 auto 24px;
+	overflow: hidden;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+	box-shadow: none;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .page-header {
+	height: auto;
+	margin: 0;
+	padding: 12px 12px 4px;
+	color: var(--gr-text);
+	font-size: 15px;
+	font-weight: 600;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .page-header > img {
+	margin-inline: 8px 10px;
+	object-fit: contain;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .page-header > span {
+	font-size: 15px;
+	font-weight: 600;
+}
+.extension-manager-popup.extension-manager-popup .hr {
+	border-top: 1px solid var(--gr-border);
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .section .heading {
+	margin-bottom: 2px;
+	color: var(--gr-text-3);
+	font-size: 12px;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .section .content {
+	color: var(--gr-text);
+	overflow-wrap: anywhere;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info a {
+	color: var(--gr-accent);
+	font-size: inherit;
+	text-decoration: none;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info a:hover {
+	text-decoration: underline;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info ul {
+	padding-inline-start: 18px;
+	color: var(--gr-text-2);
+}
+/* errors: the sign's red is an inline style */
+.extension-manager-popup #errors .heading svg {
+	color: #e08a6a !important;
+}
+.extension-manager-popup.extension-manager-popup #errors .content {
+	color: var(--gr-text-2);
+}
+.extension-manager-popup.extension-manager-popup #errors .content > span {
+	margin-bottom: 6px !important;
+}
+.extension-manager-popup.extension-manager-popup #errors li {
+	font-size: 12px;
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .clickable-row {
+	color: var(--gr-text);
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .clickable-row:hover {
+	background: var(--gr-hover);
+}
+.extension-manager-popup.extension-manager-popup .extension-detail-info .clickable-row > button {
+	padding: 0;
+	color: var(--gr-text-3);
+	font-size: 16px;
+}
+
+/* Extendium's settings */
+/* (the plugin's own rules for this heading only match inside of .storage-manager) */
+.extension-manager-popup .header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+.extension-manager-popup .header h1 {
+	margin: 0;
+	color: var(--gr-text);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 28px;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+.extension-manager-popup.extension-manager-popup .ext-links-manager {
+	margin: 20px 0;
+}
+.extension-manager-popup.extension-manager-popup .ext-links-title {
+	color: var(--gr-text);
+	font-size: 15px;
+}
+.extension-manager-popup.extension-manager-popup .ext-links-empty {
+	color: var(--gr-text-3);
+}
+.extension-manager-popup.extension-manager-popup .styled-input,
+.extension-manager-popup.extension-manager-popup .ext-links-toggle,
+.extension-manager-popup.extension-manager-popup .ext-links-remove,
+.extension-manager-popup.extension-manager-popup .ext-links-add {
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.extension-manager-popup.extension-manager-popup .styled-input::placeholder {
+	color: var(--gr-text-3);
+	font-style: normal;
+}
+.extension-manager-popup.extension-manager-popup .styled-input:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent);
+	box-shadow: none;
+}
+.extension-manager-popup.extension-manager-popup .ext-links-toggle span {
+	color: var(--gr-text-2);
+	font-size: 13px;
+}
+.extension-manager-popup.extension-manager-popup .ext-links-toggle input[type="checkbox"] {
+	margin: 0;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-xs);
+	background: var(--gr-surface-3);
+}
+.extension-manager-popup.extension-manager-popup .ext-links-toggle input[type="checkbox"]::after {
+	border-radius: 2px;
+	background: var(--gr-accent);
+}
+.extension-manager-popup.extension-manager-popup .ext-links-remove:hover,
+.extension-manager-popup.extension-manager-popup .ext-links-add:hover {
+	border-color: var(--gr-border);
+	background: var(--gr-surface-3);
+}
+
+/* --- Size on Disk ---
+   Its stat in the play bar is Steam's own, this is its settings panel. (The plugin's
+   sheet sits inside of the panel, after the theme's, so its class is doubled.) */
+.sod-panel.sod-panel {
+	--sod-dim: var(--gr-text-3);
+	color: var(--gr-text);
+}
+.sod-panel .sod-heading {
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.sod-panel .sod-list,
+.sod-panel .sod-card {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+
+/* --- Non-Steam Playtimes ---
+   Two stats like Steam's own; only its clock is drawn in black. */
+[data-nsp="playtime"] svg :is(polyline, path, circle) {
+	stroke: currentColor;
+}
+[data-nsp="playtime"] svg circle {
+	fill: currentColor;
+}
+
+/* a wrong entry in the properties of a non-Steam game: its red outline, which the theme's
+   own border hid */
+.DialogInput[placeholder="e.g. 2h 30m"][style*="red"] {
+	margin-left: 0 !important;
+	border-color: color-mix(in srgb, #e5484d 75%, transparent) !important;
+}
+
+/* --- Easy SteamGrid ---
+   "SGDB" on Steam's library home and in the head of a collection: a quiet button. While it
+   works, its text is the progress ("Working... (12/226)"). */
+.easygrid-button .DialogButton {
+	height: 32px;
+	min-width: 0 !important;
+	padding: 0 12px !important;
+	border-color: var(--gr-border) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	font-variant-numeric: tabular-nums;
+}
+.easygrid-button .DialogButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+/* in the head of a collection it stands right next to the sort order, in a row that Steam aligns to the bottom
+   (only the one on the library home has inline styles) */
+.easygrid-button:not([style]) {
+	align-self: center;
+	margin-inline-start: 8px;
+}
+
+/* --- HLTB for Steam ---
+   A small card on the picture of a game's page, its numbers like those of the play bar.
+   The plugin writes right or left and bottom or top inline, with the offset the user set:
+   a margin fits all of them, only the sides the box hangs on count. (Steam's preserve-3d
+   on the picture switches backdrop-filter off.) */
+#hltb-for-millennium {
+	margin: 16px 24px 12px;
+}
+#hltb-for-millennium .hltb-info {
+	padding: 7px 4px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12);
+	background: color-mix(in srgb, var(--gr-surface-2) 92%, transparent);
+}
+#hltb-for-millennium .hltb-info ul {
+	padding: 0;
+	justify-content: flex-start;
+}
+#hltb-for-millennium .hltb-info li {
+	display: flex;
+	flex-direction: column-reverse;
+	padding: 0 12px;
+	text-align: start;
+}
+#hltb-for-millennium .hltb-gametime {
+	color: var(--gr-text);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 18px;
+	font-variant-numeric: tabular-nums;
+}
+#hltb-for-millennium .hltb-label {
+	color: var(--gr-text-3);
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	white-space: nowrap;
+	opacity: 1;
+}
+/* "View Details" / "Search HLTB": a quiet text button behind a line, as high as the card */
+#hltb-for-millennium .hltb-info li:has(> .hltb-details-btn) {
+	margin-left: 4px;
+	padding: 0 4px 0 8px;
+	border-left: 1px solid var(--gr-border);
+}
+#hltb-for-millennium .hltb-details-btn {
+	height: 34px;
+	padding: 0 10px;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	font-weight: 500;
+	text-transform: none;
+	white-space: nowrap;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+#hltb-for-millennium .hltb-details-btn:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+
+/* --- Steam Librarian ---
+   "+" next to the gear in the play bar: an icon like the others. */
+.extra-settings-button > div {
+	font-size: 0 !important;
+}
+.extra-settings-button > div::before {
+	content: "";
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: var(--gr-text-2);
+	-webkit-mask: var(--gr-icon-plus) center / contain no-repeat;
+}
+.extra-settings-button > div:hover::before {
+	background: var(--gr-text);
+}
+
+/* --- Achievement Groups (SteamHunters) ---
+   Its own list in place of Steam's on a game's achievements page: tools, groups, preferences.
+   (The page around it: library-achievements.css. The plugin's sheet stands in the page, so after
+   this one, and has long selectors.) */
+
+/* "Show Steam view": the row above the page, it has no class of its own */
+:root.achievement-groups div:has(+ .steam-hunters-achievements-page),
+:root.achievement-groups div:has(+ .steam-hunters-error-message) {
+	color: var(--gr-text-3);
+	font-size: 12.5px;
+}
+.steam-hunters-achievements-page {
+	color: var(--gr-text-2) !important;
+	font-size: 13px;
+}
+
+/* tools: flat, like the ones of the library views */
+.steam-hunters-achievements-page .achievements-header {
+	gap: 12px !important;
+	margin-bottom: 20px !important;
+	padding: 8px 0 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+}
+.steam-hunters-achievements-page .achievements-header .header-top-row .search-container input.DialogInput {
+	padding: 4px 12px !important;
+	background: var(--gr-surface-2) !important;
+	font-size: 13px !important;
+}
+/* its buttons are bare <button>s, the plugin colors all of them */
+.steam-hunters-achievements-page .header-actions {
+	gap: 4px !important;
+}
+.steam-hunters-achievements-page .header-actions button {
+	height: 32px !important;
+	padding: 0 12px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	white-space: nowrap;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease) !important;
+}
+.steam-hunters-achievements-page .header-actions button:hover,
+.steam-hunters-achievements-page .header-actions button.gpfocus {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.steam-hunters-achievements-page .header-actions button.preferences-btn {
+	width: 32px;
+	min-width: 32px !important;
+	padding: 0 !important;
+}
+.steam-hunters-achievements-page .preferences-btn svg {
+	width: 15px;
+	height: 15px;
+}
+.steam-hunters-achievements-page .achievements-header .filter-group {
+	gap: 8px 10px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+.steam-hunters-achievements-page .achievements-header .filter-control .dropdown-container .DialogDropDown {
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	transform: none !important;
+}
+.steam-hunters-achievements-page .achievements-header .filter-control .dropdown-container .DialogDropDown:hover {
+	background-color: var(--gr-surface-3) !important;
+}
+.steam-hunters-achievements-page .toggle-group .toggle-item {
+	gap: 6px !important;
+	padding: 4px 6px !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+.steam-hunters-achievements-page .toggle-group .toggle-item:hover {
+	background: var(--gr-hover) !important;
+}
+.steam-hunters-achievements-page .toggle-group .toggle-item span {
+	color: var(--gr-text-2) !important;
+}
+/* numbers of the game: quiet label over the value */
+.steam-hunters-achievements-page .completion-stats {
+	padding-top: 14px !important;
+	border-top-color: var(--gr-border) !important;
+}
+.steam-hunters-achievements-page .completion-stats dl {
+	gap: 10px 24px !important;
+}
+.steam-hunters-achievements-page .completion-stats dt {
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+}
+.steam-hunters-achievements-page .completion-stats dd {
+	color: var(--gr-text) !important;
+	font-weight: 500 !important;
+}
+.steam-hunters-achievements-page .completion-stats .missable-count {
+	color: inherit !important;
+	text-decoration-color: var(--gr-text-3) !important;
+}
+
+/* groups: one card each, DLCs too (the plugin gives those a purple header) */
+.steam-hunters-achievements-page .achievement-group {
+	margin-bottom: 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background-color: var(--gr-surface-2) !important;
+}
+.steam-hunters-achievements-page .group-header {
+	padding: 14px 16px !important;
+	border: 0 !important;
+	background: transparent !important;
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.steam-hunters-achievements-page .group-header:hover {
+	background: var(--gr-hover) !important;
+}
+.steam-hunters-achievements-page .group-image {
+	border-radius: var(--gr-radius-sm) !important;
+}
+/* it grew to one and a half times its size under the mouse and moved the texts. (Not
+   !important: the plugin's narrow layout sets a smaller size.) */
+.steam-hunters-achievements-page img.group-image:hover {
+	width: 133px;
+	height: 50px;
+}
+.steam-hunters-achievements-page .group-title-text {
+	color: var(--gr-text) !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+}
+.steam-hunters-achievements-page .group-title-text .dlc-label {
+	color: var(--gr-text-3) !important;
+	font-weight: 500;
+}
+.steam-hunters-achievements-page .date {
+	align-self: center !important;
+	margin-top: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12.5px;
+}
+.steam-hunters-achievements-page .progress-text,
+.steam-hunters-achievements-page .group-stats,
+.steam-hunters-achievements-page .group-player-count,
+.steam-hunters-achievements-page .achievement-stats,
+.steam-hunters-achievements-page .completed-count {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+/* the bar is one element of Steam's, drawn from these variables */
+.steam-hunters-achievements-page .progress-container > :last-child {
+	--color-progress-bar-background: var(--gr-surface-3);
+	--color-progress-bar-foreground: var(--gr-accent);
+	--progress-bar-size: 4px;
+	--progress-bar-radius: var(--gr-radius-bar);
+	max-width: 240px;
+	margin-top: 0 !important;
+	filter: none !important;
+}
+/* a finished group: Graphite's medal instead of the blue and yellow one */
+.steam-hunters-achievements-page .achievement-icon {
+	flex: none;
+	width: 16px;
+	height: 16px !important;
+	background: var(--gr-accent);
+	-webkit-mask: var(--gr-icon-award) center / 16px 16px no-repeat;
+}
+.steam-hunters-achievements-page .achievement-icon svg {
+	display: none;
+}
+.steam-hunters-achievements-page .group-stats {
+	color: var(--gr-text-2) !important;
+}
+.steam-hunters-achievements-page .group-player-count,
+.steam-hunters-achievements-page .points-icon {
+	color: var(--gr-text-3) !important;
+}
+/* a chevron instead of the characters "▼" and "▶"; only the open group has its rows in the page */
+.steam-hunters-achievements-page .expand-button {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	color: var(--gr-text-3) !important;
+	font-size: 0 !important;
+}
+.steam-hunters-achievements-page .expand-button::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--gr-icon-chevron) center / 16px 16px no-repeat;
+	transform: rotate(-90deg);
+	transition: transform var(--gr-fast) var(--gr-ease);
+}
+.steam-hunters-achievements-page .achievement-group:has(> .group-content) .expand-button::before {
+	transform: none;
+}
+.steam-hunters-achievements-page .group-header:hover .expand-button {
+	color: var(--gr-text) !important;
+}
+/* a DLC you don't have */
+.steam-hunters-achievements-page .achievement-group--unowned .group-image {
+	filter: grayscale(0.8);
+	opacity: 0.7;
+}
+.steam-hunters-achievements-page .achievement-group--unowned .group-title-text {
+	color: var(--gr-text-2) !important;
+}
+.steam-hunters-achievements-page .dlc-store-link {
+	color: var(--gr-accent) !important;
+}
+
+/* achievements: rows in the card, the whole row is the hover area */
+.steam-hunters-achievements-page .group-content {
+	padding: 8px !important;
+	border-top: 1px solid var(--gr-border);
+}
+.steam-hunters-achievements-page .achievement-item {
+	gap: 10px !important;
+	margin: 0 !important;
+	padding: 6px 8px;
+	border-radius: var(--gr-radius-8);
+	transition: background var(--gr-fast) var(--gr-ease);
+}
+.steam-hunters-achievements-page .achievement-item:hover,
+.steam-hunters-achievements-page .gpfocuswithin > .achievement-item {
+	background: var(--gr-hover);
+}
+.steam-hunters-achievements-page .achievement-item .center,
+.steam-hunters-achievements-page .achievement-item .center:hover {
+	padding: 0 12px !important;
+	background: transparent !important;
+}
+/* as wide as the share of players who have it: tinted once you do */
+.steam-hunters-achievements-page .achievement-item .achievement-progress {
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: color-mix(in srgb, var(--gr-text) 4%, transparent) !important;
+}
+.steam-hunters-achievements-page .achievement-item .achievement-progress.unlocked {
+	background-color: color-mix(in srgb, var(--gr-accent) 11%, transparent) !important;
+}
+/* Steam's own list on this page has 54px icons */
+.steam-hunters-achievements-page .achievement-item .left * {
+	--icon-size: 54px !important;
+}
+.steam-hunters-achievements-page .achievement-item .left img {
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+}
+/* rare ones: a ring instead of the turning golden glow */
+.steam-hunters-achievements-page .achievement-item .left div:has(+ img) {
+	display: none !important;
+}
+.steam-hunters-achievements-page .achievement-item .left div + img {
+	box-shadow: 0 0 0 2px color-mix(in srgb, #ffa040 62%, var(--gr-surface-2)) !important;
+}
+.steam-hunters-achievements-page .achievement-item h3 {
+	margin: 0 0 2px !important;
+	color: var(--gr-text) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+.steam-hunters-achievements-page .achievement-item p {
+	color: var(--gr-text-2) !important;
+	font-size: 13px !important;
+	line-height: 1.4;
+}
+.steam-hunters-achievements-page .achievement-item .achievement-extra-info {
+	align-items: center;
+	gap: 6px 8px !important;
+	font-size: 12px !important;
+}
+.steam-hunters-achievements-page .achievement-item .completed-count,
+.steam-hunters-achievements-page .unlocked-date {
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+}
+.steam-hunters-achievements-page .achievement-item .guide-link {
+	color: var(--gr-accent) !important;
+}
+.steam-hunters-achievements-page .achievement-item .achievement-tag,
+.steam-hunters-achievements-page .achievement-item .obtainability {
+	padding: 1px 6px !important;
+	border-radius: var(--gr-radius-xs) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 11.5px;
+}
+.steam-hunters-achievements-page .achievement-item .obtainability:is(.BrokenButObtainable, .ConditionallyObtainable) {
+	color: color-mix(in srgb, #f4a261 72%, var(--gr-text-2)) !important;
+}
+.steam-hunters-achievements-page .achievement-item .obtainability.Unobtainable {
+	color: color-mix(in srgb, #ff6b75 66%, var(--gr-text-2)) !important;
+}
+.steam-hunters-achievements-page .achievement-item .right {
+	flex: none;
+	gap: 6px !important;
+	padding-left: 16px;
+}
+.steam-hunters-achievements-page .achievement-stats {
+	gap: 14px !important;
+	font-weight: 500;
+}
+.steam-hunters-achievements-page .achievement-stats .points {
+	color: var(--gr-text-2) !important;
+}
+.steam-hunters-achievements-page .achievement-item .spoiler-overlay span {
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-size: 12.5px !important;
+	backdrop-filter: none !important;
+}
+/* how rare it is (also in the tooltips): the plugin's colors, calmer */
+.steam-hunters-percentage.steam-hunters-percentage.Legendary {
+	color: color-mix(in srgb, #ffa040 62%, var(--gr-text-2)) !important;
+}
+.steam-hunters-percentage.steam-hunters-percentage.Epic {
+	color: color-mix(in srgb, #d040ff 45%, var(--gr-text-2)) !important;
+}
+.steam-hunters-percentage.steam-hunters-percentage.Rare {
+	color: color-mix(in srgb, #40d0ff 50%, var(--gr-text-2)) !important;
+}
+.steam-hunters-percentage.steam-hunters-percentage.Uncommon {
+	color: color-mix(in srgb, #40ff40 42%, var(--gr-text-2)) !important;
+}
+.steam-hunters-percentage.steam-hunters-percentage.Common {
+	color: var(--gr-text-2) !important;
+}
+
+/* marks on the right, one for every group */
+.steam-hunters-achievements-page button.achievement-group-rail-marker {
+	--sh-marker-color: color-mix(in srgb, var(--gr-text) 22%, transparent) !important;
+	--sh-marker-current-color: var(--gr-accent) !important;
+	border-radius: var(--gr-radius-sm) !important;
+}
+.steam-hunters-achievements-page button.achievement-group-rail-marker > span {
+	height: 4px !important;
+	border-radius: var(--gr-radius-bar) !important;
+}
+.steam-hunters-achievements-page button.achievement-group-rail-marker:hover {
+	background: var(--gr-hover) !important;
+}
+
+/* preferences: Graphite's dialog, rows with lines like on the Graphite page */
+.steam-hunters-achievements-page .preferences-overlay {
+	background: var(--gr-scrim) !important;
+}
+.steam-hunters-achievements-page .preferences-popup {
+	width: min(760px, 100%) !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-header {
+	padding: 14px 14px 14px 20px !important;
+	border-bottom: 1px solid var(--gr-border) !important;
+	background: transparent !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-header h2 {
+	color: var(--gr-text) !important;
+	font-size: 16px !important;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-header button {
+	height: 32px !important;
+	padding: 0 14px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-header button:hover {
+	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-list {
+	gap: 0 !important;
+	padding: 4px 20px !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-list hr {
+	display: none;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-list .preference-item {
+	gap: 20px;
+	padding: 12px 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-list .preference-item ~ .preference-item {
+	border-top: 1px solid var(--gr-border);
+}
+.steam-hunters-achievements-page .preferences-popup .preference-label {
+	color: var(--gr-text) !important;
+	font-size: 13.5px;
+	font-weight: 500 !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preference-description {
+	color: var(--gr-text-3) !important;
+	line-height: 1.45;
+}
+.steam-hunters-achievements-page .preferences-popup .preference-item > :last-child {
+	flex: none;
+}
+.steam-hunters-achievements-page .preferences-popup .cache-duration-input {
+	height: 32px;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+}
+.steam-hunters-achievements-page .preferences-popup .cache-duration-input:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preferences-preview {
+	padding: 14px 20px 20px !important;
+	border-top: 1px solid var(--gr-border) !important;
+	background: transparent !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preview-text {
+	margin: 0 0 10px !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preview-window {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.steam-hunters-achievements-page .preferences-popup .preview-window .achievement-group {
+	margin-bottom: 0 !important;
+}
+
+/* tooltips; some hang on the body, not in the plugin's page */
+.steam-hunters-tooltip > div {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-8) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+	text-shadow: none !important;
+}
+.steam-hunters-tooltip strong {
+	color: var(--gr-text) !important;
+	font-weight: 600;
+}
+.steam-hunters-tooltip .steam-hunters-group-tooltip-date,
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-unlocked {
+	color: var(--gr-text-3) !important;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-intro {
+	background: transparent !important;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-intro strong {
+	font-size: 14px !important;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-details {
+	border-top: 1px solid var(--gr-border) !important;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-intro .steam-hunters-achievement-tooltip-art {
+	--icon-size: 72px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	box-shadow: none !important;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-art > div {
+	display: none;
+}
+.steam-hunters-tooltip .steam-hunters-achievement-tooltip-art img {
+	box-shadow: none !important;
+}
+
+/* loading and errors: the plugin's <style> is there only together with the finished page, so
+   while it loads its spinner has no size and fills the width of the card */
+.steam-hunters-spinner {
+	display: block !important;
+	width: 32px;
+	margin: 72px auto !important;
+	padding: 0 !important;
+	color: var(--gr-text-3);
+}
+.steam-hunters-error-message {
+	padding: 40px 16px !important;
+	color: var(--gr-text-2) !important;
+	font-size: 13px;
+	line-height: 1.5;
+	user-select: text;
+}
+.steam-hunters-error-message > svg {
+	width: 28px;
+	max-width: none !important;
+	color: var(--gr-text-3) !important;
+}
+.steam-hunters-error-message ul {
+	margin: 6px 0;
+	padding-left: 18px;
+	color: var(--gr-text);
+}
+
+/* --- Collections+ ---
+   Game page: "C+", a copy of the gear next to it with a text in place of the icon */
+.coll-plus-app-button > div {
+	color: var(--gr-text-2) !important;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+}
+.coll-plus-app-button > div:hover {
+	color: var(--gr-text) !important;
+}
+/* a private game: the text ends up in Steam's small red lock on the corner, next to a second gear. The lock
+   takes the gear's place. */
+.coll-plus-app-button > div:first-child:not(:only-child) {
+	position: static;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	margin-inline-end: 10px;
+	cursor: pointer;
+}
+.coll-plus-app-button > div:first-child + div {
+	display: none;
+}
+
+/* a collection: "C+" next to the sort order, as low as that */
+.DialogButton.collectionsplus-button {
+	min-width: 0 !important;
+	height: 24px !important;
+	padding: 0 !important;
+	font-size: 12px !important;
+	line-height: 22px !important;
+}
+
+/* all collections: "[UP]" and "[C+]" are copies of the title in front of it, the open folder
+   stands behind it. (Only seen with Steam's own library view.) */
+.steam-collections-plus-path {
+	color: var(--gr-text-3) !important;
+	text-transform: none !important;
+}
+:root.steam-collections-plus div:has(> .steam-collections-plus-path) {
+	align-items: center;
+}
+:root.steam-collections-plus div:has(> .steam-collections-plus-path) > :nth-child(-n + 2) {
+	margin-right: 6px;
+	padding: 3px 9px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+	color: var(--gr-text-2);
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+:root.steam-collections-plus div:has(> .steam-collections-plus-path) > :nth-child(-n + 2):hover {
+	background: var(--gr-surface-3);
+	color: var(--gr-text);
+}
+
+/* --- Gratitude ---
+   Its stat "Gifted" in the play bar wears the classes of Steam's own ones; its icon as dim as the ones next to it: Steam does that by a class of the stat it doesn't have */
+#injection-gifted-badge svg {
+	color: color-mix(in srgb, var(--gr-text) 40%, transparent);
+}
+
+/* "Add Giver" / "Edit Giver" */
+.giver-modal-editor-container textarea {
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+	color: var(--gr-text) !important;
+	transition: border-color var(--gr-fast) var(--gr-ease) !important;
+}
+.giver-modal-editor-container textarea:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+}
+/* the game's name */
+.giver-modal-editor-container > .DialogInputLabelGroup > div[style] {
+	color: var(--gr-text) !important;
+}
+/* "linked to a Steam profile" next to the name */
+.giver-modal-editor-container label span[title] {
+	color: var(--gr-accent) !important;
+}
+/* friends that match, a list that opens while typing. The plugin puts it at a fixed height, where it
+   hides the lower part of the field (a little in stock Steam too): below the field instead. */
+.giver-modal-editor-container div[style*="z-index: 100"] {
+	top: 149px !important;
+	bottom: auto !important;
+	max-height: 226px;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.giver-modal-editor-container div[style*="gap: 6px; padding: 8px"] {
+	gap: 2px !important;
+	padding: 4px !important;
+}
+.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton {
+	background: transparent !important;
+	line-height: 18px !important;
+}
+.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton:hover,
+.giver-modal-editor-container div[style*="gap: 6px"] > .DialogButton.gpfocus {
+	background: var(--gr-active) !important;
+}
+
+/* friends' pictures, there and in "Gift Details" */
+:root.gratitude .GenericConfirmDialog img[style*="width: 32px"] {
+	border-radius: var(--gr-radius-pill) !important;
+}
+
+/* "Gift Details": label over value like everywhere in Graphite. No class of its own, so by its
+   inline styles: the labels, their distance, the gift in place of a picture. */
+:root.gratitude .GenericConfirmDialog div[style*="opacity: 0.82"] {
+	margin-bottom: 2px;
+	color: var(--gr-text-3);
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	opacity: 1 !important;
+}
+:root.gratitude .GenericConfirmDialog div[style*="opacity: 0.82"] + div {
+	color: var(--gr-text);
+}
+:root.gratitude .GenericConfirmDialog div[style="display: grid; gap: 4px;"] {
+	gap: 0 !important;
+}
+:root.gratitude .GenericConfirmDialog div[title][style*="width: 32px"] {
+	border-color: var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-2) !important;
+}
+
+/* --- Custom Logo Position ---
+   "ML" next to the gear in the play bar: an icon like the others. */
+.logo-move-button > div {
+	font-size: 0 !important;
+}
+.logo-move-button > div::before {
+	content: "";
+	flex: none;
+	width: 18px;
+	height: 18px;
+	background: var(--gr-text-2);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M3 12h18'/%3E%3Cpath d='m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.logo-move-button > div:hover::before {
+	background: var(--gr-text);
+}
+
+/* while the logo can be dragged: its box shows. "Done" lies on the picture's fade and on HLTB's box (100),
+   which has the same corner: without this it can't be clicked there. The plugin hides it afterwards. */
+.logopos-header {
+	border-radius: var(--gr-radius-sm);
+	outline: 1px dashed color-mix(in srgb, var(--gr-text) 55%, transparent);
+	outline-offset: 6px;
+}
+.logo-move-done-button {
+	z-index: 101;
+	margin: 0 4px -4px 0;
+}
+.logo-move-done-button .DialogButton {
+	min-width: 0;
+	height: 34px;
+	border-color: var(--gr-border) !important;
+}
+
+/* A saved position is in pixels from the picture's top left corner, measured where it was
+   dragged: in a wider window or with another theme. If the logo doesn't fit there, it moves
+   up (and left) to where it does, instead of ending up behind the play bar. This wins over
+   the plugin's inline values, and only in that case; Steam's own places always fit. After the
+   first click on "ML" it ends, the browser would hold on to its place against the user's
+   hand. (Chromium 126 says position-try-options, 128 and later position-try-fallbacks.) */
+.NZMJ6g2iVnFsOOp-lDmIP:not(:has(> .logo-move-done-button)) ._2Eh7Soh97QONu_grMi2m66 {
+	position-try-options: --gr-logo-up, --gr-logo-left, --gr-logo-corner;
+	position-try-fallbacks: --gr-logo-up, --gr-logo-left, --gr-logo-corner;
+}
+@position-try --gr-logo-up {
+	top: auto;
+	bottom: 0;
+}
+@position-try --gr-logo-left {
+	left: auto;
+	right: 0;
+}
+@position-try --gr-logo-corner {
+	top: auto;
+	bottom: 0;
+	left: auto;
+	right: 0;
+}
+
+/* --- Player Count ---
+   Last of the stats in the play bar. Its five colors only say "many" or "few", which the
+   number itself says better. */
+#playercount-badge span:first-child {
+	display: block;
+	text-transform: lowercase !important;
+}
+#playercount-badge span:first-child::first-letter {
+	text-transform: uppercase;
+}
+#playercount-badge [data-playercount-value] {
+	font-variant-numeric: tabular-nums;
+}
+#playercount-badge:focus-visible {
+	outline: 2px solid var(--gr-accent);
+	outline-offset: -2px;
+}
+
+/* --- ProtonDB Library Badges ---
+   The colors stand for the ratings, so they stay, calmer. */
+:root {
+	--gr-pdb-platinum: color-mix(in srgb, #4fd1ff 62%, var(--gr-text-2));
+	--gr-pdb-gold: color-mix(in srgb, #cfb53b 72%, var(--gr-text-2));
+	--gr-pdb-silver: color-mix(in srgb, #a8a9ad 80%, var(--gr-text));
+	--gr-pdb-bronze: color-mix(in srgb, #cd7f32 72%, var(--gr-text-2));
+	--gr-pdb-borked: color-mix(in srgb, #ff4444 66%, var(--gr-text-2));
+}
+
+/* dots in Steam's game list and in the filter panel ("Pending": a ring, "No data": a small one) */
+html [data-pdb-app][data-pdb-tier]::before,
+.pdb-bucket .pdb-swatch[data-tier] {
+	background: var(--gr-text-3);
+	box-shadow: none;
+}
+html [data-pdb-app][data-pdb-tier="platinum"]::before,
+.pdb-bucket .pdb-swatch[data-tier="platinum"] {
+	background: var(--gr-pdb-platinum);
+}
+html [data-pdb-app][data-pdb-tier="gold"]::before,
+.pdb-bucket .pdb-swatch[data-tier="gold"] {
+	background: var(--gr-pdb-gold);
+}
+html [data-pdb-app][data-pdb-tier="silver"]::before,
+.pdb-bucket .pdb-swatch[data-tier="silver"] {
+	background: var(--gr-pdb-silver);
+}
+html [data-pdb-app][data-pdb-tier="bronze"]::before,
+.pdb-bucket .pdb-swatch[data-tier="bronze"] {
+	background: var(--gr-pdb-bronze);
+}
+html [data-pdb-app][data-pdb-tier="borked"]::before,
+.pdb-bucket .pdb-swatch[data-tier="borked"] {
+	background: var(--gr-pdb-borked);
+}
+html [data-pdb-app][data-pdb-tier="pending"]::before,
+.pdb-bucket .pdb-swatch[data-tier="pending"] {
+	background: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--gr-text-3);
+}
+html [data-pdb-app][data-pdb-tier="unknown"]::before,
+.pdb-bucket .pdb-swatch[data-tier="unknown"] {
+	transform: scale(0.45);
+}
+.pdb-bucket .pdb-swatch {
+	width: 8px;
+	height: 8px;
+}
+
+/* stat in the play bar: the icon as large as the others, the value in the color of its rating */
+html .pdb-stat-icon svg {
+	display: block;
+	width: 26px;
+	height: 26px;
+	margin: 0 0 4px 2px;
+}
+.pdb-stat-icon + div > [style*="color"] {
+	color: var(--gr-text-2) !important;
+}
+.pdb-stat-icon + div > [style*="79, 209, 255"] {
+	color: var(--gr-pdb-platinum) !important;
+}
+.pdb-stat-icon + div > [style*="207, 181, 59"] {
+	color: var(--gr-pdb-gold) !important;
+}
+.pdb-stat-icon + div > [style*="168, 169, 173"] {
+	color: var(--gr-pdb-silver) !important;
+}
+.pdb-stat-icon + div > [style*="205, 127, 50"] {
+	color: var(--gr-pdb-bronze) !important;
+}
+.pdb-stat-icon + div > [style*="255, 68, 68"] {
+	color: var(--gr-pdb-borked) !important;
+}
+
+/* --- ProtonDB Status ---
+   Last of the stats in the play bar: its name as it is written, its rating calmer. */
+#protondb-status-badge span:first-child {
+	display: block;
+	position: relative;
+	visibility: hidden;
+}
+#protondb-status-badge span:first-child::after {
+	content: "ProtonDB";
+	position: absolute;
+	inset: 0 auto auto 0;
+	visibility: visible;
+}
+/* The rating keeps its color, calmer: the plugin writes it inline on the stat, the value inherits it. */
+#protondb-status-badge span + span {
+	color: color-mix(in srgb, currentColor 52%, var(--gr-text)) !important;
+}
+/* The icon lacks one of Steam's classes, so it sits too high and in the color of the rating: like the others. */
+#protondb-status-badge svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+	margin: 1px 0 0 4px;
+	color: var(--gr-text-2);
+}
+#protondb-status-badge:focus-visible {
+	outline: 2px solid var(--gr-accent);
+	outline-offset: -2px;
+}
+
+/* --- Launch Options Shortcut ---
+   A text field among the stats of the play bar, with size, font and colors inline: a quiet
+   field, wide enough to read what is in it. */
+input[id^="launch-options-input-"] {
+	width: 118px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	padding: 0 6px !important;
+	border-color: transparent !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+	font-family: inherit !important;
+	font-size: 12px !important;
+	line-height: 16px !important;
+	text-overflow: ellipsis;
+}
+/* Steam's compact play bar (narrow window): not much wider than its label, or it pushes other stats out */
+.NarrowRightPanel input[id^="launch-options-input-"] {
+	width: 96px !important;
+}
+input[id^="launch-options-input-"]:hover {
+	border-color: var(--gr-border) !important;
+	background: color-mix(in srgb, var(--gr-text) 8%, var(--gr-surface-3)) !important;
+}
+input[id^="launch-options-input-"]:focus {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
+	background: var(--gr-surface-3) !important;
+	text-overflow: clip;
+}
+/* the label above it opens the game's properties */
+:root.launch\.options\.shortcut div:has(> .DialogInput_Wrapper > input[id^="launch-options-input-"]) {
+	gap: 0 !important;
+}
+:root.launch\.options\.shortcut div:has(+ .DialogInput_Wrapper > input[id^="launch-options-input-"]):hover {
+	color: var(--gr-text) !important;
+}
+
+/* --- Easy Restart / Reload for Steam --- */
+/* settings: the setting that depends on another one. At half opacity its small text was hardly
+   readable on Graphite's darker cards. (The plugin's sheet sits in the panel, so it comes later.) */
+.easy-restart-developer-group .easy-restart-dependent-text-disabled {
+	opacity: 0.75;
+}
+
+/* --- Global Launch Options ---
+   Launch options are long, so the text field gets the whole width of the card, below its label. */
+.global-launch-options-settings > div {
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.global-launch-options-settings > div > div {
+	flex: 1 0 100% !important;
+	max-width: 100% !important;
+}
+.global-launch-options-settings .DialogInput_Wrapper {
+	max-width: none !important;
+}
+
+/* --- Sortium ---
+   No classes or ids of its own: everything is styled inline, so these go by its titles (the plugin is
+   English only). Its labels on the covers wear Steam's class (LibraryItemBoxSubscript, see
+   library-home.css), its dropdowns, buttons and settings are Steam's. */
+
+/* the arrow behind "Sort by" */
+.Focusable:is([title="Sort Ascending"], [title="Sort Descending"]) {
+	height: 20px;
+	margin-left: 0 !important;
+	padding: 0 4px !important;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-3);
+	font-size: 12px !important;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.Focusable:is([title="Sort Ascending"], [title="Sort Descending"]):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text);
+}
+/* how far it got with the data: yellow once the source pauses it */
+.Focusable:is([title^="Fetching data..."], [title^="Syncing steadily"], [title^="API quota paused"]) {
+	height: 20px;
+	margin-left: 0 !important;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
+}
+.Focusable[title^="API quota paused"] {
+	color: color-mix(in srgb, #ffc82c 60%, var(--gr-text-2)) !important;
+}
+
+/* its column in the filter pane: chips like the filters of Graphite's library, excluded ones red */
+:root.sortium span:has(> span[role="button"][title^="Remove "]) {
+	padding: 2px 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background-color: color-mix(in srgb, var(--gr-accent) 20%, var(--gr-surface-3)) !important;
+	color: var(--gr-text) !important;
+}
+:root.sortium span[style*="rgb(143, 54, 54)"]:has(> span[role="button"][title^="Remove "]) {
+	background-color: color-mix(in srgb, #e5484d 22%, var(--gr-surface-3)) !important;
+}
+:root.sortium span[style*="rgb(143, 152, 160)"] {
+	color: var(--gr-text-3) !important;
+}
+/* operator, number and "Add" in one line and of one height */
+:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogInput,
+:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogButton {
+	height: 32px !important;
+	margin: 0 !important;
+	line-height: 30px !important;
+}
+:root.sortium div[style*="order: 4"] div[style*="align-items: center"] .DialogInput_Wrapper {
+	margin: 0;
+}
+
+/* --- Game Renamer ---
+   Settings: its two headings like the other section titles. */
+[data-gr-ignore] > div[style*="uppercase"] {
+	margin: 20px 2px 8px !important;
+	color: var(--gr-text-3);
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	opacity: 1 !important;
+}
+[data-gr-ignore] > div[style*="uppercase"]:first-child {
+	margin-top: 0 !important;
+}
+/* "No custom names yet" */
+[data-gr-ignore] > div[style*="13px"] {
+	margin: 0 2px;
+	color: var(--gr-text-3);
+	font-size: 12.5px !important;
+	line-height: 18px;
+	opacity: 1 !important;
+}
+/* one card per name: Steam's name on top, the own name and the button below */
+:root.steam-game-renamer [data-gr-ignore] > div:has(> div .DialogInput) {
+	flex-wrap: wrap;
+	gap: 8px;
+}
+:root.steam-game-renamer [data-gr-ignore] > div:has(> div .DialogInput) > div {
+	flex: 1 0 100% !important;
+	max-width: 100% !important;
+}
+[data-gr-ignore] .DialogInput_Wrapper {
+	flex: 1;
+}
+[data-gr-ignore] .DialogInput_Wrapper + .DialogButton {
+	flex: none;
+	width: 34px !important;
+	padding: 0 !important;
+	background: transparent !important;
+	color: var(--gr-text-3) !important;
+}
+[data-gr-ignore] .DialogInput_Wrapper + .DialogButton:hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+
+/* the dialog for a new name, without a class of its own */
+:root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper:has(+ div > img) {
+	margin-top: 10px;
+}
+:root.steam-game-renamer .DialogBodyText > .DialogInput_Wrapper + div > img {
+	border-radius: var(--gr-radius-8) !important;
+}
+
+/* --- RSS feed in whats new ---
+   Its cards are copies of Steam's in "What's New" (library-home.css), what is left are its
+   own changes. */
+
+/* pictures as high as those of Steam's cards next to them: the plugin's fixed 135px fit the
+   smallest cards only (medium 157px, large 176px). Its setting "Images height" has no effect then. */
+[data-rss-feed-whats-new="news-block"] img {
+	height: auto !important;
+}
+/* a feed without pictures, or one that still loads: a quiet box instead of a black hole */
+[data-rss-feed-whats-new="news-block"] > div:nth-child(2) > div:nth-child(2) {
+	background: var(--gr-surface-2);
+}
+/* numbers and quotes in the headline: pure white by default. Colors people picked themselves stay. */
+[data-rss-feed-whats-new="news-block"] span[style="color:#ffffff"] {
+	color: inherit !important;
+}
+
+/* --- UWP & XBOX Library Sync ---
+   The list "Manage UWP apps & games", a dialog without a class of its own. */
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .DialogInputLabelGroup {
+	margin-bottom: 0;
+}
+/* "Enable visible", "Block visible" */
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .DialogButton {
+	min-width: 0;
+	padding: 3px 12px !important;
+	line-height: 22px;
+	white-space: nowrap;
+}
+/* the apps, one card each: the gap between them is the plugin's grid, so none of Steam's on top */
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .Field {
+	margin: 0 !important;
+}
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .Field img {
+	border-radius: var(--gr-radius-sm);
+}
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .FieldLabel {
+	font-size: 14px;
+}
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody .FieldDescription {
+	overflow-wrap: anywhere;
+}
+/* error */
+:root.__uwp_library_sync__ .DialogBodyText > .DialogBody div[style*="rgb(255, 128, 128)"] {
+	color: #e08a8a !important;
+}
+
+/* --- Game Theme Song ---
+   Its note in the play bar: as large as the icons next to it. */
+.gts-music-btn svg {
+	width: 18px !important;
+	height: 18px !important;
+}
+
+/* --- Custom Buttons ---
+   Title bar: like the buttons next to them. (Its sheet comes later in the document: doubled
+   classes.) */
+.millennium-custom-buttons.millennium-custom-buttons {
+	margin-right: 2px;
+	padding: 0;
+	border-radius: var(--gr-radius-sm);
+	background: transparent;
+	color: var(--gr-text-2);
+	font-size: 12.5px;
+	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
+}
+.millennium-custom-buttons.millennium-custom-buttons:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.millennium-custom-buttons .millennium-custom-buttons-inner-div {
+	gap: 7px;
+	padding: 0 8px;
+}
+.millennium-custom-buttons .millennium-custom-buttons-img {
+	width: 16px;
+	height: 16px;
+	border-radius: var(--gr-radius-xs);
+	object-fit: contain;
+}
+/* a long name does not push the search box away */
+.millennium-custom-buttons .millennium-custom-buttons-inner-div > span {
+	max-width: 110px;
+	margin-left: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* play bar: pictures among line icons, in grey until the mouse is on them. (They only have Steam's
+   button class: this is for every plugin that puts a picture there.) */
+.lO1IF132jJ1gc9yz2HYvV > ._3qDWQGB0rtwM3qpXTb11Q- > img {
+	border-radius: var(--gr-radius-xs);
+	filter: grayscale(1);
+	opacity: 0.75;
+	transition: filter var(--gr-fast) var(--gr-ease), opacity var(--gr-fast) var(--gr-ease);
+}
+.lO1IF132jJ1gc9yz2HYvV > ._3qDWQGB0rtwM3qpXTb11Q-:hover > img {
+	filter: none;
+	opacity: 1;
+}
+
+/* settings: the "*" behind sections that know %GAME_NAME% */
+.MillenniumDesktopSidebar .tool-tip-source[style*="rgb(255, 204, 50)"] {
+	color: var(--gr-text-3) !important;
+}
+
+/* the button editor: room between its cards and fields */
+:root.Custom-buttons .DialogBodyText > .DialogInputLabelGroup {
+	margin: 14px 0;
+}
+:root.Custom-buttons .DialogBodyText .DialogLabelExplainer {
+	margin: 6px 0 0;
+}
+
+/* --- Change Window Params ---
+   With "Use system titlebar" Windows draws a title bar with its own buttons
+   above the window, and Steam's minimize / maximize / close are there a second time. The plugin
+   puts its options on <html> for themes. Every window it changes (main, friends, dialogs). */
+html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
+	display: none !important;
+}
+
+/* settings: a gap between its three buttons */
+.MillenniumDesktopSidebar .PanelSection > .DialogButton + .DialogButton {
+	margin-top: 6px;
+}
+
+/* --- Brew Hub ---
+   Its tab in Millennium's settings: Graphite's surfaces, lines,
    accent and corners through the variables it offers to themes. Doubled
    class so this wins over the plugin's own defaults on .bh-root. */
 .bh-root.bh-root {
@@ -1196,6 +3097,816 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 .bh-root .bh-name {
 	color: var(--gr-text);
+}
+
+/* --- Steam Nativefier ---
+   What it draws takes colors, font and corners from a few variables of its own. It guesses
+   them from what it sees of a theme; here they are said outright, so all of it follows the
+   accent and the options at once (corners: options/corners-sharp.css). It sets them again
+   for a game's page, whose boxes lie one step higher. */
+:root:root {
+	--gpe-bg: var(--gr-surface);
+	--gpe-tx: var(--gr-text);
+	--gpe-ink: var(--gr-text);
+	--gpe-deep: var(--gr-bg);
+	--gpe-accent: var(--gr-accent);
+	--gpe-on-acc: var(--gr-bg);
+	--gpe-font: var(--gr-font);
+	--gpe-btn-ink: var(--gr-text-2);
+}
+:root ._2Nq6ov7A1hGcHXVOXNt_OE {
+	--gpe-bg: var(--gr-surface-2);
+	--gpe-tx: inherit;
+	--gpe-ink: inherit;
+	--gpe-deep: inherit;
+	--gpe-accent: inherit;
+	--gpe-on-acc: inherit;
+	--gpe-font: inherit;
+	--gpe-corner: inherit;
+	--gpe-pill: inherit;
+}
+
+/* the button of its page menu, at the end of the link row: right below the play bar's gear
+   (in Graphite 2.0, .gr-nav, that is a card with room around it) */
+[data-gpe-burger-host] > .gpe-burger {
+	right: 7px;
+	color: var(--gr-text-2);
+}
+.gr-nav [data-gpe-burger-host] > .gpe-burger {
+	right: 14px;
+}
+[data-gpe-burger-host] > .gpe-burger:is(:hover, :focus-visible, [data-open]) {
+	color: var(--gr-text);
+}
+
+/* its link row for games that are not from Steam: as close together as Steam's own */
+[data-gpe-links] .DgVQapkBmhAW6oPY5rPZo {
+	column-gap: 0 !important;
+}
+
+/* the page menu: a card like the play bar above it, without the game's colors in its head */
+.gm.gm {
+	margin: 18px 20px 4px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg);
+	background: var(--gr-surface-2);
+	box-shadow: none;
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+.gr-nav .gm.gm {
+	margin-inline: 24px;
+}
+.gm .gm-tint {
+	display: none;
+}
+.gm .gm-head {
+	align-items: center;
+	gap: 8px 14px;
+	padding: 12px 16px;
+}
+.gm .gm-cover {
+	width: 28px;
+	height: 42px;
+	margin: 0;
+	border-radius: var(--gr-radius-xs);
+	background: var(--gr-surface-3);
+}
+.gm .gm-name {
+	padding: 0;
+}
+.gm .gm-head h2 {
+	color: var(--gr-text);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 20px;
+	letter-spacing: -0.01em;
+}
+.gm .gm-head p {
+	margin: 0;
+	font-size: 12px;
+}
+.gm.gm :is(.gm-head p, .gm-head p span, .gm-kind, .gm-mut, .gm-st, .gm-lbl, .gm-sw small, .gm-ok) {
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+}
+.gm .gm-kind::before {
+	display: none;
+}
+/* its tabs: the open one on a quiet plate that slides along */
+.gm .gm-tabs {
+	gap: 2px;
+	margin: 0;
+}
+.gm.gm .gm-tabs button {
+	gap: 7px;
+	height: 34px;
+	padding: 0 13px;
+	border-radius: var(--gr-radius-sm);
+	background: none;
+	box-shadow: none;
+	color: var(--gr-text-3);
+	font-size: 13px;
+	font-weight: 500;
+}
+.gm.gm .gm-tabs button:is(:hover, .on) {
+	color: var(--gr-text);
+}
+.gm.gm .gm-tabs .gm-i {
+	width: 16px;
+	height: 16px;
+	color: inherit;
+}
+.gm .gm-tb {
+	border: 0;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-active);
+	box-shadow: none;
+}
+.gm .gm-body {
+	border-top: 1px solid var(--gr-border);
+	background: none;
+}
+.gm .gm-c {
+	min-height: 0;
+	padding: 16px;
+}
+.gm .gm-card {
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface);
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+}
+.gm .gm-card > h3 {
+	font-size: 13px;
+	font-weight: 600;
+}
+.gm .gm-ln > b {
+	font-weight: 500;
+}
+/* its buttons, large and small */
+.gm :is(.gm-btn, .gm-btn2, .gm-lk, .gm-rst, .gm-chip) {
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3);
+	box-shadow: inset 0 0 0 1px var(--gr-border);
+	color: var(--gr-text);
+	font-weight: 500;
+}
+.gm :is(.gm-btn, .gm-btn2, .gm-lk, .gm-rst, .gm-chip):hover {
+	background: color-mix(in srgb, var(--gr-text) 10%, var(--gr-surface-3));
+	color: var(--gr-text);
+}
+.gm .gm-btn {
+	height: 34px;
+	margin: 0;
+}
+.gm :is(.gm-lk, .gm-rst):not(:hover) {
+	background: none;
+	color: var(--gr-text-2);
+}
+.gm .gm-chip:not(.on, :hover) {
+	color: var(--gr-text-2);
+}
+.gm.gm .gm-chip.on {
+	background: var(--gr-accent-soft);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gr-accent) 50%, transparent);
+}
+.gm.gm .gm-btn2.pri {
+	background: var(--gr-accent);
+	box-shadow: none;
+	color: var(--gr-bg);
+}
+.gm.gm .gm-btn2.pri:hover {
+	background: var(--gr-accent-strong);
+}
+
+/* "Links" in the right column: small buttons */
+[data-clb-links] .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	height: 32px !important;
+	padding: 0 8px !important;
+	border-radius: var(--gr-radius-sm) !important;
+	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text-2) !important;
+	font-size: 12.5px !important;
+}
+[data-clb-links] .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
+	background: color-mix(in srgb, var(--gr-text) 10%, var(--gr-surface-3)) !important;
+	color: var(--gr-text) !important;
+}
+[data-clb-links] ._2sNDjgK9EWiPLdNGkjun-w {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* sections that fold: closed, a line like the ones between the days of the activity */
+[data-gpe-coll][data-gpe-coll] > h2::before {
+	display: none;
+}
+[data-gpe-coll][data-gpe-coll] > h2::after {
+	right: 10px;
+	left: 10px;
+	height: 1px;
+	background: var(--gr-border);
+}
+[data-gpe-collapsed][data-gpe-collapsed] > h2 {
+	padding-bottom: 10px;
+}
+[data-gpe-collapsed][data-gpe-collapsed] > h2 ._3i0kopAostOz2IDi9HqmeN {
+	opacity: 1;
+}
+
+/* its own menus and lists: Steam's rows without the box Steam puts around them */
+.gpe-cm.gpe-cm,
+.gpe-select-menu.gpe-select-menu {
+	padding: 4px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+}
+.gpe-select-item.gpe-select-item.hi {
+	background: var(--gr-active) !important;
+	color: var(--gr-text) !important;
+}
+.gpe-cm .gpe-cm-tag {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	letter-spacing: 0;
+	text-transform: none;
+	opacity: 1;
+}
+
+/* the card of an achievement: without its blurred picture as a background */
+.gpe-achtip.gpe-achtip {
+	border-color: var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+	font-family: var(--gr-font);
+}
+.gpe-achtip .gpe-achtip-bg {
+	display: none;
+}
+.gpe-achtip .gpe-achtip-icon img {
+	border-color: var(--gr-border);
+	border-radius: var(--gr-radius-8);
+}
+.gpe-achtip .gpe-achtip-bar > i {
+	background: var(--gr-accent);
+}
+.gpe-achtip .gpe-achtip-info {
+	border-color: var(--gr-border);
+	color: var(--gr-text-2);
+	backdrop-filter: none;
+}
+.gpe-achtip .gpe-achtip-rare {
+	color: var(--gr-accent);
+}
+
+/* its settings window: the open page and tab without gradient and accent line */
+.gpe-sw.gpe-sw .gw-ind {
+	background: var(--gr-active);
+	box-shadow: none;
+}
+.gpe-sw.gpe-sw .gw-ni.on svg {
+	color: inherit;
+}
+.gpe-sw.gpe-sw .gw-tabs button {
+	background: none;
+	box-shadow: none;
+}
+.gpe-sw.gpe-sw .gw-tabs button:not(.on, :hover) {
+	color: var(--gr-text-3);
+}
+.gpe-sw.gpe-sw .gw-bar {
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: inset 0 -2px 0 var(--gr-text);
+}
+/* its page in Millennium's sidebar, there to open that window */
+.MillenniumDesktopSidebar .ms[style] {
+	--gpe-accent: var(--gr-accent) !important;
+	padding: 0 !important;
+}
+.MillenniumDesktopSidebar .ms .ms-hero h1 {
+	font-size: 17px;
+	font-weight: 600;
+}
+.MillenniumDesktopSidebar .ms .ms-open {
+	height: 40px;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-accent);
+	box-shadow: none;
+	color: var(--gr-bg);
+	font-family: var(--gr-font);
+	font-size: 13px;
+	font-weight: 600;
+	transform: none;
+}
+.MillenniumDesktopSidebar .ms .ms-open:hover {
+	background: var(--gr-accent-strong);
+}
+.MillenniumDesktopSidebar .ms .ms-open svg {
+	width: 16px;
+	height: 16px;
+	stroke: currentColor;
+}
+.MillenniumDesktopSidebar .ms .ms-sec {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.MillenniumDesktopSidebar .ms .ms-t {
+	border-color: var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+.MillenniumDesktopSidebar .ms .ms-t b {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+/* --- Achievement Manager ---
+   Its button is a copy of Steam's "View My Achievements". Its window comes in five designs, made
+   of Steam's own parts; this is what lies between them. (Its sheet is inside of the window, so
+   it comes later than this one.) */
+.amw-root.amw-root {
+	--amw-title: var(--gr-text);
+	--amw-rowr: var(--gr-radius-8);
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13px;
+}
+/* design "Classic": the column at the left like the one in Steam's settings */
+.amw-root.amw-root .amw-side {
+	padding: 18px 0 12px;
+	border-right: 1px solid var(--gr-border);
+	background: var(--gr-bg);
+}
+.amw-root.amw-root .amw-game {
+	padding: 0 16px 14px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 20px;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+.amw-root.amw-root .amw-nav-item {
+	box-sizing: border-box;
+	height: 34px;
+	margin: 1px 8px;
+	padding: 0 8px;
+	border-radius: var(--gr-radius-sm);
+	color: var(--gr-text-2);
+	font-size: 13.5px;
+}
+.amw-root.amw-root .amw-nav-item:hover {
+	background: var(--gr-hover);
+	color: var(--gr-text);
+}
+.amw-root.amw-root .amw-nav-item.amw-on {
+	background: var(--gr-surface-2);
+	color: var(--gr-text);
+}
+.amw-root.amw-root .amw-navsep {
+	margin: 8px 16px;
+	background: var(--gr-border);
+}
+.amw-root.amw-root .amw-side-note {
+	padding: 12px 16px 4px;
+}
+.amw-root.amw-root :is(.amw-count, .amw-side-note, .amw-sub, .amw-status, .amw-empty, .amw-msg) {
+	color: var(--gr-text-3);
+	opacity: 1;
+}
+.amw-root.amw-root .amw-head {
+	padding: 16px 72px 10px 24px;
+}
+.amw-root.amw-root .amw-title {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+	letter-spacing: -0.01em;
+}
+.amw-root.amw-root .amw-sub {
+	margin: 0;
+}
+/* search and sort order are as high as the buttons */
+.amw-root :is(.DialogInput, .DialogDropDown) {
+	box-sizing: border-box !important;
+	min-height: 0;
+	height: 34px !important;
+	padding-block: 0 !important;
+	font-size: 13px !important;
+}
+/* one achievement or stat */
+.amw-root.amw-root .amw-row {
+	border-color: var(--gr-border);
+	background: var(--gr-surface-2);
+}
+.amw-root.amw-root .amw-row.amw-row-changed {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, var(--gr-border));
+}
+.amw-root.amw-root .amw-rowicon {
+	border-radius: var(--gr-radius-xs);
+}
+.amw-root.amw-root .amw-rowtitle {
+	color: var(--gr-text);
+	font-size: 13.5px;
+}
+.amw-root.amw-root .amw-rowdesc {
+	color: var(--gr-text-2);
+}
+.amw-root.amw-root .amw-rowpct {
+	color: var(--gr-text-3);
+}
+.amw-root.amw-root .amw-spin {
+	border-color: var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3);
+}
+.amw-root.amw-root .amw-spin:focus-within {
+	border-color: color-mix(in srgb, var(--gr-accent) 60%, transparent);
+}
+.amw-root.amw-root .amw-step {
+	border-left-color: var(--gr-border) !important;
+}
+.amw-root.amw-root .amw-foot,
+.amw-root.amw-root .amx-foot {
+	border-top-color: var(--gr-border);
+}
+/* what it says about a change: calmer colors */
+.amw-root.amw-root.amw-root :is(.amw-ok, .amx-ok) {
+	color: var(--gr-sale);
+}
+.amw-root.amw-root.amw-root :is(.amw-bad, .amx-bad) {
+	color: #e08a8a;
+}
+.amw-root.amw-root.amw-root :is(.amw-warn, .amx-warn) {
+	color: #cdb35c;
+}
+.amw-root.amw-root .amw-spin-bad {
+	border-color: #e08a8a;
+}
+
+/* the other designs: tiles, a table, two lists */
+.amw-root.amw-root .amx-title {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+	letter-spacing: -0.01em;
+}
+.amw-root.amw-root :is(.amx-subtitle, .amx-sub, .amx-statusnote, .amx-cell) {
+	color: var(--gr-text-3);
+	opacity: 1;
+}
+.amw-root.amw-root :is(.amx-tdesc, .amx-ldesc) {
+	color: var(--gr-text-2);
+	opacity: 1;
+}
+.amw-root.amw-root .amx-ctitle {
+	color: var(--gr-text);
+	font-size: 13.5px;
+}
+.amw-root.amw-root .amx-pill {
+	border-radius: var(--gr-radius-pill);
+	background: var(--gr-surface-3);
+	color: var(--gr-text-2);
+}
+.amw-root.amw-root .amx-btn.amx-on {
+	background: var(--gr-active) !important;
+	box-shadow: none !important;
+}
+.amw-root.amw-root .amx-seg .amx-btn:not(.amx-on) {
+	background: transparent !important;
+	color: var(--gr-text-2) !important;
+}
+.amw-root.amw-root .amx-seg .amx-btn:not(.amx-on):hover {
+	background: var(--gr-hover) !important;
+	color: var(--gr-text) !important;
+}
+.amw-root.amw-root .amx-tile {
+	border-color: var(--gr-border);
+	border-radius: var(--gr-radius);
+	background: var(--gr-surface-2);
+}
+.amw-root.amw-root .amx-tile:hover {
+	background: var(--gr-surface-3);
+}
+.amw-root.amw-root .amx-tile.amx-changed {
+	border-color: color-mix(in srgb, var(--gr-accent) 55%, var(--gr-border));
+}
+.amw-root.amw-root .amx-tile:focus-visible {
+	outline-color: var(--gr-accent);
+}
+.amw-root.amw-root .amx-rbar {
+	border-radius: var(--gr-radius-bar);
+	background: var(--gr-active);
+}
+.amw-root.amw-root .amx-rfill {
+	background: var(--gr-text-3);
+	opacity: 1;
+}
+.amw-root.amw-root .amx-check {
+	border-color: color-mix(in srgb, var(--gr-text) 30%, transparent);
+	border-radius: var(--gr-radius-pill);
+}
+.amw-root.amw-root .amx-check.amx-checked {
+	border-color: var(--gr-accent);
+	background: var(--gr-accent);
+	color: var(--gr-bg);
+}
+.amw-root.amw-root :is(.amx-trow, .amx-jrow, .amx-lrow) {
+	border-radius: var(--gr-radius-sm);
+}
+.amw-root.amw-root .amx-trow.amx-hd {
+	border-color: var(--gr-border);
+	border-radius: 0;
+	color: var(--gr-text-3);
+	opacity: 1;
+}
+.amw-root.amw-root .amx-body > .amx-trow:nth-child(even) {
+	background: var(--gr-surface-2);
+}
+.amw-root.amw-root .amx-trow.amx-sel {
+	background: var(--gr-accent-soft) !important;
+}
+.amw-root.amw-root :is(.amx-jrow, .amx-lrow):hover {
+	background: var(--gr-hover);
+}
+.amw-root.amw-root :is(.amx-trow, .amx-jrow, .amx-lrow).amx-changed {
+	box-shadow: inset 2px 0 0 var(--gr-accent);
+}
+
+/* Windows that plugins open for themselves: they get dialogs.css, so this is only loaded there.
+   Most have no class of their own and are told by what is in them, with "div:has(...)". In the
+   big main window the browser would try that on every element, whenever something changes. */
+
+/* --- Easy SteamGrid ---
+   The pictures to choose from get a line that lights up, they don't grow with a
+   light blue ring */
+div:has(+ .easygrid-status) {
+	cursor: pointer;
+}
+div:has(+ .easygrid-status) > :is(img, video) {
+	border-radius: var(--gr-radius-8) !important;
+	box-shadow: 0 0 0 1px var(--gr-border) !important;
+	transform: none !important;
+	transition: box-shadow var(--gr-fast) var(--gr-ease) !important;
+}
+div:has(+ .easygrid-status):hover > :is(img, video) {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--gr-text) 36%, transparent) !important;
+}
+div:has(+ .easygrid-status):focus > :is(img, video) {
+	box-shadow: 0 0 0 2px var(--gr-accent) !important;
+}
+/* "DOWNLOADING", "DONE", "FAILED" over a picture: a small label, its colors calmer */
+.easygrid-status {
+	width: auto !important;
+	max-width: calc(100% - 16px);
+	padding: 6px 12px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-8) !important;
+	background: color-mix(in srgb, var(--gr-bg) 90%, transparent) !important;
+	font-weight: 500 !important;
+}
+.easygrid-status > div:first-child {
+	font-size: 13px !important;
+	line-height: 18px;
+	text-transform: lowercase;
+	filter: saturate(0.7);
+}
+.easygrid-status > div:first-child::first-letter {
+	text-transform: uppercase;
+}
+.easygrid-status > div + div {
+	margin-top: 0 !important;
+	color: var(--gr-text-2) !important;
+	line-height: 16px;
+}
+
+/* --- Collections+ ---
+   Its windows ("Collections", "Folder Management", "Bulk operations"): no classes of their own, so
+   by its checkboxes and the list box. The browser's plain checkboxes become Graphite's. */
+input[data-collectionid] {
+	appearance: none;
+	box-sizing: border-box;
+	display: inline-grid;
+	place-content: center;
+	width: 16px;
+	height: 16px;
+	margin: 0 9px 0 0;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-xs);
+	background: var(--gr-surface-3);
+	vertical-align: -3px;
+	cursor: pointer;
+	transition: background var(--gr-fast) var(--gr-ease), border-color var(--gr-fast) var(--gr-ease);
+}
+input[data-collectionid]:hover {
+	border-color: color-mix(in srgb, var(--gr-text) 22%, transparent);
+}
+input[data-collectionid]:checked {
+	border-color: var(--gr-accent);
+	background: var(--gr-accent);
+}
+input[data-collectionid]:checked::before {
+	content: "";
+	width: 12px;
+	height: 12px;
+	background: var(--gr-bg);
+	-webkit-mask: var(--gr-icon-check) center / 12px 12px no-repeat;
+}
+input[data-collectionid] + label {
+	color: var(--gr-text-2);
+	font-size: 13px;
+	line-height: 26px;
+	cursor: pointer;
+}
+input[data-collectionid]:checked + label,
+input[data-collectionid] + label:hover {
+	color: var(--gr-text);
+}
+form:has(input[data-collectionid]),
+form:has(> div[style*="monospace"]) {
+	color: var(--gr-text-3);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.5;
+}
+/* the game's, folder's or collection's name on top: the plugin writes it in capitals */
+form:has(input[data-collectionid]) > span:first-child,
+form:has(> div[style*="monospace"]) > span:first-child {
+	color: var(--gr-text);
+	font-size: 16px;
+	letter-spacing: -0.01em;
+	text-transform: none !important;
+}
+form:has(input[data-collectionid]) > span:first-child b,
+form:has(> div[style*="monospace"]) > span:first-child b {
+	font-weight: 600;
+}
+form:has(input[data-collectionid]) > hr {
+	height: 1px;
+	margin: 16px 0;
+	border: 0;
+	background: var(--gr-border);
+}
+form:has(input[data-collectionid]) > .DialogButton {
+	margin-top: 12px;
+}
+/* folders as a tree, its first level in line with the rest (the plugin's own variables) */
+form:has(input[data-collectionid]) > ul {
+	margin: 6px 0 4px calc(var(--radius) + 2px - 2 * var(--spacing));
+	padding: 0;
+}
+form:has(input[data-collectionid]) summary {
+	padding: 3px 0;
+	color: var(--gr-text);
+	font-weight: 500;
+	cursor: pointer;
+}
+form:has(input[data-collectionid]) summary::marker {
+	color: var(--gr-text-3);
+}
+/* bulk operations: labels like those of Steam's fields, the button in line with them, the games in a
+   quiet box */
+form > div[style*="flex-wrap"]:has(~ div[style*="monospace"]) {
+	gap: 10px !important;
+}
+form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) {
+	align-items: flex-end !important;
+}
+form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) > div > span {
+	display: block;
+	margin-bottom: 5px;
+}
+form > div[style*="flex-wrap"]:has(~ div[style*="flex-wrap"]) > div > .DialogButton {
+	margin-bottom: 5px;
+}
+form > div[style*="monospace"] {
+	box-sizing: border-box;
+	width: 100% !important;
+	margin-top: 14px;
+	padding: 10px 12px !important;
+	border: 1px solid var(--gr-border) !important;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-2);
+	color: var(--gr-text-2);
+}
+
+/* --- Game Theme Song ---
+   No class in it, only inline styles. The row of tabs is the one thing to tell it
+   by, buttons with "z-index: 2": everything below hangs on it. */
+:root:is(.com\.bamboofury\.game-theme-song, .game-theme-song) div:has(> div > .DialogButton[style*="z-index: 2"]) {
+	/* the variables it leaves to themes */
+	--main-text-color: var(--gr-text);
+	--secondary-text-color: var(--gr-text-3);
+	--color-online: var(--gr-accent);
+	--color-offline: #e08a8a;
+}
+
+/* tabs: quiet, all four fit */
+div:has(> .DialogButton[style*="z-index: 2"]) {
+	gap: 2px !important;
+	padding-bottom: 10px !important;
+	border-bottom: 1px solid var(--gr-border);
+}
+.DialogButton[style*="z-index: 2"] {
+	flex: none;
+	width: auto;
+	min-width: 0 !important;
+	padding: 0 12px !important;
+	background: transparent !important;
+	color: var(--gr-text) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 32px;
+}
+.DialogButton[style*="z-index: 2"]:hover {
+	background: var(--gr-hover) !important;
+	opacity: 1 !important;
+}
+.DialogButton[style*="z-index: 2"][style*="opacity: 1"] {
+	background: var(--gr-surface-3) !important;
+}
+.DialogButton[style*="z-index: 2"] > span {
+	color: var(--gr-text-3);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* the page below the tabs */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogHeader {
+	font-size: 17px !important;
+	line-height: 24px !important;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogBodyText {
+	margin-bottom: 8px !important;
+	font-size: 13px !important;
+	line-height: 19px !important;
+}
+/* buttons in a row are as wide as their text, not one row each */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="flex"] > .DialogButton,
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field .DialogButton {
+	flex: none;
+	width: auto;
+	min-width: 0 !important;
+	padding: 0 14px !important;
+	line-height: 32px;
+	white-space: nowrap;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogButton > svg {
+	vertical-align: -3px;
+}
+/* the round icon above "No game open", "Searching ...", "No games match" */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="border-radius: 50%"] {
+	border-color: var(--gr-border) !important;
+	background: var(--gr-surface-2) !important;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="border-radius: 50%"] svg {
+	color: var(--gr-text-2) !important;
+	opacity: 1 !important;
+}
+/* progress of the song */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="height: 4px"] {
+	background: var(--gr-surface-3) !important;
+	border-radius: var(--gr-radius-bar) !important;
+	overflow: hidden;
+}
+/* lists of games: the switch and the buttons of a game in one row (they stood on top of each other
+   and out of the card) */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div:has(> div[title] > .DialogCheckbox) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div[title] > .DialogCheckbox {
+	margin: 0;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field .DialogCheckbox ~ .DialogButton,
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field div[title] ~ .DialogButton {
+	min-height: 34px;
+	padding: 0 12px !important;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .DialogToggle_Label {
+	font-size: 13px !important;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .Field img {
+	border-radius: var(--gr-radius-sm) !important;
+}
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div .FieldLabel {
+	font-size: 14px;
+}
+/* error in the list, a fixed red */
+div:has(> .DialogButton[style*="z-index: 2"]) ~ div div[style*="rgb(224, 82, 82)"] {
+	color: #e08a8a !important;
 }
 
 /* Steam's "High Contrast Mode" (Settings > Accessibility). tokens.css makes the greys and

@@ -1387,9 +1387,26 @@
 		setBoxes('gr-hub-cell', cells);
 	}
 
+	// Augmented Steam marks owned, wishlisted ... games in colors picked in its options. Its
+	// own sheet gives them to [data-ashcolor]: read there, handed on to web-plugins.css
+	let asColors = false;
+	function hookAugmented() {
+		if (asColors || !document.querySelector('[data-ashbg], [data-ashcolor], [data-ashoutline]')) return;
+		const probe = document.createElement('i');
+		probe.style.display = 'none';
+		document.head.append(probe);
+		const plain = getComputedStyle(probe).color;
+		for (const name of ['owned', 'wishlisted', 'followed', 'waitlisted', 'collected', 'ignored', 'ignoredOwned']) {
+			probe.dataset.ashcolor = name;
+			const { color } = getComputedStyle(probe);
+			if (color !== plain) { root.style.setProperty('--as-' + name.toLowerCase(), color); asColors = true; }
+		}
+		probe.remove();
+	}
+
 	const HOOKS = [
 		pageName, holds, hookCalendar, hookAwards, hookReplay, hookHardware, hookAccount, hookWishlist, hookCart, hookAddCart, hookGallery, hookReviews,
-		hookAwardDialog, hookCharts, hookStoreNav, hookCurators, hookNewsHub, hookNotifications, hookCommunityTemplate, hookAddFriend, hookEditProfile, hookBroadcast, hookSupport, hookLabels, hookEventModal, hookStoreHome, hookAppPage, hookHub, hookHubRows
+		hookAwardDialog, hookCharts, hookStoreNav, hookCurators, hookNewsHub, hookNotifications, hookCommunityTemplate, hookAddFriend, hookEditProfile, hookBroadcast, hookSupport, hookLabels, hookEventModal, hookStoreHome, hookAppPage, hookHub, hookHubRows, hookAugmented
 	];
 	const queue = new Set();
 	let scheduled = false, changed = true, todo = null; // todo: what is left of the subtree in work

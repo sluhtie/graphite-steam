@@ -51,7 +51,9 @@
 		   search form, which it only has on wide pages) and the legacy header */
 		[data-featuretarget="store-menu-v7"],
 		.responsive_page_content > div:first-child:has(form[role="search"]),
-		#store_header, .store_header_btn_gray, #global_header { display: none !important; }
+		#store_header, .store_header_btn_gray,
+		/* (one with "display: block" in its style is Extendium's: closed until its button opens it) */
+		#global_header:not([style*="display: block"]) { display: none !important; }
 		/* the room Steam keeps for that bar */
 		html, body, #responsive_page_template_content, #StoreTemplate section { --store-menu-overlap-height: 0px !important; --store-menu-floating-height: 0px !important; }
 		.responsive_page_template_content { padding-top: 0 !important; }
@@ -764,6 +766,8 @@
 		{ key: 'theme', label: () => 'Graphite', icon: I.palette, run: () => (themePage.isOpen() ? themePage.close() : themePage.open()) },
 		{ key: 'settings', label: () => T.settings, icon: I.settings, run: () => steamUrl('steam://open/settings') },
 	];
+/* @include downloads-menu.js */
+/* @include plugin-menus.js */
 	const tip = el('div', 'gr-rail-tip');
 	const btns = {};
 	for (const it of ITEMS) {
@@ -771,7 +775,10 @@
 		const b = el('button', 'gr-rail-btn' + (it.ring ? ' gr-rail-dlbtn' : ''));
 		b.type = 'button';
 		b.innerHTML = (it.ring ? '<svg class="gr-rail-ring" viewBox="0 0 28 28"><circle class="gr-track" cx="14" cy="14" r="12.5"/><circle class="gr-fill" cx="14" cy="14" r="12.5"/></svg>' : '') + svg(it.icon);
-		if (it.ring) b.lastElementChild.classList.add('gr-rail-dl');
+		if (it.ring) {
+			b.lastElementChild.classList.add('gr-rail-dl');
+			bindDownloadsMenu(b);
+		}
 		b.addEventListener('click', () => { if (it.key !== 'theme') themePage.close({ back: false }); it.run(); setTimeout(update, 60); });
 		b.addEventListener('mouseenter', () => {
 			tip.textContent = it.label();
@@ -907,6 +914,15 @@
 			return true;
 		} catch (err) { return false; }
 	};
+	// Plugins that add to this menu look for the game in what React keeps on the element
+	// under the mouse (Game Renamer). Our elements aren't React's: they get a note of the
+	// same form, before the plugin's own listener on the document runs.
+	const noteGame = e => {
+		const t = e.target.closest && e.target.closest('.gr-home [data-id][data-act], .gr-lib [data-id][data-act]');
+		if (t && /^(select|app|play|store)$/.test(t.dataset.act)) t.__reactFiber$graphite = { memoizedProps: { appid: Number(t.dataset.id) } };
+	};
+	window.addEventListener('contextmenu', noteGame, true);
+	cleanup.push(() => window.removeEventListener('contextmenu', noteGame, true));
 	const country = (() => { try { return new URL(W.location.href).searchParams.get('COUNTRY') || ''; } catch (e) { return ''; } })();
 	let storeItems = [];
 	let storeFor = '';
@@ -1242,12 +1258,16 @@
 		return hit ? hit[2] : null;
 	};
 	let sideFor = '';
+	let sidePlugins = [];
 	const renderSide = sec => {
-		if (sideFor === sec + ':' + webItem[sec]) return;
-		sideFor = sec + ':' + webItem[sec];
+		sidePlugins = pluginEntries(sec === 'store' ? 'Store Supernav' : 'Community Supernav').map((entry, i) => ['plugin-' + i, entry.label, I.dot, entry.run]);
+		const state = [sec, webItem[sec], ...sidePlugins.map(([, label]) => label)].join('|');
+		if (sideFor === state) return;
+		sideFor = state;
 		const title = sec === 'store' ? tabLabel(0) || T.store : tabLabel(2) || T.community;
 		const rows = list => list.map(([key, label, icon]) => `<button type="button" class="gr-side-row${webItem[sec] === key ? ' gr-on' : ''}" data-key="${key}">${svg(icon)}<span>${esc(label)}</span></button>`).join('');
 		const groups = NAV[sec].filter(([head]) => head !== PIN);
+		if (sidePlugins.length) groups.push([T.plugins, sidePlugins]);
 		const pinned = NAV[sec].filter(([head]) => head === PIN).flatMap(([, list]) => list);
 		side.innerHTML = `<h2>${esc(title)}</h2>`
 			+ groups.map(([head, list]) => (head ? `<div class="gr-side-head">${esc(head)}</div>` : '') + rows(list)).join('')
@@ -1280,6 +1300,7 @@
 		const row = e.target.closest('.gr-side-row');
 		if (!row) return;
 		const sec = webSection;
+		for (const r of sidePlugins) if (r[0] === row.dataset.key) r[3]();
 		for (const [, rows] of NAV[sec]) for (const r of rows) if (r[0] === row.dataset.key) { webItem[sec] = r[0]; r[3](); }
 		renderSide(sec);
 	});

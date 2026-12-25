@@ -2,3 +2,18 @@
 .$(URLBar@URLBarText) {
 	display: none !important;
 }
+/* The plugin Browser History opens with a click on it and has no other way in: the bar
+   stays while it is on (Millennium puts the names of active plugins on <html>; this one
+   has a new name since it changed to Millennium's newer plugin format). */
+:root.steam-browser-history .$(URLBar@URLBarText),
+:root.browser_history .$(URLBar@URLBarText) {
+	display: flex !important;
+}
+/* The plugin Extendium puts its extensions into it. Clean and Graphite 2.0 move them to the
+   title bar (nav.js, which also sets .gr-nav); with Classic a row with only them stays. */
+:root:not(.gr-nav) .$(URLBar@URLBarText):has(> .extensions-bar-container) {
+	display: flex !important;
+}
+:root:not(.gr-nav, .steam-browser-history, .browser_history) .$(URLBar@URLBarText):has(> .extensions-bar-container) > :not(.extensions-bar-container) {
+	display: none !important;
+}

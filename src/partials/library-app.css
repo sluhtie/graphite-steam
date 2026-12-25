@@ -114,6 +114,17 @@
 	background: var(--gr-accent) !important;
 }
 
+/* Plugins add stats. Steam lets them wrap into a second row and cuts that off, so the last
+   ones vanish without a trace. From the sixth on they close up and do without their icons
+   (achievements keep their bar): room for two to three more. */
+.$(GameStatsSection@GameStat):has(> :nth-child(6)) .$(GameStat@PlayBarLabel) {
+	margin-inline: 2px !important;
+	padding-inline: 5px !important;
+}
+.$(GameStatsSection@GameStat):has(> :nth-child(6)) :is(.$(GameStatIcon), .$(GameStatIconForced)) {
+	display: none !important;
+}
+
 /* Gear / info / favourite buttons */
 .$(AppButtonsContainer) .$(MenuButton@StatusAndStats) {
 	background: transparent !important;
