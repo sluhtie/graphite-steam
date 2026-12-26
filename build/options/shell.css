@@ -2589,11 +2589,12 @@
 	margin: 0 8px 8px 0 !important;
 	border-radius: var(--gr-radius-xl) !important;
 }
-/* store & community: our side navigation (shell.js) + the web page as the card;
-   with the navigation folded away (button next to back / forward) the page
-   takes its room */
+/* store & community: our side navigation (shell.js) + the web page as the card. The
+   navigation is as wide as the side column, or as dragged (--gr-w-side, see "Panel
+   widths"): wide enough for its names, and dragging it leaves the page 400px. With the
+   navigation folded away (button next to back / forward) the page takes its room */
 :root {
-	--gr-shell-webside: var(--gr-shell-side);
+	--gr-shell-webside: clamp(184px, var(--gr-w-side, var(--gr-shell-side)), max(var(--gr-shell-side), min(480px, 100vw - var(--gr-shell-rail) - var(--gr-shell-dock) - 408px)));
 }
 :root.gr-side-folded {
 	--gr-shell-webside: 0px;
@@ -2676,11 +2677,11 @@
 	left: var(--gr-shell-rail);
 	top: var(--gr-shell-top);
 	bottom: 8px;
-	width: var(--gr-shell-side);
+	width: var(--gr-shell-webside);
 	z-index: 40;
 	display: flex;
 	flex-direction: column;
-	padding: 0 4px 0 0;
+	border-right: 8px solid transparent; /* the gap to the page, for the handle */
 	box-sizing: border-box;
 	font-family: var(--gr-font);
 	overflow: auto;
@@ -2725,6 +2726,9 @@
 .gr-side-row:hover {
 	background: var(--gr-hover);
 	color: var(--gr-text);
+}
+.gr-side-row:focus-visible {
+	outline-offset: -2px; /* the panel clips what is outside of it */
 }
 .gr-side-row.gr-on {
 	background: var(--gr-surface-2);
@@ -3127,8 +3131,9 @@
 }
 
 /* --- Panel widths (shell.js) --------------------------------------------------------- */
-/* The handle on the edge of the library's list and of the friends dock, in the gap
-   between the panel and the page: a line shows while it is hovered or held. */
+/* The handle on the edge of the library's list, of the side navigation and of the
+   friends dock, in the gap between the panel and the page: a line shows while it is
+   hovered or held. */
 .gr-resize {
 	position: absolute;
 	top: 0;
@@ -3164,6 +3169,18 @@
 	z-index: 61;
 }
 :root:not(.gr-dock-is-open) .gr-resize-dock {
+	display: none;
+}
+/* over the side navigation, but under the Graphite page when that is open */
+.gr-resize-side {
+	position: fixed;
+	top: var(--gr-shell-top);
+	bottom: 8px;
+	left: calc(var(--gr-shell-rail) + var(--gr-shell-webside) - 8px);
+	z-index: 41;
+}
+:root:not(.gr-shell-web) .gr-resize-side,
+:root.gr-side-folded .gr-resize-side {
 	display: none;
 }
 

@@ -2116,10 +2116,10 @@
 	const savePref = (k, v) => { try { localStorage.setItem('graphite-shell-' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
 
 	/* --- Panel widths ----------------------------------------------------------------------- */
-	// The edge of the library's list and of the friends dock is a handle: drag it to
-	// change the width, double-click it for the default one (focused, the arrow
-	// keys work too). The width is a variable on <html> (--gr-w-dock ...), which the
-	// styles keep within limits, and it is remembered.
+	// The edge of the library's list, of the side navigation and of the friends dock is
+	// a handle: drag it to change the width, double-click it for the default one
+	// (focused, the arrow keys work too). The width is a variable on <html>
+	// (--gr-w-dock ...), which the styles keep within limits, and it is remembered.
 	const resizeHandle = (name, panel, onLeft) => {
 		const root = document.documentElement;
 		const bar = el('div', 'gr-resize gr-resize-' + name);
@@ -2175,6 +2175,8 @@
 	};
 	// Steam's own game list ("Library view: Steam"); it goes into Steam's divider
 	const listBar = resizeHandle('list', () => qs(':is(._298_NBin_2wV9a3P1Smj5i,._9sPoVBFyE_vE87mnZJ5aB)'));
+	// the side navigation: one width for the store and the community
+	const sideBar = resizeHandle('side', () => side);
 
 	/* --- Friends dock: Steam's friends, in the main window -------------------------------- */
 	// Data comes from Steam's own friends app (g_FriendsUIApp in the shared
@@ -3576,7 +3578,7 @@
 		if (homeRow && !libHead.isConnected) homeRow.prepend(libHead);
 		if (homeRow) updateLibHead();
 		if (!rail.isConnected) document.body.append(rail);
-		if (!side.isConnected) document.body.append(side);
+		if (!side.isConnected) document.body.append(side, sideBar);
 		if (!dock.isConnected) document.body.append(dock, dockBar);
 		const divider = qs(':is(._2sl_ld4h49_4MhwbZsqG5Y,._276E6ijBpjMA2_iTxNhhjc)');
 		if (divider && listBar.parentElement !== divider) divider.append(listBar);
