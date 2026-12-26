@@ -31,6 +31,7 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 
 **Since 2.4.0**
 
+- **2.4.3**: the side navigation next to store and community pages can be made wider or narrower as well: drag its edge, or double-click it for the default width.
 - **2.4.2**: Steam's own library pages (**Library view: Steam**, and the ones in Clean and Classic) look like the rest: the lists under "Sort by" and next to the name of a shelf, the bar that stays on top while you scroll through a collection, titles, the filter button, and everything you see while you drag a game. Several games selected in the list are marked, and every dropdown list shows which entry you are on when you use the arrow keys.
 - **2.4.1**: Steam has less work with Graphite. In the library, games open as fast with plugins like Collections+ as without them again (2.4.0 slowed that down), and store and community pages need less work to load and scroll, above all the points shop.
 
