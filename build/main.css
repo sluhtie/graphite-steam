@@ -1988,17 +1988,110 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	border-radius: var(--gr-radius-pill) !important;
 	overflow: hidden;
 }
-/* unlocked achievements: an inset band, even on both sides (Steam's own band around it
-   had square corners) */
-.UVeN0kaD3zv1feMj_mMw5 > div:where(.UVeN0kaD3zv1feMj_mMw5 > div):has(> .yJLy7HDLJT44C1fcm6lPI) {
+/* what somebody did or shared (achievements, trading cards, videos, screenshots, a status, a
+   review, a game on the wishlist): an inset band, even on all sides */
+.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
 	margin: 0 14px 14px !important;
 	border: 0 !important;
-	background: none !important;
-	box-shadow: none !important;
-}
-.yJLy7HDLJT44C1fcm6lPI {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	overflow: hidden;
+}
+.NEMXhMlqXOCJwfgWlHXhT.Yo3XX_JHkn0gKBlBhDvyg {
+	padding: 12px 14px !important;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.yJLy7HDLJT44C1fcm6lPI {
+	background: none !important;
+}
+._36fG0uZyuCsYavuVvPrzst > div {
+	color: var(--gr-text) !important;
+}
+._36fG0uZyuCsYavuVvPrzst ._1p820T7Fx7HLM4wdPqJd3Z {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+/* videos and screenshots: the picture, its title, the others next to it */
+.dUAJiqbOg8hguS2jPLBZc ._35noK5A9ctVel_JLmk2YjS,
+.dUAJiqbOg8hguS2jPLBZc ._19rn-HbVOuNZTeigDablCr {
+	background: none !important;
+}
+.dUAJiqbOg8hguS2jPLBZc ._1d0ijEIDvERoDLj_8CO6pH {
+	padding: 12px 14px !important;
+	color: var(--gr-text) !important;
+	font-weight: 400 !important;
+}
+.dUAJiqbOg8hguS2jPLBZc .bJ667ZKP4rRDSW6UkqLNx {
+	margin-bottom: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.dUAJiqbOg8hguS2jPLBZc ._1Zn0sJMRdSi95WXecUYAsL,
+._1pdQdoLxwmuMZpXXNHI2Uo ._290DqV3rdr3Mjn-Nfyv4My img,
+._1Lot-TP3cPLuTO6bGZm8up {
+	border-radius: var(--gr-radius-sm);
+}
+.dUAJiqbOg8hguS2jPLBZc ._1Lot-TP3cPLuTO6bGZm8up {
+	align-self: center; /* (as high as its picture, not as the whole entry) */
+}
+._1Lot-TP3cPLuTO6bGZm8up._1Lot-TP3cPLuTO6bGZm8up.n98drbUHUKTXfcwqFg2WB {
+	border-color: var(--gr-accent) !important;
+}
+._1pdQdoLxwmuMZpXXNHI2Uo ._23HTprMKEMzlqooblsDngK,
+._1pdQdoLxwmuMZpXXNHI2Uo ._3ljAdVsP0faRHBhKgvOybK {
+	color: var(--gr-text-3) !important;
+}
+._23HTprMKEMzlqooblsDngK.tLc3yNucBVuLCkXDIvOzj,
+._1d0ijEIDvERoDLj_8CO6pH.tLc3yNucBVuLCkXDIvOzj {
+	background: color-mix(in srgb, var(--gr-surface-2) 86%, transparent) !important;
+	color: var(--gr-text) !important;
+}
+.tLc3yNucBVuLCkXDIvOzj .IYDCY3MhJV7rB4ftg78kA {
+	color: var(--gr-accent-text) !important;
+}
+/* a review: thumb up in the accent, down in red */
+._2oPMu032IJnXb5-21W07V- {
+	background: var(--gr-accent-soft) !important;
+}
+._3AXaY4djCODzJ6On5MRKno {
+	fill: var(--gr-accent-text) !important;
+}
+._1VDAefc3Yx0ocLmAxWa985 {
+	background: color-mix(in srgb, #e5484d 18%, transparent) !important;
+}
+._1OYOtnizQRw4vaYm_q8Oul {
+	background: none !important;
+	color: var(--gr-text) !important;
+}
+/* news the developer put on top: a line in the accent instead of the blue frame */
+.UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C,
+.UVeN0kaD3zv1feMj_mMw5 ._39Zk32AvV5cr6g-83IVRVS {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, var(--gr-border)) !important;
+	border-image: none !important;
+	background: var(--gr-surface-2) !important;
+}
+._1WdC0YUP8FT0dYWZ-QIVZL {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent-text) !important;
+}
+._3xi-HLpFVHaakihoqhQ_6C .By7D93oEZkZtBeg23NDoR,
+._3xi-HLpFVHaakihoqhQ_6C ._3QRf-tp5VddAF00vWY5Gn8 {
+	background: none !important;
+}
+._2HzKE96Sc4z6KHN68gr4DS .ElNfQSVSKeMaOVHygQ4Nh,
+.ZzN4Se_gAvEeiHXFJBdVK,
+._3t5NroT-JH_vw3mOui7IAP,
+._2iCoIHI0MBWO23qx2MstOi {
+	color: var(--gr-text-3) !important;
+}
+._1WX1kNsKXbF3qneCHh4kTv,
+._1VRbHxLijhTmcTQek51pUt {
+	color: var(--gr-text-2) !important;
 }
 /* hidden achievements: the "?" in place of their icon */
 ._1ABm6sfuqiZZDSL9z8mW1a,

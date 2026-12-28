@@ -386,17 +386,109 @@
 	border-radius: var(--gr-radius-pill) !important;
 	overflow: hidden;
 }
-/* unlocked achievements: an inset band, even on both sides (Steam's own band around it
-   had square corners) */
-.$(Event@AppActivityDate) > div:has(> .$(ActivityAchievementUnlocked@AppActivityDate)) {
+/* what somebody did or shared (achievements, trading cards, videos, screenshots, a status, a
+   review, a game on the wishlist): an inset band, even on all sides */
+.$(Event@AppActivityDate) .$(EventBody@AppActivityDate) {
 	margin: 0 14px 14px !important;
 	border: 0 !important;
-	background: none !important;
-	box-shadow: none !important;
-}
-.$(ActivityAchievementUnlocked@AppActivityDate) {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-surface-3) !important;
+	box-shadow: none !important;
+	color: var(--gr-text) !important;
+	overflow: hidden;
+}
+.$(EventBody@AppActivityDate).$(UserStatus@AppActivityDate) {
+	padding: 12px 14px !important;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.$(ActivityAchievementUnlocked@AppActivityDate) {
+	background: none !important;
+}
+.$(BadgeInfo@AppActivityDate) > div {
+	color: var(--gr-text) !important;
+}
+.$(BadgeInfo@AppActivityDate) .$(BadgeLevel@AppActivityDate) {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+}
+/* videos and screenshots: the picture, its title, the others next to it */
+.$(VideoCarousel) .$(ActiveVideoContainer),
+.$(VideoCarousel) .$(ActiveVideo) {
+	background: none !important;
+}
+.$(VideoCarousel) .$(VideoTitle@AppActivityDate) {
+	padding: 12px 14px !important;
+	color: var(--gr-text) !important;
+	font-weight: 400 !important;
+}
+.$(VideoCarousel) .$(VideoTitleLabel) {
+	margin-bottom: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+.$(VideoCarousel) .$(VideoPreview@AppActivityDate),
+.$(ScreenshotCarousel) .$(ActiveScreenshot@AppActivityDate) img,
+.$(CarouselThumb) {
+	border-radius: var(--gr-radius-sm);
+}
+.$(VideoCarousel) .$(CarouselThumb) {
+	align-self: center; /* (as high as its picture, not as the whole entry) */
+}
+.$(CarouselThumb).$(CarouselThumb).$(Selected@CarouselThumb) {
+	border-color: var(--gr-accent) !important;
+}
+.$(ScreenshotCarousel) .$(ScreenshotCaption@AppActivityDate),
+.$(ScreenshotCarousel) .$(TimeStamp@AppActivityDate) {
+	color: var(--gr-text-3) !important;
+}
+.$(ScreenshotCaption@AppActivityDate).$(HasCaption@AppActivityDate),
+.$(VideoTitle@AppActivityDate).$(HasCaption@AppActivityDate) {
+	background: color-mix(in srgb, var(--gr-surface-2) 86%, transparent) !important;
+	color: var(--gr-text) !important;
+}
+.$(HasCaption@AppActivityDate) .$(CaptionQuote) {
+	color: var(--gr-accent-text) !important;
+}
+/* a review: thumb up in the accent, down in red */
+.$(ReviewIconThumbsUp) {
+	background: var(--gr-accent-soft) !important;
+}
+.$(ReviewIconThumbsUpColor) {
+	fill: var(--gr-accent-text) !important;
+}
+.$(ReviewIconThumbsDownBox) {
+	background: color-mix(in srgb, #e5484d 18%, transparent) !important;
+}
+.$(StoreGameCapsule) {
+	background: none !important;
+	color: var(--gr-text) !important;
+}
+/* news the developer put on top: a line in the accent instead of the blue frame */
+.$(Event@AppActivityDate).$(PartnerEventFeatured),
+.$(Event@AppActivityDate) .$(PartnerEventLargeUpdate) {
+	border-color: color-mix(in srgb, var(--gr-accent) 45%, var(--gr-border)) !important;
+	border-image: none !important;
+	background: var(--gr-surface-2) !important;
+}
+.$(PartnerEventFeaturedHeader) {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent-text) !important;
+}
+.$(PartnerEventFeatured) :is(.$(PartnerEventMediumImage@AppActivityDate), .$(PartnerEventTextOnly@AppActivityDate)) {
+	background: none !important;
+}
+.$(PartnerEventLargeImage_TextColumn@AppActivityDate) .$(DayPosted@AppActivityDate),
+.$(PartnerEventTextOnly_Time),
+.$(CommentsLabel@AppActivityDate),
+.$(VisibilityLabel@AppActivityDate) {
+	color: var(--gr-text-3) !important;
+}
+.$(PartnerEventTextOnly_LimitedSummary),
+.$(CommentCount@AppActivityDate) {
+	color: var(--gr-text-2) !important;
 }
 /* hidden achievements: the "?" in place of their icon */
 .$(HiddenLabel@AchievementIconWrapper) {
