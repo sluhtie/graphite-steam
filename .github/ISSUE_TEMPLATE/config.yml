@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Millennium itself has a problem
+    url: https://github.com/SteamClientHomebrew/Millennium/issues
+    about: Millennium doesn't start, plugins don't load, or a red box says "An error occurred while rendering this content ... in the Millennium frontend".
+  - name: Options, start pages, library views and plugins explained
+    url: https://github.com/sluhtie/graphite-steam#readme
+    about: The README has pictures and a list of every option.

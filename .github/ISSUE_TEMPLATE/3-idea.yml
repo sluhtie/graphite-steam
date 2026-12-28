@@ -1,0 +1,21 @@
+name: Idea
+description: Something Graphite should do, or do differently
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: One idea per issue, please. That way each one can be discussed and closed on its own.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What for?
+      description: What bothers you today, or what gets easier with it
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: A sketch, a marked screenshot or another app that does it well

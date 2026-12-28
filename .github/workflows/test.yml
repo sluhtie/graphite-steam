@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build (every class has to be known)
+        run: npm run build:strict
+      - name: Tests
+        run: npm test
+      - name: build/ is what src/ builds
+        run: |
+          if [ -n "$(git status --porcelain build)" ]; then
+            git status --short build
+            echo "::error::build/ doesn't match src/. Run 'npm run build' and commit build/ as well."
+            exit 1
+          fi

@@ -1,0 +1,107 @@
+name: Bug report
+description: Something looks wrong or doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please update first: open **Steam → Millennium → Themes**, update Graphite and restart Steam. What was fixed lately is in the [releases](https://github.com/sluhtie/graphite-steam/releases).
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: What you see, and what you expected instead. If it takes a few clicks to get there, write them down.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot
+      description: Drag it in here. The whole Steam window helps more than a detail. Blur names and chats you don't want to share.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Home / start page
+        - Library (list, collections, shelves)
+        - A game's page in the library
+        - Downloads
+        - Friends dock (right side of the window)
+        - Friends list and chat windows
+        - Store
+        - Community, workshop, market, profiles
+        - Steam Support
+        - Settings and other dialogs
+        - Menus
+        - Steam overlay in a game
+        - Big Picture
+        - Texts / translation
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: graphite
+    attributes:
+      label: Graphite version
+      description: Next to its name in Steam → Millennium → Themes
+      placeholder: "2.4.3"
+    validations:
+      required: true
+  - type: input
+    id: millennium
+    attributes:
+      label: Millennium version
+      description: At the end of Steam → Millennium → General, under "About"
+      placeholder: "3.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: navigation
+    attributes:
+      label: Navigation
+      description: The option of this name in Graphite's settings
+      options:
+        - Graphite 2.0 (default)
+        - Clean
+        - Classic
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Millennium plugins
+      description: All that are switched on, or "none". Some bugs only show together with one of them.
+    validations:
+      required: true
+  - type: input
+    id: options
+    attributes:
+      label: Options and colors you changed
+      placeholder: "Library view: Steam, Corners: Sharp, accent #ba0000"
+  - type: input
+    id: display
+    attributes:
+      label: Display
+      description: Resolution, scaling (Windows Settings → System → Display) and whether Steam is maximized
+      placeholder: 1920 x 1080 at 150 %, maximized
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - Something else
+  - type: dropdown
+    id: without
+    attributes:
+      label: Does it happen without Graphite too?
+      description: Pick "Default" in Steam → Millennium → Themes and restart Steam to find out
+      options:
+        - No, only with Graphite
+        - Yes, without it too
+        - I didn't try

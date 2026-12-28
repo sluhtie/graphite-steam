@@ -1,0 +1,45 @@
+name: Plugin
+description: A Millennium plugin doesn't fit Graphite, is cut off or hides something
+labels: [plugin]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Which plugin?
+      description: Its name and a link (GitHub or steambrew.app), and the version if you know it
+      placeholder: Steam Nativefier 0.5.5, https://github.com/DatBoi302/Steam-Nativefier
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: Where the plugin shows it, and what's off. If it isn't there by default, how to get to it.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot
+      description: Drag it in here. The whole Steam window helps more than a detail. Blur names and chats you don't want to share.
+    validations:
+      required: true
+  - type: input
+    id: graphite
+    attributes:
+      label: Graphite version
+      description: Next to its name in Steam → Millennium → Themes
+      placeholder: "2.4.3"
+    validations:
+      required: true
+  - type: input
+    id: options
+    attributes:
+      label: Options and colors you changed
+      placeholder: "Navigation: Clean, Library view: Steam, Corners: Sharp"
+  - type: input
+    id: display
+    attributes:
+      label: Display
+      description: Resolution, scaling (Windows Settings → System → Display) and whether Steam is maximized
+      placeholder: 1920 x 1080 at 150 %, maximized

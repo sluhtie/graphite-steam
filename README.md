@@ -177,7 +177,7 @@ Some also put entries into Steam's menus (Steam Nativefier, Custom Buttons). Gra
 
 Some only show with Steam's own library, since Graphite's library views replace that page: the sort order and filters of Sortium, the folders of Collections+, the buttons of Easy SteamGrid for a whole collection. Set **Library view: Steam** for those.
 
-The styles follow the plugins' source code as of December 2026; an update of a plugin can change what it draws. A plugin looks off, or is missing here? Open an issue, a screenshot helps.
+The styles follow the plugins' source code as of December 2026; an update of a plugin can change what it draws. A plugin looks off, or is missing here? There's [a form for that](https://github.com/sluhtie/graphite-steam/issues/new?template=2-plugin.yml), a screenshot helps.
 
 ## Make it yours
 
@@ -294,6 +294,10 @@ build/           Generated output loaded by Millennium (do not edit)
 tools/           Build (with classmap-snapshot.json, and unfold.mjs for selectors that browsers find quickly), live preview, lookup and docs render scripts
 docs/            README images; docs/src holds their HTML sources and raw captures
 ```
+
+## Contributing
+
+Something looks wrong, or you have an idea? [Open an issue](https://github.com/sluhtie/graphite-steam/issues/new/choose), the forms ask for what's needed to find it. Code and translations are welcome too: [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build, test and send a pull request.
 
 ## License
 

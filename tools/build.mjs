@@ -6,6 +6,9 @@
 //   $(Key@Anchor)     class "Key" from the module that also defines "Anchor"
 //   $(Key@A+B)        ... that defines both "A" and "B"
 //
+// Without Steam on the computer it takes the classes from tools/classmap-snapshot.json,
+// as it does with current clients anyway.
+//
 // Usage: node tools/build.mjs [--steam <dir>] [--strict]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,12 +21,8 @@ const args = process.argv.slice(2);
 const strict = args.includes('--strict');
 const steamArg = args.indexOf('--steam');
 const steamDir = steamArg >= 0 ? args[steamArg + 1] : findSteamDir();
-if (!steamDir) {
-  console.error('Steam installation not found. Pass --steam <dir> or set STEAM_DIR.');
-  process.exit(1);
-}
 
-const modules = extractModules(steamDir);
+const modules = steamDir ? extractModules(steamDir) : [];
 let resolve;
 if (modules.length) {
   resolve = makeResolver(modules);
@@ -35,7 +34,7 @@ if (modules.length) {
   // those, from a snapshot of what every token resolved to on that client.
   const snapshot = loadSnapshot();
   resolve = token => snapshot[token] || [];
-  console.log(`Steam: ${steamDir}  (Vite client: class names from tools/classmap-snapshot.json, ${Object.keys(snapshot).length} tokens)`);
+  console.log(`Steam: ${steamDir ? `${steamDir}  (Vite client: ` : 'not found  ('}class names from tools/classmap-snapshot.json, ${Object.keys(snapshot).length} tokens)`);
 }
 
 const ENTRY_DIR = path.join(root, 'src');
