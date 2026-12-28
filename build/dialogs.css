@@ -1087,6 +1087,15 @@ body.ContextMenuPopupBody .PP7LM0Ow1K5qkR8WElLpt {
 	opacity: 0.6;
 	cursor: default;
 }
+/* the arrow next to Play, "Play on: a mobile device": its second line may wrap (Steam gives
+   it 30 characters) */
+.contextMenuItem ._3BuInduVWVTbAXRVAeMjD- {
+	margin-top: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+	line-height: 16px;
+	white-space: normal;
+}
 /* checked entries (view menu, sort options) */
 .contextMenuItem.menuChecked {
 	color: var(--gr-text) !important;
@@ -3393,6 +3402,26 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 /* settings: a gap between its three buttons */
 .MillenniumDesktopSidebar .PanelSection > .DialogButton + .DialogButton {
 	margin-top: 6px;
+}
+
+/* --- Steam Nativefier: the cover studio ---
+   It needs 1056px and is laid over the game's page, which has less next to the list in many
+   windows: its right side was cut off. There it goes over the list as well (Graphite 2.0). In
+   any window that is still too small it scrolls sideways. */
+.gpe-emu-page-host:has(> .gpe-st) {
+	overflow-x: auto;
+}
+@media (max-width: 1499px) {
+	.gr-dock-is-mini .gpe-emu-page-host:where(.gr-dock-is-mini .gpe-emu-page-host):has(> .gpe-st) {
+		position: fixed;
+		inset: var(--gr-shell-top) calc(var(--gr-shell-dock) + 8px) 0 var(--gr-shell-rail);
+	}
+}
+@media (max-width: 1739px) {
+	.gr-dock-is-open .gpe-emu-page-host:where(.gr-dock-is-open .gpe-emu-page-host):has(> .gpe-st) {
+		position: fixed;
+		inset: var(--gr-shell-top) calc(var(--gr-shell-dock) + 8px) 0 var(--gr-shell-rail);
+	}
 }
 
 /* --- Brew Hub ---

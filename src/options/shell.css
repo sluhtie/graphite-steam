@@ -747,11 +747,15 @@
 	border-radius: var(--gr-radius-xl) !important;
 }
 /* store & community: our side navigation (shell.js) + the web page as the card. The
-   navigation is as wide as the side column, or as dragged (--gr-w-side, see "Panel
-   widths"): wide enough for its names, and dragging it leaves the page 400px. With the
-   navigation folded away (button next to back / forward) the page takes its room */
+   navigation is as wide as the side column, but makes room for the page as far as its names
+   allow: below 976px Valve's pages run out of margin, below 911px they put their right
+   column away. (A Full HD screen at 150% is 1280px wide; there it's 184px, and the page has
+   966px.) Or it is as wide as dragged (--gr-w-side, see "Panel widths"), which leaves the
+   page 400px. With the navigation folded away (button next to back / forward) the page takes
+   its room */
 :root {
-	--gr-shell-webside: clamp(184px, var(--gr-w-side, var(--gr-shell-side)), max(var(--gr-shell-side), min(480px, 100vw - var(--gr-shell-rail) - var(--gr-shell-dock) - 408px)));
+	--gr-shell-nav: clamp(184px, 100vw - var(--gr-shell-rail) - var(--gr-shell-dock) - 986px, var(--gr-shell-side));
+	--gr-shell-webside: clamp(184px, var(--gr-w-side, var(--gr-shell-nav)), max(var(--gr-shell-nav), min(480px, 100vw - var(--gr-shell-rail) - var(--gr-shell-dock) - 408px)));
 }
 :root.gr-side-folded {
 	--gr-shell-webside: 0px;
@@ -840,6 +844,7 @@
 	flex-direction: column;
 	border-right: 8px solid transparent; /* the gap to the page, for the handle */
 	box-sizing: border-box;
+	container: gr-side / inline-size;
 	font-family: var(--gr-font);
 	overflow: auto;
 }
@@ -937,6 +942,12 @@
 	background: var(--gr-text-3);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
 	transition: transform var(--gr-fast) var(--gr-ease);
+}
+/* (without the arrow "Soporte de Steam" fits into the narrow one too) */
+@container gr-side (max-width: 199px) {
+	.gr-side-foot .gr-side-row::after {
+		display: none;
+	}
 }
 .gr-side-foot .gr-side-row:hover {
 	background: var(--gr-surface-2);

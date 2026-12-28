@@ -2012,22 +2012,24 @@ form[role="search"] button::before {
 .large .tab_item_overlay img:hover {
 	border-color: transparent !important;
 }
-/* narrow windows: the handle on the right that opens the column of filters */
+/* narrow windows: the button for the right column (details, filters), which is a drawer there */
 .responsive_local_menu_tab.active {
 	--line: linear-gradient(var(--gr-text-2), var(--gr-text-2));
 	box-sizing: border-box;
-	top: 10px !important;
-	width: 38px !important;
-	height: 34px !important;
+	top: 12px !important;
+	right: 18px !important;
+	width: 36px !important;
+	height: 36px !important;
 	border: 1px solid var(--gr-border);
-	border-right: 0;
-	border-radius: var(--gr-radius-pill) 0 0 var(--gr-radius-pill) !important;
+	border-radius: var(--gr-radius) !important;
 	background:
-		var(--line) 13px 11px / 14px 1.5px no-repeat,
-		var(--line) 15px 15.5px / 10px 1.5px no-repeat,
-		var(--line) 17px 20px / 6px 1.5px no-repeat,
+		var(--line) 9px 9px / 16px 1.5px no-repeat,
+		var(--line) 9px 23.5px / 16px 1.5px no-repeat,
+		var(--line) 9px 9px / 1.5px 16px no-repeat,
+		var(--line) 23.5px 9px / 1.5px 16px no-repeat,
+		var(--line) 18px 9px / 1.5px 16px no-repeat,
 		var(--gr-surface-2) !important;
-	box-shadow: none !important;
+	box-shadow: 0 2px 10px color-mix(in srgb, var(--gr-bg) 60%, transparent) !important;
 	cursor: pointer;
 }
 .responsive_local_menu_tab.active:hover {
@@ -4857,6 +4859,13 @@ span.bb_spoiler:hover {
 .profile_page.has_profile_background .profile_content.has_profile_background {
 	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0;
 	background: color-mix(in srgb, var(--gr-bg) 86%, transparent) !important;
+}
+/* (976px wide with its padding, the page can have less) */
+@media (max-width: 976px) {
+	.profile_page.has_profile_background .profile_content.has_profile_background {
+		box-sizing: border-box;
+		width: 100%;
+	}
 }
 .profile_header_bg,
 .profile_header_bg_texture,

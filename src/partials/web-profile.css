@@ -13,6 +13,13 @@
 	border-radius: var(--gr-radius-lg) var(--gr-radius-lg) 0 0;
 	background: color-mix(in srgb, var(--gr-bg) 86%, transparent) !important;
 }
+/* (976px wide with its padding, the page can have less) */
+@media (max-width: 976px) {
+	.profile_page.has_profile_background .profile_content.has_profile_background {
+		box-sizing: border-box;
+		width: 100%;
+	}
+}
 :is(.profile_header_bg, .profile_header_bg_texture, .profile_header),
 .profile_page.has_profile_background :is(.profile_header_bg, .profile_header_bg_texture) {
 	background: none !important;

@@ -105,6 +105,15 @@ body.ContextMenuPopupBody .$(contextMenu@ContextMenuMouseOverlay) {
 	opacity: 0.6;
 	cursor: default;
 }
+/* the arrow next to Play, "Play on: a mobile device": its second line may wrap (Steam gives
+   it 30 characters) */
+.contextMenuItem .$(RemotePlayAnywhereDescription) {
+	margin-top: 2px;
+	color: var(--gr-text-3) !important;
+	font-size: 12px;
+	line-height: 16px;
+	white-space: normal;
+}
 /* checked entries (view menu, sort options) */
 .contextMenuItem.menuChecked {
 	color: var(--gr-text) !important;
