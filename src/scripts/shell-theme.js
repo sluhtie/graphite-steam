@@ -12,7 +12,7 @@
 		// condition -> [label, hint, kind]; kind: 'seg' (choices), 'toggle' (yes/no) or 'text'
 		const CONDS = {
 			look: [['Font', G.font, G.fontHint, 'seg'], ['Custom font', G.customFont, G.customFontHint, 'text'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle'], ['Game icons for friends', G.gameIcons, G.gameIconsHint, 'toggle']],
-			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Title bar', G.titlebar, G.titlebarHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Library home card', G.homeCard, G.homeCardHint, 'seg'], ['Open at launch', G.launch, G.launchHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Game list header', G.listHeader, G.listHeaderHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
+			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Title bar', G.titlebar, G.titlebarHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Library home card', G.homeCard, G.homeCardHint, 'seg'], ['Open at launch', G.launch, G.launchHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Game list header', G.listHeader, G.listHeaderHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Big Picture', G.bigPicture, G.bigPictureHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
 		// reason it does not apply right now (or ''). Such rows are greyed out and
@@ -175,7 +175,12 @@
 			</div>`;
 			qs('.gr-gs-x', page).addEventListener('click', close);
 			qs('.gr-gs-reload button', page).addEventListener('click', () => {
-				try { if (restart) W.SteamClient.User.StartRestart(false); else W.SteamClient.Browser.RestartJSContext(); } catch (e) { /* ignore */ }
+				try {
+					if (restart) { W.SteamClient.User.StartRestart(false); return; }
+					// it loads the address that is there now, and after Big Picture that is no page
+					W.history.replaceState(null, '', clientUrl(W).href);
+					W.SteamClient.Browser.RestartJSContext();
+				} catch (e) { /* ignore */ }
 			});
 			document.body.append(page);
 		}

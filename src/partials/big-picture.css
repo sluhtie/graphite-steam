@@ -1,0 +1,337 @@
+/* Big Picture. Its colors come from scripts/big-picture.js, which writes the theme's into Steam's
+   own style sheets. Here is what differs in shape: one font, rounded covers, buttons and
+   menus, the accent around what is in focus, and one calm surface where Steam lays blurred
+   art under the text. What is focused and has a face of its own (buttons, tabs, rows) stays
+   white, as in Steam: that reads best from a couch. */
+
+body {
+	font-family: var(--gr-font) !important;
+	-webkit-font-smoothing: antialiased;
+}
+body *:not(pre, code, kbd, samp, svg, svg *) {
+	font-family: inherit !important;
+}
+
+/* --- What is in focus ----------------------------------------------------------------- */
+.$(FocusRing) {
+	border-radius: var(--gr-radius-12);
+	outline: 3px solid var(--gr-accent-text) !important;
+	outline-offset: 3px !important;
+}
+
+/* --- Header and footer ------------------------------------------------------------------ */
+.$(Header@Dev) .avatarHolder .avatar {
+	border-radius: var(--gr-radius-pill);
+}
+.$(Header@Dev) .avatarHolder :is(.avatarStatus, .avatarFrame) {
+	display: none !important; /* (a bar next to it, a square frame around it) */
+}
+.$(Header@Dev) input::placeholder {
+	font-style: normal;
+}
+.$(Clock@Dev) {
+	font-variant-numeric: tabular-nums;
+}
+/* the search field: Steam fills the whole header with white for it */
+.$(SearchAndTitleContainer) .$(SearchFieldBackground) {
+	background-color: var(--gr-surface-3) !important;
+	box-shadow: inset 0 -2px var(--gr-accent-text);
+}
+.$(SearchAndTitleContainer) :is(.$(SearchBox), .$(SearchIconLeft), .$(SearchIconRight)) {
+	color: var(--gr-text) !important;
+	caret-color: var(--gr-accent-text) !important;
+}
+.$(BasicFooter) {
+	border-top: 1px solid var(--gr-border);
+	background: color-mix(in srgb, var(--gr-bg) 90%, transparent) !important;
+}
+.$(ActionButtonLabel) {
+	color: var(--gr-text-2);
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+
+/* --- Tabs (home, library, a game's page, search) ---------------------------------------- */
+.$(Tab@TabRowTabs) {
+	border-radius: var(--gr-radius-pill) !important;
+}
+.$(Tab@TabRowTabs).$(Selected@TabRowTabs):not(.gpfocus) {
+	background: var(--gr-surface-3) !important;
+}
+.$(TabTitle@TabRowTabs) {
+	font-size: 14.5px !important;
+	font-weight: 600 !important;
+}
+
+/* --- Covers -------------------------------------------------------------------------------- */
+.$(LibraryItemBox),
+.$(LibraryItemBox) .$(Container@Visibility),
+.$(LibraryItemBox) .$(Container@Visibility) img {
+	border-radius: var(--gr-radius-12) !important;
+}
+.$(LibraryItemBox).gpfocus {
+	outline-width: 3px !important;
+	outline-offset: 3px !important;
+}
+.$(SeasonalSale) {
+	border-radius: var(--gr-radius-lg);
+	overflow: hidden;
+}
+.$(PersonalCalendarWidgetDay) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12);
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+.$(PersonalCalendarWidgetDay) .$(EmptyDay) {
+	background: none !important;
+	color: var(--gr-text-2);
+}
+.$(PersonalCalendarWidgetDay) img {
+	border-radius: var(--gr-radius-sm);
+}
+/* news, games that were updated, friends in a game, the tile at the end of a list */
+.$(EventPreviewContainer),
+.$(RecentlyCompletedItem),
+.$(InGameGame),
+.$(TextBoxCarouselContents) {
+	box-sizing: border-box;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12);
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+.$(EventPreviewContainer) .$(EventInfo@EventPreviewContainer),
+.$(RecentlyCompletedItem) .$(BottomSection@Bytes) {
+	background: none !important;
+}
+/* games from the store: the picture, and the price on a quiet chip */
+.$(GameCapsule) .$(LandscapeImage),
+.$(GameCapsule) .$(LandscapeImage) img,
+.$(MarketingMessage@Seen) {
+	border-radius: var(--gr-radius);
+	overflow: hidden;
+}
+.$(GameCapsule) .StoreSalePriceWidgetContainer {
+	height: 26px;
+	margin-top: 4px;
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-surface-3) !important;
+	overflow: hidden;
+}
+.$(GameCapsule) .StoreSaleDiscountBox {
+	background: var(--gr-sale-bg) !important;
+	color: var(--gr-sale) !important;
+}
+.$(GameCapsule) .$(StoreSaleNewItem) {
+	background: var(--gr-accent-soft) !important;
+	color: var(--gr-accent-text) !important;
+}
+/* the way into the discovery queue: Steam's is a gradient */
+.$(DiscoveryQueueWidgetCtn) {
+	border-radius: var(--gr-radius-12);
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+.$(DiscoveryQueueWidgetCtn) .$(AppCarouselPosition) {
+	background: var(--gr-surface-3) !important;
+}
+.$(DiscoveryQueueWidgetCtn) .WidgetHeaderCtn {
+	background: linear-gradient(90deg, var(--gr-surface-2) 45%, transparent) !important;
+}
+/* what friends did: a card each, no card around all of them */
+.$(ActivityFeedContainer) .$(AppDetailsSectionContainer) {
+	border: 0;
+	border-radius: 0 !important;
+	background: none !important;
+}
+.$(EventHeadline):not(.gpfocus) {
+	background: none !important;
+}
+/* the art of the last game behind them: quieter, and no glow under each cover */
+.$(RecentGamesBackground) {
+	opacity: 0.5;
+}
+.$(CarouselCapsuleBackgroundGlow) {
+	display: none !important;
+}
+
+/* --- A game's page --------------------------------------------------------------------------- */
+.$(ImgBlurBackdrop),
+.$(Backdrop@BackdropGlass) {
+	display: none !important;
+}
+.$(AppDetailsOverviewPanel),
+.$(AppDetailsRoot) {
+	background: var(--gr-bg) !important;
+}
+.$(PlayButtonContainer),
+.$(PlayButtonContainer) .$(ButtonChild@NoAction) {
+	border-radius: var(--gr-radius) !important;
+}
+/* Play and Install: the accent, white in focus like every other button */
+.$(PlayButtonContainer) .$(PlayButton@PlayButtonContainer) {
+	background: var(--gr-accent) !important;
+	color: var(--gr-on-accent) !important;
+}
+.$(PlayButtonContainer) .$(PlayButton@PlayButtonContainer):is(.gpfocus, :hover) {
+	background: var(--gr-text) !important;
+	color: var(--gr-bg) !important;
+}
+.$(PlayButtonContainer) .$(PlayButton@PlayButtonContainer)::after {
+	display: none !important;
+}
+.$(PlayButtonContainer) .$(PlayButton@PlayButtonContainer) :is(svg, svg *, .$(ButtonText@PlayButtonContainer)) {
+	color: inherit !important;
+}
+.$(PlayButtonContainer) .$(PlayButton@PlayButtonContainer) svg :is(path, polygon, rect) {
+	fill: currentColor !important;
+}
+.$(MenuButton@ControllerConfigButton) {
+	border-radius: var(--gr-radius) !important;
+}
+.$(AppDetailsSectionContainer) {
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+	overflow: hidden;
+}
+/* its activity: one card per entry, without the light in Steam's */
+.$(Event@AppActivityDate) {
+	margin-bottom: 12px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-12) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+.$(Event@AppActivityDate) :is(.$(Event@AppActivityDate), .$(EventBody@AppActivityDate), .$(PartnerEvent@AppActivityDate), .$(PartnerEventMediumImage_Container@AppActivityDate), .$(PartnerEventLargeImage_Container@AppActivityDate), .$(PartnerEventTextOnly_Container@AppActivityDate), .$(PartnerEventSmallImageAndTextOnly_Container@AppActivityDate), .$(MajorUpdateContentContainer@AppActivityDate)) {
+	margin-bottom: 0;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.$(Event@AppActivityDate) img {
+	border-radius: var(--gr-radius-sm);
+}
+.$(PlayBarLabel) {
+	color: var(--gr-text-3) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+/* --- Settings --------------------------------------------------------------------------------- */
+.$(PagedSettingsDialog_PageListColumn) {
+	border-inline-end: 1px solid var(--gr-border);
+	background: var(--gr-bg) !important;
+}
+.$(PagedSettingDialog_ContentColumn) {
+	background: var(--gr-bg) !important;
+}
+.$(PagedSettingsDialog_PageListItem) {
+	margin-inline: 12px;
+	border-radius: var(--gr-radius);
+}
+.$(PagedSettingsDialog_PageListItem).$(Active@PagedSettingsDialog_PageListItem):not(.gpfocus) {
+	border-inline-start: 0 !important;
+	background: var(--gr-surface-3) !important;
+	color: var(--gr-text) !important;
+}
+.$(PagedSettingsDialog_PageListItem).gpfocus {
+	border-inline-start: 0 !important;
+	background: var(--gr-text) !important;
+	color: var(--gr-bg) !important;
+}
+.$(PagedSettingsDialog_PageListItem).gpfocus svg * {
+	color: inherit;
+}
+.$(Field).$(Background@Field):not(.gpfocus) {
+	background: var(--gr-surface-2);
+}
+.$(Field).$(Background@Field) {
+	border-radius: var(--gr-radius);
+}
+
+/* --- Main menu and quick access ------------------------------------------------------------------- */
+.$(MainMenuContainer),
+.$(QuickAccessContainer) {
+	background: var(--gr-surface) !important;
+}
+.$(MainMenuItem) {
+	position: relative;
+	width: calc(100% - 20px) !important;
+	margin-inline: 10px;
+	padding-inline: 16px !important;
+	border-radius: var(--gr-radius) !important;
+}
+/* (Steam makes the row larger instead) */
+.$(MainMenuItem).$(MainMenuItem):is(.gpfocus, :focus) {
+	transform: none !important;
+}
+/* where you are */
+.$(MainMenuItem) .$(MainMenuItemActiveDot) {
+	top: calc(50% - 10px) !important;
+	left: 5px !important;
+	width: 4px !important;
+	height: 20px !important;
+	border-radius: var(--gr-radius-bar) !important;
+	background: var(--gr-accent) !important;
+}
+.$(MainMenuItem).gpfocus {
+	background: var(--gr-text) !important;
+	color: var(--gr-bg) !important;
+}
+.$(MainMenuItem).gpfocus * {
+	color: inherit !important;
+}
+.$(QuickAccessTab) {
+	border-radius: var(--gr-radius);
+}
+
+/* --- Downloads --- */
+.$(DownloadsPage) .$(SectionItem@DownloadsPage) {
+	border-radius: var(--gr-radius-12);
+}
+.$(DownloadsPage) .$(SectionItem@DownloadsPage) img {
+	border-radius: var(--gr-radius-sm);
+}
+
+/* --- Menus and windows on top ------------------------------------------------------------------------- */
+.$(BasicContextMenuContainer) {
+	padding: 6px !important;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-lg) !important;
+	background: var(--gr-surface-2) !important;
+	box-shadow: var(--gr-shadow) !important;
+	overflow: hidden;
+}
+.$(BasicContextMenuContainer) .contextMenuContents {
+	padding: 0 !important;
+	background: none !important;
+}
+.$(BasicContextMenuContainer) .contextMenuItem {
+	border-radius: var(--gr-radius) !important;
+}
+.$(BasicContextMenuContainer) .contextMenuItem:not(.gpfocus, .Focused) {
+	background: none !important;
+}
+.$(BasicContextMenuContainer) .contextMenuItem:is(.gpfocus, .Focused) {
+	background: var(--gr-text) !important;
+	color: var(--gr-bg) !important;
+}
+.$(BasicContextMenuContainer) .contextMenuItem:is(.gpfocus, .Focused) :is(div, span, svg) {
+	color: inherit !important;
+}
+.$(BasicContextMenuContainer) .$(ContextMenuSeparator) {
+	height: 1px !important;
+	margin: 6px 10px !important;
+	background: var(--gr-border) !important;
+}
+.DialogButton {
+	border-radius: var(--gr-radius) !important;
+}
+.ModalPosition .DialogContent,
+.ModalPosition_Content .DialogContent {
+	border-radius: var(--gr-radius-xl);
+}

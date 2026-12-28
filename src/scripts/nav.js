@@ -81,7 +81,7 @@
 		// Add a game / Downloads / Friends & Chat in the title bar
 		const steamUrl = url => { try { W.SteamClient.URL.ExecuteSteamURL(url); } catch (e) { /* ignore */ } };
 		const steamLang = (() => {
-			try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
+			try { return clientUrl(W).searchParams.get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
 		})();
 		const T = texts(catalogs, clientLanguage(steamLang), 'navigation');
 /* @include add-game.js */

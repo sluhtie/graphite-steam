@@ -137,6 +137,8 @@
     "headerHint": "Menu and tabs in one row.",
     "web": "Store & Community in Graphite style",
     "webHint": "Store, community and help pages in the same look.",
+    "bigPicture": "Big Picture in Graphite style",
+    "bigPictureHint": "Steam's mode for TV and controller, in Graphite's colors and shapes.",
     "url": "Hide the URL bar",
     "urlHint": "The address line above store and community pages.",
     "news": "Hide \"What's New\"",

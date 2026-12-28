@@ -311,6 +311,28 @@
 				}
 			}
 		},
+		"Big Picture": {
+			"description": "Steam's Big Picture mode, its main menu and quick access in Graphite's colors and shapes.",
+			"tab": "Layout",
+			"default": "yes",
+			"values": {
+				"no": {},
+				"yes": {
+					"TargetCss": {
+						"affects": [
+							".*(Big.Picture|Gambar Besar Steam|Geniş Ekran Modu|Nagy Kép mód|Голям екран|大屏幕模式|televisiotila|الصورة الكبيرة).*"
+						],
+						"src": "build/bigpicture.css"
+					},
+					"TargetJs": {
+						"affects": [
+							".*(Big.Picture|Gambar Besar Steam|Geniş Ekran Modu|Nagy Kép mód|Голям екран|大屏幕模式|televisiotila|الصورة الكبيرة).*"
+						],
+						"src": "build/scripts/big-picture.js"
+					}
+				}
+			}
+		},
 		"Hide URL bar": {
 			"description": "Hide the address bar above store and community pages (the tabs or side navigation and the page navigation already cover it). Works in every layout.",
 			"tab": "Layout",

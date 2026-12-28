@@ -137,6 +137,8 @@
     "headerHint": "Menu et onglets sur une seule ligne.",
     "web": "Style Graphite pour le magasin et la communauté",
     "webHint": "Applique la même apparence aux pages du magasin, de la communauté et du support.",
+    "bigPicture": "Big Picture dans le style Graphite",
+    "bigPictureHint": "Le mode de Steam pour la télé et la manette, aux couleurs et aux formes de Graphite.",
     "url": "Masquer la barre d'adresse",
     "urlHint": "L'adresse affichée au-dessus des pages du magasin et de la communauté.",
     "news": "Masquer « Nouveautés »",

@@ -22,10 +22,10 @@
 	// Here the page only opens over library pages (from a store page it switches
 	// to the library first), where no browser view is drawn on top.
 	const overlay = () => {};
-	const steamLang = (() => {
-		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
-	})();
 /* @include locale.js */
+	const steamLang = (() => {
+		try { return clientUrl(W).searchParams.get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
+	})();
 	const catalogs = /* @locales settings */ {};
 	const language = clientLanguage(steamLang);
 

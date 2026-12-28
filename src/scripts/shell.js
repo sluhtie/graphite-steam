@@ -6,9 +6,9 @@
 (() => {
 	const h = location.hostname;
 	if (h !== 'store.steampowered.com' && h !== 'steamcommunity.com' && h !== 'help.steampowered.com') return;
-	// The browser in the game overlay has no side column of ours: there the page
-	// keeps its own navigation, and nav.js adds the community's.
-	if (/GameOverlay/i.test(navigator.userAgent)) return;
+	// The browser in the game overlay and Big Picture have no side column and no frame of
+	// ours: there the page keeps its own navigation, and nav.js adds the community's.
+	if (/GameOverlay|Steam Gamepad/i.test(navigator.userAgent)) return;
 	window.__graphiteShellPage = true;
 	// In the main window the page sits in Graphite's rounded frame (16px radius,
 	// 1px border), but Steam's browser view is square. So the page paints the
@@ -661,10 +661,10 @@
 	cleanup.push(() => { window.removeEventListener('resize', onParkResize); overlays.clear(); unpark(); });
 
 	/* --- Language --------------------------------------------------------------- */
-	const steamLang = (() => {
-		try { return new URLSearchParams(W.location.search).get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
-	})();
 /* @include locale.js */
+	const steamLang = (() => {
+		try { return clientUrl(W).searchParams.get('LANGUAGE') || 'english'; } catch (e) { return 'english'; }
+	})();
 	const catalogs = /* @locales navigation settings home library */ {};
 	const language = clientLanguage(steamLang);
 	const T = texts(catalogs, language, 'navigation');
@@ -948,7 +948,7 @@
 	};
 	window.addEventListener('contextmenu', noteGame, true);
 	cleanup.push(() => window.removeEventListener('contextmenu', noteGame, true));
-	const country = (() => { try { return new URL(W.location.href).searchParams.get('COUNTRY') || ''; } catch (e) { return ''; } })();
+	const country = (() => { try { return clientUrl(W).searchParams.get('COUNTRY') || ''; } catch (e) { return ''; } })();
 	let storeItems = [];
 	let storeFor = '';
 	let storeAsked = '';

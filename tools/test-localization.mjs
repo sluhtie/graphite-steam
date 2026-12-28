@@ -75,7 +75,13 @@ test('shipped scripts follow Steam\'s language', () => {
   assert.ok(start >= 0 && end > start);
   // languages without a file (and those Steam may add) are English
   for (const [steamLang, language] of [['english', 'english'], ['german', 'german'], ['spanish', 'spanish'], ['latam', 'spanish'], ['french', 'french'], ['russian', 'russian'], ['koreana', 'english']]) {
-    const ctx = vm.createContext({ steamLang });
+    // as it is after Big Picture: the address is one of its routes, and only the one Steam was
+    // loaded with still says the language
+    const W = {
+      location: { href: 'https://steamloopback.host/routes/library', search: '' },
+      performance: { getEntriesByType: () => [{ name: `https://steamloopback.host/index.html?LANGUAGE=${steamLang}&COUNTRY=DE` }] },
+    };
+    const ctx = vm.createContext({ W, URL });
     vm.runInContext(code.slice(start, end), ctx);
     assert.equal(vm.runInContext("texts(catalogs, language, 'settings').accent", ctx), catalogs[language].settings.accent, steamLang);
   }

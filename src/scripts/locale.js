@@ -11,6 +11,12 @@
 		return result;
 	};
 	const texts = (catalogs, language, section) => translate(catalogs.english[section], catalogs[language] && catalogs[language][section]);
+	// The address Steam's UI was loaded with, which says the language and the country. (Not
+	// w.location: Big Picture puts its own routes there, and they stay when it is closed.)
+	const clientUrl = w => {
+		const [loaded] = w.performance.getEntriesByType('navigation');
+		return new URL(loaded ? loaded.name : w.location.href);
+	};
 	// file for the client's language, and for a store / community page's
 	const clientLanguage = steamLang => (steamLang === 'latam' ? 'spanish' : steamLang);
 	const pageLanguage = () => ({ de: 'german', es: 'spanish', fr: 'french', ru: 'russian' }[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || 'english');
