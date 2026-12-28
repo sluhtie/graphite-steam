@@ -193,10 +193,12 @@
 		else if (t.dataset.act === 'dock') setDock('open');
 		else if (t.dataset.act === 'go' && t.dataset.path !== route()) go(t.dataset.path);
 	});
-	// right-click on a game: Steam's own game menu, as in its library
+	// right-click on a game or a friend: Steam's own menu for it, as in its library and friends list
 	home.addEventListener('contextmenu', e => {
 		const t = e.target.closest('[data-id][data-act]');
-		if (t && home.contains(t) && /^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+		if (!t || !home.contains(t)) return;
+		if (/^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+		else if (t.dataset.act === 'chat') friendMenu(e, Number(t.dataset.id));
 	});
 	home.addEventListener('error', onArtError, true);
 	cleanup.push(() => home.remove());

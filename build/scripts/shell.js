@@ -1721,7 +1721,29 @@
 			return true;
 		} catch (err) { return false; }
 	};
-	// Plugins that add to this menu look for the game in what React keeps on the element
+	// The same for a friend: the menu of Steam's friends list (profile, invite, join, trade,
+	// nickname, favorites ...). It asks which friends window it belongs to: Steam's own, not
+	// one in a game's overlay. As a window of its own (popup) it shows over store and
+	// community pages too.
+	let friendMenuApi;
+	const friendMenu = (e, id) => {
+		const friend = id && friendById(id);
+		if (!friend) return;
+		try {
+			if (friendMenuApi === undefined) {
+				friendMenuApi = null;
+				const A = millennium();
+				const find = test => A.findModuleExport(v => { try { return !!v && test(v); } catch (err) { return false; } });
+				const Menu = find(v => typeof v === 'function' && v.prototype && v.prototype.render && /browserContext/.test(v) && /#Friend_Menu_SendMessage/.test(v));
+				const own = find(v => typeof v === 'object' && v.m_unPID === 0 && v.m_nBrowserID === -1) || { m_unPID: 0, m_nBrowserID: -1 };
+				if (Menu) friendMenuApi = { Menu, own, show: A.showContextMenu };
+			}
+			if (!friendMenuApi) return;
+			const { Menu, own, show } = friendMenuApi;
+			show(W.SP_REACT.createElement(Menu, { browserContext: own, context: {}, friend, ownerWindow: window }), e, { bForcePopup: true });
+		} catch (err) { /* an older Millennium */ }
+	};
+	// Plugins that add to the game menu look for the game in what React keeps on the element
 	// under the mouse (Game Renamer). Our elements aren't React's: they get a note of the
 	// same form, before the plugin's own listener on the document runs.
 	const noteGame = e => {
@@ -2345,6 +2367,11 @@
 			if (dockMode === 'mini') setDock('open');
 			openChat(Number(t.dataset.id));
 		}
+	});
+	// right-click on a friend, or on the name above an open chat: Steam's menu for them
+	dock.addEventListener('contextmenu', e => {
+		const row = e.target.closest('button[data-id]');
+		friendMenu(e, row ? Number(row.dataset.id) : e.target.closest('.gr-chat-who') ? chatId : 0);
 	});
 
 	/* --- Chat inside the dock ---------------------------------------------------------------
@@ -3033,10 +3060,12 @@
 		else if (t.dataset.act === 'dock') setDock('open');
 		else if (t.dataset.act === 'go' && t.dataset.path !== route()) go(t.dataset.path);
 	});
-	// right-click on a game: Steam's own game menu, as in its library
+	// right-click on a game or a friend: Steam's own menu for it, as in its library and friends list
 	home.addEventListener('contextmenu', e => {
 		const t = e.target.closest('[data-id][data-act]');
-		if (t && home.contains(t) && /^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+		if (!t || !home.contains(t)) return;
+		if (/^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
+		else if (t.dataset.act === 'chat') friendMenu(e, Number(t.dataset.id));
 	});
 	home.addEventListener('error', onArtError, true);
 	cleanup.push(() => home.remove());
