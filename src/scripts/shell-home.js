@@ -6,11 +6,11 @@
 	 * - Spotlight: the last played game full-bleed, recent games along the bottom;
 	 * - Bento: tiles of different sizes (game, friends, downloads, playtime,
 	 *   collections, recent and last added games);
-	 * - Library: Steam's library home with the "continue playing" card.
+	 * - Library: Steam's library home, with a card on top (option "Library home card").
 	 * All data is Steam's own (app list, friends, downloads, collections); art from
 	 * the local asset cache, then the CDN. Changing the option on the Graphite page
 	 * applies at once ("graphite-condition" event from shell-theme.js).
-	 * (Included into shell.js after "continue playing": uses its helpers.)
+	 * (Included into shell.js, uses its helpers.)
 	 */
 	const HOME_STYLES = ['Cockpit', 'Spotlight', 'Bento', 'Library'];
 	let homeStyle = null; // until Millennium says which one is set
@@ -183,25 +183,32 @@
 
 	const home = el('div', 'gr-home');
 	home.hidden = true;
-	home.addEventListener('click', e => {
+	// Above Steam's shelves: with the start page "Library" Steam's own home shows, and the
+	// option "Library home card" says what stands on top of it
+	const cont = el('section', 'gr-homecard');
+	const onHomeClick = e => {
 		const t = e.target.closest('[data-act]');
-		if (!t || !home.contains(t)) return;
+		if (!t || !e.currentTarget.contains(t)) return;
 		const id = Number(t.dataset.id);
 		if (t.dataset.act === 'play') playApp(id);
 		else if (t.dataset.act === 'app') go('/library/app/' + id);
 		else if (t.dataset.act === 'chat') { if (dockMode === 'mini') setDock('open'); openChat(id); }
 		else if (t.dataset.act === 'dock') setDock('open');
 		else if (t.dataset.act === 'go' && t.dataset.path !== route()) go(t.dataset.path);
-	});
+	};
 	// right-click on a game or a friend: Steam's own menu for it, as in its library and friends list
-	home.addEventListener('contextmenu', e => {
+	const onHomeMenu = e => {
 		const t = e.target.closest('[data-id][data-act]');
-		if (!t || !home.contains(t)) return;
+		if (!t || !e.currentTarget.contains(t)) return;
 		if (/^(app|play)$/.test(t.dataset.act)) gameMenu(e, Number(t.dataset.id));
 		else if (t.dataset.act === 'chat') friendMenu(e, Number(t.dataset.id));
-	});
-	home.addEventListener('error', onArtError, true);
-	cleanup.push(() => home.remove());
+	};
+	for (const box of [home, cont]) {
+		box.addEventListener('click', onHomeClick);
+		box.addEventListener('contextmenu', onHomeMenu);
+		box.addEventListener('error', onArtError, true);
+		cleanup.push(() => box.remove());
+	}
 
 	let homeKey = '';
 	const homeData = () => {
@@ -216,13 +223,13 @@
 		return [homeStyle, new Date().getHours(), myName(), r, added, f, d ? d.id : 0, c].join('|');
 	};
 	// download progress changes every second: updated in place, not re-rendered
-	const homeProgress = () => {
+	const homeProgress = box => {
 		const d = dlNow();
 		if (!d) return;
 		const p = progress();
-		const bar = qs('.gr-hm-bar i', home);
+		const bar = qs('.gr-hm-bar i', box);
 		if (bar) bar.style.width = (p === null || Number.isNaN(p) ? 0 : Math.max(0, Math.min(100, p))) + '%';
-		const m = qs('.gr-hm-dl-meta', home);
+		const m = qs('.gr-hm-dl-meta', box);
 		if (m) m.textContent = (homeStyle === 'Spotlight' ? d.name + ' · ' : '') + [p === null || Number.isNaN(p) ? '' : percent(p), rate(d.rate)].filter(Boolean).join(' · ');
 	};
 	function renderHome(sec) {
@@ -237,24 +244,59 @@
 			home.className = 'gr-home gr-home-' + homeStyle.toLowerCase();
 			home.innerHTML = BUILD[homeStyle]();
 		}
-		homeProgress();
+		homeProgress(home);
 	}
-	const setHomeStyle = v => {
-		homeStyle = HOME_STYLES.includes(v) ? v : 'Cockpit';
+	// what the card shows: its class, what it depends on, its content
+	const HOME_CARDS = {
+		'Continue playing': () => {
+			const a = lastGame();
+			return a && ['gr-continue', [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed], () => `<img alt="" ${artAttrs(a, 'hero')}>${heroBody(a)}`];
+		},
+		Overview: () => ['gr-homecards', [friendsNow().map(v => [v.id, v.st, v.status, v.icon, v.avatar]), (dlNow() || {}).id, dlDone(), playStats().two, playStats().ever.map(a => a.minutes_playtime_forever)],
+			() => friendsCard(4) + dlCard() + statsCard()],
+		'Last added': () => {
+			const added = lastAddedGames(8, []);
+			return added.length ? ['gr-hm-row', added.map(a => a.appid), () => `<h2>${esc(HS.lastAdded)}</h2><div class="gr-hm-caps">${added.map(a => capsule(a, a.rt_purchased_time)).join('')}</div>`] : null;
+		},
+		None: () => null,
+	};
+	let homeCard = 'Continue playing';
+	let homeCardKey = '';
+	function mountHomeCard(sec) {
+		const shelves = sec === 'home' && homeStyle === 'Library' && qs('.$(LibraryHome)');
+		const card = shelves && HOME_CARDS[homeCard]();
+		if (!card) { cont.remove(); return; }
+		const [cls, from, html] = card;
+		const key = cls + JSON.stringify(from);
+		if (key !== homeCardKey) {
+			homeCardKey = key;
+			cont.className = 'gr-homecard ' + cls;
+			cont.innerHTML = html();
+		}
+		const parent = shelves.parentElement;
+		if (cont.parentElement !== parent || parent.firstElementChild !== cont) parent.prepend(cont);
+		homeProgress(cont);
+	}
+	const setHome = (style, card) => {
+		if (style !== undefined) homeStyle = HOME_STYLES.includes(style) ? style : 'Cockpit';
+		if (card !== undefined) homeCard = HOME_CARDS[card] ? card : 'Continue playing';
 		homeKey = '';
 		try { update(); } catch (e) { /* the regular update picks it up */ }
 	};
-	const onCondition = e => { if (e.detail && e.detail.name === 'Start page') setHomeStyle(e.detail.value); };
+	const onCondition = e => {
+		const { name, value } = e.detail || {};
+		if (name === 'Start page') setHome(value);
+		else if (name === 'Library home card') setHome(undefined, value);
+	};
 	window.addEventListener('graphite-condition', onCondition);
 	cleanup.push(() => window.removeEventListener('graphite-condition', onCondition));
 	(async () => {
-		let v = null;
+		let set = null;
 		try {
 			const r = await W.Millennium.callServerMethod('core', 'Core_GetBackendConfig', []);
 			const cfg = typeof r === 'string' ? JSON.parse(r) : r;
 			const themes = (cfg && cfg.themes) || {};
-			const set = themes.conditions && themes.conditions[themes.activeTheme];
-			v = set && set['Start page'];
+			set = themes.conditions && themes.conditions[themes.activeTheme];
 		} catch (e) { /* default */ }
-		setHomeStyle(v || 'Cockpit');
+		setHome((set && set['Start page']) || 'Cockpit', (set && set['Library home card']) || 'Continue playing');
 	})();

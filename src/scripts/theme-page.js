@@ -54,6 +54,8 @@
 
 /* @include shell-theme.js */
 
+/* @include custom-font.js */
+
 	// The page covers the content: below the title bar and tabs, above
 	// Steam's bottom bar (Classic; Clean moves that bar out of sight).
 	const TOP = '.$(TopBar@FocusNavigationRoot)';

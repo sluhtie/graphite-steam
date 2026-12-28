@@ -46,7 +46,7 @@
 	],
 	"Conditions": {
 		"Font": {
-			"description": "Interface font. Inter is loaded from Google Fonts, System uses Segoe UI on Windows.",
+			"description": "Interface font. Inter comes with the theme, System uses Segoe UI on Windows, Steam is Motiva Sans. Custom: a font installed on your computer, its name is set on the Graphite page.",
 			"tab": "Appearance",
 			"default": "Inter",
 			"values": {
@@ -72,6 +72,14 @@
 							".*"
 						],
 						"src": "build/options/font-steam.css"
+					}
+				},
+				"Custom": {
+					"TargetCss": {
+						"affects": [
+							".*"
+						],
+						"src": "build/options/font-custom.css"
 					}
 				}
 			}
@@ -133,6 +141,30 @@
 				"Grid": {},
 				"Rows": {},
 				"Steam": {}
+			}
+		},
+		"Game list header": {
+			"description": "What stands above Steam's own game list (Library view: Steam, and with Clean or Classic). Full: title, kind of games, filters and search. Search: only the search. None: just your games.",
+			"tab": "Layout",
+			"default": "Full",
+			"values": {
+				"Full": {},
+				"Search": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "build/options/list-header-search.css"
+					}
+				},
+				"None": {
+					"TargetCss": {
+						"affects": [
+							"^Steam$"
+						],
+						"src": "build/options/list-header-none.css"
+					}
+				}
 			}
 		},
 		"Header": {
@@ -226,6 +258,17 @@
 				"Spotlight": {},
 				"Bento": {},
 				"Library": {}
+			}
+		},
+		"Library home card": {
+			"description": "Graphite 2.0 with the start page Library: what stands above Steam's shelves. Overview: friends who are online, downloads and your playtime. Last added: your newest games.",
+			"tab": "Layout",
+			"default": "Continue playing",
+			"values": {
+				"Continue playing": {},
+				"Overview": {},
+				"Last added": {},
+				"None": {}
 			}
 		},
 		"Open at launch": {

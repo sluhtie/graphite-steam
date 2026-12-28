@@ -171,6 +171,9 @@
 	padding: 12px 0;
 	border-top: 1px solid var(--gr-border);
 }
+.gr-gs-row[hidden] {
+	display: none;
+}
 .gr-gs-card h2 + .gr-gs-row {
 	margin-top: 10px;
 }
@@ -293,7 +296,25 @@
 	font-variant-numeric: tabular-nums;
 	outline: none;
 }
-.gr-gs-color input[type="text"]:focus {
+.gr-gs-text {
+	flex: none;
+	box-sizing: border-box;
+	width: 220px;
+	height: 34px;
+	padding: 0 12px;
+	border: 1px solid var(--gr-border);
+	border-radius: var(--gr-radius-sm);
+	background: var(--gr-bg);
+	color: var(--gr-text);
+	font: inherit;
+	font-size: 13px;
+	outline: none;
+}
+.gr-gs-text::placeholder {
+	color: var(--gr-text-3);
+}
+.gr-gs-color input[type="text"]:focus,
+.gr-gs-text:focus {
 	border-color: var(--gr-accent);
 }
 .gr-gs-default,

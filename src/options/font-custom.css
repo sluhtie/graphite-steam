@@ -1,0 +1,6 @@
+/* Option "Font: Custom": a font of this computer. Its name is typed on the Graphite page and
+   set as a variable by the scripts (scripts/custom-font.js); until then, and where no script of
+   ours runs, it is Segoe UI. */
+:root:root {
+	--gr-font: var(--gr-font-custom, "Segoe UI Variable Text"), "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}

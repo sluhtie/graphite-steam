@@ -754,6 +754,8 @@
 
 /* @include shell-theme.js */
 
+/* @include custom-font.js */
+
 	/* --- Rail ------------------------------------------------------------------------- */
 	const rail = el('nav', 'gr-rail');
 	rail.setAttribute('aria-label', 'Graphite');
@@ -941,7 +943,7 @@
 	// under the mouse (Game Renamer). Our elements aren't React's: they get a note of the
 	// same form, before the plugin's own listener on the document runs.
 	const noteGame = e => {
-		const t = e.target.closest && e.target.closest('.gr-home [data-id][data-act], .gr-lib [data-id][data-act]');
+		const t = e.target.closest && e.target.closest('.gr-home [data-id][data-act], .gr-homecard [data-id][data-act], .gr-lib [data-id][data-act]');
 		if (t && /^(select|app|play|store)$/.test(t.dataset.act)) t.__reactFiber$graphite = { memoizedProps: { appid: Number(t.dataset.id) } };
 	};
 	window.addEventListener('contextmenu', noteGame, true);
@@ -1096,14 +1098,15 @@
 	// Options that are only a stylesheet (option: [value, file]), so the Graphite
 	// page switches them at once. Also checked when this window starts: coming back
 	// from Big Picture, Millennium still has the values from when Steam was started.
-	const SHEETS = { 'Title bar': ['Compact', 'titlebar-compact.css'], 'Game icons for friends': ['yes', 'friend-game-icons.css'] };
+	const SHEETS = { 'Title bar': { Compact: 'titlebar-compact.css' }, 'Game icons for friends': { yes: 'friend-game-icons.css' }, 'Game list header': { Search: 'list-header-search.css', None: 'list-header-none.css' } };
 	const setSheet = (name, value) => {
 		const shell = qs('link[href$="/build/options/shell.css"]');
 		if (!shell || !SHEETS[name]) return;
-		const [on, file] = SHEETS[name];
-		const href = shell.href.replace(/shell\.css$/, file);
-		const link = qs(`link[href="${href}"]`);
-		if (value !== on) { if (link) link.remove(); } else if (!link) shell.after(Object.assign(el('link'), { rel: 'stylesheet', href }));
+		for (const [on, file] of Object.entries(SHEETS[name])) {
+			const href = shell.href.replace(/shell\.css$/, file);
+			const link = qs(`link[href="${href}"]`);
+			if (value !== on) { if (link) link.remove(); } else if (!link) shell.after(Object.assign(el('link'), { rel: 'stylesheet', href }));
+		}
 	};
 	const onSheet = e => { if (e.detail) setSheet(e.detail.name, e.detail.value); };
 	window.addEventListener('graphite-condition', onSheet);
@@ -1930,12 +1933,6 @@
 	document.addEventListener('click', onFriendsBtn, true);
 	cleanup.push(() => document.removeEventListener('click', onFriendsBtn, true));
 
-	/* --- Home: continue playing ------------------------------------------------------------
-	 * The most recently played game as a large card on top of the library home.
-	 * Art comes from Steam's local asset cache (steamloopback.host), the CDN as
-	 * a fallback. "Play" opens the game page and presses Steam's own play
-	 * button there, so updates, launch options and prompts behave as usual.
-	 */
 	const rtf = (() => { try { return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }); } catch (e) { return null; } })();
 	const ago = ts => {
 		if (!rtf || !ts) return '';
@@ -1948,29 +1945,11 @@
 		return rtf.format(-Math.round(d / 365), 'year');
 	};
 	const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor"/></svg>';
-	const cont = el('section', 'gr-continue');
-	cont.addEventListener('error', e => onArtError(e), true);
-	let contKey = '';
 	const lastGame = () => {
 		try { return games().filter(a => a.rt_last_time_played).sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)[0] || null; } catch (e) { return null; }
 	};
-	const renderContinue = () => {
-		const a = lastGame();
-		if (!a) { cont.remove(); return false; }
-		const key = [a.appid, a.rt_last_time_played, a.minutes_playtime_forever, !!a.installed].join(':');
-		if (key === contKey) return true;
-		contKey = key;
-		const since = ago(a.rt_last_time_played);
-		cont.dataset.appid = a.appid;
-		// art and its fallbacks: artAttrs / onArtError (shell-home.js)
-		cont.innerHTML = `<img alt="" ${artAttrs(a, 'hero')}>`
-			+ `<div class="gr-continue-body"><span class="gr-continue-label">${esc(T.continuePlaying)}</span>`
-			+ `<img class="gr-continue-logo" alt="" data-name="${esc(a.display_name)}" ${artAttrs(a, 'logo')}>`
-			+ `<span class="gr-continue-meta">${since ? esc(T.lastPlayed + ' ' + since) : ''}${a.minutes_playtime_forever ? (since ? ' · ' : '') + esc(hours(a.minutes_playtime_forever) + ' ' + T.total) : ''}</span>`
-			+ `<div class="gr-continue-actions">${a.installed ? `<button type="button" class="gr-continue-play">${PLAY_SVG}${esc(T.play)}</button>` : ''}`
-			+ `<button type="button" class="gr-continue-open">${esc(T.gamePage)}</button></div></div>`;
-		return true;
-	};
+	// "Play" on a card of ours: opens the game page and presses Steam's own play button
+	// there, so updates, launch options and prompts behave as usual
 	const playApp = id => {
 		go('/library/app/' + id);
 		const t0 = Date.now();
@@ -1988,20 +1967,6 @@
 		};
 		tick();
 	};
-	cont.addEventListener('click', e => {
-		const id = Number(cont.dataset.appid);
-		if (!id) return;
-		if (e.target.closest('.gr-continue-open')) go('/library/app/' + id);
-		else if (e.target.closest('.gr-continue-play')) playApp(id);
-	});
-	const mountContinue = sec => {
-		const home = sec === 'home' && qs('.$(LibraryHome)');
-		if (!home) { cont.remove(); return; }
-		const parent = home.parentElement;
-		if (!renderContinue()) return;
-		if (cont.parentElement !== parent || parent.firstElementChild !== cont) parent.prepend(cont);
-	};
-
 /* @include add-game.js */
 
 /* @include shell-home.js */
@@ -2104,7 +2069,7 @@
 		renderDock();
 		renderHome(sec);
 		renderLib(r);
-		mountContinue(homeStyle === 'Library' ? sec : '');
+		mountHomeCard(sec);
 		// downloads ring
 		const p = progress();
 		const dlb = btns.downloads;

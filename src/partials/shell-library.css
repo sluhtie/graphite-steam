@@ -188,6 +188,20 @@
 }
 
 /* --- Home: "continue playing" (src/scripts/shell.js) ----------------------------- */
+/* above Steam's shelves (option "Library home card"): the last game, or pieces of the start
+   pages (shell-home.css) */
+.gr-homecard {
+	margin: 20px 24px 8px;
+	color: var(--gr-text);
+	font-family: var(--gr-font);
+	font-size: 13px;
+	text-align: left;
+}
+.gr-homecards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
 .gr-continue {
 	position: relative;
 	height: 280px;

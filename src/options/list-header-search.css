@@ -1,0 +1,9 @@
+/* Option "Game list header: Search": only the search stands above Steam's own game list, without
+   the title row and the row with the kind of games. */
+:root:root .$(GameListHomeAndSearch),
+:root:root .$(Bar@ViewFiltersBar) {
+	display: none !important;
+}
+:root:root .$(Container@ContainerHide) {
+	margin-top: 4px !important;
+}

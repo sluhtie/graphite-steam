@@ -9,10 +9,10 @@
 	 */
 	const themePage = (() => {
 		const G = texts(catalogs, language, 'settings');
-		// condition -> [label, hint, kind]; kind: 'seg' (choices) or 'toggle' (yes/no)
+		// condition -> [label, hint, kind]; kind: 'seg' (choices), 'toggle' (yes/no) or 'text'
 		const CONDS = {
-			look: [['Font', G.font, G.fontHint, 'seg'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle'], ['Game icons for friends', G.gameIcons, G.gameIconsHint, 'toggle']],
-			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Title bar', G.titlebar, G.titlebarHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Open at launch', G.launch, G.launchHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
+			look: [['Font', G.font, G.fontHint, 'seg'], ['Custom font', G.customFont, G.customFontHint, 'text'], ['Corners', G.corners, G.cornersHint, 'seg'], ['Hide scrollbars', G.scrollbars, G.scrollbarsHint, 'toggle'], ['Game icons for friends', G.gameIcons, G.gameIconsHint, 'toggle']],
+			layout: [['Navigation', G.nav, G.navHint, 'seg'], ['Title bar', G.titlebar, G.titlebarHint, 'seg'], ['Start page', G.home, G.homeHint, 'seg'], ['Library home card', G.homeCard, G.homeCardHint, 'seg'], ['Open at launch', G.launch, G.launchHint, 'seg'], ['Library view', G.library, G.libraryHint, 'seg'], ['Game list header', G.listHeader, G.listHeaderHint, 'seg'], ['Header', G.header, G.headerHint, 'seg'], ['Store & community pages', G.web, G.webHint, 'toggle'], ['Hide URL bar', G.url, G.urlHint, 'toggle'], ["Hide What's New", G.news, G.newsHint, 'toggle'], ['Hide Add shelf', G.shelf, G.shelfHint, 'toggle'], ['Startup screen', G.splash, G.splashHint, 'toggle']],
 		};
 		// Options that only apply with certain other choices: condition -> the
 		// reason it does not apply right now (or ''). Such rows are greyed out and
@@ -22,7 +22,9 @@
 			'Game icons for friends': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Title bar': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Start page': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
+			'Library home card': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : v['Start page'] !== 'Library' ? G.needsLibrary : ''),
 			'Library view': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
+			'Game list header': v => (v.Navigation === 'Graphite 2.0' && v['Library view'] !== 'Steam' ? G.needsSteamList : ''),
 			'Open at launch': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			'Startup screen': v => (v.Navigation !== 'Graphite 2.0' ? G.needs20 : ''),
 			Header: v => (v.Navigation === 'Graphite 2.0' ? G.headerIn20 : ''),
@@ -31,6 +33,14 @@
 		};
 		// order of the choices as shown (2.0 first)
 		const ORDER = { Navigation: ['Graphite 2.0', 'Clean', 'Classic'], 'Start page': ['Cockpit', 'Spotlight', 'Bento', 'Library'], 'Library view': ['Split', 'Grid', 'Rows', 'Steam'], 'Open at launch': ['Steam', 'Home', 'Library', 'Store', 'Last game'] };
+		// what applies at once: in every layout, and what shell.js (Graphite 2.0) does itself
+		const LIVE = ['Custom font'], LIVE20 = ['Start page', 'Library home card', 'Library view', 'Game list header', 'Title bar', 'Game icons for friends'];
+		// a font that isn't there leaves every other one as it is
+		const hasFont = name => {
+			const c = document.createElement('canvas').getContext('2d');
+			const width = font => { c.font = '72px ' + font; return c.measureText('mmmwwwiiillOQ@&019').width; };
+			return ['serif', 'sans-serif', 'monospace'].some(f => width(JSON.stringify(name) + ', ' + f) !== width(f));
+		};
 		const PRESETS = ['#8fa8ff', '#6cc6ff', '#5eead4', '#8fd16a', '#ffc46b', '#ff9a6c', '#ff7a90', '#f08fd8', '#b79cff', '#ececf0'];
 
 		const api = (m, args = []) => W.Millennium.callServerMethod('core', m, args).then(r => (typeof r === 'string' ? JSON.parse(r) : r));
@@ -80,7 +90,7 @@
 				if (r && r.success === false) throw new Error('failed');
 				// shell.js applies what it can right away
 				window.dispatchEvent(new CustomEvent('graphite-condition', { detail: { name, value } }));
-				if (['Start page', 'Library view', 'Title bar', 'Game icons for friends'].includes(name)) return;
+				if (LIVE.includes(name) || (LIVE20.includes(name) && values.Navigation === 'Graphite 2.0')) return;
 				// A new layout also changes the scripts of the store and community
 				// pages, which only a Steam restart reloads; the rest needs a UI reload.
 				if (name === 'Navigation') restart = true;
@@ -123,9 +133,15 @@
 				for (const b of g.querySelectorAll('button[data-value]')) b.classList.toggle('gr-on', b.dataset.value === v);
 				const sw = g.querySelector('.gr-gs-switch');
 				if (sw) sw.setAttribute('aria-checked', String(v === 'yes'));
-				const why = REQUIRES[g.dataset.cond] ? REQUIRES[g.dataset.cond](values) : '';
+				let why = REQUIRES[g.dataset.cond] ? REQUIRES[g.dataset.cond](values) : '';
 				g.classList.toggle('gr-gs-off', !!why);
 				for (const b of g.querySelectorAll('button')) b.disabled = !!why;
+				if (g.dataset.cond === 'Custom font') {
+					g.hidden = values.Font !== 'Custom';
+					const field = g.querySelector('input');
+					if (document.activeElement !== field) field.value = v || '';
+					why = v && !hasFont(v) ? G.customFontMissing : '';
+				}
 				const note = g.querySelector('.gr-gs-why');
 				note.hidden = !why;
 				note.lastChild.textContent = why;
@@ -134,9 +150,11 @@
 
 		function row(name, label, hint, kind) {
 			const def = skin.Conditions[name];
-			if (!def) return '';
+			if (!def && kind !== 'text') return '';
 			let control;
-			if (kind === 'toggle') {
+			if (kind === 'text') {
+				control = `<input type="text" class="gr-gs-text" spellcheck="false" maxlength="60" placeholder="Verdana" aria-label="${esc(label)}">`;
+			} else if (kind === 'toggle') {
 				control = `<button type="button" class="gr-gs-switch" role="switch" aria-label="${esc(label)}"><i></i></button>`;
 			} else {
 				const opts = ORDER[name] || Object.keys(def.values);
@@ -198,8 +216,14 @@
 				if (def) { const c = colors.find(x => x.color === def.closest('.gr-gs-color').dataset.var); return c && setColor(c, c.defaultColor); }
 				if (e.target.closest('.gr-gs-resetall')) for (const c of colors) if (c.hex.toLowerCase() !== String(c.defaultColor).toLowerCase()) setColor(c, c.defaultColor);
 			});
+			let typing = 0;
 			body.addEventListener('input', e => {
 				const t = e.target;
+				if (t.classList.contains('gr-gs-text')) {
+					clearTimeout(typing);
+					typing = setTimeout(() => setCondition(t.closest('[data-cond]').dataset.cond, t.value.replace(/["\\]/g, '').trim()), 500);
+					return;
+				}
 				if (t.type !== 'color' && t.type !== 'text') return;
 				const custom = t.closest('.gr-gs-custom');
 				const row = t.closest('.gr-gs-color');
@@ -219,6 +243,7 @@
 				const saved = (cfg.themes && cfg.themes.conditions && cfg.themes.conditions[theme]) || {};
 				values = {};
 				for (const [k, d] of Object.entries(skin.Conditions || {})) values[k] = saved[k] ?? d.default;
+				values['Custom font'] = saved['Custom font'] || '';
 				colors = (await api('Core_GetThemeColorOptions', [theme])).map(c => ({ ...c, hex: String(c.hex || c.defaultColor).toLowerCase() }));
 				fill();
 			} catch (e) {

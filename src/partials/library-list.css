@@ -77,6 +77,10 @@
 .$(CheckboxWithImage).$(Active@ViewFiltersBar) {
 	opacity: 1;
 }
+/* "recent" or "ready to play" is on: in the accent instead of Steam's blue */
+.$(CheckboxWithImage).$(Active@ViewFiltersBar) {
+	--library-filter-checkbox-icon-color: var(--gr-accent-text) !important;
+}
 
 /* Search. While filters are chosen or set, their names stand where the text goes, without a field in Steam. */
 .$(Container@ContainerHide) {
@@ -87,6 +91,22 @@
 	background: var(--gr-surface-2) !important;
 	border-color: transparent !important;
 	height: 32px !important;
+}
+/* (Steam draws the magnifier as a background of the field, which the color above replaces) */
+.$(SearchInput@AdvancedSearchPane) {
+	position: relative;
+}
+.$(SearchInput@AdvancedSearchPane)::before {
+	content: "";
+	position: absolute;
+	z-index: 3; /* (the field has 2) */
+	top: calc(50% - 7px);
+	left: 10px;
+	width: 14px;
+	height: 14px;
+	background: var(--gr-text-3);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M16.5 16.5 21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
 }
 .$(SearchInput@AdvancedSearchPane) .DialogInput:focus {
 	border-color: color-mix(in srgb, var(--gr-accent) 50%, transparent) !important;

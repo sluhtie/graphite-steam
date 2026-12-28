@@ -22,7 +22,7 @@
 .gr-home[hidden] {
 	display: none;
 }
-:where(.gr-home) button {
+:where(.gr-home, .gr-homecard) button {
 	font: inherit;
 	color: inherit;
 	text-align: left;

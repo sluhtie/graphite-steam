@@ -1,0 +1,6 @@
+/* Option "Game list header: None": Steam's own game list starts with the games. */
+:root:root .$(GameListHomeAndSearch),
+:root:root .$(Bar@ViewFiltersBar),
+:root:root .$(Container@ContainerHide) {
+	display: none !important;
+}

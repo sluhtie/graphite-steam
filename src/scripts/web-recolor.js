@@ -53,6 +53,19 @@
 		setNames('gr-p-', ['gr-store', 'gr-p-' + (seg[0] || 'home'), ...(seg[1] ? ['gr-p-' + seg.join('-')] : [])]);
 	};
 	pageName();
+	// Option "Font: Custom": the name of the font (scripts/custom-font.js). Every site remembers it,
+	// so its next page has it from the start.
+	(async () => {
+		const set = name => { if (name) root.style.setProperty('--gr-font-custom', JSON.stringify(name)); else root.style.removeProperty('--gr-font-custom'); };
+		try { set(localStorage.getItem('graphite-font')); } catch (e) { /* no storage */ }
+		try {
+			const r = await window.Millennium.callServerMethod('core', 'Core_GetBackendConfig', []);
+			const { themes } = typeof r === 'string' ? JSON.parse(r) : r;
+			const now = themes.conditions[themes.activeTheme], name = now.Font === 'Custom' ? now['Custom font'] : '';
+			set(name);
+			if (name) localStorage.setItem('graphite-font', name); else localStorage.removeItem('graphite-font');
+		} catch (e) { /* Segoe UI */ }
+	})();
 	// What a page holds, also on <html>. (Not body:has(#...) in the CSS: one such rule
 	// makes Chromium look through the whole page again whenever anything moves on it.)
 	const HOLDS = { 'gr-has-legal': '#legal_box, #ssa_box', 'gr-has-history': '.rewards_token_summary', 'gr-has-ct': '#CommunityTemplate' };

@@ -42,8 +42,9 @@
 	background: color-mix(in srgb, var(--gr-surface-3) 92%, transparent) !important;
 	background-image: none !important;
 	color: var(--gr-text-2) !important;
-	font-size: 11.5px !important;
-	letter-spacing: 0.06em;
+	font-size: 12.5px !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
 	box-shadow: var(--gr-shadow);
 	backdrop-filter: blur(12px);
 	pointer-events: auto;
