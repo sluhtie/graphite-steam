@@ -46,7 +46,7 @@ body:
     attributes:
       label: Graphite version
       description: Next to its name in Steam → Millennium → Themes
-      placeholder: "2.4.3"
+      placeholder: "2.5.0"
     validations:
       required: true
   - type: input
