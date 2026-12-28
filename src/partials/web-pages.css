@@ -157,7 +157,7 @@
 		border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent) !important;
 	}
 	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 3) > .Panel.gr-on > .Panel:first-child {
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 	}
 	/* narrow windows: a row is a week, with its name and its days under each other */
 	& > .Panel > .Panel:has(> .Panel:nth-child(5)) > .Panel:nth-child(n + 2) > .Panel:first-child:nth-last-child(2) {
@@ -587,7 +587,7 @@
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
@@ -1430,7 +1430,7 @@
 	padding: 3px 9px !important;
 	border-radius: var(--gr-radius-8);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	font-weight: 600 !important;
 	text-transform: none !important;

@@ -96,7 +96,7 @@
 }
 .app_tag_modal .app_tag_control.user_defined .app_tag,
 .app_tag_modal .app_tag_control.checked .app_tag {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .app_tag_modal p {
 	color: var(--gr-text) !important;
@@ -251,7 +251,7 @@
 .user_reviews_filter_menu.beta .title span {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .notification:is(.flagged_by_developer, .failed_content_check) {
 	border-color: var(--gr-border) !important;
@@ -341,5 +341,5 @@ dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) button > span:not([cla
 /* ("Done" at the end of the dialog) */
 dialog[open]:not(.newmodal, :has(> .ModalOverlayContent)) div:last-child > button:last-child > span:not([class]) {
 	background-color: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }

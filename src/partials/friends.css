@@ -204,7 +204,7 @@ body,
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 11px !important;
 	font-weight: 700;
 	line-height: 18px !important;
@@ -222,7 +222,7 @@ body,
 }
 .ChatUnreadMessageIndicator .chatUnreadCircle {
 	background-color: var(--gr-accent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	box-shadow: 0 0 8px color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
 }
 /* you were mentioned: an "@" instead of the dot */

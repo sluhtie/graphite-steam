@@ -193,7 +193,7 @@
 .navigation_bar > a.selected,
 .browse_tabs > a.selected {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* report, settings; the curator search */
 .navigation_bar > .nav_right_side {
@@ -391,7 +391,7 @@ body .page_content .no_curators_ctn h2 {
 	color: var(--gr-text) !important;
 }
 .color_recommended {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .color_not_recommended {
 	color: #e08a6a !important;

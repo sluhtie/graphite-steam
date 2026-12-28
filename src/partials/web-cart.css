@@ -167,7 +167,7 @@
 .gr-cart .gr-cart-pay {
 	background: var(--gr-accent) !important;
 	border: 0 !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .gr-cart .gr-cart-pay:hover {
 	background: var(--gr-accent-strong) !important;
@@ -351,7 +351,7 @@
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .gr-cart .gr-cart-creator .gr-cart-follow * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 }
 .gr-cart .gr-cart-creator .gr-cart-follow:hover {
@@ -483,7 +483,7 @@
 }
 .gr-addcart .gr-addcart-go > span {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .gr-addcart .gr-addcart-go:hover > span {
 	background: var(--gr-accent-strong) !important;

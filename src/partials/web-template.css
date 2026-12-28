@@ -180,7 +180,7 @@ h2 > .gr-ct-quiet {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .gr-ct-tab.gr-on a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- A player's pages: whose, tabs, order --------------------------------------------- */
@@ -239,7 +239,7 @@ a.gr-ct-tab:hover {
 	color: var(--gr-text) !important;
 }
 a.gr-ct-tab.gr-on {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #CommunityTemplate input.gr-ct-lone {
 	box-sizing: border-box;
@@ -275,7 +275,7 @@ a.gr-ct-tab.gr-on {
 }
 .gr-ct-order button.gr-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-pl-btn {
 	border: 1px solid var(--gr-border) !important;
@@ -406,7 +406,7 @@ a.gr-ct-tab.gr-on {
 	letter-spacing: -0.01em;
 }
 .gr-ws-banner a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 	text-decoration: none !important;
 }
@@ -458,7 +458,7 @@ a.gr-ct-tab.gr-on {
 .gr-ws-navitem.gr-on:hover {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ws-gear {
 	display: flex !important;
@@ -584,10 +584,10 @@ a.gr-ct-tab.gr-on {
 	fill: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 #CommunityTemplate .recharts-area-curve {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 #CommunityTemplate .gr-mk-one .recharts-line-curve {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 #CommunityTemplate .recharts-bar-rectangle path {
 	fill: color-mix(in srgb, var(--gr-text-3) 55%, transparent) !important;
@@ -597,7 +597,7 @@ a.gr-ct-tab.gr-on {
 }
 /* icons in Valve's blue */
 #CommunityTemplate svg [fill="#1A9FFF"] {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 #CommunityTemplate svg stop:is([stop-color="#1A9FFF"], [stop-color="#1465CF"]) {
 	stop-color: var(--gr-accent) !important;

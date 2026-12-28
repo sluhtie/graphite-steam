@@ -159,11 +159,11 @@
 		if (hooked) {
 			// bright Steam-blue buttons still become accent buttons, green ones too
 			const hb = parse(cs.backgroundColor);
-			if (hb && hb.a > 0.05 && isBrightBlue(hb)) set.push(['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+			if (hb && hb.a > 0.05 && isBrightBlue(hb)) set.push(['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']);
 			const himg = cs.backgroundImage;
 			if (himg && himg.includes('gradient') && !himg.includes('url(')) {
 				const stops = [...himg.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(Boolean);
-				if (stops.some(c => (c.a > 0.5 && isBrightBlue(c)) || (isButtonGreen(c) && el.textContent.trim()))) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+				if (stops.some(c => (c.a > 0.5 && isBrightBlue(c)) || (isButtonGreen(c) && el.textContent.trim()))) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']);
 				else if (stops.some(isBrightBlue)) set.push(['background-image', 'none']); // a faint glow
 			}
 			// a fade into Steam's blue (long reviews, the text of a video) ends in the card's color
@@ -191,7 +191,7 @@
 		const img = cs.backgroundImage;
 		if (img && img !== 'none' && !img.includes('url(') && img.includes('gradient')) {
 			const stops = [...img.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(Boolean);
-			if (greenButton(stops) && el.textContent.trim()) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)'], ['text-shadow', 'none']);
+			if (greenButton(stops) && el.textContent.trim()) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)'], ['text-shadow', 'none']);
 			else if (stops.length && (stops.every(isPaleSurface) || (stops.every(isLight) && darkText(el, cs)))) {
 				set.push(['background-image', 'none'], ['background-color', 'var(--gr-surface-2)']);
 				el.dataset.grLit = '';
@@ -226,7 +226,7 @@
 		const c = parse(getComputedStyle(el).backgroundColor);
 		if (r.width > 220 && (r.height > 100 || (r.width > 420 && c && c.a < 0.5))) return [['background-color', 'var(--gr-surface-2)']];
 		if (c && c.a > 0.05 && c.a < 0.5) return [['background-color', alpha('--gr-accent', c.a)]];
-		return [['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']];
+		return [['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']];
 	}
 
 	// the review chart's zoom connector: a large SVG polygon in Valve blue-grey,
@@ -253,7 +253,7 @@
 		if (!t || t.a < 0.3) return;
 		// (paragraphs in Valve's light blue, like guide descriptions, read as
 		// body text, not as links)
-		if (t.b > 170 && t.b - t.r > 60 && lum(t) > 0.35) { set.push(['color', el.textContent.trim().length > 80 ? 'var(--gr-text-2)' : 'var(--gr-accent)']); return; }
+		if (t.b > 170 && t.b - t.r > 60 && lum(t) > 0.35) { set.push(['color', el.textContent.trim().length > 80 ? 'var(--gr-text-2)' : 'var(--gr-accent-text)']); return; }
 		if (isGreyBlueText(t)) {
 			const l = lum(t);
 			set.push(['color', `var(${l > 0.86 ? '--gr-text' : l > 0.6 ? '--gr-text-2' : '--gr-text-3'})`]);
@@ -1939,7 +1939,7 @@
 		.gr-ps-cats input { box-sizing: border-box; width: 240px; height: 32px; margin-left: auto; padding: 0 13px; border: 1px solid var(--gr-border); border-radius: var(--gr-radius-pill, 999px); outline: none; background: var(--gr-surface-2); color: var(--gr-text); font: inherit; font-size: 12.5px; }
 		.gr-ps-cats input:focus { border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent); }
 		.gr-ps-cats button:hover { background: var(--gr-surface-3, #1c1c22); color: var(--gr-text); }
-		.gr-ps-cats button.gr-on { border-color: transparent; background: var(--gr-accent-soft); color: var(--gr-accent); font-weight: 500; }
+		.gr-ps-cats button.gr-on { border-color: transparent; background: var(--gr-accent-soft); color: var(--gr-accent-text); font-weight: 500; }
 
 		/* featured sections: a title and the items, like the rows; no artwork behind them */
 		[data-gr-ps="feature"] > * { align-self: flex-start !important; }
@@ -1988,7 +1988,7 @@
 		[data-gr-ps="mprev"] iframe { display: block; width: 200% !important; border: 0 !important; }
 		[data-gr-ps="mlink"] { display: flex; justify-content: flex-end; height: auto !important; margin: 8px 0 14px !important; }
 		[data-gr-ps="mlink"] a { color: var(--gr-text-3) !important; font-size: 12.5px !important; text-decoration: none !important; }
-		[data-gr-ps="mlink"] a:hover { color: var(--gr-accent) !important; }
+		[data-gr-ps="mlink"] a:hover { color: var(--gr-accent-text) !important; }
 		[data-gr-ps="mlist"] { border: 1px solid var(--gr-border) !important; border-radius: var(--gr-radius-12) !important; overflow: hidden; }
 		[data-gr-ps="mhead"], [data-gr-ps="mitem"] { margin: 0 !important; padding: 10px 12px !important; background: transparent !important; border-top: 1px solid var(--gr-border) !important; }
 		[data-gr-ps="mhead"] { border-top: 0 !important; background: rgba(255,255,255,.025) !important; }
@@ -2004,9 +2004,9 @@
 		[data-gr-ps="mcancel"] { height: 40px !important; margin: 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: var(--gr-radius) !important; background: var(--gr-surface-3, #222227) !important; background-image: none !important; color: var(--gr-text) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
 		[data-gr-ps="mcancel"]:hover { background: color-mix(in srgb, var(--gr-text) 10%, var(--gr-surface-3, #222227)) !important; }
 		[data-gr-ps="mbuy"] { margin: 0 !important; border-radius: var(--gr-radius) !important; overflow: hidden; box-shadow: none !important; }
-		[data-gr-ps="mbuy"] > div { display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 18px !important; background: var(--gr-accent) !important; background-image: none !important; color: var(--gr-bg) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 700 !important; transition: filter var(--gr-fast) var(--gr-ease); }
+		[data-gr-ps="mbuy"] > div { display: flex; align-items: center; height: 40px; box-sizing: border-box; padding: 0 18px !important; background: var(--gr-accent) !important; background-image: none !important; color: var(--gr-on-accent) !important; font-family: var(--gr-font) !important; font-size: 14px !important; font-weight: 700 !important; transition: filter var(--gr-fast) var(--gr-ease); }
 		[data-gr-ps="mbuy"]:hover > div { filter: brightness(1.08); }
-		[data-gr-ps="mbuy"] div { color: var(--gr-bg) !important; font-size: 14px !important; letter-spacing: 0 !important; }
+		[data-gr-ps="mbuy"] div { color: var(--gr-on-accent) !important; font-size: 14px !important; letter-spacing: 0 !important; }
 	`;
 
 	const leafText = (root, re) => [...root.querySelectorAll('*')].find((e) => e.children.length === 0 && re.test(e.textContent.trim()));

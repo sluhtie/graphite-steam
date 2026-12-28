@@ -282,7 +282,7 @@
 	transition: color var(--gr-fast) var(--gr-ease);
 }
 .gr-wishlist .gr-wl-name a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* labels ("Release date:", "Tags:", "My categories:") and values */
@@ -329,7 +329,7 @@
 	padding: 0 9px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
@@ -429,7 +429,7 @@
 	padding: 0 16px !important;
 	background: transparent !important;
 	background-image: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;

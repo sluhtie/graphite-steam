@@ -310,7 +310,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 }
 .gr-hub-tab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the open tab's own list ("By genre": Action, Adventure, ...) */
 .gr-hub-tabbar > .SaleSectionTabContainer ~ div,
@@ -347,7 +347,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 }
 .gr-hub-subtab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Capsules: image + a quiet bottom bar, one rounded card -------------------- */
@@ -460,7 +460,7 @@ a:has(> .CapsuleBottomBar):hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .gr-hub-kind.gr-hub-on > * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* shadows behind small text, made for Steam's blue */
 .SaleOuterContainer :is(.StoreSalePriceWidgetContainer, .WidgetTag, .SaleSectionSubtitle, .SaleSectionLabelCtn),
@@ -797,7 +797,7 @@ a:has(> .CapsuleBottomBar):hover {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
 	box-shadow: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
@@ -816,7 +816,7 @@ a:has(> .CapsuleBottomBar):hover {
 	padding: 0 8px !important;
 	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12px !important;
 	font-weight: 500 !important;
@@ -1092,7 +1092,7 @@ a:has(> .CapsuleBottomBar):hover {
 }
 .gr-hub-switch > div > .gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .dlc_for_you .ImpressionTrackedElement:not(:has(.CapsuleBottomBar)) {
 	background: none !important;
@@ -1153,7 +1153,7 @@ a:has(> .CapsuleBottomBar):hover {
 }
 .gr-hub-btab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-hub-browser .DialogInput {
 	box-sizing: border-box !important;
@@ -1417,8 +1417,8 @@ a:has(> .CapsuleBottomBar):hover {
 	stroke-linejoin: round;
 }
 .gr-hub-star.gr-on svg * {
-	fill: var(--gr-accent) !important;
-	stroke: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 /* tags and the discount in the hover card keep their pill (the rule above clears the
    inner backgrounds) */

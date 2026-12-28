@@ -115,7 +115,7 @@
 }
 .$(StandardTemplateContainer@StandardTemplate) .$(Count@StandardTemplateContainer) {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 .$(StandardTemplateContainer@StandardTemplate) .$(FriendInGameAppColor@StandardTemplateContainer) {

@@ -93,7 +93,7 @@ h1.market_header,
 	background-image: none !important;
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	text-shadow: none !important;
 	font-weight: 600 !important;
 	box-shadow: none !important;
@@ -192,7 +192,7 @@ h1.market_header,
 }
 .market_search_sidebar_section_tip_small,
 .market_search_sidebar_section_tip {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 }
 .market_search_advanced_button,

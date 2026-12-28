@@ -102,7 +102,7 @@
    the X appears on hover */
 .chatTabSetContainer .ChatTab:has(.UnreadGlow) .playerName,
 .chatTabSetContainer .ChatTab:has(.UnreadGlow) .ChatTabContent_ChatRoomName {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .ChatTab .UnreadGlow {
 	inset: 0 !important;
@@ -141,7 +141,7 @@
 	fill: var(--gr-text-2) !important;
 }
 .chatTabSelector.UnreadMessages svg {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 .chatTabSelector.UnreadMessages .ChatUnreadMessageIndicator {
 	display: none !important;
@@ -208,7 +208,7 @@
 }
 /* "new messages since ..." in the accent, a longer pause as a dashed line */
 .chatWindow .msg.timeDivision.new_messages {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .chatWindow .msg.timeDivision.new_messages .preHorizDivider,
 .chatWindow .msg.timeDivision.new_messages .horizDivider {
@@ -255,7 +255,7 @@
 	font-size: 15.5px !important;
 }
 .chatWindow .msgText a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the message under the pointer and its little toolbar (react, copy ...) */
 .chatWindow .MsgWithAddons:hover {
@@ -328,7 +328,7 @@
 	box-shadow: 0 0 0 3px var(--gr-surface) !important;
 }
 .chatWindow .TradeOfferInvite .leftInviteContainer .SVGIcon_Trade :is(path, polygon) {
-	fill: var(--gr-bg) !important;
+	fill: var(--gr-on-accent) !important;
 }
 .chatWindow .ChatMessageSteamStore_GameDetails,
 .chatWindow .ChatMessageSteamStore_Header {
@@ -338,7 +338,7 @@
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
 }
@@ -367,7 +367,7 @@
 }
 .chatWindow .mention.me {
 	background: color-mix(in srgb, var(--gr-accent) 24%, transparent) !important;
-	color: var(--gr-accent-strong) !important;
+	color: color-mix(in srgb, var(--gr-accent-text) 85%, white) !important;
 }
 .chatWindow .mention .MentionAtSymbol {
 	color: inherit !important;
@@ -455,7 +455,7 @@
 	min-height: 30px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: inherit !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -546,7 +546,7 @@
 	border: none !important;
 	border-radius: var(--gr-radius) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
 .chatWindow .chatEntryControls > .chatSubmitButton:hover {

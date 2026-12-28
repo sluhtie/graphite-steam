@@ -151,7 +151,7 @@ body .PopupFullWindow {
 }
 .$(FolderOption).Active .$(FolderFlag),
 .$(FolderOption).Active .$(FolderFlagStar) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(FolderOption) svg {
 	fill: currentColor !important;
@@ -210,7 +210,7 @@ body .PopupFullWindow {
 	color: var(--gr-text-2) !important;
 }
 .PagedSettingsDialog_PageListItem.Active .PageListItem_Icon {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;

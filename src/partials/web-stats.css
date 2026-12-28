@@ -201,7 +201,7 @@ a.playerName {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .tabOn a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #subtabs {
 	background: none !important;
@@ -279,6 +279,6 @@ a.playerName {
 	margin-top: 14px !important;
 }
 .profile_fatalerror_links a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 }

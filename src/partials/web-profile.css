@@ -289,7 +289,7 @@
 	font-variant-numeric: tabular-nums;
 }
 .profile_count_link a:hover .count_link_label {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .profile_group .whiteLink {
 	color: var(--gr-text) !important;
@@ -767,7 +767,7 @@
 .gr-ed-nav > a.active,
 .gr-ed-nav > a.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ed-nav > div:empty {
 	height: 1px !important;
@@ -817,7 +817,7 @@
 	line-height: 1.55 !important;
 }
 .gr-ed-form :is(.DialogBodyText, .ProfilePrivacyDesc) a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ed-sec {
 	height: auto !important;

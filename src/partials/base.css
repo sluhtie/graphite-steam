@@ -59,12 +59,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -79,7 +79,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .$(ShareSaveButton).DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .$(ShareSaveButton).DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -151,7 +151,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,

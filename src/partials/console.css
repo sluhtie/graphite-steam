@@ -28,7 +28,7 @@
 	color: #f5c46b !important;
 }
 .$(SpewLine).$(Input@SpewLine) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(ConsoleInput@SpewLine) {
 	background: transparent !important;

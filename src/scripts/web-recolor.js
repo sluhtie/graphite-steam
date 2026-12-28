@@ -158,11 +158,11 @@
 		if (hooked) {
 			// bright Steam-blue buttons still become accent buttons, green ones too
 			const hb = parse(cs.backgroundColor);
-			if (hb && hb.a > 0.05 && isBrightBlue(hb)) set.push(['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+			if (hb && hb.a > 0.05 && isBrightBlue(hb)) set.push(['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']);
 			const himg = cs.backgroundImage;
 			if (himg && himg.includes('gradient') && !himg.includes('url(')) {
 				const stops = [...himg.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(Boolean);
-				if (stops.some(c => (c.a > 0.5 && isBrightBlue(c)) || (isButtonGreen(c) && el.textContent.trim()))) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']);
+				if (stops.some(c => (c.a > 0.5 && isBrightBlue(c)) || (isButtonGreen(c) && el.textContent.trim()))) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']);
 				else if (stops.some(isBrightBlue)) set.push(['background-image', 'none']); // a faint glow
 			}
 			// a fade into Steam's blue (long reviews, the text of a video) ends in the card's color
@@ -190,7 +190,7 @@
 		const img = cs.backgroundImage;
 		if (img && img !== 'none' && !img.includes('url(') && img.includes('gradient')) {
 			const stops = [...img.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(Boolean);
-			if (greenButton(stops) && el.textContent.trim()) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)'], ['text-shadow', 'none']);
+			if (greenButton(stops) && el.textContent.trim()) set.push(['background-image', 'none'], ['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)'], ['text-shadow', 'none']);
 			else if (stops.length && (stops.every(isPaleSurface) || (stops.every(isLight) && darkText(el, cs)))) {
 				set.push(['background-image', 'none'], ['background-color', 'var(--gr-surface-2)']);
 				el.dataset.grLit = '';
@@ -225,7 +225,7 @@
 		const c = parse(getComputedStyle(el).backgroundColor);
 		if (r.width > 220 && (r.height > 100 || (r.width > 420 && c && c.a < 0.5))) return [['background-color', 'var(--gr-surface-2)']];
 		if (c && c.a > 0.05 && c.a < 0.5) return [['background-color', alpha('--gr-accent', c.a)]];
-		return [['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-bg)']];
+		return [['background-color', 'var(--gr-accent)'], ['color', 'var(--gr-on-accent)']];
 	}
 
 	// the review chart's zoom connector: a large SVG polygon in Valve blue-grey,
@@ -252,7 +252,7 @@
 		if (!t || t.a < 0.3) return;
 		// (paragraphs in Valve's light blue, like guide descriptions, read as
 		// body text, not as links)
-		if (t.b > 170 && t.b - t.r > 60 && lum(t) > 0.35) { set.push(['color', el.textContent.trim().length > 80 ? 'var(--gr-text-2)' : 'var(--gr-accent)']); return; }
+		if (t.b > 170 && t.b - t.r > 60 && lum(t) > 0.35) { set.push(['color', el.textContent.trim().length > 80 ? 'var(--gr-text-2)' : 'var(--gr-accent-text)']); return; }
 		if (isGreyBlueText(t)) {
 			const l = lum(t);
 			set.push(['color', `var(${l > 0.86 ? '--gr-text' : l > 0.6 ? '--gr-text-2' : '--gr-text-3'})`]);

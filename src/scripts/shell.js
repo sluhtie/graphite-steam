@@ -246,7 +246,7 @@
 		.gr-shero button { font-family: inherit; cursor: pointer; }
 		.gr-shero button:focus { outline: none; }
 		.gr-shero button:focus-visible { outline: 2px solid var(--gr-accent); outline-offset: 2px; }
-		.gr-shero-cart { height: 40px; padding: 0 18px; border: 0; border-radius: var(--gr-radius, 10px); background: var(--gr-accent); color: var(--gr-bg); font-size: 14px; font-weight: 600; white-space: nowrap; transition: filter .15s ease; }
+		.gr-shero-cart { height: 40px; padding: 0 18px; border: 0; border-radius: var(--gr-radius, 10px); background: var(--gr-accent); color: var(--gr-on-accent, var(--gr-bg)); font-size: 14px; font-weight: 600; white-space: nowrap; transition: filter .15s ease; }
 		.gr-shero-cart:hover { filter: brightness(1.08); }
 		.gr-shero-cart.gr-quiet { background: rgba(28,28,34,.9); color: var(--gr-text); border: 1px solid rgba(255,255,255,.12); }
 		.gr-shero-icon, .gr-shero-nav button { display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.14); color: #ececf0; transition: background .15s ease; }

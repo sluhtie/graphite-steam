@@ -697,7 +697,7 @@
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .home_tab_button.active .tab_content {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .home_tabs_row {
 	display: flex !important;

@@ -46,6 +46,12 @@
 
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
+	/* A dark accent is hard to read as text, and so is dark text on it. The first is the
+	   accent for texts and icons: lighter if it has to be. The second stands on the accent:
+	   dark, or white on a dark one. With a light accent, like all of the presets, nothing
+	   changes. */
+	--gr-accent-text: oklch(from var(--gr-accent) max(l, 0.66) c h);
+	--gr-on-accent: oklch(from var(--gr-accent) clamp(0.15, (0.6 - l) * 1000, 0.98) 0 0);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
 	/* discounts: a calm green, on its own tint */
 	--gr-sale: #a9d672;
@@ -160,12 +166,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -180,7 +186,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -252,7 +258,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,
@@ -411,9 +417,9 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	--color-accent-7: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-bg)) !important;
 	--color-accent-8: var(--gr-accent) !important;
 	--color-accent-9: color-mix(in srgb, var(--gr-accent) 90%, white) !important;
-	--color-accent-10: color-mix(in srgb, var(--gr-accent) 80%, white) !important;
-	--color-accent-11: color-mix(in srgb, var(--gr-accent) 70%, white) !important;
-	--color-accent-12: color-mix(in srgb, var(--gr-accent) 35%, white) !important;
+	--color-accent-10: color-mix(in srgb, var(--gr-accent-text) 80%, white) !important;
+	--color-accent-11: color-mix(in srgb, var(--gr-accent-text) 70%, white) !important;
+	--color-accent-12: color-mix(in srgb, var(--gr-accent-text) 35%, white) !important;
 	--color-accent-contrast: var(--gr-bg) !important;
 }
 
@@ -589,7 +595,7 @@ progress {
 .btnv6_grey_black.btn_active,
 .btn_black.btn_active {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .btnv6_blue_hoverfade.btn_active > span,
 .btn_darkblue_white_innerfade.btn_active > span,
@@ -601,7 +607,7 @@ progress {
 .btnv6_grey_black.btn_active > span,
 .btn_black.btn_active > span {
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* links turn Steam blue under the mouse unless a rule of their own says
    otherwise; here they turn into plain text color */
@@ -639,7 +645,7 @@ html body a:hover:where(:not(.noOpinionatedGlobalStyles a)) {
 .btnv6_blue_blue_innerfade > span,
 .btn_blue_white_innerfade > span {
 	background: transparent !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
 	border-radius: var(--gr-radius-sm) !important;
@@ -972,7 +978,7 @@ a.pagelink:hover {
 	border-color: transparent !important;
 	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .pre_release_review {
 	border: 0 !important;
@@ -1295,7 +1301,7 @@ blockquote.bb_blockquote {
 }
 .ds_options:hover > div {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* small capsules: Valve shows the icon alone, some show the text on hover */
 .ds_collapse_flag.ds_flagged:not(:hover) .ds_flag {
@@ -1671,7 +1677,7 @@ body .page_header_ctn .page_content h2.pageheader.pageheader {
 	text-shadow: none !important;
 }
 .discovery_queue_overlay:hover .discovery_queue_overlay_message {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .discovery_queue_customize_ctn,
 .explore_rightcol_box {
@@ -1897,7 +1903,7 @@ form[role="search"] button::before {
 	border: 0 !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
@@ -2280,7 +2286,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	border: 0 !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 10.5px !important;
 	font-weight: 700 !important;
@@ -2463,7 +2469,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
 }
 /* the "exclude" control next to tags: a minus icon that shows on hover;
@@ -2694,12 +2700,12 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 }
 .rewards_token_summary .total_current {
 	border-bottom: 0 !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 700 !important;
 }
 .rewards_token_summary--3cols .total_current:nth-child(3n + 2) {
 	font-size: 20px !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* the history list ("show details") */
@@ -2851,7 +2857,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	text-decoration: none !important;
 }
 .gr-p-points-howitworks #Title .Panel > .Panel > a > div {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* questions and answers */
 .gr-p-points-howitworks #Title > div:last-child > .Panel > .Panel {
@@ -3307,7 +3313,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 }
 }
@@ -3351,7 +3357,7 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 .DialogToggleField_Option.Active {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogToggleField_Option.Off.Active {
 	background: color-mix(in srgb, var(--gr-text) 18%, var(--gr-surface-3)) !important;
@@ -3405,12 +3411,12 @@ body.v6.narrowstore .page_content:not(.page_content *) {
 .gr-p-account-authorizeddevices .Panel.Focusable div[style*="accent"]:not(gr-0):where(.gr-p-account-authorizeddevices .Panel.Focusable div):not(:has(*)) {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-transform: none !important;
 }
 }
 .gr-p-account-authorizeddevices .account_settings_container svg:first-child:not(.Panel > svg, button svg) {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* --- Notification settings (all class names hashed; tagged by web-recolor.js) ------------------- */
@@ -3610,7 +3616,7 @@ a:hover .gr-nt-card {
 	color: var(--gr-text-2) !important;
 }
 .gr-nt-side > :last-child a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* "Early access review" label on review cards */
@@ -3772,7 +3778,7 @@ a.apphub_sectionTab,
 .apphub_sectionTab.active:hover,
 .sectionTab.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	box-shadow: none !important;
 }
 
@@ -4090,7 +4096,7 @@ a.apphub_more_friends_who_play:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .community_home_sort_buttons a.btn_darkblue_white_innerfade > span {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .btn_uppercase > span {
 	text-transform: none !important;
@@ -4497,7 +4503,7 @@ div.statsselect_options,
 	font-size: 12.5px !important;
 }
 .UserReviewCardContent_Footer .developer_response {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* votes, awards, comments: one quiet row */
@@ -4777,7 +4783,7 @@ div.statsselect_options,
 .searchedTermsContainer button > span {
 	padding: 0 12px !important;
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -5153,7 +5159,7 @@ span.bb_spoiler:hover {
 	font-variant-numeric: tabular-nums;
 }
 .profile_count_link a:hover .count_link_label {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .profile_group .whiteLink {
 	color: var(--gr-text) !important;
@@ -5670,7 +5676,7 @@ span.bb_spoiler:hover {
 .gr-ed-nav > a.active,
 .gr-ed-nav > a.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ed-nav > div:empty {
 	height: 1px !important;
@@ -5726,7 +5732,7 @@ span.bb_spoiler:hover {
 }
 .gr-ed-form .DialogBodyText a,
 .gr-ed-form .ProfilePrivacyDesc a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ed-sec {
 	height: auto !important;
@@ -6524,7 +6530,7 @@ a.right_controls_large_block {
 :is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) ~ .title,
 .right_controls_large_block_active_bg ~ :where(a):not(.gr-0),
 .right_controls_secondary_active_bg ~ :where(a):not(.gr-0) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Trade protection" */
 .trade_protection_modal_container .callout:not(gr-0),
@@ -6603,7 +6609,7 @@ a.right_controls_large_block {
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 }
 .inventory_history_message:not(.gr-0),
@@ -6845,7 +6851,7 @@ a.playerName {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .tabOn a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #subtabs {
 	background: none !important;
@@ -6929,7 +6935,7 @@ a.playerName {
 	margin-top: 14px !important;
 }
 .profile_fatalerror_links a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 }
 
@@ -7143,7 +7149,7 @@ div#headerSearch.friend_activity_header_search {
 }
 .blotter_daily_rollup_line a:hover,
 .blotter_author_block a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .blotter_daily_rollup_line img {
 	border-radius: var(--gr-radius-sm);
@@ -7529,7 +7535,7 @@ input#profileFriendSearchInputBox {
 .forum_paging_pagelink.active,
 .workshop_apps_paging_pagelink.active {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	cursor: default;
 }
 .pagebtn.disabled,
@@ -7779,7 +7785,7 @@ input#profileFriendSearchInputBox {
 	padding: 1px 7px;
 	border-radius: calc(var(--gr-radius-xs) + 1px);
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
 	letter-spacing: 0 !important;
@@ -7941,7 +7947,7 @@ input#profileFriendSearchInputBox {
 	line-height: 1.55 !important;
 }
 .commentthread_comment_text a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .forum_comment_action,
 .actionlink {
@@ -8019,7 +8025,7 @@ input#profileFriendSearchInputBox {
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	line-height: 30px !important;
@@ -8114,7 +8120,7 @@ input#profileFriendSearchInputBox {
 	padding: 0 3px;
 	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Topic hover preview (and other community tooltips) ------------------------------------- */
@@ -8359,7 +8365,7 @@ input#profileFriendSearchInputBox {
 	color: var(--gr-text) !important;
 }
 .rightcol .rightbox_list_option.selected .forum_list_name a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 500 !important;
 }
 .rightcol .rightbox_list_option_content > .forum_list_postcount {
@@ -8638,7 +8644,7 @@ a.group_tab:hover {
 a.group_tab.active,
 a.group_tab.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* the same in narrow windows, where Valve has another one */
@@ -8826,7 +8832,7 @@ a.group_tab.active:hover {
 	border: 0 !important;
 }
 a.readmore_link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	letter-spacing: 0 !important;
@@ -9008,7 +9014,7 @@ a.readmore_link {
 }
 .calendarBox .days a.isCurrent {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Search for people and groups --------------------------------------------------------- */
@@ -9342,7 +9348,7 @@ h1.market_header,
 	background-image: none !important;
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	text-shadow: none !important;
 	font-weight: 600 !important;
 	box-shadow: none !important;
@@ -9441,7 +9447,7 @@ h1.market_header,
 }
 .market_search_sidebar_section_tip_small,
 .market_search_sidebar_section_tip {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 }
 .market_search_advanced_button,
@@ -9747,7 +9753,7 @@ h2 > .gr-ct-quiet {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .gr-ct-tab.gr-on a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- A player's pages: whose, tabs, order --------------------------------------------- */
@@ -9807,7 +9813,7 @@ a.gr-ct-tab:hover {
 	color: var(--gr-text) !important;
 }
 a.gr-ct-tab.gr-on {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #CommunityTemplate input.gr-ct-lone {
 	box-sizing: border-box;
@@ -9843,7 +9849,7 @@ a.gr-ct-tab.gr-on {
 }
 .gr-ct-order button.gr-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-pl-btn {
 	border: 1px solid var(--gr-border) !important;
@@ -9978,7 +9984,7 @@ a.gr-ct-tab.gr-on {
 	letter-spacing: -0.01em;
 }
 .gr-ws-banner a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 	text-decoration: none !important;
 }
@@ -10030,7 +10036,7 @@ a.gr-ct-tab.gr-on {
 .gr-ws-navitem.gr-on:hover {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ws-gear {
 	display: flex !important;
@@ -10160,10 +10166,10 @@ a.gr-ct-tab.gr-on {
 	fill: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 #CommunityTemplate .recharts-area-curve {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 #CommunityTemplate .gr-mk-one .recharts-line-curve {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 #CommunityTemplate .recharts-bar-rectangle path {
 	fill: color-mix(in srgb, var(--gr-text-3) 55%, transparent) !important;
@@ -10173,7 +10179,7 @@ a.gr-ct-tab.gr-on {
 }
 /* icons in Valve's blue */
 #CommunityTemplate svg [fill="#1A9FFF"] {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 #CommunityTemplate svg stop:is([stop-color="#1A9FFF"], [stop-color="#1465CF"]) {
 	stop-color: var(--gr-accent) !important;
@@ -10271,7 +10277,7 @@ a.gr-ct-tab.gr-on {
 .friends_nav .icon_item.active,
 .friends_nav .icon_item.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friends_nav .icon_item .title {
 	padding-inline-start: 26px !important;
@@ -10291,7 +10297,7 @@ a.gr-ct-tab.gr-on {
 	padding: 0 6px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 .friends_nav :where(hr):not(.gr-0),
@@ -10594,7 +10600,7 @@ a.gr-ct-tab.gr-on {
 	text-decoration: none !important;
 }
 :is(.group_block, .invite_row) .linkTitle:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .memberRow {
 	margin: 3px 0 0 !important;
@@ -10859,7 +10865,7 @@ a.gr-ct-tab.gr-on {
 .profile_badges_sortoptions a.active,
 .profile_badges_sortoptions a.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .badge_details_set_favorite .btn_small_thin:not(gr-0),
 .badge_details_set_favorite :is(.btn_small_thin > span),
@@ -10976,7 +10982,7 @@ a.gr-ct-tab.gr-on {
 .progress_info_bold:not(.gr-0),
 .badge_progress_right_collected:not(.gr-0),
 .gamecard_badge_progress_label.bold {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 500 !important;
 }
 
@@ -11007,7 +11013,7 @@ a.gr-ct-tab.gr-on {
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 14px !important;
 	font-weight: 600 !important;
@@ -11128,7 +11134,7 @@ a.gr-ct-tab.gr-on {
 .booster_creator_page h3.goo_display,
 .booster_goo_cost:not(.gr-0):not(gr-0),
 .goo_untradable_note strong:not(.gr-0) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .booster_creator_goostatus {
 	margin-top: 0 !important;
@@ -11477,7 +11483,7 @@ a.general_btn:hover {
 .general_btn.toggled:hover {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #VotesUpCountContainer img {
 	display: none !important;
@@ -11675,7 +11681,7 @@ a.general_btn:hover {
 	text-transform: none !important;
 }
 .workshopItemDescriptionTitle > .detail a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .workshopItemDescription,
 .guideTopDescription,
@@ -11719,7 +11725,7 @@ a.general_btn:hover {
 	border-color: var(--gr-border) !important;
 }
 .bb_link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-decoration: none;
 }
 .bb_code {
@@ -11835,7 +11841,7 @@ blockquote.bb_blockquote .bb_quoteauthor {
 	color: var(--gr-text) !important;
 }
 .rightDetailsBlock a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .workshopTagsTitle,
 .tag_category_desc,
@@ -11957,7 +11963,7 @@ blockquote.bb_blockquote .bb_quoteauthor {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
 }
 .browseOption.selected a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .filterOption,
 .filterOption.checked {
@@ -12239,7 +12245,7 @@ input.inputTagsFilter:checked + label {
 .guideSubSectionSelectionShort:is(.selected, .active),
 .guideSubSectionSelection:is(.selected, .active) {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* a game's guides (/app/<id>/guides) */
 .apphub_Guides .subtitle_ctn {
@@ -12373,7 +12379,7 @@ input.inputTagsFilter:checked + label {
 }
 .gr-c-workshop #mainContents > .subtitle a,
 .gr-c-workshop #mainContents > .instructions a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 @media (min-width: 911px) {
 	/* the title first, then the tabs, as on every other page */
@@ -13132,7 +13138,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	line-height: 1.55 !important;
 }
 .customBrowseDesc a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-decoration: none !important;
 }
 .workshop_browse_menu_area {
@@ -13184,7 +13190,7 @@ a.ScreenshotManagementButtonInactive:hover {
 .workshop_browse_tab.active a:hover {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .workshop_browse_search {
 	display: flex;
@@ -13297,7 +13303,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding-top: 12px !important;
 }
 .gr-c-guides .section_body > a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: inherit !important;
 	text-decoration: none !important;
 }
@@ -13462,7 +13468,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	font-weight: 400 !important;
 }
 .gr-c-tradingcards .info_text a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 400 !important;
 	text-decoration: none !important;
 }
@@ -13846,7 +13852,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	transition: color var(--gr-fast) var(--gr-ease);
 }
 .gr-wishlist .gr-wl-name a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* labels ("Release date:", "Tags:", "My categories:") and values */
@@ -13893,7 +13899,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 9px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
@@ -13994,7 +14000,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 16px !important;
 	background: transparent !important;
 	background-image: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
@@ -14761,7 +14767,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	padding: 0 8px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	font-weight: 500 !important;
 	letter-spacing: 0 !important;
@@ -15123,7 +15129,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	text-transform: none !important;
 }
 .gr-ev-card .gr-ev-body a:where(.gr-ev-card .gr-ev-body a):not(:has(img, svg)) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-decoration: none !important;
 }
 .gr-ev-card .gr-ev-body a:hover:where(.gr-ev-card .gr-ev-body a):not(:has(img, svg)) {
@@ -15959,7 +15965,7 @@ a.ScreenshotManagementButtonInactive:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .home_tab_button.active .tab_content {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .home_tabs_row {
 	display: flex !important;
@@ -16581,7 +16587,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 }
 .gr-hub-tab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the open tab's own list ("By genre": Action, Adventure, ...) */
 .gr-hub-tabbar > .SaleSectionTabContainer ~ div,
@@ -16618,7 +16624,7 @@ html.responsive .PaginationPillsPage .SaleSectionCtn .SaleSectionForCustomCSS .S
 }
 .gr-hub-subtab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Capsules: image + a quiet bottom bar, one rounded card -------------------- */
@@ -16735,7 +16741,7 @@ a:has(> .CapsuleBottomBar):hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .gr-hub-kind.gr-hub-on > * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* shadows behind small text, made for Steam's blue */
 .SaleOuterContainer .StoreSalePriceWidgetContainer,
@@ -17090,7 +17096,7 @@ a:has(> .CapsuleBottomBar):hover {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
 	box-shadow: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
@@ -17109,7 +17115,7 @@ a:has(> .CapsuleBottomBar):hover {
 	padding: 0 8px !important;
 	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12px !important;
 	font-weight: 500 !important;
@@ -17398,7 +17404,7 @@ a:has(> .CapsuleBottomBar):hover {
 }
 .gr-hub-switch > div > .gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .dlc_for_you .ImpressionTrackedElement:where(.dlc_for_you .ImpressionTrackedElement):not(:has(.CapsuleBottomBar)) {
 	background: none !important;
@@ -17465,7 +17471,7 @@ a:has(> .CapsuleBottomBar):hover {
 }
 .gr-hub-btab.gr-hub-on {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-hub-browser .DialogInput {
 	box-sizing: border-box !important;
@@ -17729,8 +17735,8 @@ a:has(> .CapsuleBottomBar):hover {
 	stroke-linejoin: round;
 }
 .gr-hub-star.gr-on svg * {
-	fill: var(--gr-accent) !important;
-	stroke: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 /* tags and the discount in the hover card keep their pill (the rule above clears the
    inner backgrounds) */
@@ -18107,7 +18113,7 @@ html .SaleOuterContainer .SaleSectionCtn .SaleSectionCtn.SaleSectionCtn.SaleSect
 .navigation_bar > a.selected,
 .browse_tabs > a.selected {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* report, settings; the curator search */
 .navigation_bar > .nav_right_side {
@@ -18305,7 +18311,7 @@ body .page_content .no_curators_ctn h2 {
 	color: var(--gr-text) !important;
 }
 .color_recommended {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .color_not_recommended {
 	color: #e08a6a !important;
@@ -19305,7 +19311,7 @@ html.gr-store .page_content h2 .header_inline {
 .gr-p-recommended .tabbar .tab.active > div,
 .gr-p-tag .tabbar .tab.active > div {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friendactivity_tab_header {
 	padding: 0 !important;
@@ -19864,7 +19870,7 @@ html.gr-store body:not(.app) h2.morelike_section_divider.morelike_section_divide
 	background: var(--gr-accent-soft) !important;
 }
 .itemstore_tab.active .tab_content {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-p-itemstore .page_content_ctn .page_content {
 	background: none !important;
@@ -20365,7 +20371,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 #queueActionsCtn .btnv6_blue_hoverfade.queue_btn_active {
 	background: var(--gr-accent-soft) !important;
 	border-color: color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #queueActionsCtn .queue_btn_active:hover,
 #queueActionsCtn .btnv6_blue_hoverfade.queue_btn_active:hover {
@@ -20395,7 +20401,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	color: var(--gr-text-2) !important;
 }
 #queueActionsCtn .queue_menu_arrow.queue_btn_active {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #queueActionsCtn .queue_menu_arrow > span {
 	display: grid !important;
@@ -20555,7 +20561,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	transition: filter var(--gr-fast) var(--gr-ease);
 }
 .game_purchase_action .btn_addtocart a:hover,
@@ -20667,7 +20673,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	background-image: none !important;
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .game_area_play_stats a.btn_tiny > span,
 .game_area_play_stats a.btn_small > span,
@@ -20681,7 +20687,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 .game_area_play_stats a.btn_large > span {
 	padding: 0 16px !important;
 	background: transparent !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
 	line-height: 34px !important;
@@ -21050,7 +21056,7 @@ html:not(.gr-store, .gr-com, .gr-help) .block_title:not(gr-0) {
 }
 .all_languages,
 #languageTable a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 }
 
@@ -21067,7 +21073,7 @@ html:not(.gr-store, .gr-com, .gr-help) .block_title:not(gr-0) {
 	text-transform: none !important;
 }
 .details_block a:not(.linkbar) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .details_block + .details_block,
 .details_block:has(> .linkbar) {
@@ -21159,7 +21165,7 @@ a.communitylink_achievement_more,
 	color: var(--gr-text-2) !important;
 }
 .steam_curators_block .no_curators_followed a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 500;
 }
 
@@ -21576,7 +21582,7 @@ a.communitylink_achievement_more,
 	border: 1px solid color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -21685,7 +21691,7 @@ a.communitylink_achievement_more,
 	height: 36px !important;
 	border-radius: var(--gr-radius) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-rv-verdict svg {
 	width: 22px !important;
@@ -22045,7 +22051,7 @@ a.communitylink_achievement_more,
 .game_area_play_stats a.btn_medium_wide *,
 .game_area_play_stats a.btn_medium_tall *,
 .game_area_play_stats a.btn_large * {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* "relevant to you" reasons: keep the icons inside the card */
 .recommendation_reasons p.reason {
@@ -22164,7 +22170,7 @@ a.communitylink_achievement_more,
 	text-decoration: none !important;
 }
 .game_meta_data .DRM_notice a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .game_meta_data .anticheat_uninstalls {
 	color: var(--gr-text-3) !important;
@@ -22261,7 +22267,7 @@ a.communitylink_achievement_more,
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 #game_area_metalink a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #game_area_metalink img {
 	display: none !important;
@@ -22519,7 +22525,7 @@ a.communitylink_achievement_more,
 	border: 0 !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -22773,7 +22779,7 @@ a.communitylink_achievement_more,
    Accent pills like the store search, instead of lime green. */
 .game_area_already_owned .ds_owned_flag {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the tag on the purchase card: on the card's top edge */
 .package_in_library_flag {
@@ -22785,7 +22791,7 @@ a.communitylink_achievement_more,
 	background: var(--gr-accent) !important;
 	background-image: none !important;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 10.5px !important;
 	font-weight: 700 !important;
@@ -22898,7 +22904,7 @@ a.communitylink_achievement_more,
 #VoteUpDownBtnCtn a.btnv6_blue_hoverfade.selected {
 	border-color: color-mix(in srgb, var(--gr-accent) 40%, transparent) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #recommendation_submit {
 	border: 0 !important;
@@ -22963,7 +22969,7 @@ a.communitylink_achievement_more,
 .dlc_highlight_reason {
 	padding: 2px 8px !important;
 	background: color-mix(in srgb, var(--gr-accent) 18%, var(--gr-surface-3)) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	border-radius: var(--gr-radius-sm) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 500 !important;
@@ -23077,7 +23083,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	font-weight: 600 !important;
 }
@@ -23944,7 +23950,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 .dq_customize_new {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .steam_curator_followed_text.not_recommended,
 .steam_curator_followed_text.not_recommended * {
@@ -24009,7 +24015,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	filter: brightness(1.08);
 }
 .btn_next_in_queue span {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
@@ -24147,7 +24153,7 @@ html body #agegate_box h2 {
 	border: 0 !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 600 !important;
 }
@@ -24163,7 +24169,7 @@ html body #agegate_box h2 {
 }
 #app_agegate #view_product_page_btn > span {
 	background: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* its questions ("Always show products with ...?") */
 .agegate_wizard {
@@ -24306,7 +24312,7 @@ html body #agegate_box h2 {
 	padding: 2px 9px !important;
 	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
 }
@@ -24718,7 +24724,7 @@ html body #agegate_box h2 {
 }
 /* the one it recommends (green at Valve) */
 .gr-help .help_wizard_button_highpri > span {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* purchases: day, cover, name, price */
 .gr-help .help_wizard_button_text {
@@ -24865,7 +24871,7 @@ html body #agegate_box h2 {
 }
 .gr-help .help_purchase_detail_box a:hover,
 .gr-help .help_header_link a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-help .help_header_right {
 	margin: 0;
@@ -25241,7 +25247,7 @@ html body #agegate_box h2 {
 	background: var(--gr-accent-strong) !important;
 }
 .gr-help #page_content .help_request_create_action > .btn_medium > span {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 
@@ -25864,7 +25870,7 @@ html body #agegate_box h2 {
 .gr-cart .gr-cart-pay {
 	background: var(--gr-accent) !important;
 	border: 0 !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .gr-cart .gr-cart-pay:hover {
 	background: var(--gr-accent-strong) !important;
@@ -26048,7 +26054,7 @@ html body #agegate_box h2 {
 	transition: background var(--gr-fast) var(--gr-ease);
 }
 .gr-cart .gr-cart-creator .gr-cart-follow * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 }
 .gr-cart .gr-cart-creator .gr-cart-follow:hover {
@@ -26180,7 +26186,7 @@ html body #agegate_box h2 {
 }
 .gr-addcart .gr-addcart-go > span {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .gr-addcart .gr-addcart-go:hover > span {
 	background: var(--gr-accent-strong) !important;
@@ -26358,11 +26364,11 @@ body.checkout .cart_tab_inactive::before {
 }
 body.checkout .cart_tab_on {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 body.checkout .cart_tab_on::before {
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 body.checkout .cart_tab_off {
 	background: transparent !important;
@@ -26388,7 +26394,7 @@ body.checkout .cart_tab_inactive:hover {
 body.checkout .cart_tab_inactive::before {
 	content: "\2713";
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 body.checkout .cart_tab_spacer {
 	width: 28px !important;
@@ -26820,7 +26826,7 @@ body.checkout .checkout_steam_rewards_banner .left {
 }
 body.checkout .checkout_steam_rewards_banner .points,
 body.checkout .checkout_steam_rewards_banner .points * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 	letter-spacing: 0 !important;
 }
@@ -26956,7 +26962,7 @@ body.checkout .receipt_confirmation_data {
 	fill: currentColor;
 }
 .gr-ch-navlink.gr-on svg {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-ch-nav * {
 	border-color: transparent !important;
@@ -27340,7 +27346,7 @@ body.checkout .receipt_confirmation_data {
 	/* two lines: requests in the accent, those waiting in a soft red */
 	& .recharts-line path,
 	& .legend-item-0 path {
-		stroke: var(--gr-accent) !important;
+		stroke: var(--gr-accent-text) !important;
 	}
 	& .recharts-line ~ .recharts-line path,
 	& .legend-item-1 path {
@@ -27541,7 +27547,7 @@ body.checkout .receipt_confirmation_data {
 	padding: 3px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
 	letter-spacing: 0 !important;
@@ -27772,7 +27778,7 @@ div.gr-ch-arrow > div {
 }
 .gr-fb-groups > div > div:last-child:not(:first-child):where(.gr-fb-groups > div > div):not(:has(a)) {
 	padding: 4px 6px 0 !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	cursor: pointer;
 }
@@ -27834,7 +27840,7 @@ div.gr-ch-arrow > div {
 .gr-ch-bar a.gr-on {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-ch-bar ~ .SteamChartsShell > div > .Panel {
 	padding-left: 24px !important;
@@ -28049,7 +28055,7 @@ div.gr-ch-arrow > div {
 	
 @container style(--gr-has-webkit-35: 1) {
 & > .Panel > .Panel > .Panel:nth-child(n + 3) > .Panel.gr-on > .Panel:first-child:not(.gr-0):not(.gr-0) {
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 	}
 }
 	/* narrow windows: a row is a week, with its name and its days under each other */
@@ -28526,7 +28532,7 @@ div.gr-ch-arrow > div {
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
@@ -29466,7 +29472,7 @@ div.gr-ch-arrow > div {
 	padding: 3px 9px !important;
 	border-radius: var(--gr-radius-8);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	font-weight: 600 !important;
 	text-transform: none !important;
@@ -30064,7 +30070,7 @@ body.eula_body .block {
 	}
 	& .pick-view-current,
 & .pick-data-current {
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 	}
 	& .pick-view,
 & .pick-data {
@@ -30308,7 +30314,7 @@ body.eula_body .block {
 	& .about_install_steam_link {
 		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-accent) !important;
-		color: var(--gr-bg) !important;
+		color: var(--gr-on-accent) !important;
 		font-family: var(--gr-font) !important;
 		font-size: 14px !important;
 		font-weight: 600 !important;
@@ -30399,7 +30405,7 @@ body.eula_body .block {
 		display: inline-block;
 		width: auto !important;
 		margin: 6px 0 0 !important;
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 		font-family: var(--gr-font) !important;
 		font-size: 14px !important;
 		font-weight: 500 !important;
@@ -30846,7 +30852,7 @@ body.eula_body .block {
 .cart_tabs_ctn .cart_tab_on {
 	border-radius: var(--gr-radius-pill);
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Your Steam account" on the right */
 .block.accountInfoBlock {
@@ -31311,7 +31317,7 @@ body.eula_body .block {
 }
 .app_tag_modal .app_tag_control.user_defined .app_tag,
 .app_tag_modal .app_tag_control.checked .app_tag {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .app_tag_modal p {
 	color: var(--gr-text) !important;
@@ -31486,7 +31492,7 @@ body.eula_body .block {
 .user_reviews_filter_menu.beta .title span {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .notification:is(.flagged_by_developer, .failed_content_check) {
 	border-color: var(--gr-border) !important;
@@ -31601,7 +31607,7 @@ dialog[open] button > span:not([class]):not(.gr-0) {
 @container style(--gr-has-webkit-39: 1) {
 dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 	background-color: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 }
 
@@ -32226,7 +32232,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 .cs2ps-tab-active,
 .cs2ps-tab-active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .cs2ps-tab-active::after {
 	content: none !important;
@@ -32379,7 +32385,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 .cs2ps-inventory-state a,
 .cs2ps-inventory-state button {
 	padding: 0;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 }
 .cs2ps-inventory-state .cs2ps-spinner + span {
@@ -32579,7 +32585,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 	font-size: 12.5px !important;
 }
 .dotastats-teammate-name:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .dotastats-hero-stats,
 .dotastats-hero-count {
@@ -32786,7 +32792,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 }
 #hltb-store-data .hltb-store-link {
 	margin-top: 8px !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 }
@@ -32991,7 +32997,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 }
 #protondb-badge > div > a,
 #protondb-badge > div > div > a:not([target]) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;
 }
@@ -33336,7 +33342,7 @@ dialog[open] div:last-child > button:last-child > span:not([class]):not(.gr-0) {
 	padding: 0 16px !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
 	transition: background var(--gr-fast) var(--gr-ease), filter var(--gr-fast) var(--gr-ease);
@@ -33735,7 +33741,7 @@ a.steamdb_prices:hover {
 }
 .steamdb_downtime a,
 .steamdb_downtime a:is(:hover, :focus) {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 /* --- SteamDB: community pages --- */
 
@@ -33813,7 +33819,7 @@ a.apphub_NumInApp:hover {
 .steamdb_reveal_spoilers_button.general_btn:has(input:checked) {
 	border-color: color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 span.bb_spoiler.steamdb_spoiler_revealed {
 	border-radius: var(--gr-radius-xs);
@@ -34051,7 +34057,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 }
 .steamdb_hide_earned_achievements .steamdb_stats_extra_tabs .steamdb_done_button {
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .steamdb_stats_tab_icon {
 	width: 16px;
@@ -34189,7 +34195,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 }
 .steamdb_achievement_checkmark > svg {
 	width: 16px;
-	fill: var(--gr-accent);
+	fill: var(--gr-accent-text);
 }
 /* all players: how many have it, as a brighter stretch of the line under the row */
 .steamdb_achievement_global_progress_overlay {
@@ -34292,7 +34298,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 
 /* --- Its variables ---------------------------------------------------------------------------------- */
 :root:root {
-	--as-accent: var(--gr-accent);
+	--as-accent: var(--gr-accent-text);
 	--as-success: var(--gr-sale);
 	--as-mid: #e0a64a;
 	--as-error: #ec7a7e;
@@ -34523,7 +34529,7 @@ button > .failed:not(#gr-0) {
 }
 .asi__content .asi__sync-now {
 	padding: 0;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px;
 	text-decoration: none;
 }
@@ -34743,7 +34749,7 @@ h2.gradientbg.es_external_icon {
 	line-height: 1.5 !important;
 }
 .queue_overflow_ctn .container > .note a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 /* (nothing noted yet: only the link, without a box) */
 .queue_overflow_ctn .container:where(.queue_overflow_ctn .container):has(> .label:only-child) {
@@ -34910,7 +34916,7 @@ h2.gradientbg.es_external_icon {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
 }
 .game_area_dlc_list .game_purchase_action.game_purchase_action_bg[class*="svelte-"] {
@@ -35105,7 +35111,7 @@ h2.gradientbg.es_external_icon {
 	margin: 0 !important;
 	padding: 0 !important;
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font);
 	font-size: 13px !important;
 }
@@ -35163,7 +35169,7 @@ h2.gradientbg.es_external_icon {
 	text-decoration: none !important;
 }
 .responsive_apppage_reviewblock > .container a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .responsive_apppage_reviewblock > .container a::after {
 	content: "";
@@ -35325,7 +35331,7 @@ h2.gradientbg.es_external_icon {
 }
 .vaporlens .importance-badge.high {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .vaporlens .popover {
 	padding: 10px 12px !important;
@@ -35381,7 +35387,7 @@ h2.gradientbg.es_external_icon {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
 }
 #additional_search_options .as-range-display,
@@ -35538,7 +35544,7 @@ h2.gradientbg.es_external_icon {
 	line-height: 1.55 !important;
 }
 .bg + .modal .content a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .bg + .modal .content h2,
 .bg + .modal .content h3 {
@@ -35565,7 +35571,7 @@ h2.gradientbg.es_external_icon {
 }
 .bg + .modal .buttons button.primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .bg + .modal .buttons button.primary:hover {
 	background: var(--gr-accent-strong) !important;
@@ -35621,7 +35627,7 @@ h2.gradientbg.es_external_icon {
 	padding: 0 0 0 18px !important;
 }
 .bg + .modal > .content > .changelog a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* what runs, what does not */
 .bg + .modal > .content > ul > li:where(.bg + .modal > .content > ul > li):has(> .status) {
@@ -35692,7 +35698,7 @@ h2.gradientbg.es_external_icon {
 .as_wexport_buttons > label:where(.as_wexport_buttons > label):has(input:checked) {
 	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .as_wexport_symbols > button {
 	color: var(--gr-text-2) !important;
@@ -35829,7 +35835,7 @@ body > div[class*="svelte-"]:where(body > div):has(> button) {
 body > div > button[class*="svelte-"] {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font);
 	font-size: 13px !important;
 	font-weight: 600;

@@ -225,7 +225,7 @@ hr.$(MenuItem@MenuWrapper).$(Separator@MenuWrapper),
 
 /* --- Account menu ------------------------------------------------------------------------ */
 .$(AccountName@LogoutButton) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Plugins -------------------------------------------------------------------------- */
@@ -314,7 +314,7 @@ hr.$(MenuItem@MenuWrapper).$(Separator@MenuWrapper),
 }
 /* pinned (light blue as an inline style): the accent */
 .extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Manage extensions" */
 .extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {

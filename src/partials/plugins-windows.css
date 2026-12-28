@@ -76,7 +76,7 @@ input[data-collectionid]:checked::before {
 	content: "";
 	width: 12px;
 	height: 12px;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 12px 12px no-repeat;
 }
 input[data-collectionid] + label {

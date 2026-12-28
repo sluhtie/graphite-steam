@@ -611,7 +611,7 @@
 .cs2ps-tab-active,
 .cs2ps-tab-active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .cs2ps-tab-active::after {
 	content: none !important;
@@ -763,7 +763,7 @@
 .cs2ps-inventory-state a,
 .cs2ps-inventory-state button {
 	padding: 0;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 }
 .cs2ps-inventory-state .cs2ps-spinner + span {
@@ -963,7 +963,7 @@
 	font-size: 12.5px !important;
 }
 .dotastats-teammate-name:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .dotastats-hero-stats,
 .dotastats-hero-count {
@@ -1168,7 +1168,7 @@
 }
 #hltb-store-data .hltb-store-link {
 	margin-top: 8px !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 	text-decoration: none !important;
 }
@@ -1373,7 +1373,7 @@
 }
 #protondb-badge > div > a,
 #protondb-badge > div > div > a:not([target]) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 13px !important;
 	font-weight: 500 !important;
 }
@@ -1715,7 +1715,7 @@
 	padding: 0 16px !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
 	transition: background var(--gr-fast) var(--gr-ease), filter var(--gr-fast) var(--gr-ease);
@@ -2114,7 +2114,7 @@ a.steamdb_prices:hover {
 }
 .steamdb_downtime a,
 .steamdb_downtime a:is(:hover, :focus) {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 /* --- SteamDB: community pages --- */
 
@@ -2192,7 +2192,7 @@ a.apphub_NumInApp:hover {
 .steamdb_reveal_spoilers_button.general_btn:has(input:checked) {
 	border-color: color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 span.bb_spoiler.steamdb_spoiler_revealed {
 	border-radius: var(--gr-radius-xs);
@@ -2424,7 +2424,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 }
 .steamdb_hide_earned_achievements .steamdb_stats_extra_tabs .steamdb_done_button {
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .steamdb_stats_tab_icon {
 	width: 16px;
@@ -2562,7 +2562,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 }
 .steamdb_achievement_checkmark > svg {
 	width: 16px;
-	fill: var(--gr-accent);
+	fill: var(--gr-accent-text);
 }
 /* all players: how many have it, as a brighter stretch of the line under the row */
 .steamdb_achievement_global_progress_overlay {
@@ -2665,7 +2665,7 @@ steamdb-iteminfo-footer .steamdb_quicksell .steamdb_multi_sell:hover {
 
 /* --- Its variables ---------------------------------------------------------------------------------- */
 :root:root {
-	--as-accent: var(--gr-accent);
+	--as-accent: var(--gr-accent-text);
 	--as-success: var(--gr-sale);
 	--as-mid: #e0a64a;
 	--as-error: #ec7a7e;
@@ -2893,7 +2893,7 @@ button:has(+ #as-menu) > .failed {
 }
 .asi__content .asi__sync-now {
 	padding: 0;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px;
 	text-decoration: none;
 }
@@ -3113,7 +3113,7 @@ h2.gradientbg.es_external_icon {
 	line-height: 1.5 !important;
 }
 .queue_overflow_ctn .container > .note a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 /* (nothing noted yet: only the link, without a box) */
 .queue_overflow_ctn .container:has(> .label:only-child) {
@@ -3280,7 +3280,7 @@ h2.gradientbg.es_external_icon {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
 }
 .game_area_dlc_list .game_purchase_action.game_purchase_action_bg[class*="svelte-"] {
@@ -3470,7 +3470,7 @@ h2.gradientbg.es_external_icon {
 	margin: 0 !important;
 	padding: 0 !important;
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font);
 	font-size: 13px !important;
 }
@@ -3528,7 +3528,7 @@ h2.gradientbg.es_external_icon {
 	text-decoration: none !important;
 }
 .responsive_apppage_reviewblock > .container a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .responsive_apppage_reviewblock > .container a::after {
 	content: "";
@@ -3690,7 +3690,7 @@ h2.gradientbg.es_external_icon {
 }
 .vaporlens .importance-badge.high {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .vaporlens .popover {
 	padding: 10px 12px !important;
@@ -3746,7 +3746,7 @@ h2.gradientbg.es_external_icon {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 11px no-repeat;
 }
 #additional_search_options .as-range-display,
@@ -3903,7 +3903,7 @@ h2.gradientbg.es_external_icon {
 	line-height: 1.55 !important;
 }
 .bg + .modal .content a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .bg + .modal .content :is(h2, h3) {
 	margin: 0 0 8px !important;
@@ -3929,7 +3929,7 @@ h2.gradientbg.es_external_icon {
 }
 .bg + .modal .buttons button.primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .bg + .modal .buttons button.primary:hover {
 	background: var(--gr-accent-strong) !important;
@@ -3985,7 +3985,7 @@ h2.gradientbg.es_external_icon {
 	padding: 0 0 0 18px !important;
 }
 .bg + .modal > .content > .changelog a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* what runs, what does not */
 .bg + .modal > .content > ul > li:has(> .status) {
@@ -4056,7 +4056,7 @@ h2.gradientbg.es_external_icon {
 .as_wexport_buttons > label:has(input:checked) {
 	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .as_wexport_symbols > button {
 	color: var(--gr-text-2) !important;
@@ -4193,7 +4193,7 @@ body > div[class*="svelte-"]:has(> button) {
 body > div > button[class*="svelte-"] {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font);
 	font-size: 13px !important;
 	font-weight: 600;

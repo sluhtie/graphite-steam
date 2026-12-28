@@ -122,7 +122,7 @@
 }
 .gr-lib-filter.gr-on {
 	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent);
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-lib-filter svg {
 	flex: none;
@@ -271,7 +271,7 @@
 	color: var(--gr-text) !important;
 }
 .gr-lib-menu button.gr-on {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the filters: name and number of games, the collections between two lines */
 .gr-lib-filters {

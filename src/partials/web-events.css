@@ -133,7 +133,7 @@
 	text-transform: none !important;
 }
 .gr-ev-card .gr-ev-body a:not(:has(img, svg)) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-decoration: none !important;
 }
 .gr-ev-card .gr-ev-body a:not(:has(img, svg)):hover {

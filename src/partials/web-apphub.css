@@ -112,7 +112,7 @@ a.apphub_sectionTab,
 :is(.apphub_sectionTab, .sectionTab).active,
 :is(.apphub_sectionTab, .sectionTab).active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	box-shadow: none !important;
 }
 
@@ -425,7 +425,7 @@ a.apphub_more_friends_who_play:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
 }
 .community_home_sort_buttons a.btn_darkblue_white_innerfade > span {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .btn_uppercase > span {
 	text-transform: none !important;
@@ -820,7 +820,7 @@ div.statsselect_options,
 	font-size: 12.5px !important;
 }
 .UserReviewCardContent_Footer .developer_response {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* votes, awards, comments: one quiet row */
@@ -1084,7 +1084,7 @@ div.statsselect_options,
 .searchedTermsContainer button > span {
 	padding: 0 12px !important;
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;

@@ -20,6 +20,12 @@
 
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
+	/* A dark accent is hard to read as text, and so is dark text on it. The first is the
+	   accent for texts and icons: lighter if it has to be. The second stands on the accent:
+	   dark, or white on a dark one. With a light accent, like all of the presets, nothing
+	   changes. */
+	--gr-accent-text: oklch(from var(--gr-accent) max(l, 0.66) c h);
+	--gr-on-accent: oklch(from var(--gr-accent) clamp(0.15, (0.6 - l) * 1000, 0.98) 0 0);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
 	/* discounts: a calm green, on its own tint */
 	--gr-sale: #a9d672;
@@ -134,12 +140,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -154,7 +160,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -226,7 +232,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,
@@ -700,7 +706,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .sdjVIgKSOKqyi7O2VDy70,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .Mw9um1iqqk5o-lFCRUwbG {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._2XSwzNWGiJvW0zTgqT0DUI,
@@ -728,7 +734,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 
 /* --- Account menu ------------------------------------------------------------------------ */
 ._11phBiBefcVQdzrnrezkKa {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Plugins -------------------------------------------------------------------------- */
@@ -817,7 +823,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* pinned (light blue as an inline style): the accent */
 .extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Manage extensions" */
 .extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {

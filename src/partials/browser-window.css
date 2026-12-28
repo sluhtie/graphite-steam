@@ -63,7 +63,7 @@
 /* a page with a bookmark */
 .$(URLBar@BrowserTabIcon) .$(NavigationButton@BrowserTabIcon).$(Toggled@BrowserTabIcon) {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(URLBar@BrowserTabIcon) .$(URLBarText@BrowserTabIcon) {
 	padding-inline: 8px 0 !important;

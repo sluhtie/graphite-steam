@@ -337,7 +337,7 @@ body.eula_body .block {
 		filter: grayscale(1);
 	}
 	& :is(.pick-view-current, .pick-data-current) {
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 	}
 	& :is(.pick-view, .pick-data) {
 		color: var(--gr-text-2) !important;
@@ -560,7 +560,7 @@ body.eula_body .block {
 	& .about_install_steam_link {
 		border-radius: var(--gr-radius-pill) !important;
 		background: var(--gr-accent) !important;
-		color: var(--gr-bg) !important;
+		color: var(--gr-on-accent) !important;
 		font-family: var(--gr-font) !important;
 		font-size: 14px !important;
 		font-weight: 600 !important;
@@ -647,7 +647,7 @@ body.eula_body .block {
 		display: inline-block;
 		width: auto !important;
 		margin: 6px 0 0 !important;
-		color: var(--gr-accent) !important;
+		color: var(--gr-accent-text) !important;
 		font-family: var(--gr-font) !important;
 		font-size: 14px !important;
 		font-weight: 500 !important;
@@ -1076,7 +1076,7 @@ body.eula_body .block {
 .cart_tabs_ctn .cart_tab_on {
 	border-radius: var(--gr-radius-pill);
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Your Steam account" on the right */
 .block.accountInfoBlock {

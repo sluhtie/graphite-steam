@@ -126,7 +126,7 @@ a.group_tab:hover {
 a.group_tab.active,
 a.group_tab.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* the same in narrow windows, where Valve has another one */
@@ -299,7 +299,7 @@ a.group_tab.active:hover {
 	border: 0 !important;
 }
 a.readmore_link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	letter-spacing: 0 !important;
@@ -476,7 +476,7 @@ a.readmore_link {
 }
 .calendarBox .days a.isCurrent {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Search for people and groups --------------------------------------------------------- */

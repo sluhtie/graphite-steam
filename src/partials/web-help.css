@@ -287,7 +287,7 @@
 }
 /* the one it recommends (green at Valve) */
 .gr-help .help_wizard_button_highpri > span {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* purchases: day, cover, name, price */
 .gr-help .help_wizard_button_text {
@@ -404,7 +404,7 @@
 	font-weight: 500 !important;
 }
 .gr-help :is(.help_purchase_detail_box, .help_header_link) a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-help .help_header_right {
 	margin: 0;
@@ -690,7 +690,7 @@
 	background: var(--gr-accent-strong) !important;
 }
 .gr-help #page_content .help_request_create_action > .btn_medium > span {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 

@@ -140,9 +140,9 @@
 }
 .$(AppButtonsContainer) .$(FavoriteButton@StatusAndStats).$(Favorited@StatusAndStats) svg path,
 .$(AppButtonsContainer) .$(FavoriteButton@StatusAndStats).$(Favorited@StatusAndStats) svg {
-	color: var(--gr-accent) !important;
-	fill: var(--gr-accent) !important;
-	stroke: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
+	fill: var(--gr-accent-text) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 
 /* --- Game info (collapsible) ---------------------------------------------- */
@@ -434,7 +434,7 @@
 }
 .$(PartnerEventType@AppActivityDate),
 .$(PartnerEventTypeUpdate@AppActivityDate) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.08em !important;
@@ -536,7 +536,7 @@
 	background-image: none !important;
 	border: none !important;
 	border-bottom: 1px solid var(--gr-border) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.08em !important;
@@ -618,7 +618,7 @@
 .$(ReviewThumbButton).$(Selected@ReviewThumbButton) {
 	border-color: transparent !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* "Maybe later": quiet text button */
 .$(ReviewThumbButton).$(NoIcon) {
@@ -658,11 +658,11 @@
 .$(OptionButton) {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 .$(OptionButton):hover {
 	background: var(--gr-accent) !important;
 	filter: brightness(1.08);
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }

@@ -102,7 +102,7 @@
 	background: var(--gr-accent-soft) !important;
 }
 .itemstore_tab.active .tab_content {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-p-itemstore .page_content_ctn .page_content {
 	background: none !important;

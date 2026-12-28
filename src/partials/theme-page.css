@@ -249,7 +249,7 @@
 }
 .gr-gs-switch[aria-checked="true"] i {
 	transform: translateX(16px);
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 }
 /* all colors */
 .gr-gs-colors {
@@ -345,7 +345,7 @@
 	border: 0;
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font: inherit;
 	font-weight: 600;
 	cursor: pointer;
@@ -378,7 +378,7 @@
 	width: 13px;
 	height: 13px;
 	margin-top: 1px;
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* the title bar button (Clean, Classic) */
@@ -400,7 +400,7 @@
 	color: var(--gr-text);
 }
 .gr-gs-btn.gr-on {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-gs-btn svg {
 	width: 16px;

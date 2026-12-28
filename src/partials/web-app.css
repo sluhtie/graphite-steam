@@ -285,7 +285,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 #queueActionsCtn .btnv6_blue_hoverfade.queue_btn_active {
 	background: var(--gr-accent-soft) !important;
 	border-color: color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #queueActionsCtn .queue_btn_active:hover,
 #queueActionsCtn .btnv6_blue_hoverfade.queue_btn_active:hover {
@@ -315,7 +315,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	color: var(--gr-text-2) !important;
 }
 #queueActionsCtn .queue_menu_arrow.queue_btn_active {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #queueActionsCtn .queue_menu_arrow > span {
 	display: grid !important;
@@ -475,7 +475,7 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	transition: filter var(--gr-fast) var(--gr-ease);
 }
 .game_purchase_action .btn_addtocart a:hover,
@@ -587,12 +587,12 @@ body.app .page_title_area.game_title_area:not(.browse) {
 	background-image: none !important;
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) > span {
 	padding: 0 16px !important;
 	background: transparent !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 13.5px !important;
 	font-weight: 600 !important;
 	line-height: 34px !important;
@@ -958,7 +958,7 @@ html:not(.gr-store, .gr-com, .gr-help) :is(.page_content h2, .block_title) {
 }
 .all_languages,
 #languageTable a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12.5px !important;
 }
 
@@ -975,7 +975,7 @@ html:not(.gr-store, .gr-com, .gr-help) :is(.page_content h2, .block_title) {
 	text-transform: none !important;
 }
 .details_block a:not(.linkbar) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .details_block + .details_block,
 .details_block:has(> .linkbar) {
@@ -1067,7 +1067,7 @@ a.communitylink_achievement_more,
 	color: var(--gr-text-2) !important;
 }
 .steam_curators_block .no_curators_followed a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 500;
 }
 
@@ -1482,7 +1482,7 @@ a.communitylink_achievement_more,
 	border: 1px solid color-mix(in srgb, var(--gr-accent) 35%, transparent) !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 12.5px !important;
 	font-weight: 500 !important;
@@ -1591,7 +1591,7 @@ a.communitylink_achievement_more,
 	height: 36px !important;
 	border-radius: var(--gr-radius) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-rv-verdict svg {
 	width: 22px !important;
@@ -1934,7 +1934,7 @@ a.communitylink_achievement_more,
 	background-color: transparent !important;
 }
 .game_area_play_stats a:is(.btn_tiny, .btn_small, .btn_small_thin, .btn_small_wide, .btn_small_tall, .btn_medium, .btn_medium_thin, .btn_medium_wide, .btn_medium_tall, .btn_large) * {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* "relevant to you" reasons: keep the icons inside the card */
 .recommendation_reasons p.reason {
@@ -2053,7 +2053,7 @@ a.communitylink_achievement_more,
 	text-decoration: none !important;
 }
 .game_meta_data .DRM_notice a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .game_meta_data .anticheat_uninstalls {
 	color: var(--gr-text-3) !important;
@@ -2150,7 +2150,7 @@ a.communitylink_achievement_more,
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 #game_area_metalink a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #game_area_metalink img {
 	display: none !important;
@@ -2402,7 +2402,7 @@ a.communitylink_achievement_more,
 	border: 0 !important;
 	border-radius: var(--gr-radius-8) !important;
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	cursor: pointer;
 	transition: background var(--gr-fast) var(--gr-ease);
 }
@@ -2632,7 +2632,7 @@ a.communitylink_achievement_more,
    Accent pills like the store search, instead of lime green. */
 .game_area_already_owned .ds_owned_flag {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the tag on the purchase card: on the card's top edge */
 .package_in_library_flag {
@@ -2644,7 +2644,7 @@ a.communitylink_achievement_more,
 	background: var(--gr-accent) !important;
 	background-image: none !important;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 10.5px !important;
 	font-weight: 700 !important;
@@ -2757,7 +2757,7 @@ a.communitylink_achievement_more,
 #VoteUpDownBtnCtn a.btnv6_blue_hoverfade.selected {
 	border-color: color-mix(in srgb, var(--gr-accent) 40%, transparent) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #recommendation_submit {
 	border: 0 !important;
@@ -2820,7 +2820,7 @@ a.communitylink_achievement_more,
 .dlc_highlight_reason {
 	padding: 2px 8px !important;
 	background: color-mix(in srgb, var(--gr-accent) 18%, var(--gr-surface-3)) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	border-radius: var(--gr-radius-sm) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 500 !important;
@@ -2934,7 +2934,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 12px !important;
 	font-weight: 600 !important;
 }
@@ -3751,7 +3751,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 .dq_customize_new {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .steam_curator_followed_text.not_recommended,
 .steam_curator_followed_text.not_recommended * {
@@ -3810,7 +3810,7 @@ a[class*="steamawards"][class*="_app_banner_ctn"] {
 	filter: brightness(1.08);
 }
 .btn_next_in_queue span {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
@@ -3939,7 +3939,7 @@ html body #agegate_box h2 {
 	border: 0 !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: var(--gr-font) !important;
 	font-weight: 600 !important;
 }
@@ -3955,7 +3955,7 @@ html body #agegate_box h2 {
 }
 #app_agegate #view_product_page_btn > span {
 	background: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* its questions ("Always show products with ...?") */
 .agegate_wizard {
@@ -4095,7 +4095,7 @@ html body #agegate_box h2 {
 	padding: 2px 9px !important;
 	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11.5px !important;
 	font-weight: 500 !important;
 }

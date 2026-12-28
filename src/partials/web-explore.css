@@ -445,7 +445,7 @@ html.gr-store .page_content h2 .header_inline {
 }
 :is(.gr-p-recommended, .gr-p-tag) .tabbar .tab.active > div {
 	background: color-mix(in srgb, var(--gr-accent) 16%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friendactivity_tab_header {
 	padding: 0 !important;

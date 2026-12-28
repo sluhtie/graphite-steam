@@ -177,7 +177,7 @@
 	transition: width 600ms var(--gr-ease);
 }
 .gr-q-dl.gr-active {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-q-dl.gr-active .gr-q-bar {
 	opacity: 1;
@@ -993,7 +993,7 @@
 	font-size: inherit;
 }
 .gr-hm-chip.gr-busy svg {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-hm-dot {
 	width: 8px;
@@ -1199,7 +1199,7 @@
 }
 .gr-lib-filter.gr-on {
 	border-color: color-mix(in srgb, var(--gr-accent) 55%, transparent);
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .gr-lib-filter svg {
 	flex: none;
@@ -1348,7 +1348,7 @@
 	color: var(--gr-text) !important;
 }
 .gr-lib-menu button.gr-on {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the filters: name and number of games, the collections between two lines */
 .gr-lib-filters {
@@ -2471,7 +2471,7 @@
 	stroke: var(--gr-border);
 }
 .gr-rail-ring .gr-fill {
-	stroke: var(--gr-accent);
+	stroke: var(--gr-accent-text);
 	stroke-linecap: round;
 	stroke-dasharray: 0 78.54;
 	transition: stroke-dasharray 0.4s var(--gr-ease);
@@ -2741,7 +2741,7 @@
 	color: var(--gr-text-3);
 }
 .gr-side-row.gr-on svg {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-side-row span {
 	flex: 1;
@@ -2789,7 +2789,7 @@
 	transform: translateX(2px);
 }
 .gr-side-foot .gr-side-row svg {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-side-foot .gr-side-row.gr-on {
 	background: var(--gr-accent-soft);
@@ -3082,7 +3082,7 @@
 	box-sizing: border-box;
 	border-radius: calc(var(--gr-radius) - 1px);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font-size: 11px;
 	font-style: normal;
 	font-weight: 700;
@@ -3324,7 +3324,7 @@
 	color: #ff8a8f;
 }
 .gr-bubble a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 	text-decoration: none;
 	word-break: break-all;
 }
@@ -3471,12 +3471,12 @@
 }
 .gr-chat-compose.gr-has-pic .gr-chat-send {
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 @container style(--gr-has-shell-4: 1) {
 .gr-chat-compose .gr-chat-send:not(.gr-0):not(gr-0) {
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 }
 .gr-chat-send svg {
@@ -3568,7 +3568,7 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 	font: inherit;
 	font-size: 12px;
 	cursor: pointer;
@@ -3775,7 +3775,7 @@
 }
 .gr-mini-switch.gr-on::after {
 	transform: translateX(12px);
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 }
 ._1Ky59qmywxOUtNcI1cgmkX { --gr-has-shell-1: 0 }
 ._1Ky59qmywxOUtNcI1cgmkX:has(:is(._3rgV8pPmQvZC-01x9l-q-N,._--XFGHAJq5c-)) { --gr-has-shell-1: 1 }

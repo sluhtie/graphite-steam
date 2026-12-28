@@ -262,7 +262,7 @@ a.general_btn:hover {
 .general_btn.toggled:hover {
 	border-color: transparent !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 #VotesUpCountContainer img {
 	display: none !important;
@@ -460,7 +460,7 @@ a.general_btn:hover {
 	text-transform: none !important;
 }
 .workshopItemDescriptionTitle > .detail a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 :is(.workshopItemDescription, .guideTopDescription, .subSectionDesc, .workshopItemDescriptionForCollection, .workshopAnnouncement) {
 	color: var(--gr-text-2) !important;
@@ -493,7 +493,7 @@ a.general_btn:hover {
 	border-color: var(--gr-border) !important;
 }
 .bb_link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-decoration: none;
 }
 .bb_code {
@@ -605,7 +605,7 @@ blockquote.bb_blockquote .bb_quoteauthor {
 	color: var(--gr-text) !important;
 }
 .rightDetailsBlock a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 :is(.workshopTagsTitle, .tag_category_desc, .detailsStatsContainerLeft, .detailsStatLeft) {
 	color: var(--gr-text-3) !important;
@@ -715,7 +715,7 @@ blockquote.bb_blockquote .bb_quoteauthor {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
 }
 .browseOption.selected a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .filterOption,
 .filterOption.checked {
@@ -990,7 +990,7 @@ input.inputTagsFilter:checked + label {
 }
 :is(.guideSubSectionSelectionShort, .guideSubSectionSelection):is(.selected, .active) {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* a game's guides (/app/<id>/guides) */
 .apphub_Guides .subtitle_ctn {
@@ -1121,7 +1121,7 @@ input.inputTagsFilter:checked + label {
 	margin-bottom: 6px !important;
 }
 .gr-c-workshop #mainContents > :is(.subtitle, .instructions) a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 @media (min-width: 911px) {
 	/* the title first, then the tabs, as on every other page */

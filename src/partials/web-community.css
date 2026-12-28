@@ -106,7 +106,7 @@ a:hover .gr-nt-card {
 	color: var(--gr-text-2) !important;
 }
 .gr-nt-side > :last-child a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* "Early access review" label on review cards */

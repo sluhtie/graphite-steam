@@ -166,7 +166,7 @@
 	content: "";
 	display: block;
 	height: 100%;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 16px 16px no-repeat;
 }
 .MillenniumDesktopSidebar_EditorContent :is(input[type="checkbox"], select):focus-visible {
@@ -425,7 +425,7 @@
 	overflow-wrap: anywhere;
 }
 .extension-manager-popup.extension-manager-popup .extension-detail-info a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 	font-size: inherit;
 	text-decoration: none;
 }
@@ -886,7 +886,7 @@
 	color: var(--gr-text-2) !important;
 }
 .steam-hunters-achievements-page .dlc-store-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* achievements: rows in the card, the whole row is the hover area */
@@ -955,7 +955,7 @@
 	font-size: 12px;
 }
 .steam-hunters-achievements-page .achievement-item .guide-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .steam-hunters-achievements-page .achievement-item .achievement-tag,
 .steam-hunters-achievements-page .achievement-item .obtainability {
@@ -1269,7 +1269,7 @@
 }
 /* "linked to a Steam profile" next to the name */
 .giver-modal-editor-container label span[title] {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* friends that match, a list that opens while typing. The plugin puts it at a fixed height, where it
    hides the lower part of the field (a little in stock Steam too): below the field instead. */
@@ -1813,7 +1813,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--bh-field: var(--gr-surface-3);
 	--bh-hover: var(--gr-hover);
 	--bh-line: var(--gr-border);
-	--bh-accent: var(--gr-accent);
+	--bh-accent: var(--gr-accent-text);
 	--bh-menu: var(--gr-surface-2);
 	color: var(--gr-text-2);
 }
@@ -1831,7 +1831,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--gpe-tx: var(--gr-text);
 	--gpe-ink: var(--gr-text);
 	--gpe-deep: var(--gr-bg);
-	--gpe-accent: var(--gr-accent);
+	--gpe-accent: var(--gr-accent-text); /* (it is text as well) */
 	--gpe-on-acc: var(--gr-bg);
 	--gpe-font: var(--gr-font);
 	--gpe-btn-ink: var(--gr-text-2);
@@ -1996,7 +1996,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .gm.gm .gm-btn2.pri {
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .gm.gm .gm-btn2.pri:hover {
 	background: var(--gr-accent-strong);
@@ -2085,7 +2085,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	backdrop-filter: none;
 }
 .gpe-achtip .gpe-achtip-rare {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* its settings window: the open page and tab without gradient and accent line */
@@ -2111,7 +2111,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 }
 /* its page in Millennium's sidebar, there to open that window */
 .MillenniumDesktopSidebar .ms[style] {
-	--gpe-accent: var(--gr-accent) !important;
+	--gpe-accent: var(--gr-accent-text) !important;
 	padding: 0 !important;
 }
 .MillenniumDesktopSidebar .ms .ms-hero h1 {
@@ -2123,7 +2123,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font-family: var(--gr-font);
 	font-size: 13px;
 	font-weight: 600;
@@ -2342,7 +2342,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .amw-root.amw-root .amx-check.amx-checked {
 	border-color: var(--gr-accent);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .amw-root.amw-root :is(.amx-trow, .amx-jrow, .amx-lrow) {
 	border-radius: var(--gr-radius-sm);

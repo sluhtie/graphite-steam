@@ -74,12 +74,12 @@ progress {
 .btnv6_blue_hoverfade.btn_active,
 :is(.btn_darkblue_white_innerfade, .btn_darkred_white_innerfade, .btn_teal, .btn_royal_blue, .btn_plum, .btn_grey_black, .btnv6_grey_black, .btn_black).btn_active {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .btnv6_blue_hoverfade.btn_active > span,
 :is(.btn_darkblue_white_innerfade, .btn_darkred_white_innerfade, .btn_teal, .btn_royal_blue, .btn_plum, .btn_grey_black, .btnv6_grey_black, .btn_black).btn_active > span {
 	background: none !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* links turn Steam blue under the mouse unless a rule of their own says
    otherwise; here they turn into plain text color */
@@ -117,7 +117,7 @@ html body a:hover:where(:not(.noOpinionatedGlobalStyles a)) {
 .btnv6_blue_blue_innerfade > span,
 .btn_blue_white_innerfade > span {
 	background: transparent !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
 	border-radius: var(--gr-radius-sm) !important;
@@ -450,7 +450,7 @@ a.pagelink:hover {
 	border-color: transparent !important;
 	border-radius: var(--gr-radius-xs);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .pre_release_review {
 	border: 0 !important;

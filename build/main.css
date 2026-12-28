@@ -20,6 +20,12 @@
 
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
+	/* A dark accent is hard to read as text, and so is dark text on it. The first is the
+	   accent for texts and icons: lighter if it has to be. The second stands on the accent:
+	   dark, or white on a dark one. With a light accent, like all of the presets, nothing
+	   changes. */
+	--gr-accent-text: oklch(from var(--gr-accent) max(l, 0.66) c h);
+	--gr-on-accent: oklch(from var(--gr-accent) clamp(0.15, (0.6 - l) * 1000, 0.98) 0 0);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
 	/* discounts: a calm green, on its own tint */
 	--gr-sale: #a9d672;
@@ -190,12 +196,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -210,7 +216,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -282,7 +288,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,
@@ -454,7 +460,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 /* unread announcements: accent icon (notifications get a dot, see below) */
 ._3cykd-VfN_xBxf3Qxriccm ._5wILZhsLODVwGfcJ0hKmJ._1oEwirQksXfZ-3RWWslbAR {
 	background: transparent !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 ._3yD46y5pd3zOGR7CzKs0mC {
@@ -502,7 +508,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 /* unread notifications: accent icon + dot */
 ._3cykd-VfN_xBxf3Qxriccm .RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd {
 	position: relative;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 ._3cykd-VfN_xBxf3Qxriccm .RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd::after {
 	content: "";
@@ -712,7 +718,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
 }
 ._3om6pVKUdxdBkypYpSroHM {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* Library: left game list. */
@@ -842,7 +848,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
 }
 ._1TxHdzOt3OD9ikR3xIseKe._2rILnoW6swWh4_9TDWWc31 svg path {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 .Woh0kBQCmatzC1daBX9i6 {
 	background: var(--gr-surface-2) !important;
@@ -936,7 +942,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK ._1vO6BoiVslZgs1kqDGdUs8,
 ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k ._1vO6BoiVslZgs1kqDGdUs8 {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 ._3uk3F1BmAJQR6rl1TPcaif {
 	color: var(--gr-text-3) !important;
@@ -947,7 +953,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 /* the ring that fills up while a game updates */
 ._2kzMb_F7UTOEdecAFftN-l circle {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 
 /* the filters: headings, and what a dynamic collection filters by (chips under its title) */
@@ -1243,7 +1249,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 
 ._3OSZu24hLN7YKjqGi7I2Xp {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 .DVBcpUzJ0x6kaRMfug0OJ {
@@ -1302,7 +1308,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1LJqx_qFOC8199RBQO5kU8._1fddiVOLgn9nNxAEDjyV4k {
 	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* ratings keep their color, in the text */
 ._1LJqx_qFOC8199RBQO5kU8:is(.YMFWNw7ysEz2lagC8pW5N, ._1KR40mXc7Z4Dss99aBDbyN) {
@@ -1438,7 +1444,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t ._2cTiGDjpUyBonh9hRHHcwz svg {
 	width: 18px !important;
 	height: 18px !important;
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 ._1qkt419yLi7E3LkTrMtdm4 {
 	border: 1px solid var(--gr-border) !important;
@@ -1571,7 +1577,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	box-shadow: var(--gr-shadow) !important;
 }
 ._3PAPBHNnHiNjIQiBr7Ya3t circle {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 /* a shelf that gets a new place */
 ._176H2JawcvTj3qzNqyhSGl ._23SnllqT_AqZ1C_QHcNQ4Z {
@@ -1736,9 +1742,9 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg path,
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg {
-	color: var(--gr-accent) !important;
-	fill: var(--gr-accent) !important;
-	stroke: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
+	fill: var(--gr-accent-text) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 
 /* --- Game info (collapsible) ---------------------------------------------- */
@@ -2031,7 +2037,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1ujzuoxGhLunHZQqHAqRgg,
 ._29bW1yCn25VTm4bFameBaV {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.08em !important;
@@ -2134,7 +2140,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 	background-image: none !important;
 	border: none !important;
 	border-bottom: 1px solid var(--gr-border) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.08em !important;
@@ -2216,7 +2222,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._1kCN0pAntrcGCSmcc-vYdk.Z3L6KGVxi4ZjGUzbYUjBC {
 	border-color: transparent !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* "Maybe later": quiet text button */
 ._1kCN0pAntrcGCSmcc-vYdk._2bF4k-NqETM87LmHPN-Jp3 {
@@ -2256,13 +2262,13 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 ._2gJ9F_Ox8xa-jD-JD0eNrB {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 ._2gJ9F_Ox8xa-jD-JD0eNrB:hover {
 	background: var(--gr-accent) !important;
 	filter: brightness(1.08);
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 
 /* Library: a game's achievements page, a card over the game page with Steam's header, the friends
@@ -2798,7 +2804,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .sdjVIgKSOKqyi7O2VDy70,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .Mw9um1iqqk5o-lFCRUwbG {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._2XSwzNWGiJvW0zTgqT0DUI,
@@ -2826,7 +2832,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 
 /* --- Account menu ------------------------------------------------------------------------ */
 ._11phBiBefcVQdzrnrezkKa {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Plugins -------------------------------------------------------------------------- */
@@ -2915,7 +2921,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* pinned (light blue as an inline style): the accent */
 .extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Manage extensions" */
 .extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {
@@ -3084,7 +3090,7 @@ body .PopupFullWindow {
 }
 .Oo5JPcEk_erKEYAzYp2nY.Active ._1p727K-lt5u7dR3PbUTcNZ,
 .Oo5JPcEk_erKEYAzYp2nY.Active ._VEHWl9XgUCHDV7oGKSW4 {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .Oo5JPcEk_erKEYAzYp2nY svg {
 	fill: currentColor !important;
@@ -3143,7 +3149,7 @@ body .PopupFullWindow {
 	color: var(--gr-text-2) !important;
 }
 .PagedSettingsDialog_PageListItem.Active .PageListItem_Icon {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;
@@ -3739,7 +3745,7 @@ body .bhfWNpXbH4Q- {
 	color: #f5c46b !important;
 }
 ._3jy873nqjNYyriykDzLA_._31oMFXwhAQkbEmbu8gWse9 {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 ._2SdqX9SccD_TtDat-bNo5- {
 	background: transparent !important;
@@ -3793,7 +3799,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 }
 .Udzrpqr8534T5DvVZveNP,
 ._2u9c-A3-fBObro9MTIQ1os {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.06em !important;
 }
@@ -3808,7 +3814,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	line-height: 1.6 !important;
 }
 .A_A2B6fTn_MPLlGCmsLtd a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 ._2-IygC3-t05_RYwPl6Fkgt {
 	background: var(--gr-surface) !important;
@@ -3839,7 +3845,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 }
 ._3csl-MPe-hKuT8hQpOqEG5,
 .QQy4BCjcpjCfAvTKAqBq3 {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* Floating close / scroll buttons next to the overlay */
@@ -4112,7 +4118,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 }
 .gr-gs-switch[aria-checked="true"] i {
 	transform: translateX(16px);
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 }
 /* all colors */
 .gr-gs-colors {
@@ -4208,7 +4214,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	border: 0;
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font: inherit;
 	font-weight: 600;
 	cursor: pointer;
@@ -4241,7 +4247,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	width: 13px;
 	height: 13px;
 	margin-top: 1px;
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* the title bar button (Clean, Classic) */
@@ -4263,7 +4269,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	color: var(--gr-text);
 }
 .gr-gs-btn.gr-on {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-gs-btn svg {
 	width: 16px;
@@ -4444,7 +4450,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	content: "";
 	display: block;
 	height: 100%;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 16px 16px no-repeat;
 }
 .MillenniumDesktopSidebar_EditorContent input[type="checkbox"]:focus-visible,
@@ -4704,7 +4710,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	overflow-wrap: anywhere;
 }
 .extension-manager-popup.extension-manager-popup .extension-detail-info a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 	font-size: inherit;
 	text-decoration: none;
 }
@@ -5170,7 +5176,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	color: var(--gr-text-2) !important;
 }
 .steam-hunters-achievements-page .dlc-store-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* achievements: rows in the card, the whole row is the hover area */
@@ -5239,7 +5245,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 	font-size: 12px;
 }
 .steam-hunters-achievements-page .achievement-item .guide-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .steam-hunters-achievements-page .achievement-item .achievement-tag,
 .steam-hunters-achievements-page .achievement-item .obtainability {
@@ -5559,7 +5565,7 @@ div._3_SEiDNs-lzwV7cTF6gcgt {
 }
 /* "linked to a Steam profile" next to the name */
 .giver-modal-editor-container label span[title] {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* friends that match, a list that opens while typing. The plugin puts it at a fixed height, where it
    hides the lower part of the field (a little in stock Steam too): below the field instead. */
@@ -6108,7 +6114,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--bh-field: var(--gr-surface-3);
 	--bh-hover: var(--gr-hover);
 	--bh-line: var(--gr-border);
-	--bh-accent: var(--gr-accent);
+	--bh-accent: var(--gr-accent-text);
 	--bh-menu: var(--gr-surface-2);
 	color: var(--gr-text-2);
 }
@@ -6126,7 +6132,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--gpe-tx: var(--gr-text);
 	--gpe-ink: var(--gr-text);
 	--gpe-deep: var(--gr-bg);
-	--gpe-accent: var(--gr-accent);
+	--gpe-accent: var(--gr-accent-text); /* (it is text as well) */
 	--gpe-on-acc: var(--gr-bg);
 	--gpe-font: var(--gr-font);
 	--gpe-btn-ink: var(--gr-text-2);
@@ -6307,7 +6313,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .gm.gm .gm-btn2.pri {
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .gm.gm .gm-btn2.pri:hover {
 	background: var(--gr-accent-strong);
@@ -6396,7 +6402,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	backdrop-filter: none;
 }
 .gpe-achtip .gpe-achtip-rare {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* its settings window: the open page and tab without gradient and accent line */
@@ -6422,7 +6428,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 }
 /* its page in Millennium's sidebar, there to open that window */
 .MillenniumDesktopSidebar .ms[style] {
-	--gpe-accent: var(--gr-accent) !important;
+	--gpe-accent: var(--gr-accent-text) !important;
 	padding: 0 !important;
 }
 .MillenniumDesktopSidebar .ms .ms-hero h1 {
@@ -6434,7 +6440,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font-family: var(--gr-font);
 	font-size: 13px;
 	font-weight: 600;
@@ -6666,7 +6672,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .amw-root.amw-root .amx-check.amx-checked {
 	border-color: var(--gr-accent);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .amw-root.amw-root .amx-trow,
 .amw-root.amw-root .amx-jrow,

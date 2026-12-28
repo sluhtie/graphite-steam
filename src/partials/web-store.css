@@ -335,7 +335,7 @@ body .page_header_ctn .page_content h2.pageheader.pageheader {
 	text-shadow: none !important;
 }
 .discovery_queue_overlay:hover .discovery_queue_overlay_message {
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .discovery_queue_customize_ctn,
 .explore_rightcol_box {
@@ -561,7 +561,7 @@ form[role="search"] button::before {
 	border: 0 !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 	font-size: 11px !important;
 	font-weight: 600 !important;

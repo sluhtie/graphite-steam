@@ -657,7 +657,7 @@ a.right_controls_large_block {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
 }
 :is(.right_controls_large_block_active_bg, .right_controls_secondary_active_bg) ~ :is(.title, a) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Trade protection" */
 .trade_protection_modal_container :is(.callout, .trade_protection_description span) {
@@ -735,7 +735,7 @@ a.right_controls_large_block {
 	border: 0 !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 }
 :is(.inventory_history_message, .inventory_history_message.inventory_history_message_blue, .inventory_history_unsettled) {

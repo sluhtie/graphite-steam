@@ -399,7 +399,7 @@
 	padding: 2px 8px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-family: var(--gr-font) !important;
 }
 /* yes / no switches */
@@ -441,7 +441,7 @@
 .DialogToggleField_Option.Active {
 	border-radius: var(--gr-radius-8) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogToggleField_Option.Off.Active {
 	background: color-mix(in srgb, var(--gr-text) 18%, var(--gr-surface-3)) !important;
@@ -491,11 +491,11 @@
 .gr-p-account-authorizeddevices .Panel.Focusable:has(> svg) div:not(:has(*))[style*="accent"] {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	text-transform: none !important;
 }
 .gr-p-account-authorizeddevices .account_settings_container svg:first-child:not(.Panel > svg, button svg) {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* --- Notification settings (all class names hashed; tagged by web-recolor.js) ------------------- */

@@ -121,11 +121,11 @@ body.checkout .cart_tab_inactive::before {
 }
 body.checkout .cart_tab_on {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 body.checkout .cart_tab_on::before {
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 body.checkout .cart_tab_off {
 	background: transparent !important;
@@ -151,7 +151,7 @@ body.checkout .cart_tab_inactive:hover {
 body.checkout .cart_tab_inactive::before {
 	content: "\2713";
 	background: var(--gr-accent-soft);
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 body.checkout .cart_tab_spacer {
 	width: 28px !important;
@@ -577,7 +577,7 @@ body.checkout .checkout_steam_rewards_banner .left {
 }
 body.checkout .checkout_steam_rewards_banner .points,
 body.checkout .checkout_steam_rewards_banner .points * {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 	letter-spacing: 0 !important;
 }

@@ -497,7 +497,7 @@
 	font-size: inherit;
 }
 .gr-hm-chip.gr-busy svg {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-hm-dot {
 	width: 8px;

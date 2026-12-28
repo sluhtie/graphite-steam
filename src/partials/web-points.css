@@ -115,12 +115,12 @@
 }
 .rewards_token_summary .total_current {
 	border-bottom: 0 !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 700 !important;
 }
 .rewards_token_summary--3cols .total_current:nth-child(3n + 2) {
 	font-size: 20px !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* the history list ("show details") */
@@ -272,7 +272,7 @@
 	text-decoration: none !important;
 }
 .gr-p-points-howitworks #Title .Panel > .Panel > a > div {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* questions and answers */
 .gr-p-points-howitworks #Title > div:last-child > .Panel > .Panel {

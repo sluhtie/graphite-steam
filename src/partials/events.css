@@ -26,7 +26,7 @@ div.$(InLibraryView@EventDetailsPageContainer) {
 }
 .$(EventType),
 .$(EventDetailsType@EventDetailsPageContainer) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.06em !important;
 }
@@ -41,7 +41,7 @@ div.$(InLibraryView@EventDetailsPageContainer) {
 	line-height: 1.6 !important;
 }
 .$(EventDetailsBody@EventDetailsPageContainer) a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(EventCoverImageBackground) {
 	background: var(--gr-surface) !important;
@@ -71,7 +71,7 @@ div.$(InLibraryView@EventDetailsPageContainer) {
 }
 .$(VoteCount@DiscussContainer),
 .$(DiscussionCount@DiscussContainer) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* Floating close / scroll buttons next to the overlay */

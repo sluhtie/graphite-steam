@@ -120,7 +120,7 @@
 	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
 }
 .$(AdvancedSearchButton).$(Active@AdvancedSearchPane) svg path {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 .$(AdvancedSearchPane) {
 	background: var(--gr-surface-2) !important;
@@ -214,7 +214,7 @@
 }
 .$(Container@GameListEntryContainer).$(Running@GameListEntryContainer) .$(GameListEntryContainer),
 .$(Container@GameListEntryContainer).$(Updating@GameListEntryContainer) .$(GameListEntryContainer) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(DownloadProgress@GameListEntryContainer) {
 	color: var(--gr-text-3) !important;
@@ -225,7 +225,7 @@
 }
 /* the ring that fills up while a game updates */
 .$(AppIconDownloading) circle {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 
 /* the filters: headings, and what a dynamic collection filters by (chips under its title) */

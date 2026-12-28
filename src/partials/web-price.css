@@ -225,7 +225,7 @@
 }
 .ds_options:hover > div {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 /* small capsules: Valve shows the icon alone, some show the text on hover */
 .ds_collapse_flag.ds_flagged:not(:hover) .ds_flag {

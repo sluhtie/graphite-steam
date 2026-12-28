@@ -75,7 +75,7 @@
 /* unread announcements: accent icon (notifications get a dot, see below) */
 .$(TitleBarControls@AnnouncementsButton) .$(AnnouncementsButton).$(Active@AnnouncementsButton) {
 	background: transparent !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 .$(AccountMenu@AnnouncementsButton) {
@@ -123,7 +123,7 @@
 /* unread notifications: accent icon + dot */
 .$(TitleBarControls@AnnouncementsButton) .$(NotificationsButton).$(HasNew) {
 	position: relative;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .$(TitleBarControls@AnnouncementsButton) .$(NotificationsButton).$(HasNew)::after {
 	content: "";
@@ -331,5 +331,5 @@
 	background: color-mix(in srgb, var(--gr-text) 16%, var(--gr-surface-2)) !important;
 }
 .$(PatchNotesLink@ActionAlert) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }

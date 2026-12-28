@@ -194,7 +194,7 @@ div#headerSearch.friend_activity_header_search {
 }
 .blotter_daily_rollup_line a:hover,
 .blotter_author_block a:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .blotter_daily_rollup_line img {
 	border-radius: var(--gr-radius-sm);

@@ -20,6 +20,12 @@
 
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
+	/* A dark accent is hard to read as text, and so is dark text on it. The first is the
+	   accent for texts and icons: lighter if it has to be. The second stands on the accent:
+	   dark, or white on a dark one. With a light accent, like all of the presets, nothing
+	   changes. */
+	--gr-accent-text: oklch(from var(--gr-accent) max(l, 0.66) c h);
+	--gr-on-accent: oklch(from var(--gr-accent) clamp(0.15, (0.6 - l) * 1000, 0.98) 0 0);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
 	/* discounts: a calm green, on its own tint */
 	--gr-sale: #a9d672;
@@ -190,12 +196,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -210,7 +216,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -282,7 +288,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,
@@ -583,7 +589,7 @@ body,
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-size: 11px !important;
 	font-weight: 700;
 	line-height: 18px !important;
@@ -601,7 +607,7 @@ body,
 }
 .ChatUnreadMessageIndicator .chatUnreadCircle {
 	background-color: var(--gr-accent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 	box-shadow: 0 0 8px color-mix(in srgb, var(--gr-accent) 60%, transparent) !important;
 }
 /* you were mentioned: an "@" instead of the dot */
@@ -780,7 +786,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	padding: 4px 10px !important;
 	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-accent-strong) !important;
+	color: color-mix(in srgb, var(--gr-accent-text) 85%, white) !important;
 	font-size: 11.5px !important;
 	font-weight: 600 !important;
 	text-transform: none !important;
@@ -1144,7 +1150,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	transform: rotate(-90deg);
 }
 .friendlist .ChatRoomListContainerParent.Collapsed.HasUnreadChats .ToggleGroupChatList {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .friendlist .chatSectionTitle:hover .ToggleGroupChatList,
 .friendlist .chatSectionTitle:hover .groupChatSectionTitle {
@@ -1230,7 +1236,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	margin-top: 6px;
 }
 .friendlist .ChatRoomList .ChatRoomList_Empty a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friendlist .ChatRoomList .ChatRoomList_Empty a:hover {
 	text-decoration: underline !important;
@@ -1254,7 +1260,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-transform: none !important;
 }
@@ -1387,7 +1393,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 @container style(--gr-has-friends-2: 1) {
 .chatTabSetContainer .ChatTab .playerName:not(.gr-0),
 .chatTabSetContainer .ChatTab .ChatTabContent_ChatRoomName:not(.gr-0) {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 }
 .ChatTab .UnreadGlow {
@@ -1427,7 +1433,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	fill: var(--gr-text-2) !important;
 }
 .chatTabSelector.UnreadMessages svg {
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 .chatTabSelector.UnreadMessages .ChatUnreadMessageIndicator {
 	display: none !important;
@@ -1494,7 +1500,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 /* "new messages since ..." in the accent, a longer pause as a dashed line */
 .chatWindow .msg.timeDivision.new_messages {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .chatWindow .msg.timeDivision.new_messages .preHorizDivider,
 .chatWindow .msg.timeDivision.new_messages .horizDivider {
@@ -1541,7 +1547,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	font-size: 15.5px !important;
 }
 .chatWindow .msgText a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* the message under the pointer and its little toolbar (react, copy ...) */
 .chatWindow .MsgWithAddons:hover {
@@ -1616,7 +1622,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .chatWindow .TradeOfferInvite .leftInviteContainer .SVGIcon_Trade path,
 .chatWindow .TradeOfferInvite .leftInviteContainer .SVGIcon_Trade polygon {
-	fill: var(--gr-bg) !important;
+	fill: var(--gr-on-accent) !important;
 }
 .chatWindow .ChatMessageSteamStore_GameDetails,
 .chatWindow .ChatMessageSteamStore_Header {
@@ -1626,7 +1632,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border: none !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-shadow: none !important;
 }
@@ -1655,7 +1661,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 }
 .chatWindow .mention.me {
 	background: color-mix(in srgb, var(--gr-accent) 24%, transparent) !important;
-	color: var(--gr-accent-strong) !important;
+	color: color-mix(in srgb, var(--gr-accent-text) 85%, white) !important;
 }
 .chatWindow .mention .MentionAtSymbol {
 	color: inherit !important;
@@ -1743,7 +1749,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	min-height: 30px !important;
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-family: inherit !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
@@ -1834,7 +1840,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border: none !important;
 	border-radius: var(--gr-radius) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	transition: background var(--gr-fast) var(--gr-ease), color var(--gr-fast) var(--gr-ease);
 }
 .chatWindow .chatEntryControls > .chatSubmitButton:hover {
@@ -2796,7 +2802,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .sdjVIgKSOKqyi7O2VDy70,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .Mw9um1iqqk5o-lFCRUwbG {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._2XSwzNWGiJvW0zTgqT0DUI,
@@ -2824,7 +2830,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 
 /* --- Account menu ------------------------------------------------------------------------ */
 ._11phBiBefcVQdzrnrezkKa {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Plugins -------------------------------------------------------------------------- */
@@ -2913,7 +2919,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* pinned (light blue as an inline style): the accent */
 .extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Manage extensions" */
 .extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {
@@ -3063,7 +3069,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	border-radius: var(--gr-radius-pill);
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font-size: 11px;
 	font-weight: 700;
 	line-height: 18px;

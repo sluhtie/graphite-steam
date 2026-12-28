@@ -163,7 +163,7 @@
 
 .$(EventTimeSpan) {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 .$(PartnerEventRowCapsule_TextTitle) {
@@ -222,7 +222,7 @@
 }
 .$(LibraryItemBoxSubscript).$(AllAchieved@LibraryItemBoxSubscript) {
 	border-color: color-mix(in srgb, var(--gr-accent) 45%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* ratings keep their color, in the text */
 .$(LibraryItemBoxSubscript):is(.$(SteamReviewPositive@LibraryItemBoxSubscript), .$(MCGreen@LibraryItemBoxSubscript)) {
@@ -357,7 +357,7 @@
 .$(Header@MissingCollectionMessage) .$(DynamicCollectionLabelAndButton) .$(DynamicCollectionLabel) svg {
 	width: 18px !important;
 	height: 18px !important;
-	fill: var(--gr-accent) !important;
+	fill: var(--gr-accent-text) !important;
 }
 .$(FreezeButton) {
 	border: 1px solid var(--gr-border) !important;
@@ -489,7 +489,7 @@
 	box-shadow: var(--gr-shadow) !important;
 }
 .$(NewCollectionTarget) circle {
-	stroke: var(--gr-accent) !important;
+	stroke: var(--gr-accent-text) !important;
 }
 /* a shelf that gets a new place */
 .$(DragElement@ShowcaseOuter) .$(ShowcaseHeader) {

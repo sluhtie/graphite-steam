@@ -20,6 +20,12 @@
 
 	--gr-accent-soft: color-mix(in srgb, var(--gr-accent) 14%, transparent);
 	--gr-accent-strong: color-mix(in srgb, var(--gr-accent) 85%, white);
+	/* A dark accent is hard to read as text, and so is dark text on it. The first is the
+	   accent for texts and icons: lighter if it has to be. The second stands on the accent:
+	   dark, or white on a dark one. With a light accent, like all of the presets, nothing
+	   changes. */
+	--gr-accent-text: oklch(from var(--gr-accent) max(l, 0.66) c h);
+	--gr-on-accent: oklch(from var(--gr-accent) clamp(0.15, (0.6 - l) * 1000, 0.98) 0 0);
 	--gr-hover: color-mix(in srgb, var(--gr-text) 6%, transparent);
 	/* discounts: a calm green, on its own tint */
 	--gr-sale: #a9d672;
@@ -190,12 +196,12 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogButton.Primary {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Primary:not(.Disabled, :disabled):hover,
 .DialogButton.Primary.gpfocus {
 	background: var(--gr-accent-strong) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 .DialogButton.Disabled,
 .DialogButton:disabled {
@@ -210,7 +216,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 }
 ._1QKfKWJJ6ylUeHxgcszmQn.DialogButton:hover {
 	background: var(--gr-accent-strong) !important;
@@ -282,7 +288,7 @@ body *:not(pre, code, kbd, samp, svg, svg *) {
 }
 .DialogCheckbox svg path,
 .DialogCheckbox svg polyline {
-	stroke: var(--gr-bg) !important;
+	stroke: var(--gr-on-accent) !important;
 }
 
 .DialogToggle_Label,
@@ -530,7 +536,7 @@ body .PopupFullWindow {
 }
 .Oo5JPcEk_erKEYAzYp2nY.Active ._1p727K-lt5u7dR3PbUTcNZ,
 .Oo5JPcEk_erKEYAzYp2nY.Active ._VEHWl9XgUCHDV7oGKSW4 {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .Oo5JPcEk_erKEYAzYp2nY svg {
 	fill: currentColor !important;
@@ -589,7 +595,7 @@ body .PopupFullWindow {
 	color: var(--gr-text-2) !important;
 }
 .PagedSettingsDialog_PageListItem.Active .PageListItem_Icon {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .PagedSettingsDialog_PageListItem .PageListItem_Title {
 	font-size: 13.5px !important;
@@ -947,7 +953,7 @@ body .bhfWNpXbH4Q- {
 /* a page with a bookmark */
 ._26Gmfe09NRsnF7eprTZYdY ._1oXr_GpvIgjHasLyU3tBn.WIb1FyHC1Tm7gOvbbiI2k {
 	background: var(--gr-accent-soft) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 ._26Gmfe09NRsnF7eprTZYdY ._1d2NZ4Jt0wrdapfvDFhpVS {
 	padding-inline: 8px 0 !important;
@@ -1428,7 +1434,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .sdjVIgKSOKqyi7O2VDy70,
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) .Mw9um1iqqk5o-lFCRUwbG {
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600;
 }
 :is(._2yhmcyeUOyM8lt__Skbk9O,._30fVm4Rsel-4nUKEiPJgz9,._1lqXpJpRlYvyM2fBx6beHd,._1hFrV3_0BponiGRcGE_jg3) ._2XSwzNWGiJvW0zTgqT0DUI,
@@ -1456,7 +1462,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 
 /* --- Account menu ------------------------------------------------------------------------ */
 ._11phBiBefcVQdzrnrezkKa {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* --- Plugins -------------------------------------------------------------------------- */
@@ -1545,7 +1551,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* pinned (light blue as an inline style): the accent */
 .extendium-toolbar-manager-context-menu .DialogButton[title="Unpin"] svg {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* "Manage extensions" */
 .extendium-toolbar-manager-context-menu .contextMenuContents > div:last-child {
@@ -1735,7 +1741,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	content: "";
 	display: block;
 	height: 100%;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 16px 16px no-repeat;
 }
 .MillenniumDesktopSidebar_EditorContent input[type="checkbox"]:focus-visible,
@@ -1995,7 +2001,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	overflow-wrap: anywhere;
 }
 .extension-manager-popup.extension-manager-popup .extension-detail-info a {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 	font-size: inherit;
 	text-decoration: none;
 }
@@ -2461,7 +2467,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	color: var(--gr-text-2) !important;
 }
 .steam-hunters-achievements-page .dlc-store-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 
 /* achievements: rows in the card, the whole row is the hover area */
@@ -2530,7 +2536,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 	font-size: 12px;
 }
 .steam-hunters-achievements-page .achievement-item .guide-link {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .steam-hunters-achievements-page .achievement-item .achievement-tag,
 .steam-hunters-achievements-page .achievement-item .obtainability {
@@ -2850,7 +2856,7 @@ hr._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_,
 }
 /* "linked to a Steam profile" next to the name */
 .giver-modal-editor-container label span[title] {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 /* friends that match, a list that opens while typing. The plugin puts it at a fixed height, where it
    hides the lower part of the field (a little in stock Steam too): below the field instead. */
@@ -3399,7 +3405,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--bh-field: var(--gr-surface-3);
 	--bh-hover: var(--gr-hover);
 	--bh-line: var(--gr-border);
-	--bh-accent: var(--gr-accent);
+	--bh-accent: var(--gr-accent-text);
 	--bh-menu: var(--gr-surface-2);
 	color: var(--gr-text-2);
 }
@@ -3417,7 +3423,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	--gpe-tx: var(--gr-text);
 	--gpe-ink: var(--gr-text);
 	--gpe-deep: var(--gr-bg);
-	--gpe-accent: var(--gr-accent);
+	--gpe-accent: var(--gr-accent-text); /* (it is text as well) */
 	--gpe-on-acc: var(--gr-bg);
 	--gpe-font: var(--gr-font);
 	--gpe-btn-ink: var(--gr-text-2);
@@ -3598,7 +3604,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .gm.gm .gm-btn2.pri {
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .gm.gm .gm-btn2.pri:hover {
 	background: var(--gr-accent-strong);
@@ -3687,7 +3693,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	backdrop-filter: none;
 }
 .gpe-achtip .gpe-achtip-rare {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 
 /* its settings window: the open page and tab without gradient and accent line */
@@ -3713,7 +3719,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 }
 /* its page in Millennium's sidebar, there to open that window */
 .MillenniumDesktopSidebar .ms[style] {
-	--gpe-accent: var(--gr-accent) !important;
+	--gpe-accent: var(--gr-accent-text) !important;
 	padding: 0 !important;
 }
 .MillenniumDesktopSidebar .ms .ms-hero h1 {
@@ -3725,7 +3731,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 	border-radius: var(--gr-radius-sm);
 	background: var(--gr-accent);
 	box-shadow: none;
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 	font-family: var(--gr-font);
 	font-size: 13px;
 	font-weight: 600;
@@ -3957,7 +3963,7 @@ html[browsertype="DirectHWND"] .title-bar-actions.window-controls {
 .amw-root.amw-root .amx-check.amx-checked {
 	border-color: var(--gr-accent);
 	background: var(--gr-accent);
-	color: var(--gr-bg);
+	color: var(--gr-on-accent);
 }
 .amw-root.amw-root .amx-trow,
 .amw-root.amw-root .amx-jrow,
@@ -4064,7 +4070,7 @@ input[data-collectionid]:checked::before {
 	content: "";
 	width: 12px;
 	height: 12px;
-	background: var(--gr-bg);
+	background: var(--gr-on-accent);
 	-webkit-mask: var(--gr-icon-check) center / 12px 12px no-repeat;
 }
 input[data-collectionid] + label {

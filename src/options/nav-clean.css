@@ -165,7 +165,7 @@
 	transition: width 600ms var(--gr-ease);
 }
 .gr-q-dl.gr-active {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .gr-q-dl.gr-active .gr-q-bar {
 	opacity: 1;

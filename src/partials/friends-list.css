@@ -105,7 +105,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	padding: 4px 10px !important;
 	background: color-mix(in srgb, var(--gr-accent) 20%, transparent) !important;
 	border-radius: var(--gr-radius-sm) !important;
-	color: var(--gr-accent-strong) !important;
+	color: color-mix(in srgb, var(--gr-accent-text) 85%, white) !important;
 	font-size: 11.5px !important;
 	font-weight: 600 !important;
 	text-transform: none !important;
@@ -463,7 +463,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	transform: rotate(-90deg);
 }
 .friendlist .ChatRoomListContainerParent.Collapsed.HasUnreadChats .ToggleGroupChatList {
-	color: var(--gr-accent);
+	color: var(--gr-accent-text);
 }
 .friendlist .chatSectionTitle:hover .ToggleGroupChatList,
 .friendlist .chatSectionTitle:hover .groupChatSectionTitle {
@@ -549,7 +549,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	margin-top: 6px;
 }
 .friendlist .ChatRoomList .ChatRoomList_Empty a {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friendlist .ChatRoomList .ChatRoomList_Empty a:hover {
 	text-decoration: underline !important;
@@ -573,7 +573,7 @@ body.in_global_drag .friendlist .quickAccessFriends.emptyQuickAccess {
 	border-radius: var(--gr-radius-sm) !important;
 	background: var(--gr-accent) !important;
 	box-shadow: none !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 	text-transform: none !important;
 }

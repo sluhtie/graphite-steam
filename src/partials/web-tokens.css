@@ -62,9 +62,9 @@
 	--color-accent-7: color-mix(in srgb, var(--gr-accent) 60%, var(--gr-bg)) !important;
 	--color-accent-8: var(--gr-accent) !important;
 	--color-accent-9: color-mix(in srgb, var(--gr-accent) 90%, white) !important;
-	--color-accent-10: color-mix(in srgb, var(--gr-accent) 80%, white) !important;
-	--color-accent-11: color-mix(in srgb, var(--gr-accent) 70%, white) !important;
-	--color-accent-12: color-mix(in srgb, var(--gr-accent) 35%, white) !important;
+	--color-accent-10: color-mix(in srgb, var(--gr-accent-text) 80%, white) !important;
+	--color-accent-11: color-mix(in srgb, var(--gr-accent-text) 70%, white) !important;
+	--color-accent-12: color-mix(in srgb, var(--gr-accent-text) 35%, white) !important;
 	--color-accent-contrast: var(--gr-bg) !important;
 }
 

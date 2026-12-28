@@ -86,7 +86,7 @@
 .friends_nav .icon_item.active,
 .friends_nav .icon_item.active:hover {
 	background: color-mix(in srgb, var(--gr-accent) 14%, transparent) !important;
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .friends_nav .icon_item .title {
 	padding-inline-start: 26px !important;
@@ -106,7 +106,7 @@
 	padding: 0 6px !important;
 	border-radius: var(--gr-radius-pill) !important;
 	background: var(--gr-accent) !important;
-	color: var(--gr-bg) !important;
+	color: var(--gr-on-accent) !important;
 	font-weight: 600 !important;
 }
 .friends_nav :is(hr, .hr, .nav_divider) {
@@ -372,7 +372,7 @@
 	text-decoration: none !important;
 }
 :is(.group_block, .invite_row) .linkTitle:hover {
-	color: var(--gr-accent) !important;
+	color: var(--gr-accent-text) !important;
 }
 .memberRow {
 	margin: 3px 0 0 !important;
