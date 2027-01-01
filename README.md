@@ -135,7 +135,7 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 
 Graphite 2.0 is the default layout for the main window. The earlier layouts stay available under **Navigation** (see [Make it yours](#make-it-yours)): Clean and Classic.
 
-- **Icon rail** on the left: Home, Library, Store, Community, Downloads (with a progress ring), Graphite settings and Steam settings. The Graphite logo replaces the Steam logo and holds View / Friends / Games / Help.
+- **Icon rail** on the left: Home, Library, Store, Community, Downloads (with a progress ring), Graphite settings and Steam settings. A right-click on Store or Community goes straight to one of their pages (wishlist, cart, friends, workshop, inventory ...), or to what plugins add there. The Graphite logo replaces the Steam logo and holds View / Friends / Games / Help.
 - **Start page** of your own for Home (Cockpit, Spotlight, Bento; see [What's new in 2.1](#whats-new-in-21)), or Steam's library home.
 - **Library views** instead of Steam's game list: **Split** (a searchable list and a large preview of the selected game), **Grid** (every cover at a glance) or **Rows** (one row per collection); see [What's new in 2.2](#whats-new-in-22). Search, filters (installed, your collections, uncategorized, tools) and sort order are shared; game pages get the full width.
 - **One search** in the title bar for your library and the store, with live store suggestions, prices and discounts as you type (`Ctrl K`). Hold the search box and drag to move the window.

@@ -750,12 +750,12 @@
 	 * navigation and Graphite 2.0 move out of sight. A "+" of ours opens the two
 	 * entries: add a non-Steam game, activate a product. Below them, what plugins put into
 	 * Steam's menus "Games" and "Library", which are out of sight as well (plugin-menus.js).
-	 * The menu is one of Steam's own (Millennium hands out its parts), like the game
-	 * menu on a right-click. As a window of its own (popup) it also shows over store
-	 * and community pages, which Steam draws on top of this window.
 	 * (Included into shell.js and nav.js: uses W, T, steamUrl and pluginEntries from there.)
 	 */
-	const addGameMenu = (btn, popup, byKey) => {
+	// One of Steam's own menus (Millennium hands out its parts) with entries of ours: groups
+	// of { label, run }, a line between them. As a window of its own (bForcePopup) it also
+	// shows over store and community pages, which Steam draws on top of this window.
+	const steamMenu = (at, title, groups, options, byKey) => {
 		const A = W.MILLENNIUM_API;
 		if (!A.Menu || !A.MenuItem || !A.showContextMenu) throw new Error('no menus');
 		const make = W.SP_REACT.createElement;
@@ -769,16 +769,22 @@
 			else return;
 			e.preventDefault();
 		};
-		const row = (label, run, first) => make(A.MenuItem, {
-			key: label, tabIndex: 0, onKeyDown, onSelected: run,
-			className: first && byKey ? 'ContextMenuAutoFocus' : undefined, // where Steam puts the focus
-		}, label);
-		const extra = A.MenuSeparator ? [...pluginEntries('Games Root Menu'), ...pluginEntries('Library Supernav')] : [];
-		const menu = A.showContextMenu(make(A.Menu, { label: T.addGame },
-			row(T.addNonSteam, () => steamUrl('steam://open/addnonsteamgame'), true),
-			row(T.activate, () => steamUrl('steam://open/activateproduct')),
-			extra.length ? make(A.MenuSeparator, { key: '-' }) : null,
-			...extra.map(entry => row(entry.label, entry.run))), btn, { bForcePopup: !!popup, bOverlapHorizontal: true, bPreferPopLeft: true });
+		const rows = [];
+		for (const group of groups.filter(list => list.length)) {
+			if (rows.length && !A.MenuSeparator) break;
+			if (rows.length) rows.push(make(A.MenuSeparator, { key: rows.length }));
+			for (const { label, run } of group) rows.push(make(A.MenuItem, {
+				key: rows.length, tabIndex: 0, onKeyDown, onSelected: run,
+				className: byKey && !rows.length ? 'ContextMenuAutoFocus' : undefined, // where Steam puts the focus
+			}, label));
+		}
+		return A.showContextMenu(make(A.Menu, { label: title }, ...rows), at, options);
+	};
+	const addGameMenu = (btn, popup, byKey) => {
+		const menu = steamMenu(btn, T.addGame, [
+			[{ label: T.addNonSteam, run: () => steamUrl('steam://open/addnonsteamgame') }, { label: T.activate, run: () => steamUrl('steam://open/activateproduct') }],
+			[...pluginEntries('Games Root Menu'), ...pluginEntries('Library Supernav')],
+		], { bForcePopup: !!popup, bOverlapHorizontal: true, bPreferPopLeft: true }, byKey);
 		btn.setAttribute('aria-expanded', 'true');
 		menu.SetOnHideCallback(() => {
 			btn.setAttribute('aria-expanded', 'false');
@@ -1682,6 +1688,7 @@
 			document.body.append(tip);
 		});
 		b.addEventListener('mouseleave', () => tip.remove());
+		if (it.key === 'store' || it.key === 'community') b.addEventListener('contextmenu', e => railMenu(e, it));
 		btns[it.key] = b;
 		rail.append(b);
 	}
@@ -2173,10 +2180,23 @@
 		const hit = NAV_URL.find(([s, re]) => s === sec && re.test(m[2] || '/'));
 		return hit ? hit[2] : null;
 	};
+	const navPlugins = sec => pluginEntries(sec === 'store' ? 'Store Supernav' : 'Community Supernav');
+	// Right-click on Store or Community in the rail: a menu that goes straight to one of their
+	// pages (the store's categories are left out), or to what plugins put there.
+	const railMenu = (e, { key: sec, label }) => {
+		e.preventDefault();
+		tip.remove();
+		const leave = run => () => { themePage.close({ back: false }); run(); setTimeout(update, 60); };
+		const pages = NAV[sec].filter(([head]) => head !== T.categories)
+			.map(([, rows]) => rows.map(([key, name, , run]) => ({ label: name, run: leave(() => { webItem[sec] = key; run(); }) })));
+		const plugins = navPlugins(sec).map(entry => ({ label: entry.label, run: leave(entry.run) }));
+		// (button -1: the menu key, or Shift + F10)
+		try { steamMenu(e, label(), [...pages, plugins], { bForcePopup: true }, e.button < 0); } catch (err) { /* an older Millennium */ }
+	};
 	let sideFor = '';
 	let sidePlugins = [];
 	const renderSide = sec => {
-		sidePlugins = pluginEntries(sec === 'store' ? 'Store Supernav' : 'Community Supernav').map((entry, i) => ['plugin-' + i, entry.label, I.dot, entry.run]);
+		sidePlugins = navPlugins(sec).map((entry, i) => ['plugin-' + i, entry.label, I.dot, entry.run]);
 		const state = [sec, webItem[sec], ...sidePlugins.map(([, label]) => label)].join('|');
 		if (sideFor === state) return;
 		sideFor = state;
@@ -2862,12 +2882,12 @@
 	 * navigation and Graphite 2.0 move out of sight. A "+" of ours opens the two
 	 * entries: add a non-Steam game, activate a product. Below them, what plugins put into
 	 * Steam's menus "Games" and "Library", which are out of sight as well (plugin-menus.js).
-	 * The menu is one of Steam's own (Millennium hands out its parts), like the game
-	 * menu on a right-click. As a window of its own (popup) it also shows over store
-	 * and community pages, which Steam draws on top of this window.
 	 * (Included into shell.js and nav.js: uses W, T, steamUrl and pluginEntries from there.)
 	 */
-	const addGameMenu = (btn, popup, byKey) => {
+	// One of Steam's own menus (Millennium hands out its parts) with entries of ours: groups
+	// of { label, run }, a line between them. As a window of its own (bForcePopup) it also
+	// shows over store and community pages, which Steam draws on top of this window.
+	const steamMenu = (at, title, groups, options, byKey) => {
 		const A = W.MILLENNIUM_API;
 		if (!A.Menu || !A.MenuItem || !A.showContextMenu) throw new Error('no menus');
 		const make = W.SP_REACT.createElement;
@@ -2881,16 +2901,22 @@
 			else return;
 			e.preventDefault();
 		};
-		const row = (label, run, first) => make(A.MenuItem, {
-			key: label, tabIndex: 0, onKeyDown, onSelected: run,
-			className: first && byKey ? 'ContextMenuAutoFocus' : undefined, // where Steam puts the focus
-		}, label);
-		const extra = A.MenuSeparator ? [...pluginEntries('Games Root Menu'), ...pluginEntries('Library Supernav')] : [];
-		const menu = A.showContextMenu(make(A.Menu, { label: T.addGame },
-			row(T.addNonSteam, () => steamUrl('steam://open/addnonsteamgame'), true),
-			row(T.activate, () => steamUrl('steam://open/activateproduct')),
-			extra.length ? make(A.MenuSeparator, { key: '-' }) : null,
-			...extra.map(entry => row(entry.label, entry.run))), btn, { bForcePopup: !!popup, bOverlapHorizontal: true, bPreferPopLeft: true });
+		const rows = [];
+		for (const group of groups.filter(list => list.length)) {
+			if (rows.length && !A.MenuSeparator) break;
+			if (rows.length) rows.push(make(A.MenuSeparator, { key: rows.length }));
+			for (const { label, run } of group) rows.push(make(A.MenuItem, {
+				key: rows.length, tabIndex: 0, onKeyDown, onSelected: run,
+				className: byKey && !rows.length ? 'ContextMenuAutoFocus' : undefined, // where Steam puts the focus
+			}, label));
+		}
+		return A.showContextMenu(make(A.Menu, { label: title }, ...rows), at, options);
+	};
+	const addGameMenu = (btn, popup, byKey) => {
+		const menu = steamMenu(btn, T.addGame, [
+			[{ label: T.addNonSteam, run: () => steamUrl('steam://open/addnonsteamgame') }, { label: T.activate, run: () => steamUrl('steam://open/activateproduct') }],
+			[...pluginEntries('Games Root Menu'), ...pluginEntries('Library Supernav')],
+		], { bForcePopup: !!popup, bOverlapHorizontal: true, bPreferPopLeft: true }, byKey);
 		btn.setAttribute('aria-expanded', 'true');
 		menu.SetOnHideCallback(() => {
 			btn.setAttribute('aria-expanded', 'false');

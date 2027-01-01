@@ -792,6 +792,7 @@
 			document.body.append(tip);
 		});
 		b.addEventListener('mouseleave', () => tip.remove());
+		if (it.key === 'store' || it.key === 'community') b.addEventListener('contextmenu', e => railMenu(e, it));
 		btns[it.key] = b;
 		rail.append(b);
 	}
@@ -1283,10 +1284,23 @@
 		const hit = NAV_URL.find(([s, re]) => s === sec && re.test(m[2] || '/'));
 		return hit ? hit[2] : null;
 	};
+	const navPlugins = sec => pluginEntries(sec === 'store' ? 'Store Supernav' : 'Community Supernav');
+	// Right-click on Store or Community in the rail: a menu that goes straight to one of their
+	// pages (the store's categories are left out), or to what plugins put there.
+	const railMenu = (e, { key: sec, label }) => {
+		e.preventDefault();
+		tip.remove();
+		const leave = run => () => { themePage.close({ back: false }); run(); setTimeout(update, 60); };
+		const pages = NAV[sec].filter(([head]) => head !== T.categories)
+			.map(([, rows]) => rows.map(([key, name, , run]) => ({ label: name, run: leave(() => { webItem[sec] = key; run(); }) })));
+		const plugins = navPlugins(sec).map(entry => ({ label: entry.label, run: leave(entry.run) }));
+		// (button -1: the menu key, or Shift + F10)
+		try { steamMenu(e, label(), [...pages, plugins], { bForcePopup: true }, e.button < 0); } catch (err) { /* an older Millennium */ }
+	};
 	let sideFor = '';
 	let sidePlugins = [];
 	const renderSide = sec => {
-		sidePlugins = pluginEntries(sec === 'store' ? 'Store Supernav' : 'Community Supernav').map((entry, i) => ['plugin-' + i, entry.label, I.dot, entry.run]);
+		sidePlugins = navPlugins(sec).map((entry, i) => ['plugin-' + i, entry.label, I.dot, entry.run]);
 		const state = [sec, webItem[sec], ...sidePlugins.map(([, label]) => label)].join('|');
 		if (sideFor === state) return;
 		sideFor = state;
