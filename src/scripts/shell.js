@@ -2130,11 +2130,15 @@
 		const ready = () => { try { return W.appStore.allApps.length > 0; } catch (e) { return false; } };
 		while (!ready() && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 150));
 		await new Promise(r => setTimeout(r, 400));
-		const rail = key => { const it = ITEMS.find(i => i && i.key === key); if (it) it.run(); };
-		if (v === 'Last game') {
-			const a = lastGame();
-			if (a) go('/library/app/' + a.appid); else rail('home');
-		} else rail({ Home: 'home', Library: 'library', Store: 'store' }[v] || 'home');
+		// Not with go() or a steam:// link: both bring the window to the front. Steam started
+		// with "-silent" has to stay in the tray, and a program you use by then keeps the focus.
+		const last = v === 'Last game' && lastGame();
+		try {
+			if (v === 'Store') {
+				webItem.store = 'discover';
+				W.MainWindowBrowserManager.ShowURL(S + '/');
+			} else history().push(last ? '/library/app/' + last.appid : v === 'Library' ? '/library/collections' : '/library/home');
+		} catch (e) { /* another client */ }
 		setTimeout(update, 60);
 	};
 
