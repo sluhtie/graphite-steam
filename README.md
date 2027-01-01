@@ -31,6 +31,10 @@ Neutral graphite surfaces, one accent color you choose and quiet typography. Gra
 - **Small windows**: store and community pages keep the width they are made for, since the side navigation makes room by itself.
 - **Fixes**: videos, trading cards and the other entries in a game's activity are cards like the rest; the menu next to Play no longer lets text run out of it; the studio of Steam Nativefier fits into small windows; the search in Steam's game list has its magnifier back; after Big Picture, Graphite keeps your language and **Reload now** works.
 
+**Since 2.5.0**
+
+- **2.5.1**: right-click **Store** or **Community** in the icon rail to go straight to one of their pages, like your wishlist, the cart, friends, the workshop or your inventory, or to what plugins add there. Steam started with `-silent`, as Windows does it, stays in the tray whatever you choose for **Open at launch**.
+
 ## What's new in 2.4
 
 | **Corners: Sharp** | **A collection sorted by achievements** |
